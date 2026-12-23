@@ -109,7 +109,7 @@ const keyframes: Check<Side['keys']> = (v, w) => {
 };
 
 const currentSide = record<Side>({
-  mediaId: nullable(id), text: text(5000), textColor: hex, textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
+  mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), textColor: hex, textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
   in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), voice: bool, pan: unit, eq: equalizer,
   volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600),
   mirror: bool, blend: oneOf(BLENDS), blur: fraction, fillBlur: bool,

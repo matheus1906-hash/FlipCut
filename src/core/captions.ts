@@ -2,9 +2,13 @@ import { addTrack } from './edit';
 import { activeSide, clipEnd, makeClip, makeSide } from './project';
 import type { Project } from './types';
 
-export interface Caption { start: number; end: number; text: string }
+export interface Caption { /** Momento de cada palavra, de 0 a 1 da duração. Sem isto, o destaque anda em ritmo constante. */ timing?: number[]; start: number; end: number; text: string }
 
 export const CAPTION_TRACK = 'Legendas';
+/** Limites de cada estilo: letras (ideogramas contam em dobro) e segundos por legenda. */
+export const CAPTION_STYLES = { words: { maxChars: 30, maxSeconds: 3 }, phrases: { maxChars: 70, maxSeconds: 6 } } as const;
+export type CaptionStyle = keyof typeof CAPTION_STYLES;
+
 const MAX_CAPTIONS = 20_000;
 
 const parseTime = (s: string) => {
@@ -38,14 +42,21 @@ const formatTime = (t: number) => {
 export const toSrt = (captions: Caption[]) =>
   captions.map((c, i) => `${i + 1}\n${formatTime(c.start)} --> ${formatTime(c.end)}\n${c.text}\n`).join('\n');
 
-export function addCaptions(p: Project, captions: Caption[]) {
+/** Apaga as legendas atuais antes de criar outras. Trilhas de legenda com outros clipes ficam como estão. */
+export function removeCaptions(p: Project) {
+  p.tracks = p.tracks.filter(t => t.name !== CAPTION_TRACK || t.clips.some(c => activeSide(c).mediaId));
+}
+
+export function addCaptions(p: Project, captions: Caption[], style: CaptionStyle = 'words') {
+  const look = style === 'words' ? { textStyle: 'karaoke', textAnimation: 'pop', scale: 0.7, y: 0.34 } as const
+    : { textStyle: 'box', textAnimation: 'none', scale: 0.5, y: 0.38 } as const;
   const track = addTrack(p, 'video', CAPTION_TRACK);
   let end = 0;
   for (const c of captions) {
     const start = Math.max(end, c.start);
     if (c.end - start < 0.1) continue;
     track.clips.push(makeClip(makeSide(null, {
-      text: c.text, duration: c.end - start, textStyle: 'karaoke', textAnimation: 'pop', scale: 0.7, y: 0.34,
+      text: c.text, duration: c.end - start, timing: c.timing ?? [], ...look,
     }), { start }));
     end = c.end;
   }

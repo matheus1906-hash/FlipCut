@@ -15,7 +15,7 @@ concurrency:
 jobs:
   testes:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -37,6 +37,7 @@ jobs:
       # O isolamento do Chromium precisa desta função do sistema, desligada por padrão no Ubuntu 24.04.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: xvfb-run -a npm run test:desktop
+      - run: xvfb-run -a npm run test:captions
       - run: xvfb-run -a npm run test:exports
 
   instaladores:

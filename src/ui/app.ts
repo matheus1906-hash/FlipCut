@@ -1,4 +1,4 @@
-import { addCaptions, captionsOf, parseCaptions, toSrt } from '../core/captions';
+import { addCaptions, captionsOf, removeCaptions, parseCaptions, toSrt } from '../core/captions';
 import * as edit from '../core/edit';
 import { activeSide, clipAt, findClip, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
 import { balancedTones, matchNode, tonesOf, type Tones } from '../core/match';
@@ -16,6 +16,7 @@ import * as storage from '../engine/storage';
 import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
 import { Commands, openPalette, type Command } from './commands';
 import { $, download, formatTime, h, messageOf, safeFileName, toast, trackPointer } from './dom';
+import { openCaptionDialog } from './caption-dialog';
 import { openExportDialog } from './export-dialog';
 import { icon } from './icons';
 import { Inspector } from './inspector';
@@ -173,6 +174,15 @@ class App {
       edit.insertClip(p, track.id, clip, isAudio ? this.player.time : Number.MAX_SAFE_INTEGER);
       return clip.id;
     });
+  }
+
+  private autoCaptions() {
+    this.player.pause();
+    openCaptionDialog(this.store.project, this.lib, this.selected, this.tuning.budget.usableCores, ({ captions, style, replace }) =>
+      this.store.update(p => {
+        if (replace) removeCaptions(p);
+        addCaptions(p, captions, style);
+      }));
   }
 
   private addTitle() {
@@ -375,6 +385,7 @@ class App {
       { id: 'detach', label: 'Separar o som do vídeo', icon: 'detach', enabled: () => !!this.selectedLevels(),
         run: () => this.onSelected(edit.detachAudio) },
       { id: 'marker', label: 'Pôr ou tirar marcador', icon: 'marker', keys: ['m'], enabled: hasClips, run: () => this.toggleMarker() },
+      { id: 'captions', label: 'Legendas automáticas', icon: 'captions', enabled: () => this.hasClips, run: () => this.autoCaptions() },
       { id: 'title', label: 'Título', icon: 'text', keys: ['t'], run: () => this.addTitle() },
       { id: 'adjustment', label: 'Camada de ajuste', icon: 'layer', keys: ['shift+t'], run: () => this.addAdjustment() },
       { id: 'duck', label: 'Baixar o som durante a fala', enabled: () => !!this.selectedLevels(), run: () => this.duck() },
@@ -405,7 +416,7 @@ class App {
     const { commands } = this;
     commands.mount($('#history'), ['undo', 'redo']);
     commands.mount($('#files'), ['new', 'save', 'performance']);
-    commands.mount($('#library-tools'), ['import', 'title', 'adjustment'], true);
+    commands.mount($('#library-tools'), ['import', 'title', 'captions', 'adjustment'], true);
     commands.mount($('#play-tools'), ['start', 'play', 'end', 'compare']);
     commands.mount($('#edit-tools'), ['flip', 'split', 'duplicate', 'delete', 'detach', 'silence', 'marker']);
     commands.mount($('#track-tools'), ['video-track', 'audio-track'], true);

@@ -46,8 +46,11 @@ try {
     await page.evaluate(() => { location.href = 'https://example.com'; });
     await page.waitForTimeout(300);
     assert.match(page.url(), /^app:\/\/flipcut\//);
-    const outside = await page.evaluate(() => fetch('app://flipcut/%2e%2e%2fpackage.json').then(r => r.ok, () => false));
-    assert.equal(outside, false);
+    const outside = await page.evaluate(() => fetch('app://flipcut/%2e%2e%2fpackage.json').then(r => r.status));
+    assert.equal(outside, 404);
+    // A recusa aparece no console; qualquer outro erro continua reprovando o teste.
+    await page.waitForTimeout(100);
+    assert.match(ed.problems.shift(), /status of 404/);
   });
   assert.deepEqual(ed.problems, []);
   console.log('Tudo certo.');

@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { CONTENT_SECURITY_POLICY, isAllowedPermission, isLocalRequest, resolveAsset } from '../../electron/policy';
+import { CONTENT_SECURITY_POLICY, ISOLATION, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from '../../electron/policy';
 
 const ROOT = '/opt/flipcut/dist';
 
 describe('arquivos servidos ao app', () => {
   it('entrega o que está na pasta do app', () => {
     expect(resolveAsset(ROOT, 'app://flipcut/assets/index.js')).toBe(`${ROOT}/assets/index.js`);
+  });
+  it('entrega o motor e os modelos de fala com o tipo certo', () => {
+    expect(contentType('ort.wasm')).toBe('application/wasm');
+    expect(resolveAsset(ROOT, 'app://flipcut/models/whisper-base/onnx/encoder_model_quantized.onnx')).toContain(`${ROOT}/models/`);
   });
   it.each([
     'app://flipcut/../../etc/passwd.html', 'app://flipcut/%2e%2e%2f%2e%2e%2fsegredo.js', 'app://flipcut/..%5c..%5csegredo.js',
@@ -24,6 +28,9 @@ describe('isolamento', () => {
     }
     expect(isLocalRequest('app://flipcut/index.html')).toBe(true);
     expect(isLocalRequest('blob:app://flipcut/123')).toBe(true);
+  });
+  it('separa a página de outras origens', () => {
+    expect(ISOLATION).toEqual({ 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'require-corp' });
   });
   it('nega câmera, microfone, localização e o resto', () => {
     for (const p of ['media', 'geolocation', 'notifications', 'openExternal', 'clipboard-read', 'hid', 'usb']) expect(isAllowedPermission(p)).toBe(false);

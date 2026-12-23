@@ -1,7 +1,7 @@
 import { svg } from './dom';
 
 const PATHS = {
-  compare: 'M12 3v18M4 6h5v12H4zM15 6h5v12h-5z', up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', speed: 'M4 18a9 9 0 1 1 16 0M12 14l4-5', layer: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5',
+  captions: 'M3 5h18v14H3zM7 11h4M13 11h4M7 15h7', compare: 'M12 3v18M4 6h5v12H4zM15 6h5v12h-5z', up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', speed: 'M4 18a9 9 0 1 1 16 0M12 14l4-5', layer: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5',
   undo: 'M4 9h10a5 5 0 0 1 0 10h-3M4 9l4-4M4 9l4 4', redo: 'M20 9H10a5 5 0 0 0 0 10h3M20 9l-4-4M20 9l-4 4',
   play: 'M7 4.5v15l12-7.5z', pause: 'M8 5v14M16 5v14', start: 'M6 5v14M19 5.5 9.5 12l9.5 6.5z', end: 'M18 5v14M5 5.5l9.5 6.5L5 18.5z',
   split: 'M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4', flip: 'M3 12h18M7 8.5V4h10v4.5M7 15.5V20h10v-4.5', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',

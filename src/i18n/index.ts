@@ -19,6 +19,7 @@ let dictionary: Dictionary = {};
 const isLocale = (v: string | null | undefined): v is Locale => !!v && Object.hasOwn(LOCALES, v);
 
 export const locale = () => current;
+export const localeTag = () => TAGS[current];
 
 /** Traduz um texto. `{nome}` é trocado pelo valor correspondente. */
 export function tr(text: string, values: Record<string, string | number> = {}): string {

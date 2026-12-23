@@ -7,15 +7,19 @@ export const START_URL = `${SCHEME}://${HOST}/index.html`;
 
 /**
  * Só o código do próprio app roda, e a página não consegue falar com a rede.
- * 'wasm-unsafe-eval' libera apenas WebAssembly, usado pelos gravadores de AAC e MP3; o eval de JavaScript segue proibido.
+ * 'wasm-unsafe-eval' libera apenas WebAssembly, usado pelos gravadores de AAC e MP3 e pela transcrição; o eval de JavaScript segue proibido.
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self'", "img-src 'self' blob: data:", 'media-src blob:',
   "connect-src 'self' blob:", "worker-src 'self' blob:", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 
+/** Separa a página de qualquer outra origem. Só assim o Chromium libera a memória dividida entre núcleos que a transcrição usa. */
+export const ISOLATION = { 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'require-corp' };
+
 const TYPES: Record<string, string> = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml',
+  mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm', json: 'application/json; charset=utf-8', onnx: 'application/octet-stream',
 };
 export const contentType = (file: string) => TYPES[file.split('.').pop() ?? ''] ?? null;
 

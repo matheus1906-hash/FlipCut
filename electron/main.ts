@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { totalmem } from 'node:os';
 import { join } from 'node:path';
 import { BrowserWindow, Menu, app, protocol, session } from 'electron';
-import { CONTENT_SECURITY_POLICY, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
+import { CONTENT_SECURITY_POLICY, ISOLATION, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
 
 const ROOT = join(__dirname, '..', 'dist');
 
@@ -14,7 +14,7 @@ app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND');
 app.commandLine.appendSwitch('proxy-server', 'http://127.0.0.1:9');
 app.commandLine.appendSwitch('proxy-bypass-list', '<-loopback>');
-protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true } }]);
+protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
 function serveApp() {
   protocol.handle(SCHEME, async request => {
@@ -22,7 +22,7 @@ function serveApp() {
     if (!file) return new Response(null, { status: 404 });
     try {
       return new Response(new Uint8Array(await readFile(file)), {
-        headers: { 'content-type': contentType(file)!, 'content-security-policy': CONTENT_SECURITY_POLICY, 'x-content-type-options': 'nosniff' },
+        headers: { 'content-type': contentType(file)!, 'content-security-policy': CONTENT_SECURITY_POLICY, 'x-content-type-options': 'nosniff', ...ISOLATION },
       });
     } catch { return new Response(null, { status: 404 }); }
   });

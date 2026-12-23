@@ -1,28 +1,32 @@
 {
   "name": "flipcut",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "models": "node scripts/fetch-models.mjs",
+    "dev": "npm run models && vite",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings src electron tests",
     "test": "vitest run",
-    "build": "npm run typecheck && vite build && npm run build:desktop",
+    "build": "npm run typecheck && npm run models && vite build && npm run build:desktop",
     "build:desktop": "esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist-electron/main.cjs",
     "desktop": "npm run build && electron .",
     "dist": "npm run build && electron-builder --publish never",
     "test:e2e": "node tests/e2e/web.mjs",
     "test:studio": "node tests/e2e/studio.mjs",
+    "test:captions": "node tests/e2e/captions.mjs",
     "test:catalog": "node tests/e2e/catalog.mjs",
     "test:desktop": "node tests/e2e/desktop.mjs",
     "test:exports": "node tests/e2e/exports.mjs",
     "test:packaged": "node tests/e2e/packaged.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "4.3.2",
     "@mediabunny/aac-encoder": "^1.66.8",
     "@mediabunny/mp3-encoder": "^1.66.8",
-    "mediabunny": "^1.66.8"
+    "mediabunny": "^1.66.8",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -44,6 +48,7 @@
     "files": [
       "dist",
       "dist-electron",
+      "docs/CREDITOS.md",
       "!node_modules"
     ],
     "directories": {

@@ -18,6 +18,7 @@ Aperte **F** para virar um clipe entre o **lado A** e o **lado B**. Cada lado gu
 - **Transições:** 186, inclusive 3D
 - **Camadas:** 21 modos de mistura, recorte por forma, camada de ajuste, chroma key e fundo desfocado
 - **Movimento:** keyframes de posição, tamanho, rotação, opacidade e volume
+- **Legenda automática:** transcreve a fala no próprio computador, descobre o idioma, acende cada palavra na hora em que ela é dita e pode traduzir para o inglês
 - **Texto:** títulos animados e legendas palavra a palavra, com importação de SRT e VTT e exportação em SRT
 - **Som:** equalizador, esquerda e direita, melhoria de voz, remoção de silêncios, música que baixa durante a fala, volume nivelado entre clipes e fades
 - **Idiomas:** português, inglês, espanhol, francês, alemão, japonês e chinês, com troca na hora
@@ -43,9 +44,18 @@ O botão **Desempenho** define quanto do computador usar. Uma parte dos núcleos
 - **Visualização automática:** a nitidez baixa quando a máquina perde o fôlego e volta depois.
 - **Cópias leves (proxies):** versões menores dos vídeos, só para editar. A exportação usa sempre os originais. São criadas sozinhas acima de 1080p ou quando você pedir.
 
+## Legenda automática
+
+O botão **Legendas automáticas** transcreve um clipe, todos os vídeos ou também as trilhas de áudio. O resultado vira uma trilha de legendas comum: dá para corrigir, mudar o estilo e exportar em SRT.
+
+- **Precisa:** acerta mais e é a opção padrão.
+- **Rápida:** leva menos da metade do tempo, com mais erros.
+
+Sempre revise o texto. Nomes próprios, palavras estrangeiras e vozes baixas ou sobrepostas são os erros mais comuns.
+
 ## Como rodar
 
-Requer Node.js 22 ou mais novo.
+Requer Node.js 22 ou mais novo. Na primeira vez, são baixados cerca de 320 MB de modelos de fala, conferidos por código SHA-256.
 
 ```bash
 npm install
@@ -72,7 +82,7 @@ npm run desktop
 
 ## Segurança
 
-- O app de computador não acessa a rede: seus vídeos não saem da máquina.
+- O app de computador não acessa a rede: seus vídeos não saem da máquina, nem para fazer legendas.
 - A tela roda isolada do sistema, sem acesso a arquivos além dos que você escolhe.
 - Arquivos de projeto são conferidos campo a campo antes de abrir.
 - Os testes cobrem essas regras, e o CI recusa dependências com falhas conhecidas.
@@ -93,6 +103,9 @@ npm run desktop
 - As mídias importadas são copiadas para dentro do app e ocupam espaço em disco.
 - O arquivo `.flipcut` guarda a edição, não as mídias. Em outro computador, importe os mesmos arquivos para religar.
 - Exportar em uma taxa maior que a da gravação repete quadros do vídeo; só animações ficam mais fluidas.
-- Ainda não há legenda automática, recorte de pessoas, rastreamento, estabilização nem rampas de velocidade.
+- Ainda não há recorte de pessoas, rastreamento, estabilização nem rampas de velocidade.
+- A legenda automática usa o processador, não a placa de vídeo. Vídeos longos demoram.
 - As traduções não foram revisadas por falantes nativos.
 - Mudar a velocidade também muda o tom do som.
+
+Os projetos abertos usados estão em [docs/CREDITOS.md](docs/CREDITOS.md).

@@ -17,7 +17,7 @@ const MARGIN = 1;
 const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
 
 /** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
-const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio)/, word => tr(word));
+const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
 
 interface Hooks { time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
 

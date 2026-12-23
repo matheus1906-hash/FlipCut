@@ -1,0 +1,50 @@
+// Baixa os modelos de fala que vão dentro do instalador. O app não acessa a rede; quem baixa é quem compila.
+// Cada arquivo é preso a uma versão e conferido por SHA-256.
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const FOLDER = join(HERE, '..', 'public', 'models');
+const LIST = join(HERE, 'models.json');
+const FILES = ['config.json', 'generation_config.json', 'preprocessor_config.json', 'tokenizer.json', 'tokenizer_config.json',
+  'onnx/encoder_model_quantized.onnx', 'onnx/decoder_model_merged_quantized.onnx'];
+const ATTEMPTS = 4;
+
+async function hashOf(path) {
+  const hash = createHash('sha256');
+  try { for await (const chunk of createReadStream(path)) hash.update(chunk); } catch { return null; }
+  return hash.digest('hex');
+}
+
+async function download(url) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const reply = await fetch(url);
+      if (!reply.ok) throw new Error(`${reply.status} em ${url}`);
+      return Buffer.from(await reply.arrayBuffer());
+    } catch (e) {
+      if (attempt === ATTEMPTS) throw e;
+      await new Promise(ok => setTimeout(ok, 2000 * attempt));
+    }
+  }
+}
+
+// `--lock` anota os códigos dos arquivos atuais; use só ao trocar de versão, e revise a diferença.
+const locking = process.argv.includes('--lock');
+const models = JSON.parse(await readFile(LIST, 'utf8'));
+await Promise.all(Object.entries(models).flatMap(([name, model]) => FILES.map(async file => {
+  const path = join(FOLDER, name, file);
+  if (!locking && await hashOf(path) === model.sha256[file]) return;
+  const bytes = await download(`https://huggingface.co/${model.source}/resolve/${model.revision}/${file}`);
+  const found = createHash('sha256').update(bytes).digest('hex');
+  if (locking) model.sha256[file] = found;
+  else if (found !== model.sha256[file]) throw new Error(`${name}/${file} não é o arquivo esperado`);
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(`${path}.parcial`, bytes);
+  await rename(`${path}.parcial`, path);
+})));
+if (locking) await writeFile(LIST, `${JSON.stringify(models, null, 2)}\n`);
+console.log('Modelos de fala prontos.');

@@ -707,3 +707,28 @@ YouTube|YouTube|YouTube|YouTube|YouTube|YouTube|YouTube
 Instagram, TikTok e Shorts|Instagram, TikTok and Shorts|Instagram, TikTok y Shorts|Instagram, TikTok et Shorts|Instagram, TikTok und Shorts|Instagram、TikTok、Shorts|Instagram、TikTok 和 Shorts
 WhatsApp e e-mail|WhatsApp and email|WhatsApp y correo|WhatsApp et e-mail|WhatsApp und E-Mail|WhatsAppとメール|WhatsApp 和邮件
 Arquivo mestre|Master file|Archivo maestro|Fichier maître|Masterdatei|マスターファイル|母版文件
+# Legendas automáticas
+Legendas|Captions|Subtítulos|Sous-titres|Untertitel|字幕|字幕
+Legendas automáticas|Auto captions|Subtítulos automáticos|Sous-titres automatiques|Automatische Untertitel|自動字幕|自动字幕
+Precisa|Accurate|Precisa|Précise|Genau|高精度|精确
+Rápida, com mais erros|Fast, with more mistakes|Rápida, con más errores|Rapide, avec plus d'erreurs|Schnell, mit mehr Fehlern|高速（誤りが増えます）|快速，但错误较多
+Curtas, palavra a palavra|Short, word by word|Cortos, palabra por palabra|Courts, mot à mot|Kurz, Wort für Wort|短く、単語ごと|短句，逐词显示
+Frases inteiras|Full sentences|Frases completas|Phrases entières|Ganze Sätze|文ごと|完整句子
+Clipe selecionado|Selected clip|Clip seleccionado|Clip sélectionné|Ausgewählter Clip|選択したクリップ|所选片段
+Todos os vídeos|All videos|Todos los vídeos|Toutes les vidéos|Alle Videos|すべての動画|所有视频
+Vídeos e trilhas de áudio|Videos and audio tracks|Vídeos y pistas de audio|Vidéos et pistes audio|Videos und Audiospuren|動画とオーディオトラック|视频和音频轨道
+Descobrir sozinho|Detect automatically|Detectar automáticamente|Détecter automatiquement|Automatisch erkennen|自動検出|自动检测
+Traduzir para o inglês|Translate to English|Traducir al inglés|Traduire en anglais|Ins Englische übersetzen|英語に翻訳|翻译成英语
+Substituir as legendas atuais|Replace the current captions|Reemplazar los subtítulos actuales|Remplacer les sous-titres actuels|Aktuelle Untertitel ersetzen|現在の字幕を置き換える|替换当前字幕
+Feito no seu computador: nada é enviado. Revise o texto depois, porque nomes próprios podem sair errados.|Done on your computer: nothing is sent. Check the text afterwards, as proper names may come out wrong.|Se hace en tu equipo: no se envía nada. Revisa el texto después, porque los nombres propios pueden salir mal.|Fait sur votre ordinateur : rien n'est envoyé. Relisez ensuite, car les noms propres peuvent être erronés.|Läuft auf deinem Computer: Nichts wird gesendet. Prüfe den Text danach, denn Eigennamen können falsch sein.|お使いのコンピューターで処理し、何も送信しません。固有名詞は誤ることがあるため、後で確認してください。|在你的电脑上完成，不会发送任何内容。专有名词可能出错，请事后检查文字。
+Nenhum clipe com som na linha do tempo.|No clips with sound in the timeline.|No hay clips con sonido en la línea de tiempo.|Aucun clip avec du son dans la timeline.|Keine Clips mit Ton in der Timeline.|タイムラインに音声付きのクリップがありません。|时间线中没有带声音的片段。
+Criar legendas|Create captions|Crear subtítulos|Créer les sous-titres|Untertitel erstellen|字幕を作成|创建字幕
+Preparando…|Getting ready…|Preparando…|Préparation…|Wird vorbereitet…|準備中…|正在准备…
+Ouvindo a fala: {percent}%|Listening to speech: {percent}%|Escuchando la voz: {percent}%|Écoute de la voix : {percent} %|Sprache wird erkannt: {percent} %|音声を認識中：{percent}%|正在识别语音：{percent}%
+Legendas criadas: {count}.|Captions created: {count}.|Subtítulos creados: {count}.|Sous-titres créés : {count}.|Erstellte Untertitel: {count}.|作成した字幕：{count}|已创建字幕：{count} 条。
+Nenhuma fala encontrada.|No speech found.|No se encontró voz.|Aucune parole trouvée.|Keine Sprache gefunden.|話し声が見つかりませんでした。|未找到语音。
+Não foi possível criar as legendas: {reason}|Couldn't create the captions: {reason}|No se pudieron crear los subtítulos: {reason}|Impossible de créer les sous-titres : {reason}|Die Untertitel konnten nicht erstellt werden: {reason}|字幕を作成できませんでした：{reason}|无法创建字幕：{reason}
+a transcrição parou|the transcription stopped|la transcripción se detuvo|la transcription s'est arrêtée|die Transkription wurde abgebrochen|文字起こしが停止しました|转写已停止
+Onde|Where|Dónde|Où|Wo|対象|范围
+Idioma falado|Spoken language|Idioma hablado|Langue parlée|Gesprochene Sprache|話している言語|口语语言
+Transcrição|Transcription|Transcripción|Transcription|Transkription|文字起こし|转写

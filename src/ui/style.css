@@ -38,6 +38,8 @@ main { display: grid; grid-template-columns: 236px minmax(0, 1fr) 296px; gap: 6p
 #library { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
 #library .toolbar { flex-wrap: wrap; }
 #library .toolbar button { flex: 1 1 40%; }
+/* Textos longos ocupam a linha inteira, em qualquer idioma. */
+#library #cmd-captions, #library #cmd-adjustment { flex-basis: 100%; }
 .field > span:first-child { overflow: hidden; text-overflow: ellipsis; }
 #media { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; overflow-y: auto; flex: 1; }
 #media .empty { grid-column: 1 / -1; }

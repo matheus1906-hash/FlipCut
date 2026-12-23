@@ -158,13 +158,14 @@ export function splitClip(p: Project, id: string, t: number): string | null {
     const right = structuredClone(s);
     shiftStart(p, right, offset);
     right.fadeIn = 0;
+    right.timing = [];
     return right;
   };
   const [a, b] = [rightOf(clip.sides[0]), rightOf(clip.sides[1])];
   // O lado oculto pode ser curto demais para existir na parte da direita.
   const right: Clip = { ...clip, id: uid(), start: t, transition: null,
     sides: a ? [a, b] : [b!, null], active: a ? clip.active : 0 };
-  for (const s of clip.sides) if (s && s.duration > offset) { s.duration = offset; s.fadeOut = 0; }
+  for (const s of clip.sides) if (s && s.duration > offset) { s.duration = offset; s.fadeOut = 0; s.timing = []; }
   track.clips.splice(track.clips.indexOf(clip) + 1, 0, right);
   return right.id;
 }

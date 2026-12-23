@@ -47,6 +47,14 @@ try {
     await writeFile(file, await ed.export({ format: 'mp4-h264', size: 1080, rate: 60 }, 'mp4'));
     assert.deepEqual({ ...await check(file), duration: 0 }, { video: 'h264 1920x1080', packets: 30, audio: 'aac', duration: 0 });
   });
+  await step('faz legenda automática com o modelo que veio no instalador', async () => {
+    await ed.import('frase.webm');
+    await ed.card('frase.webm').click();
+    await page.click('#cmd-captions');
+    await page.locator('#captioning .row', { hasText: 'Transcrição' }).locator('select').selectOption('whisper-base');
+    await page.locator('#captioning .primary').click();
+    await page.waitForFunction(() => [...document.querySelectorAll('.lane .clip')].some(c => c.title.includes('objetivo')), null, { timeout: 120_000 });
+  });
   await step('não pode ser usado como interpretador de código', async () => {
     const output = await new Promise(done => execFile(path, ['-e', 'console.log("INVADIDO")'],
       { env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, timeout: 4000 }, (_e, out) => done(out)));

@@ -21,6 +21,12 @@ function wrap(g: OffscreenCanvasRenderingContext2D, text: string, width: number)
   });
 }
 
+/** Palavra dita neste momento. Se o texto foi reescrito e os tempos não batem mais, divide por igual. */
+export function spokenWord(timing: number[], words: number, progress: number): number {
+  if (timing.length !== words) return Math.min(words - 1, Math.floor(progress * words));
+  return Math.max(0, timing.findLastIndex(t => t <= progress));
+}
+
 /** Desenha títulos e legendas, reaproveitando os que não mudaram. */
 export class Titles {
   private cache = new Map<string, OffscreenCanvas>();
@@ -28,7 +34,7 @@ export class Titles {
   get(s: Side, progress: number, width: number, height: number): OffscreenCanvas {
     const typed = s.textAnimation === 'type' ? Math.ceil(s.text.length * Math.min(1, progress / TYPING)) : s.text.length;
     const words = s.text.split(/\s+/).filter(Boolean).length;
-    const current = s.textStyle === 'karaoke' ? Math.min(words - 1, Math.floor(progress * words)) : -1;
+    const current = s.textStyle === 'karaoke' ? spokenWord(s.timing, words, progress) : -1;
     const key = [width, height, s.textStyle, s.textColor, current, typed, s.text].join('|');
     let canvas = this.cache.get(key);
     if (!canvas) {

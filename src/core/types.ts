@@ -75,7 +75,8 @@ export interface Transition { type: string; duration: number }
 /** Uma versão do clipe. Todo clipe tem o lado A e, opcionalmente, o lado B. */
 export interface Side extends Record<AnimatedProp, number> {
   mediaId: string | null;
-  text: string; textColor: string; textStyle: TextStyle; textAnimation: TextAnimation;
+  /** `timing`: momento de cada palavra, de 0 a 1 da duração; vazio quando não foi medido. */
+  text: string; timing: number[]; textColor: string; textStyle: TextStyle; textAnimation: TextAnimation;
   /** Ponto de entrada na mídia original, em segundos. */
   in: number;
   duration: number; speed: number;

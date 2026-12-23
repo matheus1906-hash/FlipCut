@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
-import { CONTENT_SECURITY_POLICY } from './electron/policy.ts';
+import { CONTENT_SECURITY_POLICY, ISOLATION } from './electron/policy.ts';
 
 /** Só na versão final: o servidor de desenvolvimento precisa de scripts embutidos. */
 const contentSecurityPolicy = (): Plugin => ({
@@ -13,6 +13,8 @@ export default defineConfig({
   base: './',
   plugins: [contentSecurityPolicy()],
   build: { target: 'es2022', chunkSizeWarningLimit: 1200, modulePreload: { polyfill: false } },
+  server: { headers: ISOLATION },
+  preview: { headers: ISOLATION },
   worker: { format: 'es' },
   test: { include: ['tests/**/*.test.ts'] },
 } as Parameters<typeof defineConfig>[0]);

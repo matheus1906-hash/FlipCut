@@ -28,14 +28,14 @@ Lida nas páginas oficiais do [DaVinci Resolve](https://www.blackmagicdesign.com
 | Transições | Mais de 100 no Resolve | 186 | Smooth cut |
 | Desempenho | Proxies e visualização em resolução menor | Proxies, visualização automática, exportação paralela | |
 | Som | Equalizador de 6 faixas, compressor, medidores, automação (Fairlight) | Equalizador de 3 faixas, baixar na fala, nivelar volume | Compressor manual, medidor de loudness, gravação de voz |
-| IA | Legenda automática, recorte de pessoas, rastreamento | Ainda não | Tudo |
+| IA | Legenda automática, recorte de pessoas, rastreamento | Legenda automática local, com tempo por palavra | Recorte de pessoas e rastreamento |
 | Edição | Sete tipos de inserção, multicâmera, rampas de velocidade | Ripple, roll, slip, lados A e B | Multicâmera, sobrescrever, rampas |
 
 Falta de memória na placa de vídeo é uma [queixa frequente no Resolve](https://davinciresolveclub.com/davinci-resolve-gpu-memory-full/). Por isso o FlipCut trata só os pixels que aparecem na tela e limita os processos pela memória.
 
 ## Próximas etapas, pela procura
 
-1. Legenda automática e edição pelo texto, com transcrição local
+1. Edição pelo texto, aproveitando a transcrição que já existe
 2. Rastreamento, máscaras e recorte de pessoas
 3. Rampas de velocidade e estabilização
 4. Compressor, medidor de loudness e gravação de voz
