@@ -122,8 +122,8 @@ export function inspect(path) {
     audio: audio?.codec_name, duration: Number(format.duration) };
 }
 
-// Servidores de teste não têm placa de vídeo: o WebGL roda por software.
-export const SOFTWARE_GPU = ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
+// Servidores de teste não têm placa de vídeo: o WebGL roda por software. O Mac resolve isso sozinho, com o Metal.
+export const SOFTWARE_GPU = process.platform === 'darwin' ? [] : ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
 /** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra. */
 export const launchApp = () => _electron.launch({
   args: [ROOT, '--lang=pt-BR', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });
