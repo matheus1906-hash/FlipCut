@@ -6,7 +6,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, SOFTWARE_GPU, editor, inspect, step } from './harness.mjs';
+import { ROOT, SOFTWARE_GPU, editor, inspect, inspectWithoutFfprobe, step } from './harness.mjs';
 
 const PORT = 9333;
 const path = [
@@ -15,6 +15,8 @@ const path = [
 ].map(p => join(ROOT, 'release', p)).find(existsSync);
 assert.ok(path, 'app não empacotado: rode "npm run dist" antes');
 
+// Instalar o ffmpeg no Mac do GitHub leva mais tempo que todo o resto.
+const check = process.platform === 'darwin' || process.env.NO_FFPROBE ? inspectWithoutFfprobe : inspect;
 const profile = await mkdtemp(join(tmpdir(), 'flipcut-'));
 const app = spawn(path, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, ...SOFTWARE_GPU], { stdio: 'inherit' });
 
@@ -43,7 +45,7 @@ try {
     await ed.stubSavePicker();
     const file = join(profile, 'saida.mp4');
     await writeFile(file, await ed.export({ format: 'mp4-h264', size: 1080, rate: 60 }, 'mp4'));
-    assert.deepEqual({ ...inspect(file), duration: 0 }, { video: 'h264 1920x1080', packets: 30, audio: 'aac', duration: 0 });
+    assert.deepEqual({ ...await check(file), duration: 0 }, { video: 'h264 1920x1080', packets: 30, audio: 'aac', duration: 0 });
   });
   await step('não pode ser usado como interpretador de código', async () => {
     const output = await new Promise(done => execFile(path, ['-e', 'console.log("INVADIDO")'],

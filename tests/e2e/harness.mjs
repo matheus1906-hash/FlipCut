@@ -97,6 +97,19 @@ export async function step(name, fn) {
   console.log(`✓ ${name}`);
 }
 
+/** Lê o arquivo quadro a quadro sem programas externos. Menos independente que o ffprobe: usa a biblioteca do próprio FlipCut. */
+export async function inspectWithoutFfprobe(path) {
+  const { ALL_FORMATS, EncodedPacketSink, FilePathSource, Input } = await import('mediabunny');
+  const input = new Input({ source: new FilePathSource(path), formats: ALL_FORMATS });
+  try {
+    const video = await input.getPrimaryVideoTrack(), audio = await input.getPrimaryAudioTrack();
+    let packets = 0;
+    for await (const packet of new EncodedPacketSink(video).packets()) if (packet.data.length) packets++;
+    const codec = (await video.getCodec()).replace('avc', 'h264');
+    return { video: `${codec} ${await video.getDisplayWidth()}x${await video.getDisplayHeight()}`, packets, audio: await audio.getCodec(), duration: await input.computeDuration() };
+  } finally { input.dispose(); }
+}
+
 /** Confere o arquivo com o ffprobe, que é independente do FlipCut. */
 export function inspect(path) {
   const { streams, format } = JSON.parse(execFileSync('ffprobe',

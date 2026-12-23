@@ -65,7 +65,8 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           xvfb-run -a npm run test:packaged
       - if: matrix.nome == 'mac'
-        run: brew install ffmpeg && npm run test:packaged
+        timeout-minutes: 8
+        run: npm run test:packaged
       - if: matrix.nome == 'windows'
         run: choco install ffmpeg -y --no-progress && npm run test:packaged
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
