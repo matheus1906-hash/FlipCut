@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { _electron } from 'playwright';
 
@@ -105,4 +108,6 @@ export function inspect(path) {
 
 // Servidores de teste não têm placa de vídeo: o WebGL roda por software.
 export const SOFTWARE_GPU = ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
-export const launchApp = () => _electron.launch({ args: [ROOT, ...SOFTWARE_GPU], cwd: ROOT });
+/** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra. */
+export const launchApp = () => _electron.launch({
+  args: [ROOT, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });
