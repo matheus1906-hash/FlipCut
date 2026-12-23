@@ -11,7 +11,7 @@ import { ROOT, SOFTWARE_GPU, editor, inspect, inspectWithoutFfprobe, step } from
 const PORT = 9333;
 const path = [
   'linux-unpacked/flipcut', 'win-unpacked/FlipCut.exe',
-  'mac-arm64/FlipCut.app/Contents/MacOS/FlipCut', 'mac/FlipCut.app/Contents/MacOS/FlipCut',
+  `${process.arch === 'arm64' ? 'mac-arm64' : 'mac'}/FlipCut.app/Contents/MacOS/FlipCut`,
 ].map(p => join(ROOT, 'release', p)).find(existsSync);
 assert.ok(path, 'app não empacotado: rode "npm run dist" antes');
 

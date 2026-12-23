@@ -12,6 +12,9 @@ export const fixture = name => fileURLToPath(new URL(`../fixtures/${name}`, impo
 /** Erros de console que o teste provoca de propósito. */
 const EXPECTED = /URL scheme "app" is not supported|ruim\.mp4|formato não reconhecido|Content Security Policy|ERR_BLOCKED_BY_CLIENT|ReadPixels/;
 
+/** Sem placa de vídeo, 4K a 120 fps passa de um minuto nos servidores do GitHub. */
+const EXPORT_LIMIT = 150_000;
+
 export function editor(page) {
   const problems = [];
   page.on('pageerror', e => problems.push(e.message));
@@ -59,7 +62,7 @@ export function editor(page) {
       await pick('Quadros', rate);
       await pick('Formato', format);
       await page.locator('#exporting .primary:not([disabled])').click();
-      await page.waitForFunction(() => /exportado|falhou/.test(document.querySelector('#toast').textContent), null, { timeout: 60_000 });
+      await page.waitForFunction(() => /exportado|falhou/.test(document.querySelector('#toast').textContent), null, { timeout: EXPORT_LIMIT });
       assert.match(await page.textContent('#toast'), /exportado/);
       return Buffer.from(await api.savedFile(`Projeto sem título.${extension}`), 'base64');
     },
