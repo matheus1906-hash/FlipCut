@@ -14,27 +14,12 @@ precision highp float; precision highp sampler3D;
 in vec2 uv; out vec4 result;
 uniform sampler2D image; uniform sampler3D lut;
 uniform vec2 frame;
-uniform float opacity, reveal, blur, vignette, lutMix, lutSize;
+uniform float opacity, reveal, vignette, lutMix, lutSize;
 uniform float exposure, contrast, saturation, temperature, tint, shadows, highlights;
 uniform vec3 lift, gamma, gain, keyColor;
 uniform float keySimilarity, keySoftness; uniform bool keyOn;
 
 const vec3 LUMA = vec3(.2126, .7152, .0722);
-
-vec4 sampleImage() {
-  if (blur <= 0.) return texture(image, uv);
-  // Média gaussiana sobre um nível reduzido da imagem: desfoque amplo com poucas leituras.
-  vec2 aspect = vec2(1, float(textureSize(image, 0).x) / float(textureSize(image, 0).y));
-  float lod = log2(max(1., blur * .02 * float(textureSize(image, 0).x)));
-  vec4 sum = vec4(0); float total = 0.;
-  for (int x = -3; x <= 3; x++) for (int y = -3; y <= 3; y++) {
-    vec2 d = vec2(x, y);
-    float w = exp(-dot(d, d) / 6.);
-    sum += textureLod(image, uv + d * aspect * blur * .02, lod) * w;
-    total += w;
-  }
-  return sum / total;
-}
 
 vec2 chroma(vec3 c) { return vec2(dot(c, vec3(-.1146, -.3854, .5)), dot(c, vec3(.5, -.4542, -.0458))); }
 
@@ -56,7 +41,7 @@ vec3 grade(vec3 c) {
 
 void main() {
   if (gl_FragCoord.x > reveal * frame.x) discard;
-  vec4 t = sampleImage();
+  vec4 t = texture(image, uv);
   vec3 c = t.a > 0. ? t.rgb / t.a : vec3(0);
   float a = t.a * opacity;
   if (keyOn) {
@@ -68,4 +53,24 @@ void main() {
   c = grade(c);
   c *= 1. - vignette * smoothstep(.35, .95, length((uv - .5) * 1.3));
   result = vec4(clamp(c, 0., 1.) * a, a);
+}`;
+
+export const BLUR_VERTEX = `#version 300 es
+in vec2 pos; out vec2 uv;
+void main() { uv = pos; gl_Position = vec4(pos * 2. - 1., 0, 1); }`;
+
+/** Média gaussiana sobre um nível já reduzido da imagem: desfoque amplo com poucas leituras. */
+export const BLUR_FRAGMENT = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 result;
+uniform sampler2D image; uniform vec2 spread; uniform float lod;
+void main() {
+  vec4 sum = vec4(0); float total = 0.;
+  for (int x = -3; x <= 3; x++) for (int y = -3; y <= 3; y++) {
+    vec2 d = vec2(x, y);
+    float w = exp(-dot(d, d) / 6.);
+    sum += textureLod(image, uv + d * spread, lod) * w;
+    total += w;
+  }
+  result = sum / total;
 }`;

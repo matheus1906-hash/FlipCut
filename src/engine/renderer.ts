@@ -2,6 +2,8 @@ import { gradeOf, hexToRgb } from '../core/color';
 import type { Lut } from '../core/lut';
 import { layersAt, type Layer } from '../core/plan';
 import { TONES, type Blend, type Project } from '../core/types';
+import { Blur } from './blur';
+import { Program, makeTexture } from './gl';
 import { FRAGMENT, VERTEX } from './shaders';
 import { Titles } from './titles';
 
@@ -14,8 +16,9 @@ const FILL_BLUR = 0.9;
 /** Compõe um instante do projeto num canvas. O preview e a exportação usam este mesmo código. */
 export class Renderer {
   private gl: WebGL2RenderingContext;
-  private program!: WebGLProgram;
-  private uniforms = new Map<string, WebGLUniformLocation | null>();
+  private program!: Program;
+  private blur!: Blur;
+  private image!: WebGLTexture;
   private luts = new Map<Lut, WebGLTexture>();
   private titles = new Titles();
 
@@ -26,7 +29,7 @@ export class Renderer {
     this.setup();
     // O sistema pode retirar a GPU (suspensão, troca de placa); recria tudo na volta.
     canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-    canvas.addEventListener('webglcontextrestored', () => { this.uniforms.clear(); this.luts.clear(); this.setup(); });
+    canvas.addEventListener('webglcontextrestored', () => { this.luts.clear(); this.setup(); });
   }
 
   dispose() { this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
@@ -46,39 +49,23 @@ export class Renderer {
 
   private setup() {
     const { gl } = this;
-    this.program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-      const shader = gl.createShader(type)!;
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? 'shader');
-      gl.attachShader(this.program, shader);
-    }
-    gl.linkProgram(this.program);
-    if (!gl.getProgramParameter(this.program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(this.program) ?? 'shader');
-    gl.useProgram(this.program);
-
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-    const pos = gl.getAttribLocation(this.program, 'pos');
-    gl.enableVertexAttribArray(pos);
-    gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0);
+    this.blur = new Blur(gl);
+    this.image = makeTexture(gl);
+    this.program = new Program(gl, VERTEX, FRAGMENT);
+    this.program.use();
     gl.uniform1i(this.at('image'), 0);
     gl.uniform1i(this.at('lut'), 1);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.clearColor(0, 0, 0, 1);
     gl.enable(gl.BLEND);
   }
 
-  private at(name: string) {
-    if (!this.uniforms.has(name)) this.uniforms.set(name, this.gl.getUniformLocation(this.program, name));
-    return this.uniforms.get(name)!;
-  }
+  private at(name: string) { return this.program.at(name); }
 
   private title(l: Layer, width: number, height: number): Frame {
     return { image: this.titles.get(l.side, l.progress, width, height), width, height };
@@ -88,6 +75,7 @@ export class Renderer {
     const { gl } = this;
     const fill = l.side.fillBlur && l.media !== null;
     const mipmaps = fill || l.side.blur > 0;
+    gl.bindTexture(gl.TEXTURE_2D, this.image);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f.image);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mipmaps ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
     if (mipmaps) gl.generateMipmap(gl.TEXTURE_2D);
@@ -105,11 +93,17 @@ export class Renderer {
   }
 
   private quad(f: Frame, scale: number, x: number, y: number, degrees: number, blur: number) {
-    const { gl } = this;
+    const { gl, canvas } = this;
+    let texture = this.image;
+    if (blur > 0) {
+      texture = this.blur.apply(this.image, f.width, f.height, blur);
+      this.program.use();
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.uniform2f(this.at('size'), f.width * scale, f.height * scale);
     gl.uniform2f(this.at('offset'), x, y);
     gl.uniform1f(this.at('rotation'), degrees * Math.PI / 180);
-    gl.uniform1f(this.at('blur'), blur);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
