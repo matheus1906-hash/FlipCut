@@ -1,4 +1,17 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { CONTENT_SECURITY_POLICY } from './electron/policy.ts';
 
-// base relativa: funciona em qualquer pasta, inclusive no GitHub Pages.
-export default defineConfig({ base: './', build: { target: 'es2022' } });
+/** Só na versão final: o servidor de desenvolvimento precisa de scripts embutidos. */
+const contentSecurityPolicy = (): Plugin => ({
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CONTENT_SECURITY_POLICY }, injectTo: 'head-prepend' }],
+});
+
+// Base relativa: funciona em qualquer pasta e dentro do app de computador.
+export default defineConfig({
+  base: './',
+  plugins: [contentSecurityPolicy()],
+  build: { target: 'es2022', chunkSizeWarningLimit: 1200, modulePreload: { polyfill: false } },
+  test: { include: ['tests/**/*.test.ts'] },
+} as Parameters<typeof defineConfig>[0]);

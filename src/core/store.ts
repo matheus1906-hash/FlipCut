@@ -1,29 +1,29 @@
-import { newProject, type Project } from './model';
+import { newProject } from './project';
+import type { Project } from './types';
 
 type Listener = (live: boolean) => void;
+const LIMIT = 100;
 
-/** Estado do projeto com desfazer/refazer. */
+/** Estado do projeto com desfazer e refazer. */
 export class Store {
-  project: Project;
   private past: Project[] = [];
   private future: Project[] = [];
   private gesture: Project | null = null;
   private listeners: Listener[] = [];
 
-  constructor(project = newProject()) { this.project = project; }
+  constructor(public project: Project = newProject()) {}
 
   onChange(fn: Listener) { this.listeners.push(fn); }
-  private emit(live = false) { for (const fn of this.listeners) fn(live); }
-
   get canUndo() { return this.past.length > 0; }
   get canRedo() { return this.future.length > 0; }
 
-  update(fn: (p: Project) => void) {
+  update<T>(fn: (p: Project) => T): T {
     this.commit();
     const before = structuredClone(this.project);
-    fn(this.project);
+    const result = fn(this.project);
     this.push(before);
-    this.emit();
+    this.emit(false);
+    return result;
   }
 
   /** Mudança contínua (arrastar um controle): vira um único passo no histórico. */
@@ -38,30 +38,33 @@ export class Store {
     const before = this.gesture;
     this.gesture = null;
     this.push(before);
-    this.emit();
+    this.emit(false);
   }
 
-  undo() { this.commit(); this.travel(this.past, this.future); }
-  redo() { this.commit(); this.travel(this.future, this.past); }
+  undo() { this.travel(this.past, this.future); }
+  redo() { this.travel(this.future, this.past); }
 
   replace(p: Project) {
     this.project = p;
     this.past = []; this.future = []; this.gesture = null;
-    this.emit();
+    this.emit(false);
   }
+
+  private emit(live: boolean) { for (const fn of this.listeners) fn(live); }
 
   private push(before: Project) {
     if (JSON.stringify(before) === JSON.stringify(this.project)) return;
     this.past.push(before);
-    if (this.past.length > 100) this.past.shift();
-    this.future = [];
+    if (this.past.length > LIMIT) this.past.shift();
+    this.future.length = 0; // mesma lista: undo() já pode ter uma referência a ela
   }
 
   private travel(from: Project[], to: Project[]) {
+    this.commit();
     const p = from.pop();
     if (!p) return;
     to.push(this.project);
     this.project = p;
-    this.emit();
+    this.emit(false);
   }
 }

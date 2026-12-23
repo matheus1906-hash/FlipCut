@@ -1,48 +1,79 @@
 # FlipCut
+
 FlipCut: editor de vídeo profissional que une a precisão dos grandes estúdios à rapidez dos apps modernos. 🎬
 
+🚧 Em desenvolvimento. Roda em Windows, Mac e Linux, e também no navegador.
 
-🚧 Em desenvolvimento: primeira versão utilizável, roda no navegador.
+## Todo clipe tem dois lados
 
-## O diferencial: todo clipe tem dois lados
+Aperte **F** para virar um clipe entre o **lado A** e o **lado B**. Cada lado guarda sua própria mídia, corte, cor, velocidade, som e animação. Compare dois takes ou dois tratamentos de cor no mesmo lugar, sem duplicar a linha do tempo.
 
-Selecione um clipe e aperte **F** para virar entre o **lado A** e o **lado B**. Cada lado guarda sua própria mídia, corte, cor, velocidade e enquadramento. Dá para comparar dois takes ou dois tratamentos de cor no mesmo lugar, sem duplicar a linha do tempo.
+## O que já faz
 
-## O que já funciona
+- **Montagem:** trilha principal magnética com clipes conectados, trilhas ilimitadas, ripple, roll, slip, marcadores e som separado para cortes em J e L
+- **Cor:** rodas de sombras, médios e luzes, sete ajustes de tom, vinheta, LUT `.cube` e scope RGB
+- **Movimento:** keyframes de posição, tamanho, rotação, opacidade e volume; quatro transições
+- **Composição:** chroma key, modos de mistura, desfoque e fundo desfocado
+- **Texto:** títulos animados e legendas palavra a palavra, com importação de SRT e VTT e exportação em SRT
+- **Som:** remoção de silêncios, melhoria de voz, fades e ondas na linha do tempo
 
-- Vídeo, foto e áudio, com os arquivos guardados só no seu navegador
-- Trilha principal magnética, mais uma de sobreposição e uma de áudio
-- Cortar, aparar, mover, velocidade, títulos, desfazer e refazer
-- Cor em WebGL: exposição, contraste, sombras, realces, temperatura, matiz e saturação
-- Formatos 16:9, 9:16 e 1:1 em 24, 30 ou 60 fps
-- Exportação quadro a quadro em MP4, ou WebM quando o navegador não grava H.264 e AAC
-- Salvamento automático
+A origem de cada escolha está em [docs/PESQUISA.md](docs/PESQUISA.md).
+
+## Exportação
+
+| | Opções |
+| --- | --- |
+| Tamanho | 144p, 240p, 360p, 480p, 720p, 1080p, 1440p, 4K e 8K |
+| Quadros por segundo | 24, 25, 30, 50, 60, 90, 120, 144 e 240 |
+| Vídeo | MP4 (H.264, H.265, AV1), MOV, WebM (VP9, VP8) e MKV |
+| Só o som | MP3, M4A e WAV |
+
+O app mostra o que o seu computador consegue gravar em cada combinação. H.265, 8K e taxas muito altas dependem da máquina. Na dúvida, use **MP4 · H.264**.
 
 ## Como rodar
 
-Requer Node.js 22 ou mais novo. Use o Chrome ou o Edge.
+Requer Node.js 22 ou mais novo.
 
 ```bash
 npm install
-npm run dev
+npm run desktop
 ```
 
-`npm test` roda os testes e `npm run build` gera a versão final em `dist/`.
+`npm run dev` abre a versão de navegador e `npm run dist` gera o instalador do sistema em uso, na pasta `release/`. O GitHub Actions gera os três instaladores a cada envio. Eles ainda não têm assinatura digital, então o Windows e o Mac mostram um aviso ao abrir.
 
 ## Atalhos
 
 | Tecla | Ação |
 | --- | --- |
-| Espaço | Reproduzir ou pausar |
-| S | Cortar no cursor |
-| F | Virar o clipe |
-| Delete | Apagar o clipe |
+| Espaço, J K L | Reproduzir; voltar, parar e avançar (repita J ou L para acelerar) |
+| S / F | Cortar / virar o clipe |
+| T / M | Título / marcador |
 | ← → | Um quadro (com Shift, dez) |
-| Home / End | Início / fim |
-| Ctrl+Z / Ctrl+Shift+Z | Desfazer / refazer |
+| Alt + arrastar a borda | Roll |
+| Alt + arrastar o clipe | Slip |
+| Ctrl + roda do mouse | Zoom |
+| Ctrl+K | Buscar qualquer comando |
+
+## Segurança
+
+- O app de computador não acessa a rede: seus vídeos não saem da máquina.
+- A tela roda isolada do sistema, sem acesso a arquivos além dos que você escolhe.
+- Arquivos de projeto são conferidos campo a campo antes de abrir.
+- Os testes cobrem essas regras, e o CI recusa dependências com falhas conhecidas.
+
+## Organização do código
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/core` | Regras de edição, sem tela nem navegador |
+| `src/engine` | Imagem, som, reprodução e exportação |
+| `src/ui` | Interface |
+| `electron` | App de computador e política de segurança |
+| `tests` | Testes das regras, de segurança e de uso real |
 
 ## Limitações atuais
 
-- A exportação é montada na memória, então vídeos longos exigem bastante RAM.
+- As mídias importadas são copiadas para dentro do app e ocupam espaço em disco.
+- O arquivo `.flipcut` guarda a edição, não as mídias. Em outro computador, importe os mesmos arquivos para religar.
+- Exportar em uma taxa maior que a da gravação repete quadros do vídeo; só animações ficam mais fluidas.
 - Mudar a velocidade também muda o tom do som.
-- Há um projeto por navegador; "Novo" apaga o atual.

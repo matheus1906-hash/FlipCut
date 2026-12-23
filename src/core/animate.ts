@@ -1,0 +1,49 @@
+import type { AnimatedProp, Ease, Keyframe, Side } from './types';
+
+const SAME_KEY = 1 / 120;
+
+const EASING: Record<Ease, (k: number) => number> = {
+  linear: k => k,
+  smooth: k => k * k * (3 - 2 * k),
+  hold: () => 0,
+};
+
+/** Valor da propriedade em `t` segundos após o início do clipe. */
+export function valueAt(s: Side, prop: AnimatedProp, t: number): number {
+  const keys = s.keys[prop];
+  if (!keys?.length) return s[prop];
+  const next = keys.findIndex(k => k.t > t);
+  if (next === 0) return keys[0].v;
+  if (next < 0) return keys[keys.length - 1].v;
+  const [a, b] = [keys[next - 1], keys[next]];
+  return a.v + (b.v - a.v) * EASING[a.ease]((t - a.t) / (b.t - a.t));
+}
+
+export const keyAt = (s: Side, prop: AnimatedProp, t: number): Keyframe | null =>
+  s.keys[prop]?.find(k => Math.abs(k.t - t) < SAME_KEY) ?? null;
+
+function putKey(s: Side, prop: AnimatedProp, t: number, v: number) {
+  const key = keyAt(s, prop, t);
+  if (key) { key.v = v; return; }
+  const keys = s.keys[prop] ??= [];
+  keys.push({ t, v, ease: 'smooth' });
+  keys.sort((a, b) => a.t - b.t);
+}
+
+/** Propriedade animada recebe um keyframe em `t`; a fixa apenas muda de valor. */
+export function setValue(s: Side, prop: AnimatedProp, t: number, v: number) {
+  if (s.keys[prop]?.length) putKey(s, prop, t, v); else s[prop] = v;
+}
+
+export function toggleKey(s: Side, prop: AnimatedProp, t: number) {
+  const key = keyAt(s, prop, t);
+  if (!key) { putKey(s, prop, t, valueAt(s, prop, t)); return; }
+  const left = s.keys[prop]!.filter(k => k !== key);
+  if (left.length) s.keys[prop] = left;
+  else { delete s.keys[prop]; s[prop] = key.v; }
+}
+
+/** Reposiciona todos os keyframes: usado ao cortar, aparar e mudar a velocidade. */
+export function retimeKeys(s: Side, retime: (t: number) => number) {
+  for (const keys of Object.values(s.keys)) for (const k of keys) k.t = retime(k.t);
+}

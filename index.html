@@ -8,52 +8,51 @@
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
-  <header>
-    <h1><img src="/icon.svg" alt="" width="24" height="24">FlipCut</h1>
+  <header id="topbar">
+    <h1><img src="/icon.svg" alt="" width="22" height="22">FlipCut</h1>
     <input id="name" aria-label="Nome do projeto" maxlength="80">
-    <select id="format" aria-label="Formato do vídeo">
-      <option value="1920x1080">16:9 Paisagem</option>
-      <option value="1080x1920">9:16 Vertical</option>
-      <option value="1080x1080">1:1 Quadrado</option>
-    </select>
-    <select id="fps" aria-label="Quadros por segundo">
-      <option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option>
-    </select>
     <span class="space"></span>
-    <button id="new">Novo</button>
-    <button id="undo" title="Ctrl+Z">Desfazer</button>
-    <button id="redo" title="Ctrl+Shift+Z">Refazer</button>
+    <button id="search"><span>Buscar comando</span><kbd>Ctrl K</kbd></button>
+    <span class="space"></span>
+    <span class="group" id="history"></span>
+    <span class="group" id="files"></span>
     <button id="export" class="primary">Exportar</button>
   </header>
   <main>
-    <section id="library" aria-label="Mídias">
-      <div class="row"><button id="import">Importar mídia</button><button id="title">Título</button></div>
-      <input id="file" type="file" multiple hidden accept="video/*,audio/*,image/*,.mkv,.mov">
+    <section id="library" class="panel" aria-label="Mídias">
+      <div class="toolbar" id="library-tools"></div>
+      <input id="file" type="file" multiple hidden accept="video/*,audio/*,image/*,.mkv,.mov,.cube,.srt,.vtt,.flipcut">
       <div id="media"></div>
     </section>
-    <section id="stage" aria-label="Visualização">
+    <section id="stage" class="panel" aria-label="Visualização">
       <div id="screen"><canvas id="view"></canvas></div>
       <div id="transport">
-        <button id="split" title="S">Cortar</button>
-        <button id="flip" title="F">Virar</button>
-        <button id="play" title="Espaço">Reproduzir</button>
         <output id="clock"></output>
-        <label>Zoom <input id="zoom" type="range" min="0" max="100" value="50"></label>
+        <span class="group" id="play-tools"></span>
+        <span class="group end">
+          <select id="format" aria-label="Formato do vídeo">
+            <option value="1920x1080">16:9</option><option value="1080x1920">9:16</option>
+            <option value="1080x1080">1:1</option><option value="1080x1350">4:5</option><option value="2560x1080">21:9</option>
+          </select>
+          <select id="fps" aria-label="Quadros por segundo">
+            <option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option>
+            <option value="50">50 fps</option><option value="60">60 fps</option>
+            <option value="90">90 fps</option><option value="120">120 fps</option>
+          </select>
+          <select id="quality" aria-label="Qualidade da visualização">
+            <option value="1">Nítido</option><option value="0.5">Equilibrado</option><option value="0.25">Leve</option>
+          </select>
+        </span>
       </div>
     </section>
-    <section id="inspector" aria-label="Ajustes do clipe"></section>
+    <section id="inspector" class="panel" aria-label="Ajustes do clipe"></section>
   </main>
-  <section id="timeline" aria-label="Linha do tempo">
-    <div id="labels"><span></span><span>Sobreposição</span><span>Principal</span><span>Áudio</span></div>
-    <div id="scroll"><div id="content">
-      <div id="ruler"></div>
-      <div class="lane" data-track="overlay"></div>
-      <div class="lane" data-track="main"></div>
-      <div class="lane" data-track="audio"></div>
-      <div id="playhead"></div>
-    </div></div>
+  <div id="resize" role="separator" aria-label="Altura da linha do tempo"></div>
+  <section id="timeline" class="panel" aria-label="Linha do tempo">
+    <div class="toolbar"><span class="group" id="edit-tools"></span><span class="space"></span><span class="group" id="track-tools"></span>
+      <label id="zoom-label">Zoom <input id="zoom" type="range" min="0" max="100" value="45"></label></div>
+    <div id="scroll"><div id="content"><div id="corner"></div><div id="ruler"></div><div id="lanes"></div><div id="playhead"></div></div></div>
   </section>
   <div id="toast" role="status"></div>
-  <dialog id="exporting"><h2>Exportando</h2><progress max="1" value="0"></progress><p id="percent">0%</p><button id="cancel">Cancelar</button></dialog>
 </body>
 </html>
