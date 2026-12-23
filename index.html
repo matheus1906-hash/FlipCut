@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipCut</title>
+  <link rel="icon" href="/icon.svg">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="/icon.svg" alt="" width="24" height="24">FlipCut</h1>
+    <input id="name" aria-label="Nome do projeto" maxlength="80">
+    <select id="format" aria-label="Formato do vídeo">
+      <option value="1920x1080">16:9 Paisagem</option>
+      <option value="1080x1920">9:16 Vertical</option>
+      <option value="1080x1080">1:1 Quadrado</option>
+    </select>
+    <select id="fps" aria-label="Quadros por segundo">
+      <option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option>
+    </select>
+    <span class="space"></span>
+    <button id="new">Novo</button>
+    <button id="undo" title="Ctrl+Z">Desfazer</button>
+    <button id="redo" title="Ctrl+Shift+Z">Refazer</button>
+    <button id="export" class="primary">Exportar</button>
+  </header>
+  <main>
+    <section id="library" aria-label="Mídias">
+      <div class="row"><button id="import">Importar mídia</button><button id="title">Título</button></div>
+      <input id="file" type="file" multiple hidden accept="video/*,audio/*,image/*,.mkv,.mov">
+      <div id="media"></div>
+    </section>
+    <section id="stage" aria-label="Visualização">
+      <div id="screen"><canvas id="view"></canvas></div>
+      <div id="transport">
+        <button id="split" title="S">Cortar</button>
+        <button id="flip" title="F">Virar</button>
+        <button id="play" title="Espaço">Reproduzir</button>
+        <output id="clock"></output>
+        <label>Zoom <input id="zoom" type="range" min="0" max="100" value="50"></label>
+      </div>
+    </section>
+    <section id="inspector" aria-label="Ajustes do clipe"></section>
+  </main>
+  <section id="timeline" aria-label="Linha do tempo">
+    <div id="labels"><span></span><span>Sobreposição</span><span>Principal</span><span>Áudio</span></div>
+    <div id="scroll"><div id="content">
+      <div id="ruler"></div>
+      <div class="lane" data-track="overlay"></div>
+      <div class="lane" data-track="main"></div>
+      <div class="lane" data-track="audio"></div>
+      <div id="playhead"></div>
+    </div></div>
+  </section>
+  <div id="toast" role="status"></div>
+  <dialog id="exporting"><h2>Exportando</h2><progress max="1" value="0"></progress><p id="percent">0%</p><button id="cancel">Cancelar</button></dialog>
+</body>
+</html>
