@@ -33,6 +33,8 @@ try {
   const page = context.pages()[0] ?? await context.waitForEvent('page');
   const ed = editor(page);
   await step('abre a tela de edição', () => page.waitForSelector('#cmd-play', { timeout: 30_000 }));
+  // O app abre no idioma do sistema; os testes procuram os textos em português.
+  await page.selectOption('#language', 'pt');
   await step('edita e exporta', async () => {
     await ed.import('fala.webm');
     await ed.card('fala.webm').click();
