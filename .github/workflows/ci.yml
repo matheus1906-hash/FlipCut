@@ -45,7 +45,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, nome: windows }
-          - { os: macos-15-intel, nome: mac }
+          - { os: macos-15, nome: mac } # o servidor Intel não tem placa de vídeo
           - { os: ubuntu-24.04, nome: linux }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -59,6 +59,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: FlipCut-${{ matrix.nome }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/*.deb
+          if-no-files-found: error
       - if: matrix.nome == 'linux'
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -69,12 +78,3 @@ jobs:
         run: npm run test:packaged
       - if: matrix.nome == 'windows'
         run: choco install ffmpeg -y --no-progress && npm run test:packaged
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: FlipCut-${{ matrix.nome }}
-          path: |
-            release/*.exe
-            release/*.dmg
-            release/*.AppImage
-            release/*.deb
-          if-no-files-found: error
