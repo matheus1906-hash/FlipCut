@@ -4,14 +4,18 @@ import type { Project } from './types';
 type Listener = (live: boolean) => void;
 const LIMIT = 100;
 
-/** Estado do projeto com desfazer e refazer. */
+/**
+ * Estado do projeto com desfazer e refazer.
+ * O histórico guarda texto, não objetos: ocupa menos memória e cada edição copia o projeto uma vez só.
+ */
 export class Store {
-  private past: Project[] = [];
-  private future: Project[] = [];
-  private gesture: Project | null = null;
+  private past: string[] = [];
+  private future: string[] = [];
   private listeners: Listener[] = [];
+  private editing = false;
+  private saved: string;
 
-  constructor(public project: Project = newProject()) {}
+  constructor(public project: Project = newProject()) { this.saved = JSON.stringify(project); }
 
   onChange(fn: Listener) { this.listeners.push(fn); }
   get canUndo() { return this.past.length > 0; }
@@ -19,25 +23,25 @@ export class Store {
 
   update<T>(fn: (p: Project) => T): T {
     this.commit();
-    const before = structuredClone(this.project);
-    const result = fn(this.project);
-    this.push(before);
+    let result: T;
+    // Uma edição que falha no meio não pode deixar o projeto pela metade.
+    try { result = fn(this.project); } catch (e) { this.project = JSON.parse(this.saved); throw e; }
+    this.push();
     this.emit(false);
     return result;
   }
 
   /** Mudança contínua (arrastar um controle): vira um único passo no histórico. */
   live(fn: (p: Project) => void) {
-    this.gesture ??= structuredClone(this.project);
+    this.editing = true;
     fn(this.project);
     this.emit(true);
   }
 
   commit() {
-    if (!this.gesture) return;
-    const before = this.gesture;
-    this.gesture = null;
-    this.push(before);
+    if (!this.editing) return;
+    this.editing = false;
+    this.push();
     this.emit(false);
   }
 
@@ -46,25 +50,29 @@ export class Store {
 
   replace(p: Project) {
     this.project = p;
-    this.past = []; this.future = []; this.gesture = null;
+    this.saved = JSON.stringify(p);
+    this.past = []; this.future = []; this.editing = false;
     this.emit(false);
   }
 
   private emit(live: boolean) { for (const fn of this.listeners) fn(live); }
 
-  private push(before: Project) {
-    if (JSON.stringify(before) === JSON.stringify(this.project)) return;
-    this.past.push(before);
+  private push() {
+    const now = JSON.stringify(this.project);
+    if (now === this.saved) return;
+    this.past.push(this.saved);
+    this.saved = now;
     if (this.past.length > LIMIT) this.past.shift();
     this.future.length = 0; // mesma lista: undo() já pode ter uma referência a ela
   }
 
-  private travel(from: Project[], to: Project[]) {
+  private travel(from: string[], to: string[]) {
     this.commit();
-    const p = from.pop();
-    if (!p) return;
-    to.push(this.project);
-    this.project = p;
+    const text = from.pop();
+    if (text === undefined) return;
+    to.push(this.saved);
+    this.saved = text;
+    this.project = JSON.parse(text);
     this.emit(false);
   }
 }

@@ -18,9 +18,40 @@ export const TONES = ['exposure', 'contrast', 'shadows', 'highlights', 'temperat
 export type Tone = (typeof TONES)[number];
 export type WheelName = 'lift' | 'gamma' | 'gain';
 
-export interface Color extends Record<Tone, number>, Record<WheelName, Wheel> {
-  vignette: number; lutId: string | null; lutMix: number;
+export interface Point { x: number; y: number }
+/** Curvas de tom: sem pontos, a curva é neutra. */
+export const TONE_CURVES = ['luma', 'red', 'green', 'blue'] as const;
+/** Curvas por matiz: o eixo x é a cor original; y = 0,5 não altera. */
+export const HUE_CURVES = ['hueHue', 'hueSat', 'hueLum'] as const;
+export type CurveName = (typeof TONE_CURVES)[number] | (typeof HUE_CURVES)[number];
+export type Curves = Record<CurveName, Point[]>;
+
+export const WINDOW_SHAPES = ['none', 'ellipse', 'rect', 'linear'] as const;
+/** Área da imagem, em coordenadas de 0 a 1. Limita um nó de cor ou recorta um clipe. */
+export interface Window {
+  shape: (typeof WINDOW_SHAPES)[number];
+  x: number; y: number; width: number; height: number;
+  rotation: number; feather: number; invert: boolean;
 }
+
+/** Seleciona pela cor: matiz, saturação e brilho. */
+export interface Qualifier {
+  on: boolean; hue: number; hueWidth: number;
+  satMin: number; satMax: number; lumMin: number; lumMax: number; softness: number;
+}
+
+/** Um passo da correção de cor. Os nós de um clipe são aplicados em sequência. */
+export interface ColorNode extends Record<Tone, number>, Record<WheelName, Wheel> {
+  id: string; name: string; on: boolean; mix: number;
+  vignette: number; lutId: string | null; lutMix: number;
+  curves: Curves; window: Window; qualifier: Qualifier;
+}
+
+/** Equalizador de três faixas, em decibéis. */
+export interface Equalizer { low: number; mid: number; high: number }
+
+/** Um efeito aplicado; `values` segue a ordem dos parâmetros no catálogo. */
+export interface Effect { type: string; on: boolean; values: number[] }
 
 export interface ChromaKey { on: boolean; color: string; similarity: number; softness: number }
 
@@ -31,15 +62,15 @@ export type Ease = (typeof EASES)[number];
 /** `t` em segundos a partir do início do clipe; pode ficar fora dele após um corte. */
 export interface Keyframe { t: number; v: number; ease: Ease }
 
-export const BLENDS = ['normal', 'multiply', 'screen', 'add'] as const;
+export const BLENDS = ['normal', 'multiply', 'screen', 'add', 'overlay', 'softlight', 'hardlight', 'darken', 'lighten', 'dodge', 'burn',
+  'linearburn', 'vividlight', 'difference', 'exclusion', 'subtract', 'divide', 'hue', 'saturation', 'color', 'luminosity'] as const;
 export type Blend = (typeof BLENDS)[number];
 export const TEXT_STYLES = ['title', 'box', 'outline', 'karaoke'] as const;
 export type TextStyle = (typeof TEXT_STYLES)[number];
 export const TEXT_ANIMATIONS = ['none', 'pop', 'type'] as const;
 export type TextAnimation = (typeof TEXT_ANIMATIONS)[number];
-export const TRANSITIONS = ['dissolve', 'wipe', 'slide', 'zoom'] as const;
-export type TransitionType = (typeof TRANSITIONS)[number];
-export interface Transition { type: TransitionType; duration: number }
+/** `type` é o id de uma transição do catálogo. */
+export interface Transition { type: string; duration: number }
 
 /** Uma versão do clipe. Todo clipe tem o lado A e, opcionalmente, o lado B. */
 export interface Side extends Record<AnimatedProp, number> {
@@ -48,9 +79,11 @@ export interface Side extends Record<AnimatedProp, number> {
   /** Ponto de entrada na mídia original, em segundos. */
   in: number;
   duration: number; speed: number;
-  fadeIn: number; fadeOut: number; voice: boolean;
+  fadeIn: number; fadeOut: number; voice: boolean; pan: number; eq: Equalizer;
   mirror: boolean; blend: Blend; blur: number; fillBlur: boolean;
-  color: Color; chroma: ChromaKey;
+  nodes: ColorNode[]; effects: Effect[]; mask: Window; chroma: ChromaKey;
+  /** Camada de ajuste: não tem imagem própria, só altera o que está embaixo. */
+  adjust: boolean;
   keys: Partial<Record<AnimatedProp, Keyframe[]>>;
 }
 

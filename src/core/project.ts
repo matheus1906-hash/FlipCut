@@ -1,4 +1,4 @@
-import type { Clip, Color, Media, Project, Side, Track, TrackKind } from './types';
+import type { Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
 
 export const MIN_DURATION = 0.1;
 export const STILL_DURATION = 4;
@@ -9,10 +9,17 @@ export const FRAME_NUDGE = 0.001;
 export const uid = () => crypto.randomUUID();
 export const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-export const neutralColor = (): Color => ({
+const neutralWheel = () => ({ x: 0, y: 0, level: 0 });
+export const neutralCurves = (): Curves => ({ luma: [], red: [], green: [], blue: [], hueHue: [], hueSat: [], hueLum: [] });
+export const fullWindow = (): Window =>
+  ({ shape: 'none', x: 0.5, y: 0.5, width: 0.6, height: 0.6, rotation: 0, feather: 0.2, invert: false });
+
+export const makeNode = (name = 'Nó 1'): ColorNode => ({
+  id: uid(), name, on: true, mix: 1,
   exposure: 0, contrast: 0, shadows: 0, highlights: 0, temperature: 0, tint: 0, saturation: 0,
-  lift: { x: 0, y: 0, level: 0 }, gamma: { x: 0, y: 0, level: 0 }, gain: { x: 0, y: 0, level: 0 },
-  vignette: 0, lutId: null, lutMix: 1,
+  lift: neutralWheel(), gamma: neutralWheel(), gain: neutralWheel(),
+  vignette: 0, lutId: null, lutMix: 1, curves: neutralCurves(), window: fullWindow(),
+  qualifier: { on: false, hue: 0.33, hueWidth: 0.12, satMin: 0.15, satMax: 1, lumMin: 0, lumMax: 1, softness: 0.1 },
 });
 
 export const makeTrack = (kind: TrackKind, name: string): Track =>
@@ -29,9 +36,10 @@ export function makeSide(media: Media | null, over: Partial<Side> = {}): Side {
   return {
     mediaId: media?.id ?? null, text: '', textColor: '#ffffff', textStyle: 'title', textAnimation: 'none',
     in: 0, duration: media && isTimed(media) ? Math.max(MIN_DURATION, media.duration) : STILL_DURATION, speed: 1,
-    volume: 1, fadeIn: 0, fadeOut: 0, voice: false,
+    volume: 1, fadeIn: 0, fadeOut: 0, voice: false, pan: 0, eq: { low: 0, mid: 0, high: 0 },
     opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, mirror: false, blend: 'normal', blur: 0, fillBlur: false,
-    color: neutralColor(), chroma: { on: false, color: '#00b140', similarity: 0.3, softness: 0.15 }, keys: {}, ...over,
+    nodes: [makeNode()], effects: [], mask: fullWindow(), adjust: false,
+    chroma: { on: false, color: '#00b140', similarity: 0.3, softness: 0.15 }, keys: {}, ...over,
   };
 }
 

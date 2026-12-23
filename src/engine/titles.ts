@@ -3,11 +3,11 @@ import type { Side } from '../core/types';
 const FONT = '"Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif';
 const HIGHLIGHT = '#ffb224';
 const TYPING = 0.7; // fração do clipe usada para digitar o texto
-const CACHE = 60;
+const CACHE = 24;
 
 type Word = { text: string; index: number };
 
-function wrap(g: CanvasRenderingContext2D, text: string, width: number): Word[][] {
+function wrap(g: OffscreenCanvasRenderingContext2D, text: string, width: number): Word[][] {
   let index = 0;
   return text.split('\n').flatMap(paragraph => {
     const lines: Word[][] = [[]];
@@ -23,9 +23,9 @@ function wrap(g: CanvasRenderingContext2D, text: string, width: number): Word[][
 
 /** Desenha títulos e legendas, reaproveitando os que não mudaram. */
 export class Titles {
-  private cache = new Map<string, HTMLCanvasElement>();
+  private cache = new Map<string, OffscreenCanvas>();
 
-  get(s: Side, progress: number, width: number, height: number): HTMLCanvasElement {
+  get(s: Side, progress: number, width: number, height: number): OffscreenCanvas {
     const typed = s.textAnimation === 'type' ? Math.ceil(s.text.length * Math.min(1, progress / TYPING)) : s.text.length;
     const words = s.text.split(/\s+/).filter(Boolean).length;
     const current = s.textStyle === 'karaoke' ? Math.min(words - 1, Math.floor(progress * words)) : -1;
@@ -40,8 +40,7 @@ export class Titles {
   }
 
   private draw(s: Side, text: string, current: number, width: number, height: number) {
-    const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
+    const canvas = new OffscreenCanvas(width, height);
     const g = canvas.getContext('2d')!;
     const size = Math.min(width, height) * 0.1;
     g.font = `800 ${size}px ${FONT}`;
@@ -67,7 +66,7 @@ export class Titles {
     return canvas;
   }
 
-  private word(g: CanvasRenderingContext2D, w: Word, x: number, y: number, size: number, s: Side, active: boolean) {
+  private word(g: OffscreenCanvasRenderingContext2D, w: Word, x: number, y: number, size: number, s: Side, active: boolean) {
     if (s.textStyle === 'outline' || s.textStyle === 'karaoke') {
       g.strokeStyle = '#0b0c0e'; g.lineWidth = size * 0.18;
       g.strokeText(w.text, x, y);

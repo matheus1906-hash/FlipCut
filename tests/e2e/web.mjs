@@ -7,7 +7,7 @@ import { ROOT, editor, nearSoon, step } from './harness.mjs';
 const OUT = process.env.E2E_OUT;
 const server = await preview({ root: ROOT, preview: { port: 4180, strictPort: true } });
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'pt-BR' });
 const ed = editor(page);
 const wait = ms => page.waitForTimeout(ms);
 
@@ -83,7 +83,7 @@ try {
   await step('keyframes animam a posição', async () => {
     const [clip] = await ed.clips('video');
     await ed.seek(clip.left / 50 + 0.1);
-    await page.getByRole('button', { name: 'Keyframe de horizontal' }).click();
+    await page.getByRole('button', { name: 'Keyframe: Horizontal' }).click();
     await ed.seek(clip.left / 50 + 1.1);
     await ed.slider('Horizontal', 0.3);
     assert.equal(await page.locator('.keymark').count(), 2);
@@ -93,7 +93,8 @@ try {
   });
   await step('transição mistura os dois clipes', async () => {
     await ed.clip('main', 1).click({ position: { x: 60, y: 45 } });
-    await page.locator('.pair select').selectOption('dissolve');
+    await page.locator('.pick').click();
+    await page.locator('[data-item=dissolve]').click();
     await ed.seek(2.24);
     const c = await ed.pixel(0.05, 0.9);
     assert.ok(c[2] > 60 && c[2] < 235, `mistura esperada, veio ${c}`);

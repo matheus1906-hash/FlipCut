@@ -19,6 +19,20 @@ export class Program {
 
   use() { this.gl.useProgram(this.program); }
 
+  /** Liga cada textura 2D a uma entrada do shader, na ordem dada. */
+  bind(textures: Record<string, WebGLTexture>) {
+    const { gl } = this;
+    Object.entries(textures).forEach(([name, texture], unit) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.uniform1i(this.at(name), unit);
+    });
+    gl.activeTexture(gl.TEXTURE0);
+  }
+
+  float(name: string, value: number) { this.gl.uniform1f(this.at(name), value); }
+  int(name: string, value: number | boolean) { this.gl.uniform1i(this.at(name), Number(value)); }
+
   at(name: string) {
     if (!this.uniforms.has(name)) this.uniforms.set(name, this.gl.getUniformLocation(this.program, name));
     return this.uniforms.get(name)!;

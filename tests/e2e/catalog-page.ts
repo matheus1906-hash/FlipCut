@@ -1,0 +1,105 @@
+import { EFFECTS, defaultValues } from '../../src/core/catalog/effects';
+import { LOOKS, nodeFromLook } from '../../src/core/catalog/looks';
+import { TRANSITIONS } from '../../src/core/catalog/transitions';
+import { makeClip, makeNode, makeSide, newProject } from '../../src/core/project';
+import { BLENDS, type Media, type Side } from '../../src/core/types';
+import { Renderer } from '../../src/engine/renderer';
+
+const [W, H] = [160, 90];
+type Pixels = Uint8ClampedArray;
+type Report = { total: number; problems: string[] };
+
+function picture(paint: (g: OffscreenCanvasRenderingContext2D) => void) {
+  const canvas = new OffscreenCanvas(W, H);
+  paint(canvas.getContext('2d')!);
+  return canvas;
+}
+const PHOTO = picture(g => {
+  const sky = g.createLinearGradient(0, 0, W, H);
+  sky.addColorStop(0, '#1d3f8f'); sky.addColorStop(0.5, '#e08a4a'); sky.addColorStop(1, '#2c6b3a');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff4d0'; g.beginPath(); g.arc(110, 30, 14, 0, 7); g.fill();
+  g.fillStyle = '#b01030'; g.fillRect(20, 50, 34, 30);
+  // Pele e granulado: alguns efeitos só agem sobre eles.
+  g.fillStyle = '#d9a184'; g.fillRect(64, 50, 40, 30);
+  for (let i = 0; i < 1500; i++) { g.fillStyle = i % 2 ? '#ffffff30' : '#00000030'; g.fillRect((i * 37) % W, (i * 53) % H, 1, 1); }
+});
+const OTHER = picture(g => { g.fillStyle = '#208040'; g.fillRect(0, 0, W, H); g.fillStyle = '#f0e020'; g.fillRect(50, 20, 60, 50); });
+
+const canvas = document.createElement('canvas');
+const renderer = new Renderer(canvas, () => null);
+const read = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+read.canvas.width = W; read.canvas.height = H;
+const media = (id: string): Media => ({ id, name: id, kind: 'image', size: 1, duration: 0, width: W, height: H, hasAudio: false, thumb: '' });
+
+/** Desenha um projeto de até duas mídias e devolve os pixels. */
+function draw(setup: (sides: Side[]) => void, t = 0.5, transition: string | null = null, stacked = false): Pixels {
+  const p = { ...newProject(), width: W, height: H, media: [media('foto'), media('outra')] };
+  const main = p.tracks.find(x => x.kind === 'main')!, above = p.tracks.find(x => x.kind === 'video')!;
+  const clips = p.media.map(m => makeClip(makeSide(m, { duration: 2 })));
+  setup(clips.map(c => c.sides[0]));
+  if (stacked) { main.clips = [clips[0]]; above.clips = [clips[1]]; }
+  else { clips[1].start = 2; main.clips = clips; if (transition) clips[1].transition = { type: transition, duration: 1 }; }
+  renderer.render(p, t, l => ({ image: l.media!.id === 'foto' ? PHOTO : OTHER, width: W, height: H }));
+  read.drawImage(canvas, 0, 0);
+  return read.getImageData(0, 0, W, H).data;
+}
+const difference = (a: Pixels, b: Pixels) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+
+function each<T>(items: readonly T[], name: (x: T) => string, test: (x: T) => string | null): Report {
+  const problems: string[] = [];
+  for (const x of items) {
+    try { const problem = test(x); if (problem) problems.push(`${name(x)}: ${problem}`); } catch (e) { problems.push(`${name(x)}: ${(e as Error).message.slice(0, 220)}`); }
+  }
+  return { total: items.length, problems };
+}
+
+const plain = draw(() => {});
+const second = draw(() => {}, 3.5);
+
+Object.assign(window, { bench: {
+  // Níveis e o recorte por matiz começam neutros de propósito: aqui recebem valores que agem.
+  effects: () => each(EFFECTS, e => e.id, e => {
+    const values = e.id === 'levels' ? [0.2, 0.8, 1.4] : defaultValues(e);
+    // Alguns efeitos piscam: basta agir em algum dos instantes.
+    const change = Math.max(...[0.35, 0.62, 1.1, 1.7].map(t => difference(plain, draw(([s]) => { s.effects = [{ type: e.id, on: true, values }]; }, t))));
+    return change < 0.1 ? 'não muda a imagem' : null;
+  }),
+  transitions: () => each(TRANSITIONS, x => x.id, x => {
+    const start = difference(plain, draw(() => {}, 2, x.id)), end = difference(second, draw(() => {}, 2.9999, x.id));
+    const middle = draw(() => {}, 2.5, x.id);
+    if (start > 3) return `não começa no clipe que sai (${start.toFixed(1)})`;
+    if (end > 3) return `não termina no clipe que entra (${end.toFixed(1)})`;
+    return difference(middle, plain) < 1 && difference(middle, second) < 1 ? 'não faz nada no meio' : null;
+  }),
+  blends: () => each(BLENDS, b => b, b => {
+    const got = draw(([, s]) => { s.blend = b; }, 0.5, null, true);
+    if (b === 'normal') return difference(got, second) > 1 ? 'deveria cobrir o fundo' : null;
+    return difference(got, second) < 1 ? 'igual ao normal' : null;
+  }),
+  grading: () => {
+    const cases: [string, (s: Side) => void][] = [
+      ...LOOKS.map(l => [l.id, (s: Side) => { s.nodes = [nodeFromLook(l)]; }] as [string, (s: Side) => void]),
+      ['curva de tom', s => { s.nodes[0].curves.luma = [{ x: 0, y: 0.2 }, { x: 1, y: 0.7 }]; }],
+      ['curva de matiz', s => { s.nodes[0].curves.hueHue = [{ x: 0, y: 0.9 }, { x: 0.5, y: 0.5 }]; }],
+      ['janela', s => { Object.assign(s.nodes[0], { exposure: -1 }); s.nodes[0].window.shape = 'ellipse'; }],
+      ['qualificador', s => { s.nodes[0].saturation = -1; Object.assign(s.nodes[0].qualifier, { on: true, hue: 0.96 }); }],
+      ['máscara do clipe', s => { s.mask.shape = 'rect'; }],
+      ['nós em sequência', s => { s.nodes = [{ ...makeNode(), exposure: 0.5 }, { ...makeNode(), temperature: -0.6 }]; }],
+    ];
+    const report = each(cases, ([name]) => name, ([, change]) => difference(plain, draw(([s]) => change(s))) < 0.3 ? 'não muda a imagem' : null);
+    const at = (px: Pixels, x: number, y: number) => Array.from(px.subarray((y * W + x) * 4, (y * W + x) * 4 + 3));
+    const far = (a: number[], b: number[]) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+    // O qualificador muda só a cor escolhida; a janela, só a área escolhida.
+    const red = draw(([s]) => { s.nodes[0].saturation = -1; Object.assign(s.nodes[0].qualifier, { on: true, hue: 0.96 }); });
+    if (far(at(red, 5, 5), at(plain, 5, 5)) > 3 || far(at(red, 36, 65), at(plain, 36, 65)) < 40) report.problems.push('qualificador: atingiu a área errada');
+    const lit = draw(([s]) => { s.nodes[0].exposure = -1; Object.assign(s.nodes[0].window, { shape: 'ellipse', width: 0.4, height: 0.4 }); });
+    if (far(at(lit, 3, 3), at(plain, 3, 3)) > 3 || far(at(lit, 80, 45), at(plain, 80, 45)) < 40) report.problems.push('janela: atingiu a área errada');
+    // A camada de ajuste altera o que está embaixo.
+    const adjusted = draw(([, s]) => { s.mediaId = null; s.adjust = true; s.nodes[0].saturation = -1; }, 0.5, null, true);
+    const [r, g, b] = at(adjusted, 36, 65);
+    if (Math.abs(r - g) > 3 || Math.abs(g - b) > 3) report.problems.push(`camada de ajuste: esperado cinza, veio ${[r, g, b]}`);
+    report.total += 3;
+    return report;
+  },
+} });

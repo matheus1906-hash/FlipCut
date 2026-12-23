@@ -1,20 +1,26 @@
 import { addCaptions, captionsOf, parseCaptions, toSrt } from '../core/captions';
 import * as edit from '../core/edit';
-import { activeSide, clipAt, findClip, isTimed, mainTrack, makeClip, makeSide, mediaOf, newProject, projectDuration } from '../core/project';
+import { activeSide, clipAt, findClip, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
+import { balancedTones, matchNode, tonesOf, type Tones } from '../core/match';
+import { duckClip, levelClips } from '../core/mix';
 import { findSilences } from '../core/silence';
 import { Store } from '../core/store';
-import type { Media, Project } from '../core/types';
+import type { ColorNode, Media, Project } from '../core/types';
 import { parseProject, validateProject } from '../core/validate';
 import { Library } from '../engine/library';
+import { Tuning } from '../engine/machine';
 import { Player } from '../engine/player';
+import { isHeavy } from '../engine/proxies';
 import { Renderer } from '../engine/renderer';
 import * as storage from '../engine/storage';
+import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
 import { Commands, openPalette, type Command } from './commands';
-import { $, download, formatTime, messageOf, safeFileName, toast, trackPointer } from './dom';
+import { $, download, formatTime, h, messageOf, safeFileName, toast, trackPointer } from './dom';
 import { openExportDialog } from './export-dialog';
 import { icon } from './icons';
 import { Inspector } from './inspector';
 import { renderMediaPanel } from './media-panel';
+import { openPerformanceDialog } from './performance-dialog';
 import { Scopes } from './scopes';
 import { Timeline } from './timeline';
 
@@ -25,21 +31,34 @@ class App {
   private store = new Store();
   private lib = new Library();
   private view = $<HTMLCanvasElement>('#view');
-  private player = new Player(new Renderer(this.view, id => this.lib.luts.get(id) ?? null), this.lib, () => this.store.project);
+  private tuning = new Tuning();
+  private renderer = new Renderer(this.view, id => this.lib.luts.get(id) ?? null);
+  private player = new Player(this.renderer, this.lib, () => this.store.project);
   private scopes = new Scopes(this.view);
   private selected: string | null = null;
   private saving = 0;
+  private grade: ColorNode[] | null = null;
+  private reference: Tones | null = null;
   private timeline = new Timeline(this.store, this.lib, {
     time: () => this.player.time,
     seek: t => this.player.seek(Math.round(t * this.fps) / this.fps),
     select: id => this.select(id),
     selected: () => this.selected,
   });
-  private inspector = new Inspector(this.store, this.scopes, () => this.selected, () => this.player.time, () => this.flip());
+  private inspector = new Inspector(this.store, this.scopes, this.renderer, () => this.selected, () => this.player.time, () => this.flip(), () => this.player.refresh());
   private commands = new Commands(this.commandList());
 
   async start() {
+    setLocale(preferredLocale());
     this.mountControls();
+    this.mountLanguage();
+    this.tuning.onChange(() => this.applyTuning());
+    this.lib.onVideo = (m, file) => {
+      const { proxies, proxySize } = this.tuning.settings;
+      if (proxies === 'auto' && this.tuning.budget.proxies && isHeavy(m)) this.lib.proxies.create(m, file, proxySize);
+    };
+    this.lib.proxies.onChange = () => { this.renderMedia(); this.player.refresh(); };
+    await this.tuning.load().catch(e => console.error('Preferências não carregadas', e));
     this.store.onChange(live => this.onChange(live));
     this.player.onFrame = () => this.onFrame();
     this.lib.onLevels = () => { this.timeline.render(); this.commands.refresh(); };
@@ -56,13 +75,24 @@ class App {
     const p = this.store.project;
     if (!findClip(p, this.selected)) this.selected = null;
     this.renderSelection();
-    renderMediaPanel(p, this.lib, m => this.addMedia(m));
-    $<HTMLInputElement>('#name').value = p.name;
+    this.renderMedia();
+    $<HTMLInputElement>('#name').value = tr(p.name);
     $<HTMLSelectElement>('#format').value = `${p.width}x${p.height}`;
     $<HTMLSelectElement>('#fps').value = String(p.fps);
     this.player.seek(this.player.time);
     clearTimeout(this.saving);
     this.saving = window.setTimeout(() => this.autosave(), SAVE_DELAY);
+  }
+
+  private renderMedia() { renderMediaPanel(this.store.project, this.lib, m => this.addMedia(m)); }
+
+  private applyTuning() {
+    const { preview, useProxies } = this.tuning.settings;
+    const { previewScale, deepColor } = this.tuning.budget;
+    this.renderer.setDeep(deepColor);
+    this.player.useProxies = useProxies;
+    this.player.setQuality(preview === 'auto' ? null : preview, previewScale);
+    $<HTMLSelectElement>('#quality').value = String(preview);
   }
 
   private renderSelection() {
@@ -91,7 +121,7 @@ class App {
   private autosave() {
     storage.put('state', 'project', this.store.project).catch(e => {
       console.error(e);
-      toast('Não foi possível salvar o projeto. Verifique o espaço em disco.');
+      toast(tr('Não foi possível salvar o projeto. Verifique o espaço em disco.'));
     });
   }
 
@@ -103,13 +133,13 @@ class App {
       this.warnMissing(await this.lib.restore(project));
     } catch (e) {
       console.error(e);
-      toast(`Não foi possível recuperar o último projeto: ${messageOf(e)}`);
+      toast(tr('Não foi possível recuperar o último projeto: {reason}', { reason: messageOf(e) }));
     }
     this.store.replace(project);
   }
 
   private warnMissing(missing: Media[]) {
-    if (missing.length) toast(`Mídias ausentes: ${missing.map(m => m.name).join(', ')}. Importe os arquivos para religar.`);
+    if (missing.length) toast(tr('Mídias ausentes: {names}. Importe os arquivos para religar.', { names: missing.map(m => m.name).join(', ') }));
   }
 
   // Edição
@@ -128,8 +158,12 @@ class App {
 
   private addMedia(m: Media) {
     if (m.kind === 'lut') {
-      if (!this.selected) { toast('Selecione um clipe para aplicar a LUT.'); return; }
-      this.onSelected((p, id) => { activeSide(findClip(p, id)!.clip).color.lutId = m.id; });
+      if (!this.selected) { toast(tr('Selecione um clipe para aplicar a LUT.')); return; }
+      this.onSelected((p, id) => { 
+        const side = activeSide(findClip(p, id)!.clip);
+        if (!side.nodes.length) side.nodes.push(makeNode());
+        side.nodes[side.nodes.length - 1].lutId = m.id;
+      });
       return;
     }
     const isAudio = m.kind === 'audio';
@@ -142,7 +176,7 @@ class App {
   }
 
   private addTitle() {
-    const clip = makeClip(makeSide(null, { text: 'Seu título' }));
+    const clip = makeClip(makeSide(null, { text: tr('Seu título') }));
     this.editAndSelect(p => {
       const track = p.tracks.find(t => t.kind === 'video') ?? edit.addTrack(p, 'video');
       edit.insertClip(p, track.id, clip, this.player.time);
@@ -150,13 +184,81 @@ class App {
     });
   }
 
+  /** Camada sem imagem: cor e efeitos dela valem para tudo o que está embaixo. */
+  private addAdjustment() {
+    const clip = makeClip(makeSide(null, { adjust: true, duration: 5 }));
+    this.editAndSelect(p => {
+      const track = p.tracks.find(t => t.kind === 'video') ?? edit.addTrack(p, 'video');
+      edit.insertClip(p, track.id, clip, this.player.time);
+      return clip.id;
+    });
+  }
+
+  private copyGrade() {
+    const clip = findClip(this.store.project, this.selected)?.clip;
+    if (!clip) return;
+    this.grade = structuredClone(activeSide(clip).nodes);
+    this.commands.refresh();
+    toast(tr('Cor copiada.'));
+  }
+
+  private pasteGrade(everywhere: boolean) {
+    const { grade } = this;
+    if (!grade) return;
+    this.store.update(p => {
+      for (const t of p.tracks) for (const c of t.clips) {
+        const side = activeSide(c);
+        if (everywhere ? t.kind !== 'audio' && side.mediaId : c.id === this.selected) side.nodes = structuredClone(grade).map(n => ({ ...n, id: uid() }));
+      }
+    });
+  }
+
+  /** Mede as cores que estão na tela agora. */
+  private measureColor(): Tones | null {
+    const small = new OffscreenCanvas(160, 90), g = small.getContext('2d', { willReadFrequently: true })!;
+    if (this.view.width) g.drawImage(this.view, 0, 0, small.width, small.height);
+    const tones = tonesOf(g.getImageData(0, 0, small.width, small.height).data);
+    if (!tones) toast(tr('Não há imagem no cursor.'));
+    return tones;
+  }
+
+  private setReference() {
+    this.reference = this.measureColor();
+    this.commands.refresh();
+    if (this.reference) toast(tr('Este quadro agora é a referência de cor.'));
+  }
+
+  /** Cria um nó que leva a cor atual até `target`; continua ajustável como qualquer outro. */
+  private correctColor(name: string, target: (now: Tones) => Tones) {
+    const clip = findClip(this.store.project, this.selected)?.clip;
+    if (!clip || !clipAt([clip], this.player.time)) { toast(tr('Coloque o cursor sobre o clipe selecionado.')); return; }
+    const now = this.measureColor();
+    if (now) this.onSelected((p, id) => { activeSide(findClip(p, id)!.clip).nodes.push(matchNode(now, target(now), tr(name))); });
+  }
+
+  private compare() {
+    this.renderer.comparing = !this.renderer.comparing;
+    $('#stage').classList.toggle('comparing', this.renderer.comparing);
+    this.player.refresh();
+  }
+
+  private readonly levelsOf = (mediaId: string) => this.lib.levels.get(mediaId);
+
+  private duck() {
+    const id = this.selected;
+    const times = id && this.store.update(p => duckClip(p, id, this.levelsOf));
+    toast(times ? tr('O som baixa {count} vezes. Ajuste pelos keyframes de volume.', { count: times }) : tr('Nenhum outro som toca junto com este clipe.'));
+  }
+
+  private levelAll() { toast(tr('Clipes nivelados: {count}.', { count: this.store.update(p => levelClips(p, this.levelsOf)) })); }
+
   private split() {
     const { time } = this.player;
     const p = this.store.project;
     const chosen = findClip(p, this.selected)?.clip;
     const tracks = [mainTrack(p), ...p.tracks];
     const target = (chosen && clipAt([chosen], time)) ?? tracks.map(t => clipAt(t.clips, time)).find(Boolean);
-    if (!target || !this.editAndSelect(q => edit.splitClip(q, target.id, time))) toast('Coloque o cursor no meio de um clipe para cortar.');
+    if (!target || !this.editAndSelect(q => edit.splitClip(q, target.id, time))) toast(tr('Coloque o cursor no meio de um clipe para cortar.'));
   }
 
   private flip() {
@@ -175,7 +277,7 @@ class App {
     const id = this.selected;
     if (!levels || !id) return;
     const removed = this.store.update(p => edit.removeRanges(p, id, findSilences(levels)));
-    toast(removed ? `${removed} ${removed === 1 ? 'silêncio removido' : 'silêncios removidos'}.` : 'Nenhum silêncio longo neste clipe.');
+    toast(removed ? tr('Silêncios removidos: {count}.', { count: removed }) : tr('Nenhum silêncio longo neste clipe.'));
   }
 
   private toggleMarker() {
@@ -194,7 +296,7 @@ class App {
     for (const file of files) {
       try { await this.importFile(file); } catch (e) {
         console.error(e);
-        toast(`Não foi possível abrir ${file.name}: ${messageOf(e)}`);
+        toast(tr('Não foi possível abrir {name}: {reason}', { name: file.name, reason: messageOf(e) }));
       }
     }
   }
@@ -219,7 +321,7 @@ class App {
   private async openProject(file: File) {
     if (file.size > PROJECT_LIMIT) throw new Error('arquivo de projeto grande demais');
     const project = parseProject(await file.text());
-    if (this.hasClips && !confirm(`Abrir "${project.name}"? O projeto atual será substituído. Salve-o antes se quiser guardá-lo.`)) return;
+    if (this.hasClips && !confirm(tr('Abrir "{name}"? O projeto atual será substituído. Salve-o antes se quiser guardá-lo.', { name: project.name }))) return;
     this.player.pause();
     this.warnMissing(await this.lib.restore(project));
     this.store.replace(project);
@@ -227,16 +329,16 @@ class App {
 
   private saveProjectFile() {
     const { project } = this.store;
-    download(new Blob([JSON.stringify(project)], { type: 'application/json' }), `${safeFileName(project.name)}.flipcut`);
+    download(new Blob([JSON.stringify(project)], { type: 'application/json' }), `${safeFileName(tr(project.name))}.flipcut`);
   }
 
   private exportCaptions() {
     const { project } = this.store;
-    download(new Blob([toSrt(captionsOf(project))], { type: 'text/plain' }), `${safeFileName(project.name)}.srt`);
+    download(new Blob([toSrt(captionsOf(project))], { type: 'text/plain' }), `${safeFileName(tr(project.name))}.srt`);
   }
 
   private async newProject() {
-    if (!confirm('Começar um projeto novo? O atual e as cópias das mídias serão apagados do FlipCut. Seus arquivos originais não mudam.')) return;
+    if (!confirm(tr('Começar um projeto novo? O atual e as cópias das mídias serão apagados do FlipCut. Seus arquivos originais não mudam.'))) return;
     this.player.pause();
     this.store.replace(newProject());
     await this.lib.clear();
@@ -245,7 +347,7 @@ class App {
   private export() {
     this.player.pause();
     this.store.commit();
-    openExportDialog(structuredClone(this.store.project), this.lib);
+    openExportDialog(structuredClone(this.store.project), this.lib, this.tuning.budget);
   }
 
   // Comandos e controles
@@ -274,6 +376,18 @@ class App {
         run: () => this.onSelected(edit.detachAudio) },
       { id: 'marker', label: 'Pôr ou tirar marcador', icon: 'marker', keys: ['m'], enabled: hasClips, run: () => this.toggleMarker() },
       { id: 'title', label: 'Título', icon: 'text', keys: ['t'], run: () => this.addTitle() },
+      { id: 'adjustment', label: 'Camada de ajuste', icon: 'layer', keys: ['shift+t'], run: () => this.addAdjustment() },
+      { id: 'duck', label: 'Baixar o som durante a fala', enabled: () => !!this.selectedLevels(), run: () => this.duck() },
+      { id: 'level', label: 'Nivelar o volume de todos os clipes', enabled: () => this.hasClips, run: () => this.levelAll() },
+      { id: 'balance', label: 'Equilibrar a cor automaticamente', enabled: selected, run: () => this.correctColor('Equilíbrio automático', balancedTones) },
+      { id: 'reference', label: 'Usar este quadro como referência de cor', enabled: () => this.hasClips, run: () => this.setReference() },
+      { id: 'match', label: 'Igualar a cor à referência', enabled: () => selected() && !!this.reference, run: () => this.correctColor('Cor igualada', () => this.reference!) },
+      { id: 'compare', label: 'Comparar com a imagem sem tratamento', icon: 'compare', keys: ['c'], enabled: () => this.hasClips, run: () => this.compare() },
+      { id: 'copy-grade', label: 'Copiar a cor do clipe', keys: ['mod+shift+c'], enabled: selected, run: () => this.copyGrade() },
+      { id: 'paste-grade', label: 'Colar a cor no clipe', keys: ['mod+shift+v'], enabled: () => selected() && !!this.grade, run: () => this.pasteGrade(false) },
+      { id: 'paste-grade-all', label: 'Colar a cor em todos os clipes', enabled: () => !!this.grade, run: () => this.pasteGrade(true) },
+      { id: 'performance', label: 'Desempenho', icon: 'speed', run: () => openPerformanceDialog(this.tuning, this.lib, this.store.project) },
+      { id: 'proxy', label: 'Usar ou não as cópias leves', run: () => this.tuning.set({ useProxies: !this.tuning.settings.useProxies }) },
       { id: 'import', label: 'Importar', icon: 'folder', keys: ['mod+i'], run: () => $('#file').click() },
       { id: 'video-track', label: 'Nova trilha de vídeo', icon: 'plus', run: () => this.store.update(p => { edit.addTrack(p, 'video'); }) },
       { id: 'audio-track', label: 'Nova trilha de áudio', icon: 'plus', run: () => this.store.update(p => { edit.addTrack(p, 'audio'); }) },
@@ -290,18 +404,31 @@ class App {
   private mountControls() {
     const { commands } = this;
     commands.mount($('#history'), ['undo', 'redo']);
-    commands.mount($('#files'), ['new', 'save']);
-    commands.mount($('#library-tools'), ['import', 'title'], true);
-    commands.mount($('#play-tools'), ['start', 'play', 'end']);
+    commands.mount($('#files'), ['new', 'save', 'performance']);
+    commands.mount($('#library-tools'), ['import', 'title', 'adjustment'], true);
+    commands.mount($('#play-tools'), ['start', 'play', 'end', 'compare']);
     commands.mount($('#edit-tools'), ['flip', 'split', 'duplicate', 'delete', 'detach', 'silence', 'marker']);
     commands.mount($('#track-tools'), ['video-track', 'audio-track'], true);
-    $('#cmd-flip').append('Virar');
+    $('#cmd-flip').append(h('b', { 'data-t': '' }, 'Virar'));
     $('#cmd-flip').className = 'flip';
     $('#search').onclick = () => commands.get('palette').run();
     $('#export').onclick = () => this.export();
     this.mountFields();
     this.mountFileDrop();
     this.mountResize();
+  }
+
+  /** Troca o idioma na hora, sem recarregar nem perder o que está aberto. */
+  private mountLanguage() {
+    const select = $<HTMLSelectElement>('#language');
+    select.replaceChildren(...Object.entries(LOCALES).map(([id, name]) => h('option', { value: id, selected: id === locale() }, name)));
+    select.onchange = () => {
+      setLocale(select.value as Locale);
+      this.commands.translate();
+      this.onChange(false);
+    };
+    this.commands.translate();
+    setLocale(locale()); // inclui os botões que acabaram de ser criados
   }
 
   private mountFields() {
@@ -312,9 +439,7 @@ class App {
     onChange('#name', v => this.store.update(p => { p.name = v.trim() || p.name; }));
     onChange('#format', v => this.store.update(p => { [p.width, p.height] = v.split('x').map(Number); }));
     onChange('#fps', v => this.store.update(p => { p.fps = Number(v); }));
-    const quality = $<HTMLSelectElement>('#quality');
-    quality.value = String(this.player.quality);
-    onChange('#quality', v => { this.player.quality = Number(v); this.player.refresh(); });
+    onChange('#quality', v => void this.tuning.set({ preview: v === 'auto' ? 'auto' : Number(v) }));
     const zoom = $<HTMLInputElement>('#zoom');
     zoom.oninput = () => this.timeline.setZoom(4 * 150 ** (+zoom.value / 100));
   }

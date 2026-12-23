@@ -4,8 +4,8 @@ import { addCaptions, captionsOf, parseCaptions, toSrt } from '../../src/core/ca
 import { gradeOf } from '../../src/core/color';
 import { splitClip } from '../../src/core/edit';
 import { parseCube } from '../../src/core/lut';
-import { gainAt, layersAt, spansOf } from '../../src/core/plan';
-import { activeSide, findClip, makeSide, neutralColor, newProject } from '../../src/core/project';
+import { gainAt, layersAt, spansOf, visualsAt } from '../../src/core/plan';
+import { activeSide, findClip, makeNode, makeSide, newProject } from '../../src/core/project';
 import { findSilences } from '../../src/core/silence';
 import { Store } from '../../src/core/store';
 import { add, sample, track } from './helpers';
@@ -37,7 +37,7 @@ describe('plano de composição', () => {
     b.transition = { type: 'dissolve', duration: 1 };
     const mid = layersAt(p, 10.5);
     expect(mid.map(l => l.clip.id)).toEqual([a.id, b.id]);
-    expect(mid[1].opacity).toBeCloseTo(0.5);
+    expect(visualsAt(p, 10.5)[0].transition).toMatchObject({ type: 'dissolve', k: 0.5 });
     expect(mid[0].source).toBeCloseTo(9.98);
     expect(layersAt(p, 11.1)).toHaveLength(1);
   });
@@ -59,7 +59,7 @@ describe('plano de composição', () => {
 
 describe('cor', () => {
   it('rodas neutras não alteram a imagem', () => {
-    const g = gradeOf(neutralColor());
+    const g = gradeOf(makeNode());
     expect(g.gamma).toEqual([1, 1, 1]);
     expect(g.gain).toEqual([1, 1, 1]);
     expect(g.lift.every(v => v === 0)).toBe(true);

@@ -1,0 +1,709 @@
+pt|en|es|fr|de|ja|zh
+# Projeto e avisos
+Projeto sem título|Untitled project|Proyecto sin título|Projet sans titre|Unbenanntes Projekt|無題のプロジェクト|未命名项目
+Principal|Main|Principal|Principale|Hauptspur|メイン|主轨道
+Vídeo|Video|Vídeo|Vidéo|Video|ビデオ|视频
+Áudio|Audio|Audio|Audio|Audio|オーディオ|音频
+Nó|Node|Nodo|Nœud|Node|ノード|节点
+Foto|Photo|Foto|Photo|Foto|写真|照片
+Não foi possível salvar o projeto. Verifique o espaço em disco.|Couldn't save the project. Check your disk space.|No se pudo guardar el proyecto. Revisa el espacio en disco.|Impossible d'enregistrer le projet. Vérifiez l'espace disque.|Das Projekt konnte nicht gespeichert werden. Prüfe den Speicherplatz.|プロジェクトを保存できませんでした。ディスクの空き容量を確認してください。|无法保存项目。请检查磁盘空间。
+Não foi possível recuperar o último projeto: {reason}|Couldn't restore the last project: {reason}|No se pudo recuperar el último proyecto: {reason}|Impossible de récupérer le dernier projet : {reason}|Das letzte Projekt konnte nicht wiederhergestellt werden: {reason}|前回のプロジェクトを復元できませんでした：{reason}|无法恢复上一个项目：{reason}
+Mídias ausentes: {names}. Importe os arquivos para religar.|Missing media: {names}. Import the files to relink them.|Faltan medios: {names}. Importa los archivos para volver a vincularlos.|Médias manquants : {names}. Importez les fichiers pour les relier.|Fehlende Medien: {names}. Importiere die Dateien, um sie neu zu verknüpfen.|見つからないメディア：{names}。ファイルを読み込むと再リンクされます。|缺少媒体：{names}。导入文件即可重新链接。
+Selecione um clipe para aplicar a LUT.|Select a clip to apply the LUT.|Selecciona un clip para aplicar la LUT.|Sélectionnez un clip pour appliquer la LUT.|Wähle einen Clip aus, um die LUT anzuwenden.|LUTを適用するクリップを選択してください。|请选择一个片段以应用 LUT。
+Seu título|Your title|Tu título|Votre titre|Dein Titel|タイトルを入力|你的标题
+Cor copiada.|Color copied.|Color copiado.|Couleur copiée.|Farbe kopiert.|カラーをコピーしました。|已复制调色。
+Coloque o cursor no meio de um clipe para cortar.|Place the playhead inside a clip to cut it.|Coloca el cursor dentro de un clip para cortarlo.|Placez la tête de lecture dans un clip pour le couper.|Setze die Abspielmarke in einen Clip, um ihn zu schneiden.|カットするには再生ヘッドをクリップの途中に置いてください。|将播放头放在片段中间以进行剪切。
+Silêncios removidos: {count}.|Silences removed: {count}.|Silencios eliminados: {count}.|Silences supprimés : {count}.|Entfernte Pausen: {count}.|削除した無音部分：{count}|已删除静音：{count} 处。
+Nenhum silêncio longo neste clipe.|No long silences in this clip.|No hay silencios largos en este clip.|Aucun long silence dans ce clip.|Keine langen Pausen in diesem Clip.|このクリップに長い無音部分はありません。|此片段中没有较长的静音。
+Não foi possível abrir {name}: {reason}|Couldn't open {name}: {reason}|No se pudo abrir {name}: {reason}|Impossible d'ouvrir {name} : {reason}|{name} konnte nicht geöffnet werden: {reason}|{name}を開けませんでした：{reason}|无法打开 {name}：{reason}
+arquivo de projeto grande demais|the project file is too large|el archivo de proyecto es demasiado grande|le fichier de projet est trop volumineux|die Projektdatei ist zu groß|プロジェクトファイルが大きすぎます|项目文件过大
+Abrir "{name}"? O projeto atual será substituído. Salve-o antes se quiser guardá-lo.|Open "{name}"? The current project will be replaced. Save it first if you want to keep it.|¿Abrir "{name}"? El proyecto actual se reemplazará. Guárdalo antes si quieres conservarlo.|Ouvrir « {name} » ? Le projet actuel sera remplacé. Enregistrez-le d'abord si vous voulez le garder.|„{name}“ öffnen? Das aktuelle Projekt wird ersetzt. Speichere es vorher, wenn du es behalten willst.|「{name}」を開きますか？現在のプロジェクトは置き換えられます。残したい場合は先に保存してください。|打开“{name}”？当前项目将被替换。如需保留，请先保存。
+Começar um projeto novo? O atual e as cópias das mídias serão apagados do FlipCut. Seus arquivos originais não mudam.|Start a new project? The current one and its media copies will be deleted from FlipCut. Your original files won't change.|¿Empezar un proyecto nuevo? El actual y las copias de los medios se borrarán de FlipCut. Tus archivos originales no cambian.|Commencer un nouveau projet ? L'actuel et les copies des médias seront supprimés de FlipCut. Vos fichiers originaux ne changent pas.|Neues Projekt beginnen? Das aktuelle und die Medienkopien werden aus FlipCut gelöscht. Deine Originaldateien bleiben unverändert.|新しいプロジェクトを始めますか？現在のプロジェクトとメディアのコピーはFlipCutから削除されます。元のファイルは変わりません。|开始新项目？当前项目及其媒体副本将从 FlipCut 中删除。原始文件不会改变。
+O FlipCut não conseguiu abrir|FlipCut couldn't open|FlipCut no pudo abrirse|FlipCut n'a pas pu s'ouvrir|FlipCut konnte nicht geöffnet werden|FlipCutを開けませんでした|FlipCut 无法打开
+Atualize o driver da placa de vídeo e abra de novo. Seus projetos continuam salvos.|Update your graphics driver and open it again. Your projects are still saved.|Actualiza el controlador de la tarjeta gráfica y vuelve a abrirlo. Tus proyectos siguen guardados.|Mettez à jour le pilote graphique et rouvrez l'application. Vos projets sont toujours enregistrés.|Aktualisiere den Grafiktreiber und öffne die App erneut. Deine Projekte sind weiterhin gespeichert.|グラフィックドライバーを更新して、もう一度開いてください。プロジェクトは保存されています。|请更新显卡驱动后重新打开。你的项目仍已保存。
+Este computador não oferece WebGL 2.|This computer doesn't provide WebGL 2.|Este equipo no ofrece WebGL 2.|Cet ordinateur ne propose pas WebGL 2.|Dieser Computer bietet kein WebGL 2.|このコンピューターはWebGL 2に対応していません。|此电脑不支持 WebGL 2。
+falta um arquivo usado na linha do tempo|a file used in the timeline is missing|falta un archivo usado en la línea de tiempo|un fichier utilisé dans la timeline est manquant|eine in der Timeline verwendete Datei fehlt|タイムラインで使用しているファイルが見つかりません|缺少时间线中使用的文件
+a linha do tempo está vazia|the timeline is empty|la línea de tiempo está vacía|la timeline est vide|die Timeline ist leer|タイムラインが空です|时间线为空
+faltaram quadros na exportação|frames were missing from the export|faltaron fotogramas en la exportación|des images manquaient à l'export|beim Export fehlten Bilder|書き出しでフレームが不足しました|导出时缺少帧
+os trechos não são compatíveis entre si|the segments don't match each other|los fragmentos no son compatibles entre sí|les segments ne sont pas compatibles entre eux|die Abschnitte passen nicht zusammen|セグメント同士に互換性がありません|各分段互不兼容
+LUT grande demais|the LUT is too large|la LUT es demasiado grande|la LUT est trop volumineuse|die LUT ist zu groß|LUTが大きすぎます|LUT 过大
+formato não reconhecido ou arquivo danificado|unknown format or damaged file|formato no reconocido o archivo dañado|format non reconnu ou fichier endommagé|unbekanntes Format oder beschädigte Datei|認識できない形式か、ファイルが破損しています|无法识别的格式或文件已损坏
+o arquivo não tem vídeo nem áudio|the file has no video or audio|el archivo no tiene vídeo ni audio|le fichier ne contient ni vidéo ni audio|die Datei enthält weder Video noch Audio|ファイルに映像も音声もありません|文件中没有视频或音频
+este computador não decodifica o formato do vídeo|this computer can't decode this video format|este equipo no puede decodificar este formato de vídeo|cet ordinateur ne peut pas décoder ce format vidéo|dieser Computer kann dieses Videoformat nicht dekodieren|このコンピューターではこの動画形式をデコードできません|此电脑无法解码该视频格式
+legendas demais no arquivo|too many captions in the file|demasiados subtítulos en el archivo|trop de sous-titres dans le fichier|zu viele Untertitel in der Datei|字幕が多すぎます|文件中的字幕过多
+nenhuma legenda encontrada|no captions found|no se encontraron subtítulos|aucun sous-titre trouvé|keine Untertitel gefunden|字幕が見つかりません|未找到字幕
+só LUTs 3D são aceitas|only 3D LUTs are supported|solo se admiten LUT 3D|seules les LUT 3D sont acceptées|nur 3D-LUTs werden unterstützt|3D LUTのみ対応しています|仅支持 3D LUT
+tamanho de LUT inválido (use de 2 a 65)|invalid LUT size (use 2 to 65)|tamaño de LUT no válido (usa de 2 a 65)|taille de LUT invalide (de 2 à 65)|ungültige LUT-Größe (2 bis 65)|LUTのサイズが無効です（2〜65）|LUT 尺寸无效（请使用 2 到 65）
+linha de cor inválida na LUT|invalid color line in the LUT|línea de color no válida en la LUT|ligne de couleur invalide dans la LUT|ungültige Farbzeile in der LUT|LUTに無効な色の行があります|LUT 中有无效的颜色行
+a LUT tem cores demais|the LUT has too many colors|la LUT tiene demasiados colores|la LUT contient trop de couleurs|die LUT enthält zu viele Farben|LUTの色が多すぎます|LUT 颜色过多
+LUT incompleta|incomplete LUT|LUT incompleta|LUT incomplète|unvollständige LUT|LUTが不完全です|LUT 不完整
+# Comandos
+Reproduzir ou pausar|Play or pause|Reproducir o pausar|Lire ou mettre en pause|Wiedergabe oder Pause|再生／一時停止|播放或暂停
+Avançar (repita para acelerar)|Forward (repeat to speed up)|Avanzar (repite para acelerar)|Avancer (répétez pour accélérer)|Vorwärts (wiederholen zum Beschleunigen)|早送り（繰り返すと加速）|快进（重复按可加速）
+Voltar (repita para acelerar)|Backward (repeat to speed up)|Retroceder (repite para acelerar)|Reculer (répétez pour accélérer)|Rückwärts (wiederholen zum Beschleunigen)|巻き戻し（繰り返すと加速）|快退（重复按可加速）
+Parar|Stop|Detener|Arrêter|Stopp|停止|停止
+Ir para o início|Go to start|Ir al inicio|Aller au début|Zum Anfang|先頭へ移動|转到开头
+Ir para o fim|Go to end|Ir al final|Aller à la fin|Zum Ende|末尾へ移動|转到结尾
+Quadro anterior|Previous frame|Fotograma anterior|Image précédente|Vorheriges Bild|前のフレーム|上一帧
+Próximo quadro|Next frame|Fotograma siguiente|Image suivante|Nächstes Bild|次のフレーム|下一帧
+Voltar 10 quadros|Back 10 frames|Retroceder 10 fotogramas|Reculer de 10 images|10 Bilder zurück|10フレーム戻る|后退 10 帧
+Avançar 10 quadros|Forward 10 frames|Avanzar 10 fotogramas|Avancer de 10 images|10 Bilder vor|10フレーム進む|前进 10 帧
+Virar para o outro lado|Flip to the other side|Cambiar al otro lado|Basculer de l'autre côté|Auf die andere Seite wechseln|反対の面に切り替え|翻到另一面
+Cortar no cursor|Cut at playhead|Cortar en el cursor|Couper à la tête de lecture|An der Abspielmarke schneiden|再生ヘッドでカット|在播放头处剪切
+Apagar clipe|Delete clip|Borrar clip|Supprimer le clip|Clip löschen|クリップを削除|删除片段
+Duplicar clipe|Duplicate clip|Duplicar clip|Dupliquer le clip|Clip duplizieren|クリップを複製|复制片段
+Remover silêncios|Remove silences|Eliminar silencios|Supprimer les silences|Pausen entfernen|無音部分を削除|删除静音
+Separar o som do vídeo|Detach audio from video|Separar el sonido del vídeo|Séparer le son de la vidéo|Ton vom Video trennen|映像から音声を分離|分离视频声音
+Pôr ou tirar marcador|Add or remove marker|Poner o quitar marcador|Ajouter ou retirer un marqueur|Marker setzen oder entfernen|マーカーを追加／削除|添加或移除标记
+Título|Title|Título|Titre|Titel|タイトル|标题
+Camada de ajuste|Adjustment layer|Capa de ajuste|Calque de réglage|Einstellungsebene|調整レイヤー|调整图层
+Copiar a cor do clipe|Copy clip color|Copiar el color del clip|Copier la couleur du clip|Clip-Farbe kopieren|クリップのカラーをコピー|复制片段调色
+Colar a cor no clipe|Paste color to clip|Pegar el color en el clip|Coller la couleur sur le clip|Farbe in Clip einfügen|クリップにカラーを貼り付け|将调色粘贴到片段
+Colar a cor em todos os clipes|Paste color to all clips|Pegar el color en todos los clips|Coller la couleur sur tous les clips|Farbe in alle Clips einfügen|すべてのクリップにカラーを貼り付け|将调色粘贴到所有片段
+Desempenho|Performance|Rendimiento|Performances|Leistung|パフォーマンス|性能
+Usar ou não as cópias leves|Toggle proxies|Usar o no los proxies|Utiliser ou non les proxys|Proxys ein- oder ausschalten|プロキシの使用を切り替え|切换代理文件
+Importar|Import|Importar|Importer|Importieren|読み込み|导入
+Nova trilha de vídeo|New video track|Nueva pista de vídeo|Nouvelle piste vidéo|Neue Videospur|新しいビデオトラック|新建视频轨道
+Nova trilha de áudio|New audio track|Nueva pista de audio|Nouvelle piste audio|Neue Audiospur|新しいオーディオトラック|新建音频轨道
+Desfazer|Undo|Deshacer|Annuler|Rückgängig|元に戻す|撤销
+Refazer|Redo|Rehacer|Rétablir|Wiederholen|やり直す|重做
+Projeto novo|New project|Proyecto nuevo|Nouveau projet|Neues Projekt|新規プロジェクト|新建项目
+Salvar arquivo do projeto|Save project file|Guardar archivo del proyecto|Enregistrer le fichier du projet|Projektdatei speichern|プロジェクトファイルを保存|保存项目文件
+Exportar legendas (.srt)|Export captions (.srt)|Exportar subtítulos (.srt)|Exporter les sous-titres (.srt)|Untertitel exportieren (.srt)|字幕を書き出す (.srt)|导出字幕 (.srt)
+Exportar vídeo|Export video|Exportar vídeo|Exporter la vidéo|Video exportieren|動画を書き出す|导出视频
+Buscar comando|Search commands|Buscar comando|Rechercher une commande|Befehl suchen|コマンドを検索|搜索命令
+Virar|Flip|Voltear|Basculer|Wechseln|切り替え|翻面
+O que você quer fazer?|What do you want to do?|¿Qué quieres hacer?|Que voulez-vous faire ?|Was möchtest du tun?|何をしますか？|你想做什么？
+Nenhum comando encontrado. Tente outra palavra.|No commands found. Try another word.|No se encontró ningún comando. Prueba otra palabra.|Aucune commande trouvée. Essayez un autre mot.|Kein Befehl gefunden. Versuche ein anderes Wort.|コマンドが見つかりません。別の言葉をお試しください。|未找到命令。请换个词试试。
+Espaço|Space|Espacio|Espace|Leertaste|スペース|空格
+# Tela principal
+Nome do projeto|Project name|Nombre del proyecto|Nom du projet|Projektname|プロジェクト名|项目名称
+Idioma|Language|Idioma|Langue|Sprache|言語|语言
+Mídias|Media|Medios|Médias|Medien|メディア|媒体
+Formato do vídeo|Video format|Formato del vídeo|Format de la vidéo|Videoformat|動画の比率|视频画幅
+Quadros por segundo|Frames per second|Fotogramas por segundo|Images par seconde|Bilder pro Sekunde|フレームレート|每秒帧数
+Qualidade da visualização|Preview quality|Calidad de la vista previa|Qualité de l'aperçu|Vorschauqualität|プレビュー画質|预览质量
+Ajustes do clipe|Clip settings|Ajustes del clip|Réglages du clip|Clip-Einstellungen|クリップの設定|片段设置
+Altura da linha do tempo|Timeline height|Altura de la línea de tiempo|Hauteur de la timeline|Höhe der Timeline|タイムラインの高さ|时间线高度
+Linha do tempo|Timeline|Línea de tiempo|Timeline|Timeline|タイムライン|时间线
+Zoom|Zoom|Zoom|Zoom|Zoom|ズーム|缩放
+Marcador|Marker|Marcador|Marqueur|Marker|マーカー|标记
+Silenciar|Mute|Silenciar|Couper le son|Stummschalten|ミュート|静音
+Ocultar|Hide|Ocultar|Masquer|Ausblenden|非表示|隐藏
+Apagar trilha|Delete track|Borrar pista|Supprimer la piste|Spur löschen|トラックを削除|删除轨道
+{name}: importe o arquivo de novo para religar|{name}: import the file again to relink it|{name}: importa el archivo de nuevo para vincularlo|{name} : réimportez le fichier pour le relier|{name}: Datei erneut importieren, um sie zu verknüpfen|{name}：再リンクするにはファイルを読み込み直してください|{name}：重新导入文件以重新链接
+Ausente: {name}|Missing: {name}|Falta: {name}|Manquant : {name}|Fehlt: {name}|見つかりません：{name}|缺失：{name}
+Arraste vídeos, fotos e músicas para cá.|Drag videos, photos and music here.|Arrastra aquí vídeos, fotos y música.|Glissez ici vidéos, photos et musiques.|Ziehe Videos, Fotos und Musik hierher.|動画、写真、音楽をここにドラッグしてください。|将视频、照片和音乐拖到这里。
+Também aceita legendas (.srt), LUTs (.cube) e projetos (.flipcut). Nada sai do seu computador.|Captions (.srt), LUTs (.cube) and projects (.flipcut) work too. Nothing leaves your computer.|También acepta subtítulos (.srt), LUT (.cube) y proyectos (.flipcut). Nada sale de tu equipo.|Accepte aussi les sous-titres (.srt), LUT (.cube) et projets (.flipcut). Rien ne quitte votre ordinateur.|Auch Untertitel (.srt), LUTs (.cube) und Projekte (.flipcut). Nichts verlässt deinen Computer.|字幕（.srt）、LUT（.cube）、プロジェクト（.flipcut）にも対応。データが外部に送信されることはありません。|也支持字幕 (.srt)、LUT (.cube) 和项目 (.flipcut)。任何内容都不会离开你的电脑。
+# Ajustes do clipe
+Selecione um clipe na linha do tempo para ajustar imagem, cor e som.|Select a clip in the timeline to adjust picture, color and sound.|Selecciona un clip en la línea de tiempo para ajustar imagen, color y sonido.|Sélectionnez un clip dans la timeline pour régler image, couleur et son.|Wähle einen Clip in der Timeline, um Bild, Farbe und Ton anzupassen.|タイムラインのクリップを選択すると、映像、カラー、音声を調整できます。|在时间线中选择片段以调整画面、颜色和声音。
+Imagem|Picture|Imagen|Image|Bild|映像|画面
+Cor|Color|Color|Couleur|Farbe|カラー|颜色
+Efeitos|Effects|Efectos|Effets|Effekte|エフェクト|特效
+Som|Sound|Sonido|Son|Ton|音声|声音
+Criar lado B|Create side B|Crear lado B|Créer la face B|Seite B erstellen|B面を作成|创建 B 面
+Lado A|Side A|Lado A|Face A|Seite A|A面|A 面
+Lado B|Side B|Lado B|Face B|Seite B|B面|B 面
+Enquadramento|Framing|Encuadre|Cadrage|Bildausschnitt|フレーミング|构图
+Tamanho|Size|Tamaño|Taille|Größe|サイズ|大小
+Horizontal|Horizontal|Horizontal|Horizontal|Horizontal|水平|水平
+Vertical|Vertical|Vertical|Vertical|Vertikal|垂直|垂直
+Rotação|Rotation|Rotación|Rotation|Drehung|回転|旋转
+Opacidade|Opacity|Opacidad|Opacité|Deckkraft|不透明度|不透明度
+Espelhar|Mirror|Reflejar|Miroir|Spiegeln|左右反転|镜像
+Preencher o fundo com desfoque|Fill background with blur|Rellenar el fondo con desenfoque|Remplir le fond avec un flou|Hintergrund unscharf füllen|背景をぼかしで埋める|用模糊填充背景
+Composição|Compositing|Composición|Composition|Compositing|合成|合成
+Mistura|Blend|Fusión|Mélange|Mischen|ブレンド|混合
+Desfoque|Blur|Desenfoque|Flou|Unschärfe|ぼかし|模糊
+Recorte|Mask|Máscara|Masque|Maske|マスク|蒙版
+Entrada|Clip start|Entrada|Entrée|Clipanfang|開始部分|入场
+Cor e efeitos desta camada valem para tudo o que está embaixo dela.|This layer's color and effects apply to everything below it.|El color y los efectos de esta capa se aplican a todo lo que está debajo.|La couleur et les effets de ce calque s'appliquent à tout ce qui est en dessous.|Farbe und Effekte dieser Ebene gelten für alles darunter.|このレイヤーのカラーとエフェクトは、下にあるすべてに適用されます。|此图层的颜色和特效会应用于其下方的所有内容。
+Mídia|Media|Medio|Média|Medium|メディア|媒体
+Mídia deste lado|Media on this side|Medio de este lado|Média de cette face|Medium dieser Seite|この面のメディア|此面的媒体
+Velocidade|Speed|Velocidad|Vitesse|Geschwindigkeit|速度|速度
+Texto|Text|Texto|Texte|Text|テキスト|文字
+Estilo|Style|Estilo|Style|Stil|スタイル|风格
+Caixa|Box|Caja|Boîte|Kasten|ボックス|方框
+Contorno|Outline|Contorno|Contour|Kontur|縁取り|描边
+Palavra a palavra|Word by word|Palabra por palabra|Mot à mot|Wort für Wort|単語ごと|逐词
+Animação|Animation|Animación|Animation|Animation|アニメーション|动画
+Nenhuma|None|Ninguna|Aucune|Keine|なし|无
+Nenhum|None|Ninguno|Aucun|Keine|なし|无
+Surgir|Fade in|Aparecer|Apparition|Einblenden|フェードイン|淡入
+Digitar|Typewriter|Escribir|Machine à écrire|Tippen|タイプ|打字
+Duração (s)|Duration (s)|Duración (s)|Durée (s)|Dauer (s)|長さ（秒）|时长（秒）
+Remover fundo colorido|Remove colored background|Quitar fondo de color|Supprimer le fond coloré|Farbigen Hintergrund entfernen|背景色を削除|去除纯色背景
+Cor do fundo|Background color|Color del fondo|Couleur du fond|Hintergrundfarbe|背景色|背景颜色
+Alcance|Range|Alcance|Plage|Bereich|範囲|范围
+Suavidade|Softness|Suavidad|Douceur|Weichheit|柔らかさ|柔和度
+Transição|Transition|Transición|Transition|Übergang|トランジション|转场
+Transições|Transitions|Transiciones|Transitions|Übergänge|トランジション|转场
+Escolher|Choose|Elegir|Choisir|Auswählen|選択|选择
+Duração da transição em segundos|Transition duration in seconds|Duración de la transición en segundos|Durée de la transition en secondes|Übergangsdauer in Sekunden|トランジションの長さ（秒）|转场时长（秒）
+Tirar transição|Remove transition|Quitar transición|Retirer la transition|Übergang entfernen|トランジションを削除|移除转场
+Usar em todos os cortes|Use on every cut|Usar en todos los cortes|Utiliser sur toutes les coupes|Für alle Schnitte verwenden|すべてのカットに適用|应用到所有剪切点
+Acompanhar a trilha principal|Follow the main track|Seguir la pista principal|Suivre la piste principale|Der Hauptspur folgen|メイントラックに追従|跟随主轨道
+Volume|Volume|Volumen|Volume|Lautstärke|音量|音量
+Aparecer|Fade in|Entrada gradual|Fondu d'entrée|Einblenden|フェードイン|淡入
+Sumir|Fade out|Salida gradual|Fondu de sortie|Ausblenden|フェードアウト|淡出
+Esquerda e direita|Left and right|Izquierda y derecha|Gauche et droite|Links und rechts|左右バランス|左右声道
+Equalizador|Equalizer|Ecualizador|Égaliseur|Equalizer|イコライザー|均衡器
+Graves|Bass|Graves|Graves|Tiefen|低音|低音
+Médios|Mids|Medios|Moyens|Mitten|中間|中间调
+Agudos|Treble|Agudos|Aigus|Höhen|高音|高音
+Melhorar voz|Enhance voice|Mejorar voz|Améliorer la voix|Stimme verbessern|声を聞きやすく|增强人声
+Keyframe: {name}|Keyframe: {name}|Fotograma clave: {name}|Image clé : {name}|Keyframe: {name}|キーフレーム：{name}|关键帧：{name}
+Clique duplo volta ao padrão|Double-click to reset|Doble clic para restablecer|Double-clic pour réinitialiser|Doppelklick setzt zurück|ダブルクリックで初期値に戻す|双击恢复默认
+Clique duplo zera|Double-click to reset|Doble clic para poner a cero|Double-clic pour remettre à zéro|Doppelklick setzt zurück|ダブルクリックでリセット|双击归零
+# Modos de mistura
+Normal|Normal|Normal|Normal|Normal|通常|正常
+Escurecer|Darken|Oscurecer|Obscurcir|Abdunkeln|暗く|变暗
+Multiplicar|Multiply|Multiplicar|Produit|Multiplizieren|乗算|正片叠底
+Queimar cores|Color burn|Subexponer color|Densité couleur +|Farbig nachbelichten|焼き込みカラー|颜色加深
+Queimar linear|Linear burn|Subexposición lineal|Densité linéaire +|Linear nachbelichten|焼き込みリニア|线性加深
+Clarear|Lighten|Aclarar|Éclaircir|Aufhellen|明るく|变亮
+Tela|Screen|Trama|Superposition|Negativ multiplizieren|スクリーン|滤色
+Subexpor cores|Color dodge|Sobreexponer color|Densité couleur −|Farbig abwedeln|覆い焼きカラー|颜色减淡
+Somar luz|Add|Sumar luz|Ajouter la lumière|Addieren|加算|相加
+Sobrepor|Overlay|Superponer|Incrustation|Ineinanderkopieren|オーバーレイ|叠加
+Luz suave|Soft light|Luz suave|Lumière tamisée|Weiches Licht|ソフトライト|柔光
+Luz forte|Hard light|Luz fuerte|Lumière crue|Hartes Licht|ハードライト|强光
+Luz viva|Vivid light|Luz intensa|Lumière vive|Strahlendes Licht|ビビッドライト|亮光
+Diferença|Difference|Diferencia|Différence|Differenz|差の絶対値|差值
+Exclusão|Exclusion|Exclusión|Exclusion|Ausschluss|除外|排除
+Subtrair|Subtract|Restar|Soustraire|Subtrahieren|減算|减去
+Dividir|Divide|Dividir|Diviser|Dividieren|除算|划分
+# Cor
+Exposição|Exposure|Exposición|Exposition|Belichtung|露出|曝光
+Contraste|Contrast|Contraste|Contraste|Kontrast|コントラスト|对比度
+Sombras|Shadows|Sombras|Ombres|Schatten|シャドウ|阴影
+Realces|Highlights|Altas luces|Hautes lumières|Lichter|ハイライト|高光
+Luzes|Highlights|Luces|Lumières|Lichter|ハイライト|亮部
+Temperatura|Temperature|Temperatura|Température|Temperatur|色温度|色温
+Matiz|Hue|Matiz|Teinte|Farbton|色相|色相
+Saturação|Saturation|Saturación|Saturation|Sättigung|彩度|饱和度
+Brilho|Brightness|Brillo|Luminosité|Helligkeit|明るさ|亮度
+Vermelho|Red|Rojo|Rouge|Rot|赤|红
+Verde|Green|Verde|Vert|Grün|緑|绿
+Azul|Blue|Azul|Bleu|Blau|青|蓝
+Matiz por matiz|Hue vs hue|Matiz por matiz|Teinte selon teinte|Farbton nach Farbton|色相 vs 色相|色相对色相
+Saturação por matiz|Hue vs saturation|Saturación por matiz|Saturation selon teinte|Sättigung nach Farbton|色相 vs 彩度|色相对饱和度
+Brilho por matiz|Hue vs brightness|Brillo por matiz|Luminosité selon teinte|Helligkeit nach Farbton|色相 vs 明るさ|色相对亮度
+Imagem inteira|Whole picture|Imagen completa|Image entière|Ganzes Bild|画面全体|整个画面
+Elipse|Ellipse|Elipse|Ellipse|Ellipse|楕円|椭圆
+Retângulo|Rectangle|Rectángulo|Rectangle|Rechteck|長方形|矩形
+Degradê|Gradient|Degradado|Dégradé|Verlauf|グラデーション|渐变
+Forma|Shape|Forma|Forme|Form|形状|形状
+Posição X|Position X|Posición X|Position X|Position X|位置X|位置 X
+Posição Y|Position Y|Posición Y|Position Y|Position Y|位置Y|位置 Y
+Largura|Width|Ancho|Largeur|Breite|幅|宽度
+Altura|Height|Alto|Hauteur|Höhe|高さ|高度
+Giro|Rotation|Giro|Rotation|Drehung|回転|旋转
+Inverter área|Invert area|Invertir área|Inverser la zone|Bereich umkehren|範囲を反転|反转区域
+Instrumento de medição|Scope|Instrumento de medición|Instrument de mesure|Messinstrument|スコープ|示波器
+Nós de cor|Color nodes|Nodos de color|Nœuds de couleur|Farb-Nodes|カラーノード|颜色节点
+Novo nó|New node|Nuevo nodo|Nouveau nœud|Neuer Node|新しいノード|新建节点
+Visuais de cor|Color looks|Estilos de color|Looks de couleur|Farblooks|カラールック|调色风格
+Visuais|Looks|Estilos|Looks|Looks|ルック|风格
+Ligado|On|Activado|Activé|Ein|オン|启用
+Zerar cor|Reset color|Restablecer color|Réinitialiser la couleur|Farbe zurücksetzen|カラーをリセット|重置颜色
+Apagar nó|Delete node|Borrar nodo|Supprimer le nœud|Node löschen|ノードを削除|删除节点
+Intensidade|Intensity|Intensidad|Intensité|Intensität|強さ|强度
+Vinheta|Vignette|Viñeta|Vignettage|Vignette|ビネット|暗角
+Curvas|Curves|Curvas|Courbes|Kurven|カーブ|曲线
+Curva|Curve|Curva|Courbe|Kurve|カーブ|曲线
+Zerar curvas|Reset curves|Restablecer curvas|Réinitialiser les courbes|Kurven zurücksetzen|カーブをリセット|重置曲线
+Curva: clique para criar um ponto, clique duplo para apagar|Curve: click to add a point, double-click to delete it|Curva: clic para crear un punto, doble clic para borrarlo|Courbe : cliquez pour ajouter un point, double-cliquez pour le supprimer|Kurve: Klick setzt einen Punkt, Doppelklick löscht ihn|カーブ：クリックで点を追加、ダブルクリックで削除|曲线：单击添加点，双击删除
+Área do nó|Node area|Área del nodo|Zone du nœud|Node-Bereich|ノードの範囲|节点区域
+Só nesta cor|Only this color|Solo este color|Seulement cette couleur|Nur diese Farbe|この色だけ|仅限此颜色
+Saturação mín.|Min saturation|Saturación mín.|Saturation min.|Min. Sättigung|最小彩度|最低饱和度
+Saturação máx.|Max saturation|Saturación máx.|Saturation max.|Max. Sättigung|最大彩度|最高饱和度
+Brilho mín.|Min brightness|Brillo mín.|Luminosité min.|Min. Helligkeit|最小の明るさ|最低亮度
+Brilho máx.|Max brightness|Brillo máx.|Luminosité max.|Max. Helligkeit|最大の明るさ|最高亮度
+Mostrar a área selecionada|Show the selected area|Mostrar el área seleccionada|Afficher la zone sélectionnée|Ausgewählten Bereich zeigen|選択範囲を表示|显示所选区域
+LUT|LUT|LUT|LUT|LUT|LUT|LUT
+Arquivo .cube|.cube file|Archivo .cube|Fichier .cube|.cube-Datei|.cubeファイル|.cube 文件
+Força da LUT|LUT strength|Fuerza de la LUT|Force de la LUT|LUT-Stärke|LUTの強さ|LUT 强度
+Cor: {name}|Color: {name}|Color: {name}|Couleur : {name}|Farbe: {name}|カラー：{name}|颜色：{name}
+Nível: {name}|Level: {name}|Nivel: {name}|Niveau : {name}|Pegel: {name}|レベル：{name}|级别：{name}
+Parada RGB|RGB parade|Parada RGB|Parade RVB|RGB-Parade|RGBパレード|RGB 分量图
+Forma de onda|Waveform|Forma de onda|Forme d'onde|Wellenform|波形|波形图
+Vetorscópio|Vectorscope|Vectorscopio|Vectorscope|Vektorskop|ベクトルスコープ|矢量示波器
+Histograma|Histogram|Histograma|Histogramme|Histogramm|ヒストグラム|直方图
+# Efeitos e galerias
+Mover para cima|Move up|Subir|Monter|Nach oben|上へ移動|上移
+Mover para baixo|Move down|Bajar|Descendre|Nach unten|下へ移動|下移
+Apagar efeito|Delete effect|Borrar efecto|Supprimer l'effet|Effekt löschen|エフェクトを削除|删除特效
+Adicionar efeito|Add effect|Añadir efecto|Ajouter un effet|Effekt hinzufügen|エフェクトを追加|添加特效
+Combine quantos efeitos quiser. A ordem muda o resultado.|Stack as many effects as you like. The order changes the result.|Combina todos los efectos que quieras. El orden cambia el resultado.|Combinez autant d'effets que vous voulez. L'ordre change le résultat.|Kombiniere so viele Effekte, wie du willst. Die Reihenfolge ändert das Ergebnis.|エフェクトは自由に重ねられます。順番で結果が変わります。|可以叠加任意多个特效。顺序会影响结果。
+Buscar|Search|Buscar|Rechercher|Suchen|検索|搜索
+Categorias|Categories|Categorías|Catégories|Kategorien|カテゴリー|类别
+Fechar|Close|Cerrar|Fermer|Schließen|閉じる|关闭
+Nada encontrado. Tente outra palavra.|Nothing found. Try another word.|No se encontró nada. Prueba otra palabra.|Aucun résultat. Essayez un autre mot.|Nichts gefunden. Versuche ein anderes Wort.|見つかりません。別の言葉をお試しください。|未找到。请换个词试试。
+Tudo|All|Todo|Tout|Alle|すべて|全部
+# Exportação
+Exportar|Export|Exportar|Exporter|Exportieren|書き出し|导出
+Formato|Format|Formato|Format|Format|形式|格式
+Quadros|Frame rate|Fotogramas|Images/s|Bildrate|フレームレート|帧率
+Qualidade|Quality|Calidad|Qualité|Qualität|画質|质量
+Cancelar|Cancel|Cancelar|Annuler|Abbrechen|キャンセル|取消
+Leve, para enviar rápido|Small, quick to send|Ligera, para enviar rápido|Légère, rapide à envoyer|Klein, schnell zu versenden|軽量、すぐ送れる|小文件，便于发送
+Boa|Good|Buena|Bonne|Gut|標準|良好
+Alta|High|Alta|Haute|Hoch|高|高
+Máxima|Maximum|Máxima|Maximale|Maximal|最高|最高
+Não foi possível verificar os formatos deste computador.|Couldn't check which formats this computer supports.|No se pudieron comprobar los formatos de este equipo.|Impossible de vérifier les formats de cet ordinateur.|Die Formate dieses Computers konnten nicht geprüft werden.|このコンピューターの対応形式を確認できませんでした。|无法检查此电脑支持的格式。
+Este computador não grava {format} em {size} a {rate} fps. Escolha outro formato, tamanho ou taxa de quadros.|This computer can't record {format} at {size}, {rate} fps. Choose another format, size or frame rate.|Este equipo no graba {format} en {size} a {rate} fps. Elige otro formato, tamaño o velocidad.|Cet ordinateur ne peut pas encoder {format} en {size} à {rate} i/s. Choisissez un autre format, une autre taille ou cadence.|Dieser Computer kann {format} nicht in {size} mit {rate} fps aufnehmen. Wähle ein anderes Format, eine andere Größe oder Bildrate.|このコンピューターでは{format}を{size}、{rate} fpsで書き出せません。別の形式、サイズ、フレームレートを選んでください。|此电脑无法以 {size}、{rate} fps 导出 {format}。请选择其他格式、尺寸或帧率。
+Este computador não consegue gravar vídeo. Atualize o sistema ou use o Chrome ou o Edge.|This computer can't record video. Update the system, or use Chrome or Edge.|Este equipo no puede grabar vídeo. Actualiza el sistema o usa Chrome o Edge.|Cet ordinateur ne peut pas encoder de vidéo. Mettez à jour le système ou utilisez Chrome ou Edge.|Dieser Computer kann kein Video aufnehmen. Aktualisiere das System oder nutze Chrome oder Edge.|このコンピューターでは動画を書き出せません。システムを更新するか、ChromeまたはEdgeをお使いください。|此电脑无法导出视频。请更新系统，或使用 Chrome 或 Edge。
+Suas mídias vão até {size}p: acima disso o arquivo cresce sem ganhar detalhe.|Your media goes up to {size}p: beyond that the file grows without gaining detail.|Tus medios llegan a {size}p: por encima, el archivo crece sin ganar detalle.|Vos médias vont jusqu'à {size}p : au-delà, le fichier grossit sans gagner en détail.|Deine Medien reichen bis {size}p: Darüber wächst die Datei ohne mehr Details.|素材は最大{size}pです。それ以上にしても容量が増えるだけで細部は増えません。|你的素材最高为 {size}p：超过后文件只会变大，不会更清晰。
+Arquivo pesado: a exportação pode demorar.|Heavy file: the export may take a while.|Archivo pesado: la exportación puede tardar.|Fichier lourd : l'export peut prendre du temps.|Große Datei: Der Export kann dauern.|重いファイルのため、書き出しに時間がかかることがあります。|文件较大：导出可能需要一些时间。
+{percent}% pronto|{percent}% done|{percent}% listo|{percent} % terminé|{percent} % fertig|{percent}% 完了|已完成 {percent}%
+faltam cerca de {time}|about {time} left|faltan unos {time}|encore {time} environ|noch etwa {time}|残り約{time}|大约还剩 {time}
+Vídeo exportado.|Video exported.|Vídeo exportado.|Vidéo exportée.|Video exportiert.|動画を書き出しました。|视频已导出。
+Áudio exportado.|Audio exported.|Audio exportado.|Audio exporté.|Audio exportiert.|音声を書き出しました。|音频已导出。
+A exportação falhou: {reason}|Export failed: {reason}|La exportación falló: {reason}|L'export a échoué : {reason}|Der Export ist fehlgeschlagen: {reason}|書き出しに失敗しました：{reason}|导出失败：{reason}
+Abre em praticamente qualquer aparelho, site e rede social.|Opens on practically any device, website and social network.|Se abre en casi cualquier dispositivo, sitio y red social.|S'ouvre sur presque tous les appareils, sites et réseaux sociaux.|Läuft auf praktisch jedem Gerät, jeder Website und in jedem sozialen Netzwerk.|ほぼすべての端末、サイト、SNSで再生できます。|几乎可在任何设备、网站和社交平台上播放。
+Arquivo menor. Para aparelhos mais novos.|Smaller file. For newer devices.|Archivo más pequeño. Para dispositivos más nuevos.|Fichier plus petit. Pour les appareils récents.|Kleinere Datei. Für neuere Geräte.|容量が小さめ。新しい端末向け。|文件更小。适合较新的设备。
+O menor arquivo. Demora mais e pede aparelhos recentes.|The smallest file. Takes longer and needs recent devices.|El archivo más pequeño. Tarda más y pide dispositivos recientes.|Le plus petit fichier. Plus long, et demande des appareils récents.|Die kleinste Datei. Dauert länger und braucht aktuelle Geräte.|最小の容量。時間がかかり、新しい端末が必要です。|文件最小。耗时更长，需要较新的设备。
+Para continuar a edição no Final Cut, Premiere ou DaVinci.|To keep editing in Final Cut, Premiere or DaVinci.|Para seguir editando en Final Cut, Premiere o DaVinci.|Pour poursuivre le montage dans Final Cut, Premiere ou DaVinci.|Zum Weiterschneiden in Final Cut, Premiere oder DaVinci.|Final Cut、Premiere、DaVinciで編集を続けるために。|便于在 Final Cut、Premiere 或 DaVinci 中继续剪辑。
+Para sites e navegadores.|For websites and browsers.|Para sitios y navegadores.|Pour les sites et navigateurs.|Für Websites und Browser.|ウェブサイトやブラウザー向け。|适合网站和浏览器。
+Para navegadores e aparelhos antigos.|For older browsers and devices.|Para navegadores y dispositivos antiguos.|Pour les navigateurs et appareils anciens.|Für ältere Browser und Geräte.|古いブラウザーや端末向け。|适合较旧的浏览器和设备。
+Para players como o VLC e para arquivar.|For players like VLC and for archiving.|Para reproductores como VLC y para archivar.|Pour les lecteurs comme VLC et l'archivage.|Für Player wie VLC und zum Archivieren.|VLCなどのプレーヤーや保存用に。|适合 VLC 等播放器和存档。
+Toca em qualquer lugar.|Plays anywhere.|Suena en cualquier lugar.|Se lit partout.|Läuft überall.|どこでも再生できます。|随处可播放。
+Som melhor que o MP3 no mesmo tamanho.|Better sound than MP3 at the same size.|Mejor sonido que MP3 con el mismo tamaño.|Meilleur son que le MP3 à taille égale.|Besserer Klang als MP3 bei gleicher Größe.|同じ容量でMP3より高音質。|同等大小下音质优于 MP3。
+Sem perda, para estúdio. Arquivo grande.|Lossless, for studio work. Large file.|Sin pérdida, para estudio. Archivo grande.|Sans perte, pour le studio. Gros fichier.|Verlustfrei, für das Studio. Große Datei.|無劣化、スタジオ向け。容量は大きめ。|无损，适合录音棚。文件较大。
+MP3 · só o som|MP3 · audio only|MP3 · solo sonido|MP3 · son seul|MP3 · nur Ton|MP3 · 音声のみ|MP3 · 仅声音
+M4A · só o som|M4A · audio only|M4A · solo sonido|M4A · son seul|M4A · nur Ton|M4A · 音声のみ|M4A · 仅声音
+WAV · só o som|WAV · audio only|WAV · solo sonido|WAV · son seul|WAV · nur Ton|WAV · 音声のみ|WAV · 仅声音
+# Desempenho
+Leve|Light|Ligero|Léger|Sparsam|軽量|轻量
+Equilibrado|Balanced|Equilibrado|Équilibré|Ausgewogen|バランス|均衡
+Máximo|Maximum|Máximo|Maximum|Maximum|最大|最大
+Automática|Automatic|Automática|Automatique|Automatisch|自動|自动
+Nítido|Sharp|Nítido|Net|Scharf|高精細|清晰
+Para usar outros programas ao mesmo tempo ou poupar bateria.|To use other programs at the same time or save battery.|Para usar otros programas a la vez o ahorrar batería.|Pour utiliser d'autres programmes en même temps ou économiser la batterie.|Um nebenbei andere Programme zu nutzen oder Akku zu sparen.|他のアプリも同時に使うときや、電池を節約したいときに。|适合同时使用其他程序或节省电量。
+Rápido, com folga para o resto do computador.|Fast, with room for the rest of your computer.|Rápido, con margen para el resto del equipo.|Rapide, avec de la marge pour le reste de l'ordinateur.|Schnell, mit Reserven für den Rest des Computers.|高速で、他の作業にも余裕を残します。|速度快，并为电脑其他任务留有余量。
+Usa quase tudo o que a máquina tem.|Uses almost everything your machine has.|Usa casi todo lo que tiene la máquina.|Utilise presque toutes les ressources de la machine.|Nutzt fast alles, was der Rechner hat.|マシンの性能をほぼすべて使います。|几乎使用电脑的全部资源。
+Livre para o sistema: {cores} de {total} núcleos e {memory} GB de memória. Exporta até {workers} trechos ao mesmo tempo em 1080p.|Left for the system: {cores} of {total} cores and {memory} GB of memory. Exports up to {workers} segments at once at 1080p.|Libre para el sistema: {cores} de {total} núcleos y {memory} GB de memoria. Exporta hasta {workers} fragmentos a la vez en 1080p.|Laissé au système : {cores} cœurs sur {total} et {memory} Go de mémoire. Exporte jusqu'à {workers} segments à la fois en 1080p.|Frei für das System: {cores} von {total} Kernen und {memory} GB Speicher. Exportiert in 1080p bis zu {workers} Abschnitte gleichzeitig.|システム用に確保：{total}コア中{cores}コア、メモリ{memory} GB。1080pで最大{workers}区間を同時に書き出します。|为系统保留：{total} 个核心中的 {cores} 个和 {memory} GB 内存。1080p 下最多同时导出 {workers} 段。
+Seu computador: {cores} núcleos, {memory} GB de memória|Your computer: {cores} cores, {memory} GB of memory|Tu equipo: {cores} núcleos, {memory} GB de memoria|Votre ordinateur : {cores} cœurs, {memory} Go de mémoire|Dein Computer: {cores} Kerne, {memory} GB Speicher|お使いのコンピューター：{cores}コア、メモリ{memory} GB|你的电脑：{cores} 个核心，{memory} GB 内存
+Uso do computador|Computer usage|Uso del equipo|Utilisation de l'ordinateur|Nutzung des Computers|コンピューターの使用量|电脑使用程度
+Visualização|Preview|Vista previa|Aperçu|Vorschau|プレビュー|预览
+Cópias leves (proxies)|Proxies|Copias ligeras (proxies)|Copies légères (proxys)|Leichte Kopien (Proxys)|軽量コピー（プロキシ）|轻量副本（代理）
+Você edita com uma cópia menor e exporta com o original. Elas ocupam espaço em disco.|You edit with a smaller copy and export with the original. Copies take up disk space.|Editas con una copia más pequeña y exportas con el original. Ocupan espacio en disco.|Vous montez avec une copie plus petite et exportez avec l'original. Les copies occupent de l'espace disque.|Du schneidest mit einer kleineren Kopie und exportierst mit dem Original. Kopien belegen Speicherplatz.|小さなコピーで編集し、元のファイルで書き出します。コピーはディスク容量を使います。|使用较小的副本剪辑，用原始文件导出。副本会占用磁盘空间。
+Criar sozinho para vídeos maiores que 1080p|Create automatically for videos above 1080p|Crear solos para vídeos de más de 1080p|Créer automatiquement pour les vidéos au-delà de 1080p|Automatisch für Videos über 1080p erstellen|1080pを超える動画は自動で作成|为高于 1080p 的视频自动创建
+Editar com as cópias leves|Edit with proxies|Editar con los proxies|Monter avec les proxys|Mit Proxys schneiden|プロキシで編集|使用代理剪辑
+Criar para todos|Create for all|Crear para todos|Créer pour tous|Für alle erstellen|すべてに作成|为全部创建
+Apagar cópias|Delete copies|Borrar copias|Supprimer les copies|Kopien löschen|コピーを削除|删除副本
+Pronto|Done|Listo|Terminé|Fertig|完了|完成
+# Categorias e parâmetros
+Luz|Light|Luz|Lumière|Licht|光|光线
+Retrô|Retro|Retro|Rétro|Retro|レトロ|复古
+Distorção|Distortion|Distorsión|Distorsion|Verzerrung|歪み|扭曲
+Movimento|Motion|Movimiento|Mouvement|Bewegung|動き|运动
+Detalhe|Detail|Detalle|Détail|Detail|ディテール|细节
+Quadro|Frame|Marco|Cadre|Rahmen|フレーム|边框
+Partículas|Particles|Partículas|Particules|Partikel|パーティクル|粒子
+Fusão|Dissolve|Fundido|Fondu enchaîné|Überblendung|ディゾルブ|溶解
+Cortina|Wipe|Cortinilla|Volet|Wischen|ワイプ|擦除
+Efeito|Effect|Efecto|Effet|Effekt|エフェクト|特效
+3D|3D|3D|3D|3D|3D|3D
+Ângulo|Angle|Ángulo|Angle|Winkel|角度|角度
+Força|Strength|Fuerza|Force|Stärke|強さ|强度
+Centro X|Center X|Centro X|Centre X|Mitte X|中心X|中心 X
+Centro Y|Center Y|Centro Y|Centre Y|Mitte Y|中心Y|中心 Y
+Foco|Focus|Enfoque|Mise au point|Fokus|フォーカス|焦点
+Faixa|Band|Franja|Bande|Streifen|帯|带宽
+Raio|Radius|Radio|Rayon|Radius|半径|半径
+Grão|Grain|Grano|Grain|Körnung|粒子感|颗粒
+Limiar|Threshold|Umbral|Seuil|Schwelle|しきい値|阈值
+Por segundo|Per second|Por segundo|Par seconde|Pro Sekunde|毎秒|每秒
+Fundo|Background|Fondo|Fond|Hintergrund|背景|背景
+Níveis|Levels|Niveles|Niveaux|Stufen|レベル|色阶
+Traço|Stroke|Trazo|Trait|Strich|線|笔画
+Densidade|Density|Densidad|Densité|Dichte|密度|密度
+Pincel|Brush|Pincel|Pinceau|Pinsel|ブラシ|画笔
+Ganho|Gain|Ganancia|Gain|Verstärkung|ゲイン|增益
+Ruído|Noise|Ruido|Bruit|Rauschen|ノイズ|噪点
+Escala|Scale|Escala|Échelle|Skalierung|スケール|缩放
+Desgaste|Wear|Desgaste|Usure|Abnutzung|劣化|磨损
+Linhas|Lines|Líneas|Lignes|Linien|ライン|线条
+Máscara|Mask|Máscara|Masque|Maske|マスク|荫罩
+Sépia|Sepia|Sepia|Sépia|Sepia|セピア|棕褐色
+Riscos|Scratches|Rayones|Rayures|Kratzer|傷|划痕
+Tremor|Shake|Temblor|Tremblement|Wackeln|揺れ|抖动
+Distância|Distance|Distancia|Distance|Abstand|距離|距离
+Blocos|Blocks|Bloques|Blocs|Blöcke|ブロック|方块
+Deslocamento|Offset|Desplazamiento|Décalage|Versatz|オフセット|偏移
+Pixels|Pixels|Píxeles|Pixels|Pixel|ピクセル|像素
+Frequência|Frequency|Frecuencia|Fréquence|Frequenz|周波数|频率
+Eixo|Axis|Eje|Axe|Achse|軸|轴
+Lados|Sides|Lados|Côtés|Seiten|面の数|边数
+Repetições|Repeats|Repeticiones|Répétitions|Wiederholungen|繰り返し|重复次数
+Refração|Refraction|Refracción|Réfraction|Brechung|屈折|折射
+Batidas/min|Beats/min|Pulsos/min|Battements/min|Schläge/min|拍／分|拍/分
+Voltas/s|Turns/s|Vueltas/s|Tours/s|Drehungen/s|回転／秒|圈/秒
+Proporção|Ratio|Proporción|Ratio|Verhältnis|比率|比例
+Margem|Margin|Margen|Marge|Rand|余白|边距
+Redondeza|Roundness|Redondez|Arrondi|Rundung|丸み|圆度
+Colunas|Columns|Columnas|Colonnes|Spalten|列|列数
+Quantidade|Amount|Cantidad|Quantité|Menge|量|数量
+Vento|Wind|Viento|Vent|Wind|風|风
+Inclinação|Tilt|Inclinación|Inclinaison|Neigung|傾き|倾斜
+Faixas|Bands|Franjas|Bandes|Streifen|帯の数|条带
+Variação|Variation|Variación|Variation|Variation|変化|变化
+Equilíbrio|Balance|Equilibrio|Équilibre|Balance|バランス|平衡
+Cor 1|Color 1|Color 1|Couleur 1|Farbe 1|カラー1|颜色 1
+Cor 2|Color 2|Color 2|Couleur 2|Farbe 2|カラー2|颜色 2
+Preto|Black|Negro|Noir|Schwarz|黒|黑
+Branco|White|Blanco|Blanc|Weiß|白|白
+Gama|Gamma|Gamma|Gamma|Gamma|ガンマ|伽马
+Quente|Warm|Cálido|Chaud|Warm|暖色|暖色
+Frio|Cool|Frío|Froid|Kalt|寒色|冷色
+Divisão|Split|División|Division|Teilung|分割|分割
+De|From|De|De|Von|変更前|从
+Para|To|A|Vers|Nach|変更後|到
+Papel|Paper|Papel|Papier|Papier|紙|纸张
+Falhas|Flaws|Fallos|Défauts|Fehler|かすれ|瑕疵
+Desalinho|Misalignment|Desalineación|Désalignement|Versatz|ずれ|错位
+Linha|Line|Línea|Ligne|Linie|線|线
+Ondas|Waves|Ondas|Ondes|Wellen|波|波纹
+Fatias|Slices|Cortes|Tranches|Scheiben|スライス|切片
+Pedaços|Pieces|Trozos|Morceaux|Stücke|破片|碎片
+Anéis|Rings|Anillos|Anneaux|Ringe|リング|圆环
+Início|Start|Inicio|Début|Anfang|開始|开始
+Cópias|Copies|Copias|Copies|Kopien|コピー数|副本数
+Área livre|Clear area|Área libre|Zone libre|Freier Bereich|空き領域|空白区域
+Borda|Border|Borde|Bordure|Rand|縁|边框
+Rasgo|Tear|Rasgado|Déchirure|Riss|破れ|撕裂
+Espaçamento|Spacing|Espaciado|Espacement|Abstand|間隔|间距
+Deslocar|Shift|Desplazar|Décaler|Verschieben|ずらす|移动
+# Nomes dos efeitos
+Desfoque direcional|Directional blur|Desenfoque direccional|Flou directionnel|Richtungsunschärfe|方向ぼかし|方向模糊
+Desfoque de zoom|Zoom blur|Desenfoque de zoom|Flou de zoom|Zoom-Unschärfe|ズームぼかし|缩放模糊
+Desfoque giratório|Spin blur|Desenfoque giratorio|Flou rotatif|Drehunschärfe|回転ぼかし|旋转模糊
+Miniatura|Miniature|Miniatura|Miniature|Miniatur|ミニチュア|微缩景观
+Bokeh|Bokeh|Bokeh|Bokeh|Bokeh|ボケ|散景
+Vidro fosco|Frosted glass|Vidrio esmerilado|Verre dépoli|Milchglas|すりガラス|磨砂玻璃
+Brilho difuso|Glow|Resplandor|Lueur diffuse|Leuchten|グロー|辉光
+Raios de luz|Light rays|Rayos de luz|Rayons de lumière|Lichtstrahlen|光線|光线束
+Reflexo de lente|Lens flare|Destello de lente|Reflet d'objectif|Linsenreflexion|レンズフレア|镜头光晕
+Vazamento de luz|Light leak|Fuga de luz|Fuite de lumière|Lichtleck|光漏れ|漏光
+Estrobo|Strobe|Estroboscopio|Stroboscope|Stroboskop|ストロボ|频闪
+Contorno neon|Neon outline|Contorno neón|Contour néon|Neonkontur|ネオン輪郭|霓虹描边
+Holofote|Spotlight|Foco|Projecteur|Scheinwerfer|スポットライト|聚光灯
+Hexágonos|Hexagons|Hexágonos|Hexagones|Sechsecke|六角形|六边形
+Meio-tom|Halftone|Semitono|Demi-teinte|Halbton|ハーフトーン|半调
+Pôster|Posterize|Póster|Postérisation|Poster|ポスタリゼーション|色调分离
+Quadrinhos|Comic|Cómic|Bande dessinée|Comic|コミック|漫画
+Lápis|Pencil|Lápiz|Crayon|Bleistift|鉛筆|铅笔
+Hachura|Crosshatch|Tramado|Hachures|Schraffur|ハッチング|交叉线
+Pintura a óleo|Oil painting|Pintura al óleo|Peinture à l'huile|Ölgemälde|油絵|油画
+Relevo|Emboss|Relieve|Relief|Relief|エンボス|浮雕
+Duas cores|Duotone|Dos colores|Deux couleurs|Zweifarbig|デュオトーン|双色调
+Câmera térmica|Thermal camera|Cámara térmica|Caméra thermique|Wärmebildkamera|サーモグラフィー|热成像
+Visão noturna|Night vision|Visión nocturna|Vision nocturne|Nachtsicht|暗視|夜视
+Negativo|Negative|Negativo|Négatif|Negativ|ネガ|负片
+Solarizar|Solarize|Solarizar|Solariser|Solarisieren|ソラリゼーション|曝光过度
+Preto e branco puro|Pure black and white|Blanco y negro puro|Noir et blanc pur|Reines Schwarzweiß|白黒2値|纯黑白
+Pontilhado|Dithering|Tramado de puntos|Tramage|Dithering|ディザ|抖动点阵
+Uma cor só|Single color|Un solo color|Une seule couleur|Nur eine Farbe|一色だけ残す|保留单色
+Fita VHS|VHS tape|Cinta VHS|Cassette VHS|VHS-Band|VHSテープ|VHS 录像带
+Monitor de tubo|CRT monitor|Monitor de tubo|Écran cathodique|Röhrenmonitor|ブラウン管|显像管屏幕
+Linhas de varredura|Scan lines|Líneas de barrido|Lignes de balayage|Bildzeilen|走査線|扫描线
+Grão de filme|Film grain|Grano de película|Grain de film|Filmkorn|フィルム粒子|胶片颗粒
+Filme antigo|Old film|Película antigua|Vieux film|Alter Film|古いフィルム|老电影
+Cores separadas|RGB split|Colores separados|Couleurs séparées|Farbtrennung|色ずれ|色彩分离
+Falha digital|Digital glitch|Fallo digital|Glitch numérique|Digitaler Glitch|グリッチ|数字故障
+Entrelaçado|Interlaced|Entrelazado|Entrelacé|Zeilensprung|インターレース|隔行扫描
+Videogame portátil|Handheld console|Consola portátil|Console portable|Handheld-Konsole|携帯ゲーム機|掌上游戏机
+Onda|Wave|Onda|Vague|Welle|波|波浪
+Gota na água|Water ripple|Gota en el agua|Goutte dans l'eau|Wassertropfen|水の波紋|水面涟漪
+Redemoinho|Swirl|Remolino|Tourbillon|Strudel|渦巻き|漩涡
+Lupa|Magnifier|Lupa|Loupe|Lupe|虫眼鏡|放大镜
+Olho de peixe|Fisheye|Ojo de pez|Fisheye|Fischauge|魚眼|鱼眼
+Espelho|Mirror|Espejo|Miroir|Spiegel|ミラー|镜面
+Caleidoscópio|Kaleidoscope|Caleidoscopio|Kaléidoscope|Kaleidoskop|万華鏡|万花筒
+Mosaico|Tiles|Mosaico|Mosaïque|Kacheln|タイル|平铺
+Ar quente|Heat haze|Aire caliente|Air chaud|Hitzeflimmern|陽炎|热浪
+Planeta|Tiny planet|Planeta|Petite planète|Kleiner Planet|リトルプラネット|小行星
+Blocos de vidro|Glass blocks|Bloques de vidrio|Blocs de verre|Glasbausteine|ガラスブロック|玻璃砖
+Fumaça líquida|Liquid smoke|Humo líquido|Fumée liquide|Flüssiger Rauch|液状の煙|液态烟雾
+Câmera na mão|Handheld camera|Cámara en mano|Caméra à l'épaule|Handkamera|手持ちカメラ|手持镜头
+Tremor forte|Strong shake|Temblor fuerte|Fort tremblement|Starkes Wackeln|強い揺れ|剧烈抖动
+Pulsar|Pulse|Pulsar|Pulsation|Pulsieren|パルス|脉冲
+Balanço|Swing|Balanceo|Balancement|Schwingen|スイング|摇摆
+Zoom lento|Slow zoom|Zoom lento|Zoom lent|Langsamer Zoom|ゆっくりズーム|缓慢缩放
+Rolagem|Scroll|Desplazamiento continuo|Défilement|Scrollen|スクロール|滚动
+Girar sem parar|Endless spin|Girar sin parar|Rotation continue|Endlosdrehung|回り続ける|持续旋转
+Nitidez|Sharpen|Nitidez|Netteté|Schärfen|シャープ|锐化
+Redução de ruído|Noise reduction|Reducción de ruido|Réduction du bruit|Rauschminderung|ノイズ除去|降噪
+Clareza|Clarity|Claridad|Clarté|Klarheit|明瞭度|清晰度
+Suavizar pele|Smooth skin|Suavizar piel|Lisser la peau|Haut glätten|美肌|磨皮
+Aberração da lente|Lens aberration|Aberración de lente|Aberration de l'objectif|Linsenfehler|色収差|镜头色差
+Tirar franja roxa|Remove purple fringe|Quitar halo morado|Retirer la frange violette|Violette Säume entfernen|パープルフリンジ除去|去除紫边
+Faixas de cinema|Cinema bars|Barras de cine|Bandes cinéma|Kinobalken|シネマバー|电影黑边
+Cantos arredondados|Rounded corners|Esquinas redondeadas|Coins arrondis|Runde Ecken|角丸|圆角
+Tela repetida|Repeated screen|Pantalla repetida|Écran répété|Mehrfachbild|画面の繰り返し|重复画面
+Visor de câmera|Camera viewfinder|Visor de cámara|Viseur de caméra|Kamerasucher|ファインダー|相机取景器
+Neve|Snow|Nieve|Neige|Schnee|雪|雪
+Chuva|Rain|Lluvia|Pluie|Regen|雨|雨
+Confete|Confetti|Confeti|Confettis|Konfetti|紙吹雪|彩纸
+Brilhinhos|Sparkles|Brillitos|Paillettes|Glitzer|キラキラ|闪光
+Corações|Hearts|Corazones|Cœurs|Herzen|ハート|爱心
+Bolhas|Bubbles|Burbujas|Bulles|Blasen|泡|气泡
+Vaga-lumes|Fireflies|Luciérnagas|Lucioles|Glühwürmchen|ホタル|萤火虫
+Faíscas de fogueira|Campfire sparks|Chispas de hoguera|Étincelles de feu|Lagerfeuerfunken|焚き火の火の粉|篝火火花
+Poeira na luz|Dust in light|Polvo en la luz|Poussière dans la lumière|Staub im Licht|光の中のほこり|光中尘埃
+Viagem nas estrelas|Starfield|Viaje estelar|Voyage stellaire|Sternenflug|スターフィールド|星际穿越
+Névoa|Fog|Niebla|Brouillard|Nebel|霧|雾
+Fumaça|Smoke|Humo|Fumée|Rauch|煙|烟雾
+Fogo|Fire|Fuego|Feu|Feuer|炎|火焰
+Relâmpago|Lightning|Relámpago|Éclair|Blitz|稲妻|闪电
+Luzes desfocadas|Blurred lights|Luces desenfocadas|Lumières floues|Unscharfe Lichter|ぼけた光|虚化光点
+Chuva de código|Code rain|Lluvia de código|Pluie de code|Code-Regen|コードの雨|代码雨
+Pétalas|Petals|Pétalos|Pétales|Blütenblätter|花びら|花瓣
+Estrelas cadentes|Shooting stars|Estrellas fugaces|Étoiles filantes|Sternschnuppen|流れ星|流星
+Gelo nas bordas|Frosted edges|Hielo en los bordes|Bords givrés|Vereiste Ränder|縁の氷|边缘结霜
+Gotas no vidro|Drops on glass|Gotas en el vidrio|Gouttes sur la vitre|Tropfen auf Glas|ガラスの水滴|玻璃水珠
+Passagem de luz|Light sweep|Barrido de luz|Balayage de lumière|Lichtschweif|光の走査|扫光
+Luzes de festa|Party lights|Luces de fiesta|Lumières de fête|Partylichter|パーティーライト|派对灯光
+Raios laser|Laser beams|Rayos láser|Rayons laser|Laserstrahlen|レーザー光線|激光束
+Arco-íris|Rainbow|Arcoíris|Arc-en-ciel|Regenbogen|虹|彩虹
+Prisma|Prism|Prisma|Prisme|Prisma|プリズム|棱镜
+Brilho em estrela|Star glow|Brillo en estrella|Éclat en étoile|Sternglanz|クロスフィルター|星芒
+Halo de película|Film halation|Halo de película|Halo argentique|Film-Halo|ハレーション|胶片光晕
+Persiana na parede|Blinds shadow|Sombra de persiana|Ombre de store|Jalousieschatten|ブラインドの影|百叶窗光影
+Preto e branco|Black and white|Blanco y negro|Noir et blanc|Schwarzweiß|白黒|黑白
+Vibração|Vibrance|Intensidad de color|Vibrance|Dynamik|自然な彩度|自然饱和度
+Girar cores|Rotate hue|Girar colores|Faire tourner les teintes|Farbton drehen|色相を回転|色相旋转
+Cores em movimento|Moving colors|Colores en movimiento|Couleurs en mouvement|Bewegte Farben|動く色|流动色彩
+Tons divididos|Split toning|Tonos divididos|Virage partiel|Teiltonung|スプリットトーン|分离色调
+Três cores|Tritone|Tres colores|Trois couleurs|Dreifarbig|トライトーン|三色调
+Filtro de cor|Color filter|Filtro de color|Filtre de couleur|Farbfilter|カラーフィルター|颜色滤镜
+Degradê de cor|Color gradient|Degradado de color|Dégradé de couleur|Farbverlauf|カラーグラデーション|颜色渐变
+Infravermelho|Infrared|Infrarrojo|Infrarouge|Infrarot|赤外線|红外
+Cinema em três películas|Three-strip film|Cine de tres películas|Cinéma trichrome|Dreistreifenfilm|3色フィルム|三色胶片
+Cinema em duas cores|Two-color film|Cine de dos colores|Cinéma bichrome|Zweifarbenfilm|2色フィルム|双色胶片
+Trocar canais|Swap channels|Intercambiar canales|Permuter les canaux|Kanäle tauschen|チャンネル入れ替え|交换通道
+Quente e frio|Warm and cool|Cálido y frío|Chaud et froid|Warm und kalt|暖色と寒色|冷暖对比
+Trocar uma cor|Replace a color|Cambiar un color|Changer une couleur|Farbe ersetzen|色を置き換え|替换颜色
+Lavado|Washed out|Lavado|Délavé|Ausgewaschen|色あせ|褪色
+HDR dramático|Dramatic HDR|HDR dramático|HDR dramatique|Dramatisches HDR|ドラマチックHDR|戏剧化 HDR
+Sonho|Dream|Sueño|Rêve|Traum|夢|梦境
+Vitral|Stained glass|Vitral|Vitrail|Buntglas|ステンドグラス|彩绘玻璃
+Cristais|Crystals|Cristales|Cristaux|Kristalle|クリスタル|水晶
+Pontilhismo|Pointillism|Puntillismo|Pointillisme|Pointillismus|点描|点彩
+Blocos de montar|Toy bricks|Bloques de juguete|Briques à assembler|Bausteine|おもちゃのブロック|积木
+Painel de LED|LED panel|Panel LED|Panneau LED|LED-Wand|LEDパネル|LED 屏
+Tricô|Knitting|Tejido de punto|Tricot|Strick|編み物|针织
+Polígonos|Low poly|Polígonos|Polygones|Polygone|ポリゴン|多边形
+Aquarela|Watercolor|Acuarela|Aquarelle|Aquarell|水彩|水彩
+Gravura|Engraving|Grabado|Gravure|Kupferstich|版画|版画
+Pop art|Pop art|Pop art|Pop art|Pop-Art|ポップアート|波普艺术
+Estêncil|Stencil|Esténcil|Pochoir|Schablone|ステンシル|模板喷绘
+Planta técnica|Blueprint|Plano técnico|Plan technique|Blaupause|青写真|蓝图
+Lousa|Chalkboard|Pizarra|Tableau noir|Tafel|黒板|黑板
+Raio X|X-ray|Rayos X|Rayon X|Röntgen|レントゲン|X 光
+Holograma|Hologram|Holograma|Hologramme|Hologramm|ホログラム|全息影像
+Jornal|Newspaper|Periódico|Journal|Zeitung|新聞|报纸
+Desenho animado|Cartoon|Dibujo animado|Dessin animé|Zeichentrick|アニメ|卡通
+Impressão riso|Risograph|Impresión riso|Impression riso|Risografie|リソグラフ|孔版印刷
+Curvas de nível|Contour map|Curvas de nivel|Courbes de niveau|Höhenlinien|等高線|等高线
+Beliscão|Pinch|Pellizco|Pincement|Kneifen|つまむ|收缩
+Inclinar|Skew|Inclinar|Incliner|Neigen|傾ける|倾斜变形
+Perspectiva|Perspective|Perspectiva|Perspective|Perspektive|遠近感|透视
+Túnel|Tunnel|Túnel|Tunnel|Tunnel|トンネル|隧道
+Zoom infinito|Infinite zoom|Zoom infinito|Zoom infini|Unendlicher Zoom|無限ズーム|无限缩放
+Reflexo na água|Water reflection|Reflejo en el agua|Reflet dans l'eau|Wasserspiegelung|水面の反射|水面倒影
+Vidro quebrado|Broken glass|Vidrio roto|Verre brisé|Zerbrochenes Glas|割れたガラス|碎玻璃
+Gelatina|Jelly|Gelatina|Gélatine|Wackelpudding|ゼリー|果冻
+Quatro espelhos|Four mirrors|Cuatro espejos|Quatre miroirs|Vier Spiegel|4面ミラー|四面镜
+Onda de choque|Shockwave|Onda de choque|Onde de choc|Schockwelle|衝撃波|冲击波
+Vidro em anéis|Ringed glass|Vidrio en anillos|Verre à anneaux|Ringglas|輪状ガラス|环形玻璃
+Vidro canelado|Fluted glass|Vidrio acanalado|Verre cannelé|Riffelglas|モールガラス|条纹玻璃
+Pixels esticados|Stretched pixels|Píxeles estirados|Pixels étirés|Gestreckte Pixel|伸びたピクセル|像素拉伸
+Batimento|Heartbeat|Latido|Battement|Herzschlag|鼓動|心跳
+Quicar|Bounce|Rebotar|Rebond|Hüpfen|バウンド|弹跳
+Flutuar|Float|Flotar|Flottement|Schweben|浮遊|漂浮
+Balanço 3D|3D swing|Balanceo 3D|Balancement 3D|3D-Schwingen|3Dスイング|3D 摇摆
+Zoom na batida|Beat zoom|Zoom al ritmo|Zoom sur le rythme|Beat-Zoom|ビートズーム|节拍缩放
+Quadros pulando|Stop motion|Saltos de fotograma|Image par image|Stop-Motion|コマ撮り風|定格动画
+Imagem fantasma|Ghosting|Imagen fantasma|Image fantôme|Geisterbild|残像|重影
+Linhas de velocidade|Speed lines|Líneas de velocidad|Lignes de vitesse|Geschwindigkeitslinien|集中線|速度线
+Foto instantânea|Instant photo|Foto instantánea|Photo instantanée|Sofortbild|インスタント写真|拍立得
+Tira de filme|Film strip|Tira de película|Pellicule|Filmstreifen|フィルムストリップ|胶片条
+Recorte redondo|Round crop|Recorte redondo|Recadrage rond|Runder Ausschnitt|円形切り抜き|圆形裁剪
+Moldura neon|Neon frame|Marco neón|Cadre néon|Neonrahmen|ネオンフレーム|霓虹边框
+Papel rasgado|Torn paper|Papel rasgado|Papier déchiré|Zerrissenes Papier|破れた紙|撕纸
+Três faixas|Three strips|Tres franjas|Trois bandes|Drei Streifen|3分割|三分屏
+Duas metades|Two halves|Dos mitades|Deux moitiés|Zwei Hälften|2分割|二分屏
+Moldura desfocada|Blurred frame|Marco desenfocado|Cadre flou|Unscharfer Rahmen|ぼかしフレーム|模糊边框
+Binóculo|Binoculars|Binoculares|Jumelles|Fernglas|双眼鏡|望远镜
+Fechadura|Keyhole|Cerradura|Trou de serrure|Schlüsselloch|鍵穴|钥匙孔
+Câmera de segurança|Security camera|Cámara de seguridad|Caméra de surveillance|Überwachungskamera|防犯カメラ|监控摄像头
+# Nomes das transições
+Fusão de cinema|Film dissolve|Fundido de cine|Fondu cinéma|Film-Überblendung|フィルムディゾルブ|电影溶解
+Fusão com luz|Light dissolve|Fundido con luz|Fondu lumineux|Licht-Überblendung|光のディゾルブ|光线溶解
+Passar pelo preto|Dip to black|Pasar por negro|Passer par le noir|Über Schwarz|黒を経由|经过黑场
+Passar pelo branco|Dip to white|Pasar por blanco|Passer par le blanc|Über Weiß|白を経由|经过白场
+Fusão em nuvem|Cloud dissolve|Fundido en nube|Fondu en nuage|Wolken-Überblendung|雲のディゾルブ|云状溶解
+Fusão em grão|Grain dissolve|Fundido en grano|Fondu en grain|Korn-Überblendung|粒子ディゾルブ|颗粒溶解
+Pelas luzes|Through highlights|Por las luces|Par les lumières|Über die Lichter|ハイライトから|由亮部开始
+Pelas sombras|Through shadows|Por las sombras|Par les ombres|Über die Schatten|シャドウから|由暗部开始
+Desfocar|Blur through|Desenfocar|Flouter|Unscharf werden|ぼかしてつなぐ|模糊过渡
+Cortina suave|Soft wipe|Cortinilla suave|Volet doux|Weiches Wischen|ソフトワイプ|柔和擦除
+Portas abrindo|Doors opening|Puertas abriéndose|Portes qui s'ouvrent|Türen öffnen|ドアが開く|开门
+Portas fechando|Doors closing|Puertas cerrándose|Portes qui se ferment|Türen schließen|ドアが閉まる|关门
+Abrir na vertical|Open vertically|Abrir en vertical|Ouvrir à la verticale|Vertikal öffnen|縦に開く|垂直打开
+Fechar na vertical|Close vertically|Cerrar en vertical|Fermer à la verticale|Vertikal schließen|縦に閉じる|垂直关闭
+Persiana horizontal|Horizontal blinds|Persiana horizontal|Store horizontal|Horizontale Jalousie|横ブラインド|水平百叶窗
+Persiana vertical|Vertical blinds|Persiana vertical|Store vertical|Vertikale Jalousie|縦ブラインド|垂直百叶窗
+Persiana em onda|Wave blinds|Persiana en onda|Store en vague|Wellen-Jalousie|波ブラインド|波浪百叶窗
+Relógio|Clock|Reloj|Horloge|Uhr|時計|时钟
+Leque duplo|Double fan|Abanico doble|Double éventail|Doppelfächer|ダブルファン|双扇形
+Ziguezague|Zigzag|Zigzag|Zigzag|Zickzack|ジグザグ|锯齿
+Empurrar|Push|Empujar|Pousser|Schieben|プッシュ|推动
+Cobrir|Cover|Cubrir|Couvrir|Überdecken|カバー|覆盖
+Descobrir|Uncover|Descubrir|Découvrir|Aufdecken|めくり|揭开
+Chicote|Whip pan|Barrido rápido|Filé|Reißschwenk|ホイップパン|快速甩镜
+Deslizar|Slide|Deslizar|Glisser|Gleiten|スライド|滑动
+Dividir ao meio|Split in half|Dividir por la mitad|Diviser en deux|In der Mitte teilen|中央で分割|对半分开
+Tiras alternadas|Alternating strips|Tiras alternas|Bandes alternées|Wechselnde Streifen|交互の帯|交错条带
+Virar cartão|Card flip|Girar tarjeta|Retourner la carte|Karte umdrehen|カードめくり|翻转卡片
+Virar na vertical|Vertical flip|Girar en vertical|Retourner à la verticale|Vertikal umdrehen|縦にめくる|垂直翻转
+Cubo|Cube|Cubo|Cube|Würfel|キューブ|立方体
+Círculo abrindo|Circle opening|Círculo abriéndose|Cercle qui s'ouvre|Kreis öffnet sich|円が開く|圆形展开
+Círculo fechando|Circle closing|Círculo cerrándose|Cercle qui se ferme|Kreis schließt sich|円が閉じる|圆形收拢
+Círculo suave|Soft circle|Círculo suave|Cercle doux|Weicher Kreis|ソフトな円|柔和圆形
+Losango|Diamond|Rombo|Losange|Raute|ひし形|菱形
+Retângulo abrindo|Rectangle opening|Rectángulo abriéndose|Rectangle qui s'ouvre|Rechteck öffnet sich|長方形が開く|矩形展开
+Retângulo fechando|Rectangle closing|Rectángulo cerrándose|Rectangle qui se ferme|Rechteck schließt sich|長方形が閉じる|矩形收拢
+Estrela|Star|Estrella|Étoile|Stern|星|星形
+Coração|Heart|Corazón|Cœur|Herz|ハート形|心形
+Tabuleiro|Checkerboard|Tablero|Damier|Schachbrett|市松模様|棋盘
+Quadrados soltos|Random squares|Cuadrados sueltos|Carrés épars|Zufällige Quadrate|ランダムな四角|随机方块
+Colmeia|Honeycomb|Panal|Nid d'abeille|Bienenwabe|ハニカム|蜂巢
+Bolinhas|Dots|Lunares|Pois|Punkte|水玉|圆点
+Mergulhar|Dive in|Sumergirse|Plonger|Eintauchen|飛び込む|俯冲
+Afastar|Pull back|Alejar|Reculer|Zurückziehen|引く|拉远
+Saltar para a frente|Jump forward|Saltar adelante|Sauter en avant|Nach vorn springen|前へジャンプ|向前跳跃
+Zoom com rastro|Zoom with trail|Zoom con estela|Zoom avec traînée|Zoom mit Spur|残像ズーム|拖影缩放
+Girar|Spin|Girar|Tourner|Drehen|回転させる|旋转切换
+Sair girando|Spin out|Salir girando|Sortir en tournant|Hinausdrehen|回りながら退場|旋转退出
+Queimar|Burn|Quemar|Brûler|Verbrennen|燃える|燃烧
+Luz de filme|Film burn|Luz de película|Lumière de film|Filmlicht|フィルムの光|胶片灼光
+Clarão|Flash|Destello|Flash|Blitzlicht|フラッシュ|闪白
+Onda na água|Water wave|Onda en el agua|Onde dans l'eau|Wasserwelle|水の波|水波
+Derreter|Melt|Derretir|Fondre|Schmelzen|溶ける|融化
+Líquido|Liquid|Líquido|Liquide|Flüssig|液体|液体
+Rebobinar fita|Tape rewind|Rebobinar cinta|Rembobiner la bande|Band zurückspulen|テープ巻き戻し|磁带倒带
+Peças viradas|Flipping tiles|Piezas giradas|Tuiles retournées|Kippende Kacheln|タイルめくり|翻转方块
+Fusão em cristais|Crystal dissolve|Fundido en cristales|Fondu en cristaux|Kristall-Überblendung|クリスタルディゾルブ|水晶溶解
+Fusão em fios|Thread dissolve|Fundido en hilos|Fondu en fils|Faden-Überblendung|糸のディゾルブ|丝线溶解
+Pincelada|Brush stroke|Pincelada|Coup de pinceau|Pinselstrich|筆のストローク|笔刷
+Tinta na água|Ink in water|Tinta en el agua|Encre dans l'eau|Tinte im Wasser|水中のインク|水中墨滴
+Passar pela cor|Dip to color|Pasar por color|Passer par la couleur|Über Farbe|色を経由|经过颜色
+Fusão sem cor|Colorless dissolve|Fundido sin color|Fondu sans couleur|Farblose Überblendung|モノクロディゾルブ|去色溶解
+Superexposição|Overexposure|Sobreexposición|Surexposition|Überbelichtung|露出オーバー|过曝
+Fusão em níveis|Stepped dissolve|Fundido por niveles|Fondu par niveaux|Stufen-Überblendung|段階ディゾルブ|分级溶解
+Cortina ondulada|Wavy wipe|Cortinilla ondulada|Volet ondulé|Welliges Wischen|波形ワイプ|波浪擦除
+Rasgar|Tear off|Rasgar|Déchirer|Zerreißen|引き裂く|撕开
+Barras em cascata|Cascading bars|Barras en cascada|Barres en cascade|Balkenkaskade|カスケードバー|层叠条
+Ventilador|Fan|Ventilador|Ventilateur|Ventilator|扇風機|风扇
+Espiral|Spiral|Espiral|Spirale|Spirale|らせん|螺旋
+Cruz abrindo|Cross opening|Cruz abriéndose|Croix qui s'ouvre|Kreuz öffnet sich|十字が開く|十字展开
+Cruz fechando|Cross closing|Cruz cerrándose|Croix qui se ferme|Kreuz schließt sich|十字が閉じる|十字收拢
+Serpente|Snake|Serpiente|Serpent|Schlange|スネーク|蛇形
+Grade diagonal|Diagonal grid|Cuadrícula diagonal|Grille diagonale|Diagonales Raster|斜めグリッド|对角网格
+Deslizar com rastro|Slide with trail|Deslizar con estela|Glisser avec traînée|Gleiten mit Spur|残像スライド|拖影滑动
+Cair e quicar|Drop and bounce|Caer y rebotar|Tomber et rebondir|Fallen und hüpfen|落ちて弾む|落下弹跳
+Paralaxe|Parallax|Paralaje|Parallaxe|Parallaxe|パララックス|视差
+Abrir ao meio|Open down the middle|Abrir por la mitad|Ouvrir au milieu|In der Mitte öffnen|中央から開く|从中间打开
+Fatias opostas|Opposing slices|Cortes opuestos|Tranches opposées|Gegenläufige Scheiben|逆向きスライス|反向切片
+Colunas opostas|Opposing columns|Columnas opuestas|Colonnes opposées|Gegenläufige Spalten|逆向きの列|反向列
+Rolo de filme|Film roll|Rollo de película|Bobine de film|Filmrolle|フィルムロール|胶卷滚动
+Terremoto|Earthquake|Terremoto|Séisme|Erdbeben|地震|地震
+Triângulo|Triangle|Triángulo|Triangle|Dreieck|三角形|三角形
+Hexágono|Hexagon|Hexágono|Hexagone|Sechseck|六角|六角形
+Flor|Flower|Flor|Fleur|Blume|花|花朵
+Explosão de quadrinhos|Comic burst|Explosión de cómic|Explosion de BD|Comic-Explosion|コミックの爆発|漫画爆炸
+Círculos em série|Serial circles|Círculos en serie|Cercles en série|Kreisreihe|連続する円|连续圆形
+Dois círculos|Two circles|Dos círculos|Deux cercles|Zwei Kreise|2つの円|两个圆形
+Losangos em série|Serial diamonds|Rombos en serie|Losanges en série|Rautenreihe|連続するひし形|连续菱形
+Poças|Puddles|Charcos|Flaques|Pfützen|水たまり|水洼
+Piscar|Eye blink|Parpadeo|Clignement|Blinzeln|まばたき|眨眼
+Quebra-cabeça|Puzzle|Rompecabezas|Puzzle|Puzzle|パズル|拼图
+Zoom girando|Spinning zoom|Zoom girando|Zoom tournant|Drehzoom|回転ズーム|旋转缩放
+Zoom elástico|Elastic zoom|Zoom elástico|Zoom élastique|Elastischer Zoom|弾むズーム|弹性缩放
+Zoom com cores|Color zoom|Zoom con colores|Zoom coloré|Farbzoom|カラーズーム|彩色缩放
+Recuar e avançar|Back and forward|Atrás y adelante|Recul puis avance|Zurück und vor|引いて寄る|后退再前进
+Virar página|Page turn|Pasar página|Tourner la page|Seite umblättern|ページめくり|翻页
+Dobrar|Fold|Doblar|Plier|Falten|折りたたむ|折叠
+Porta|Door|Puerta|Porte|Tür|ドア|门
+Portas duplas|Double doors|Puertas dobles|Portes doubles|Doppeltür|両開きドア|双开门
+Trocar de lugar|Swap places|Cambiar de lugar|Échanger les places|Plätze tauschen|入れ替わり|交换位置
+Cartas viradas|Flipped cards|Cartas giradas|Cartes retournées|Umgedrehte Karten|カードの列|翻牌
+Cilindro|Cylinder|Cilindro|Cylindre|Zylinder|円柱|圆柱
+Tombar|Fall over|Volcar|Basculer en avant|Umkippen|倒れる|倾倒
+Reflexo passando|Passing glare|Reflejo pasando|Reflet qui passe|Vorbeiziehender Glanz|流れる反射|掠过反光
+Corte a laser|Laser cut|Corte láser|Découpe laser|Laserschnitt|レーザーカット|激光切割
+TV fora do ar|TV static|TV sin señal|Télé sans signal|TV-Rauschen|砂嵐|电视雪花
+Desligar a TV|TV off|Apagar la TV|Éteindre la télé|TV ausschalten|テレビを消す|关闭电视
+Blocos derretidos|Melting blocks|Bloques derretidos|Blocs fondus|Schmelzende Blöcke|溶けるブロック|融化方块
+Blocos com defeito|Glitched blocks|Bloques defectuosos|Blocs défectueux|Fehlerblöcke|乱れたブロック|故障方块
+Pixels escorrendo|Dripping pixels|Píxeles goteando|Pixels dégoulinants|Tropfende Pixel|流れ落ちるピクセル|像素流淌
+Digitalizar|Scan|Escanear|Numériser|Scannen|スキャン|扫描
+Gota|Drop|Gota|Goutte|Tropfen|しずく|水滴
+Vidro quebrando|Glass shatter|Vidrio rompiéndose|Verre qui se brise|Glas zerspringt|ガラスが割れる|玻璃破碎
+Virar desenho|Turn into drawing|Volverse dibujo|Devenir dessin|Zur Zeichnung werden|イラスト化|变成绘画
+Pontos de impressão|Print dots|Puntos de impresión|Points d'impression|Druckpunkte|印刷の網点|印刷网点
+Miragem|Mirage|Espejismo|Mirage|Fata Morgana|蜃気楼|海市蜃楼
+Lembrança|Memory|Recuerdo|Souvenir|Erinnerung|思い出|回忆
+Trocar de canal|Change channel|Cambiar de canal|Changer de chaîne|Kanal wechseln|チャンネル切り替え|切换频道
+Teletransporte|Teleport|Teletransporte|Téléportation|Teleportation|テレポート|瞬间传送
+# Visuais de cor
+Azul e laranja|Teal and orange|Azul y naranja|Bleu et orange|Blau und Orange|ティール＆オレンジ|青橙色调
+Superprodução|Blockbuster|Superproducción|Superproduction|Blockbuster|大作映画|大片
+Hora dourada|Golden hour|Hora dorada|Heure dorée|Goldene Stunde|ゴールデンアワー|黄金时刻
+Luar|Moonlight|Luz de luna|Clair de lune|Mondlicht|月光|月光
+Dia virando noite|Day for night|Noche americana|Nuit américaine|Tag wird Nacht|昼を夜に|日转夜
+Noir|Noir|Noir|Film noir|Film noir|ノワール|黑色电影
+Prata|Silver|Plata|Argent|Silber|シルバー|银色
+Sem banho de cor|Bleach bypass|Sin blanqueo|Sans blanchiment|Bleichbad-Verzicht|銀残し|漂白跳过
+Filme desbotado|Faded film|Película desteñida|Film délavé|Verblasster Film|色あせたフィルム|褪色胶片
+Filme de retrato|Portrait film|Película de retrato|Film portrait|Porträtfilm|ポートレートフィルム|人像胶片
+Filme de paisagem|Landscape film|Película de paisaje|Film paysage|Landschaftsfilm|風景フィルム|风光胶片
+Processo cruzado|Cross process|Proceso cruzado|Traitement croisé|Crossentwicklung|クロスプロセス|交叉冲印
+Anos 70|70s|Años 70|Années 70|70er|70年代|70 年代
+Anos 80|80s|Años 80|Années 80|80er|80年代|80 年代
+Neon urbano|Urban neon|Neón urbano|Néon urbain|Stadtneon|都会のネオン|都市霓虹
+Verde digital|Digital green|Verde digital|Vert numérique|Digitalgrün|デジタルグリーン|数码绿
+Deserto|Desert|Desierto|Désert|Wüste|砂漠|沙漠
+Ártico|Arctic|Ártico|Arctique|Arktis|北極|极地
+Floresta|Forest|Bosque|Forêt|Wald|森|森林
+Oceano|Ocean|Océano|Océan|Ozean|海|海洋
+Rosé|Rosé|Rosado|Rosé|Rosé|ロゼ|玫瑰粉
+Limpo e claro|Clean and bright|Limpio y claro|Net et clair|Klar und hell|クリーンで明るい|干净明亮
+Drama|Drama|Drama|Drame|Drama|ドラマ|剧情
+Comida|Food|Comida|Cuisine|Essen|フード|美食
+Terror|Horror|Terror|Horreur|Horror|ホラー|恐怖
+# Ferramentas automáticas
+Não há imagem no cursor.|There is no picture at the playhead.|No hay imagen en el cursor.|Aucune image sous la tête de lecture.|An der Abspielmarke ist kein Bild.|再生ヘッドの位置に映像がありません。|播放头处没有画面。
+Este quadro agora é a referência de cor.|This frame is now the color reference.|Este fotograma es ahora la referencia de color.|Cette image est maintenant la référence de couleur.|Dieses Bild ist jetzt die Farbreferenz.|このフレームをカラーの基準に設定しました。|此帧现已设为颜色参考。
+Coloque o cursor sobre o clipe selecionado.|Place the playhead over the selected clip.|Coloca el cursor sobre el clip seleccionado.|Placez la tête de lecture sur le clip sélectionné.|Setze die Abspielmarke auf den ausgewählten Clip.|選択したクリップの上に再生ヘッドを置いてください。|请将播放头放在所选片段上。
+O som baixa {count} vezes. Ajuste pelos keyframes de volume.|The sound dips {count} times. Adjust it with the volume keyframes.|El sonido baja {count} veces. Ajústalo con los fotogramas clave de volumen.|Le son baisse {count} fois. Ajustez avec les images clés de volume.|Der Ton wird {count}-mal abgesenkt. Anpassen über die Lautstärke-Keyframes.|音量が{count}回下がります。音量のキーフレームで調整できます。|声音降低 {count} 次。可通过音量关键帧调整。
+Nenhum outro som toca junto com este clipe.|No other sound plays along with this clip.|Ningún otro sonido suena junto con este clip.|Aucun autre son n'est joué en même temps que ce clip.|Kein anderer Ton läuft gleichzeitig mit diesem Clip.|このクリップと同時に鳴る音はありません。|没有其他声音与此片段同时播放。
+Clipes nivelados: {count}.|Clips leveled: {count}.|Clips nivelados: {count}.|Clips nivelés : {count}.|Angeglichene Clips: {count}.|音量をそろえたクリップ：{count}|已调平片段：{count} 个。
+Baixar o som durante a fala|Lower sound under speech|Bajar el sonido durante la voz|Baisser le son pendant la voix|Ton während Sprache absenken|話し声に合わせて音量を下げる|说话时降低声音
+Nivelar o volume de todos os clipes|Level the volume of all clips|Nivelar el volumen de todos los clips|Niveler le volume de tous les clips|Lautstärke aller Clips angleichen|すべてのクリップの音量をそろえる|统一所有片段的音量
+Equilibrar a cor automaticamente|Balance color automatically|Equilibrar el color automáticamente|Équilibrer la couleur automatiquement|Farbe automatisch ausgleichen|カラーを自動補正|自动平衡颜色
+Equilíbrio automático|Auto balance|Equilibrio automático|Équilibre automatique|Automatischer Ausgleich|自動補正|自动平衡
+Usar este quadro como referência de cor|Use this frame as color reference|Usar este fotograma como referencia de color|Utiliser cette image comme référence de couleur|Dieses Bild als Farbreferenz verwenden|このフレームをカラーの基準にする|将此帧用作颜色参考
+Igualar a cor à referência|Match color to reference|Igualar el color a la referencia|Accorder la couleur à la référence|Farbe an Referenz angleichen|カラーを基準に合わせる|匹配参考颜色
+Cor igualada|Matched color|Color igualado|Couleur accordée|Angeglichene Farbe|合わせたカラー|匹配的颜色
+Comparar com a imagem sem tratamento|Compare with the untreated picture|Comparar con la imagen sin tratar|Comparer avec l'image d'origine|Mit dem unbearbeiteten Bild vergleichen|加工前の映像と比較|与未处理画面对比
+Destino|Destination|Destino|Destination|Ziel|用途|用途
+Personalizado|Custom|Personalizado|Personnalisé|Eigene|カスタム|自定义
+YouTube|YouTube|YouTube|YouTube|YouTube|YouTube|YouTube
+Instagram, TikTok e Shorts|Instagram, TikTok and Shorts|Instagram, TikTok y Shorts|Instagram, TikTok et Shorts|Instagram, TikTok und Shorts|Instagram、TikTok、Shorts|Instagram、TikTok 和 Shorts
+WhatsApp e e-mail|WhatsApp and email|WhatsApp y correo|WhatsApp et e-mail|WhatsApp und E-Mail|WhatsAppとメール|WhatsApp 和邮件
+Arquivo mestre|Master file|Archivo maestro|Fichier maître|Masterdatei|マスターファイル|母版文件

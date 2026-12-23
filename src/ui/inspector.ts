@@ -1,38 +1,43 @@
 import { keyAt, setValue, toggleKey, valueAt } from '../core/animate';
+import { TRANSITIONS, transitionById } from '../core/catalog/transitions';
 import * as edit from '../core/edit';
-import { activeSide, clamp, findClip, isTimed, mediaOf, neutralColor } from '../core/project';
+import { activeSide, clamp, findClip, isTimed, mediaOf } from '../core/project';
 import type { Store } from '../core/store';
-import type { AnimatedProp, Clip, Media, Side, Tone, Track, WheelName } from '../core/types';
+import type { AnimatedProp, Blend, Clip, Media, Side, Track } from '../core/types';
+import type { Renderer } from '../engine/renderer';
+import { formatNumber, tr } from '../i18n';
+import { ColorPage, windowFields } from './color-page';
 import { $, h } from './dom';
+import { effectsPage } from './effects-page';
+import { Fields, decibels, degrees, percent, seconds, signed, type Range } from './fields';
+import { openGallery } from './gallery';
 import { icon } from './icons';
 import type { Scopes } from './scopes';
-import { colorWheel } from './wheel';
 
-type Tab = 'image' | 'color' | 'sound';
-const TABS: [Tab, string][] = [['image', 'Imagem'], ['color', 'Cor'], ['sound', 'Som']];
-const TONE_LABELS: Record<Tone, string> = {
-  exposure: 'Exposição', contrast: 'Contraste', shadows: 'Sombras', highlights: 'Realces',
-  temperature: 'Temperatura', tint: 'Matiz', saturation: 'Saturação',
+type Tab = 'image' | 'color' | 'effects' | 'sound';
+const TABS: [Tab, string][] = [['image', 'Imagem'], ['color', 'Cor'], ['effects', 'Efeitos'], ['sound', 'Som']];
+const BLEND_LABELS: Record<Blend, string> = {
+  normal: 'Normal', darken: 'Escurecer', multiply: 'Multiplicar', burn: 'Queimar cores', linearburn: 'Queimar linear', lighten: 'Clarear', screen: 'Tela', dodge: 'Subexpor cores', add: 'Somar luz',
+  overlay: 'Sobrepor', softlight: 'Luz suave', hardlight: 'Luz forte', vividlight: 'Luz viva', difference: 'Diferença', exclusion: 'Exclusão', subtract: 'Subtrair', divide: 'Dividir',
+  hue: 'Matiz', saturation: 'Saturação', color: 'Cor', luminosity: 'Brilho',
 };
-const WHEELS: [WheelName, string][] = [['lift', 'Sombras'], ['gamma', 'Médios'], ['gain', 'Luzes']];
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
 
-const percent = (v: number) => `${Math.round(v * 100)}%`;
-const signed = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`;
-const degrees = (v: number) => `${Math.round(v)}°`;
-const seconds = (v: number) => `${v.toFixed(1).replace('.', ',')} s`;
-
-interface Range { label: string; min: number; max: number; reset: number; show: (v: number) => string; step?: number }
 interface Selection { clip: Clip; side: Side; track: Track; media: Media | null }
 
 export class Inspector {
   private root = $('#inspector');
   private tab: Tab = 'image';
+  private fields: Fields;
+  private colorPage: ColorPage;
   /** Atualizam os controles animados quando o cursor anda. */
   private followers: (() => void)[] = [];
 
-  constructor(private store: Store, private scopes: Scopes, private selected: () => string | null,
-    private time: () => number, private flip: () => void) {}
+  constructor(private store: Store, private scopes: Scopes, renderer: Renderer, private selected: () => string | null,
+    private time: () => number, private flip: () => void, private refreshView: () => void) {
+    this.fields = new Fields(store, selected);
+    this.colorPage = new ColorPage(this.fields, scopes, renderer, () => { this.render(); this.refreshView(); });
+  }
 
   onFrame() { for (const f of this.followers) f(); }
 
@@ -41,20 +46,22 @@ export class Inspector {
     const found = findClip(this.store.project, this.selected());
     this.root.classList.toggle('side-b', found?.clip.active === 1);
     if (!found) {
-      this.root.replaceChildren(h('div', { className: 'empty' }, h('p', {}, 'Selecione um clipe na linha do tempo para ajustar imagem, cor e som.')));
+      this.colorPage.leave();
+      this.root.replaceChildren(h('div', { className: 'empty' }, h('p', {}, tr('Selecione um clipe na linha do tempo para ajustar imagem, cor e som.'))));
       return;
     }
     const side = activeSide(found.clip);
     const sel: Selection = { ...found, side, media: mediaOf(this.store.project, side) };
     const tabs = TABS.filter(([id]) => this.supports(id, sel));
-    if (!tabs.some(([id]) => id === this.tab)) this.tab = tabs[0][0];
+    if (!tabs.some(([id]) => id === this.tab)) this.tab = tabs[0]?.[0] ?? 'image';
+    if (this.tab !== 'color') this.colorPage.leave();
     const pages: Record<Tab, () => Node[]> = {
-      image: () => this.imagePage(sel), color: () => this.colorPage(sel), sound: () => this.soundPage(sel),
+      image: () => this.imagePage(sel), color: () => this.colorPage.render(side), effects: () => effectsPage(this.fields, side), sound: () => this.soundPage(sel),
     };
     const scroll = this.root.querySelector('.page')?.scrollTop ?? 0;
     const page = h('div', { className: 'page' }, ...pages[this.tab]());
     this.root.replaceChildren(this.sides(sel), h('div', { className: 'tabs', role: 'tablist' }, ...tabs.map(([id, label]) =>
-      h('button', { role: 'tab', 'aria-selected': id === this.tab, onclick: () => { this.tab = id; this.render(); } }, label))), page);
+      h('button', { role: 'tab', 'aria-selected': id === this.tab, onclick: () => { this.tab = id; this.render(); this.refreshView(); } }, tr(label)))), page);
     page.scrollTop = scroll;
     this.scopes.update(true);
   }
@@ -67,61 +74,62 @@ export class Inspector {
   private sides({ clip }: Selection) {
     const button = (i: 0 | 1) => h('button', {
       className: i ? 'b' : 'a', 'aria-pressed': clip.active === i, onclick: () => { if (clip.active !== i) this.flip(); },
-    }, i && !clip.sides[1] ? 'Criar lado B' : `Lado ${i ? 'B' : 'A'}`);
+    }, tr(i && !clip.sides[1] ? 'Criar lado B' : i ? 'Lado B' : 'Lado A'));
     return h('div', { className: 'sides' }, button(0), button(1));
   }
 
   private imagePage(sel: Selection): Node[] {
     const { clip, side, media } = sel;
     return [
-      ...(media ? this.mediaFields(sel) : this.textFields(side)),
-      h('h2', {}, 'Enquadramento'),
+      ...(side.adjust ? [this.adjustHint(), this.durationField(clip, side)] : media ? this.mediaFields(sel) : this.textFields(side)),
+      this.fields.title('Enquadramento'),
       this.animated('scale', { label: 'Tamanho', min: 0.1, max: 4, reset: 1, show: percent }),
       this.animated('x', { label: 'Horizontal', min: -1, max: 1, reset: 0, show: signed }),
       this.animated('y', { label: 'Vertical', min: -1, max: 1, reset: 0, show: signed }),
       this.animated('rotation', { label: 'Rotação', min: -180, max: 180, step: 1, reset: 0, show: degrees }),
       this.animated('opacity', { label: 'Opacidade', min: 0, max: 1, reset: 1, show: percent }),
-      this.check('Espelhar', side.mirror, s => { s.mirror = !s.mirror; }),
-      ...(media ? [this.check('Preencher o fundo com desfoque', side.fillBlur, s => { s.fillBlur = !s.fillBlur; })] : []),
-      h('h2', {}, 'Composição'),
-      this.choice('Mistura', side.blend, { normal: 'Normal', multiply: 'Multiplicar', screen: 'Clarear', add: 'Somar luz' }, (s, v) => { s.blend = v; }),
-      this.slider({ label: 'Desfoque', min: 0, max: 1, reset: 0, show: percent }, side.blur, (s, v) => { s.blur = v; }),
+      this.fields.check('Espelhar', side.mirror, s => { s.mirror = !s.mirror; }),
+      ...(media ? [this.fields.check('Preencher o fundo com desfoque', side.fillBlur, s => { s.fillBlur = !s.fillBlur; })] : []),
+      this.fields.title('Composição'),
+      this.fields.choice('Mistura', side.blend, BLEND_LABELS, (s, v) => { s.blend = v; }),
+      this.fields.slider({ label: 'Desfoque', min: 0, max: 1, reset: 0, show: percent }, side.blur, (s, v) => { s.blur = v; }),
       ...this.chromaFields(side),
-      h('h2', {}, 'Entrada'),
-      this.transitionFields(clip),
+      this.fields.title('Recorte'),
+      ...windowFields(this.fields, side.mask, s => s.mask),
+      this.fields.title('Entrada'),
+      ...this.transitionFields(clip),
       ...this.linkField(sel),
     ];
   }
 
+  private adjustHint() { return h('p', { className: 'empty' }, tr('Cor e efeitos desta camada valem para tudo o que está embaixo dela.')); }
+
   private mediaFields({ clip, side, media, track }: Selection): Node[] {
     const p = this.store.project;
     const options = p.media.filter(m => m.kind !== 'lut' && (m.kind === 'audio') === (track.kind === 'audio'));
-    const pick = h('select', { 'aria-label': 'Mídia deste lado' }, ...options.map(m => h('option', { value: m.id, selected: m.id === media!.id }, m.name)));
+    const pick = h('select', { 'aria-label': tr('Mídia deste lado') }, ...options.map(m => h('option', { value: m.id, selected: m.id === media!.id }, m.name)));
     pick.onchange = () => {
       const chosen = p.media.find(m => m.id === pick.value);
       if (chosen) this.store.update(q => edit.replaceMedia(q, clip.id, chosen));
     };
-    const nodes: Node[] = [this.row('Mídia', pick), this.durationField(clip, side)];
+    const nodes: Node[] = [this.fields.row('Mídia', pick), this.durationField(clip, side)];
     if (isTimed(media)) {
-      const speed = h('select', {}, ...SPEEDS.map(v => h('option', { value: v, selected: v === side.speed }, `${String(v).replace('.', ',')}x`)));
+      const speed = h('select', {}, ...SPEEDS.map(v => h('option', { value: v, selected: v === side.speed }, `${formatNumber(v, 2)}x`)));
       speed.onchange = () => this.store.update(q => edit.setSpeed(q, clip.id, +speed.value));
-      nodes.push(this.row('Velocidade', speed));
+      nodes.push(this.fields.row('Velocidade', speed));
     }
     return nodes;
   }
 
   private textFields(side: Side): Node[] {
-    const area = h('textarea', { value: side.text, 'aria-label': 'Texto', rows: 3 });
-    area.oninput = () => this.live(s => { s.text = area.value; });
+    const area = h('textarea', { value: side.text, 'aria-label': tr('Texto'), rows: 3 });
+    area.oninput = () => this.fields.live(s => { s.text = area.value; });
     area.onchange = () => this.store.commit();
-    const color = h('input', { type: 'color', value: side.textColor });
-    color.oninput = () => this.live(s => { s.textColor = color.value; });
-    color.onchange = () => this.store.commit();
     return [
       area,
-      this.choice('Estilo', side.textStyle, { title: 'Título', box: 'Caixa', outline: 'Contorno', karaoke: 'Palavra a palavra' }, (s, v) => { s.textStyle = v; }),
-      this.choice('Animação', side.textAnimation, { none: 'Nenhuma', pop: 'Surgir', type: 'Digitar' }, (s, v) => { s.textAnimation = v; }),
-      this.row('Cor', color),
+      this.fields.choice('Estilo', side.textStyle, { title: 'Título', box: 'Caixa', outline: 'Contorno', karaoke: 'Palavra a palavra' }, (s, v) => { s.textStyle = v; }),
+      this.fields.choice('Animação', side.textAnimation, { none: 'Nenhuma', pop: 'Surgir', type: 'Digitar' }, (s, v) => { s.textAnimation = v; }),
+      this.fields.color('Cor', side.textColor, (s, v) => { s.textColor = v; }),
       this.durationField(findClip(this.store.project, this.selected())!.clip, side),
     ];
   }
@@ -129,34 +137,40 @@ export class Inspector {
   private durationField(clip: Clip, side: Side) {
     const input = h('input', { type: 'number', min: 0.1, step: 0.1, value: side.duration.toFixed(2) });
     input.onchange = () => this.store.update(p => edit.setDuration(p, clip.id, +input.value || side.duration));
-    return this.row('Duração (s)', input);
+    return this.fields.row('Duração (s)', input);
   }
 
   private chromaFields({ chroma }: Side): Node[] {
-    const nodes: Node[] = [this.check('Remover fundo colorido', chroma.on, s => { s.chroma.on = !s.chroma.on; })];
+    const nodes: Node[] = [this.fields.check('Remover fundo colorido', chroma.on, s => { s.chroma.on = !s.chroma.on; })];
     if (!chroma.on) return nodes;
-    const color = h('input', { type: 'color', value: chroma.color });
-    color.oninput = () => this.live(s => { s.chroma.color = color.value; });
-    color.onchange = () => this.store.commit();
-    return [...nodes, this.row('Cor do fundo', color),
-      this.slider({ label: 'Alcance', min: 0, max: 1, reset: 0.3, show: percent }, chroma.similarity, (s, v) => { s.chroma.similarity = v; }),
-      this.slider({ label: 'Suavidade', min: 0, max: 1, reset: 0.15, show: percent }, chroma.softness, (s, v) => { s.chroma.softness = v; })];
+    return [...nodes, this.fields.color('Cor do fundo', chroma.color, (s, v) => { s.chroma.color = v; }),
+      this.fields.slider({ label: 'Alcance', min: 0, max: 1, reset: 0.3, show: percent }, chroma.similarity, (s, v) => { s.chroma.similarity = v; }),
+      this.fields.slider({ label: 'Suavidade', min: 0, max: 1, reset: 0.15, show: percent }, chroma.softness, (s, v) => { s.chroma.softness = v; })];
   }
 
   private transitionFields(clip: Clip) {
-    const labels = { none: 'Corte seco', dissolve: 'Fusão', wipe: 'Cortina', slide: 'Deslizar', zoom: 'Zoom' };
-    type Choice = keyof typeof labels;
-    const type = this.select<Choice>(clip.transition?.type ?? 'none', labels, v => this.store.update(p => {
+    const current = clip.transition && transitionById(clip.transition.type);
+    const set = (type: string | null) => this.store.update(p => {
       const c = findClip(p, clip.id)!.clip;
-      c.transition = v === 'none' ? null : { type: v, duration: c.transition?.duration ?? 0.5 };
-    }));
+      c.transition = type ? { type, duration: c.transition?.duration ?? 0.5 } : null;
+    });
+    const pick = h('button', { className: 'pick', onclick: () => openGallery('Transições', TRANSITIONS, id => ({ transition: id }), set) }, tr(current?.label ?? 'Escolher'));
     const duration = h('input', { type: 'number', min: 0.1, max: 10, step: 0.1, value: clip.transition?.duration ?? 0.5,
-      disabled: !clip.transition, 'aria-label': 'Duração da transição em segundos' });
+      disabled: !clip.transition, 'aria-label': tr('Duração da transição em segundos') });
     duration.onchange = () => this.store.update(p => {
       const c = findClip(p, clip.id)!.clip;
       if (c.transition) c.transition.duration = clamp(+duration.value || 0.5, 0.1, 10);
     });
-    return this.row('Transição', h('span', { className: 'pair' }, type, duration));
+    const nodes: Node[] = [h('div', { className: 'row' }, h('span', {}, tr('Transição')), h('span', { className: 'pair' }, pick, duration))];
+    if (clip.transition) nodes.push(h('div', { className: 'node-tools' },
+      this.fields.button('Tirar transição', () => set(null)), this.fields.button('Usar em todos os cortes', () => this.spreadTransition(clip))));
+    return nodes;
+  }
+
+  private spreadTransition({ id, transition }: Clip) {
+    this.store.update(p => {
+      for (const c of findClip(p, id)!.track.clips) if (c.start > 0) c.transition = { ...transition! };
+    });
   }
 
   private linkField({ clip, track }: Selection): Node[] {
@@ -166,74 +180,21 @@ export class Inspector {
     return [h('label', { className: 'check' }, input, 'Acompanhar a trilha principal')];
   }
 
-  private colorPage({ side: { color } }: Selection): Node[] {
-    const luts = this.store.project.media.filter(m => m.kind === 'lut');
-    const lut = this.select(color.lutId ?? '', { '': 'Nenhum', ...Object.fromEntries(luts.map(m => [m.id, m.name])) },
-      v => this.change(s => { s.color.lutId = v || null; }));
-    const reset = h('button', { onclick: () => this.change(s => { s.color = neutralColor(); }) }, 'Zerar cor');
-    return [
-      this.scopes.canvas,
-      h('div', { className: 'wheels' }, ...WHEELS.map(([name, label]) =>
-        colorWheel(label, color[name], w => this.live(s => { s.color[name] = w; }), () => this.store.commit()))),
-      ...Object.entries(TONE_LABELS).map(([tone, label]) => this.slider({ label, min: -1, max: 1, reset: 0, show: signed },
-        color[tone as Tone], (s, v) => { s.color[tone as Tone] = v; })),
-      this.slider({ label: 'Vinheta', min: 0, max: 1, reset: 0, show: percent }, color.vignette, (s, v) => { s.color.vignette = v; }),
-      h('h2', {}, 'LUT'),
-      this.row('Arquivo .cube', lut),
-      ...(color.lutId ? [this.slider({ label: 'Intensidade', min: 0, max: 1, reset: 1, show: percent }, color.lutMix, (s, v) => { s.color.lutMix = v; })] : []),
-      reset,
-    ];
-  }
-
   private soundPage(sel: Selection): Node[] {
     const { side, track } = sel;
     const limit = Math.max(0.5, Math.min(10, side.duration));
     return [
       ...(track.kind === 'audio' ? this.mediaFields(sel) : []),
       this.animated('volume', { label: 'Volume', min: 0, max: 2, reset: 1, show: percent }),
-      this.slider({ label: 'Surgir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeIn, (s, v) => { s.fadeIn = v; }),
-      this.slider({ label: 'Sumir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeOut, (s, v) => { s.fadeOut = v; }),
-      this.check('Melhorar voz', side.voice, s => { s.voice = !s.voice; }),
-      ...(track.kind === 'audio' ? [h('h2', {}, 'Entrada'), this.transitionFields(sel.clip), ...this.linkField(sel)] : []),
+      this.fields.slider({ label: 'Surgir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeIn, (s, v) => { s.fadeIn = v; }),
+      this.fields.slider({ label: 'Sumir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeOut, (s, v) => { s.fadeOut = v; }),
+      this.fields.slider({ label: 'Esquerda e direita', min: -1, max: 1, reset: 0, show: signed }, side.pan, (s, v) => { s.pan = v; }),
+      this.fields.title('Equalizador'),
+      ...([['low', 'Graves'], ['mid', 'Médios'], ['high', 'Agudos']] as const).map(([band, label]) =>
+        this.fields.slider({ label, min: -18, max: 18, step: 0.5, reset: 0, show: decibels }, side.eq[band], (s, v) => { s.eq[band] = v; })),
+      this.fields.check('Melhorar voz', side.voice, s => { s.voice = !s.voice; }),
+      ...(track.kind === 'audio' ? [this.fields.title('Entrada'), ...this.transitionFields(sel.clip), ...this.linkField(sel)] : []),
     ];
-  }
-
-  private live(fn: (s: Side) => void) {
-    const id = this.selected();
-    this.store.live(p => { const f = findClip(p, id); if (f) fn(activeSide(f.clip)); });
-  }
-
-  private change(fn: (s: Side) => void) { this.live(fn); this.store.commit(); }
-
-  private row(label: string, control: Node) { return h('label', { className: 'row' }, h('span', {}, label), control); }
-
-  private check(label: string, checked: boolean, toggle: (s: Side) => void) {
-    return h('label', { className: 'check' }, h('input', { type: 'checkbox', checked, onchange: () => this.change(toggle) }), label);
-  }
-
-  private select<T extends string>(value: T, labels: Record<T, string>, onPick: (v: T) => void) {
-    const el = h('select', {}, ...Object.entries<string>(labels).map(([v, label]) => h('option', { value: v, selected: v === value }, label)));
-    el.onchange = () => onPick(el.value as T);
-    return el;
-  }
-
-  private choice<T extends string>(label: string, value: T, labels: Record<T, string>, set: (s: Side, v: T) => void) {
-    return this.row(label, this.select(value, labels, v => this.change(s => set(s, v))));
-  }
-
-  private range(r: Range, value: number, apply: (v: number) => void) {
-    const input = h('input', { type: 'range', min: r.min, max: r.max, step: r.step ?? 0.01, value, title: 'Clique duplo volta ao padrão', 'aria-label': r.label });
-    const output = h('output', {}, r.show(value));
-    const set = (v: number) => { output.textContent = r.show(v); apply(v); };
-    input.oninput = () => set(+input.value);
-    input.onchange = () => this.store.commit();
-    input.ondblclick = () => { input.value = String(r.reset); set(r.reset); this.store.commit(); };
-    return { input, output };
-  }
-
-  private slider(r: Range, value: number, set: (s: Side, v: number) => void) {
-    const { input, output } = this.range(r, value, v => this.live(s => set(s, v)));
-    return h('div', { className: 'field' }, h('span', {}, r.label), input, output);
   }
 
   /** Controle com botão de keyframe. */
@@ -243,12 +204,13 @@ export class Inspector {
       const side = activeSide(clip);
       return { side, local: clamp(this.time() - clip.start, 0, side.duration) };
     };
-    const { input, output } = this.range(r, valueAt(now().side, prop, now().local), v => {
+    const { input, output } = this.fields.range(r, valueAt(now().side, prop, now().local), v => {
       const { local } = now();
-      this.live(s => setValue(s, prop, local, v));
+      this.fields.live(s => setValue(s, prop, local, v));
     });
-    const key = h('button', { className: 'key', title: `Keyframe de ${r.label.toLowerCase()}`, 'aria-label': `Keyframe de ${r.label.toLowerCase()}`,
-      onclick: () => { const { local } = now(); this.change(s => toggleKey(s, prop, local)); } }, icon('key'));
+    const keyLabel = tr('Keyframe: {name}', { name: tr(r.label) });
+    const key = h('button', { className: 'key', title: keyLabel, 'aria-label': keyLabel,
+      onclick: () => { const { local } = now(); this.fields.change(s => toggleKey(s, prop, local)); } }, icon('key'));
     const follow = () => {
       const { side, local } = now();
       key.classList.toggle('animated', !!side.keys[prop]);
@@ -260,6 +222,6 @@ export class Inspector {
     };
     follow();
     this.followers.push(follow);
-    return h('div', { className: 'field' }, h('span', {}, r.label), input, output, key);
+    return h('div', { className: 'field' }, h('span', {}, tr(r.label)), input, output, key);
   }
 }

@@ -106,8 +106,8 @@ describe('corte', () => {
   it('não compartilha ajustes entre as partes', () => {
     const a = add(p, 'main', 'a');
     const right = get(E.splitClip(p, a.id, 5));
-    activeSide(right).color.exposure = 1;
-    expect(activeSide(a).color.exposure).toBe(0);
+    activeSide(right).nodes[0].exposure = 1;
+    expect(activeSide(a).nodes[0].exposure).toBe(0);
   });
 });
 
@@ -116,10 +116,10 @@ describe('flip', () => {
     const a = add(p, 'main', 'a'), b = add(p, 'main', 'b');
     E.flipClip(p, a.id);
     E.replaceMedia(p, a.id, p.media[1]);
-    activeSide(a).color.exposure = 1;
+    activeSide(a).nodes[0].exposure = 1;
     expect(b.start).toBe(4);
     E.flipClip(p, a.id);
-    expect(activeSide(a)).toMatchObject({ mediaId: 'a', duration: 10, color: { exposure: 0 } });
+    expect(activeSide(a)).toMatchObject({ mediaId: 'a', duration: 10, nodes: [{ exposure: 0 }] });
     expect(b.start).toBe(10);
   });
   it('cortar além do fim do lado oculto descarta só esse lado', () => {

@@ -1,160 +1,285 @@
-import { gradeOf, hexToRgb } from '../core/color';
+import { effectById, type EffectType } from '../core/catalog/effects';
+import { transitionById } from '../core/catalog/transitions';
+import { hexToRgb } from '../core/color';
 import type { Lut } from '../core/lut';
-import { layersAt, type Layer } from '../core/plan';
-import { TONES, type Blend, type Project } from '../core/types';
-import { Blur } from './blur';
+import { visualsAt, type Layer, type Visual } from '../core/plan';
+import { fullWindow } from '../core/project';
+import { BLENDS, type Blend, type Project, type Side } from '../core/types';
+import { blur } from './blur';
 import { Program, makeTexture } from './gl';
-import { FRAGMENT, VERTEX } from './shaders';
+import { Grading, setWindow } from './grading';
+import { BLUR_FRAGMENT, FULL_VERTEX, KEY_FRAGMENT, PLACE_FRAGMENT, PLACE_VERTEX, PRESENT_FRAGMENT, effectFragment, transitionFragment } from './shaders';
+import { Targets, type Target } from './targets';
 import { Titles } from './titles';
 
 export interface Frame { image: TexImageSource; width: number; height: number }
 export type FrameProvider = (layer: Layer) => Frame | null;
 export type LutProvider = (id: string) => Lut | null;
+type Picture = Pick<Target, 'texture' | 'width' | 'height'>;
+type Place = { width: number; height: number; x: number; y: number; rotation: number };
 
 const FILL_BLUR = 0.9;
+/** A partir desta redução, a imagem precisa de versões menores para não serrilhar. */
+const MIPMAP_RATIO = 1.6;
+const NO_MASK = fullWindow();
 
 /** Compõe um instante do projeto num canvas. O preview e a exportação usam este mesmo código. */
 export class Renderer {
+  /** Nó de cor cuja seleção aparece em destaque, para ajustar janela e qualificador. */
+  highlighted: string | null = null;
+  /** Mostra a metade esquerda sem cor nem efeitos, para comparar. */
+  comparing = false;
+  private bare = false;
   private gl: WebGL2RenderingContext;
-  private program!: Program;
-  private blur!: Blur;
   private image!: WebGLTexture;
-  private luts = new Map<Lut, WebGLTexture>();
+  private targets!: Targets;
+  private grading!: Grading;
+  private programs = new Map<string, Program>();
   private titles = new Titles();
+  private fence: WebGLSync | null = null;
 
-  constructor(readonly canvas: HTMLCanvasElement, private lutOf: LutProvider) {
-    const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' });
+  constructor(readonly canvas: HTMLCanvasElement | OffscreenCanvas, private lutOf: LutProvider, private deep = true) {
+    const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' }) as WebGL2RenderingContext | null;
     if (!gl) throw new Error('Este computador não oferece WebGL 2.');
     this.gl = gl;
     this.setup();
     // O sistema pode retirar a GPU (suspensão, troca de placa); recria tudo na volta.
     canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-    canvas.addEventListener('webglcontextrestored', () => { this.luts.clear(); this.setup(); });
+    canvas.addEventListener('webglcontextrestored', () => this.setup());
   }
+
+  /** Cor em 16 bits por canal: degradês mais suaves, mais memória de vídeo. */
+  setDeep(deep: boolean) { this.deep = deep; this.targets.setDeep(deep); }
 
   dispose() { this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 
+  /** A placa de vídeo ainda está no quadro anterior? */
+  get busy() {
+    const { gl, fence } = this;
+    if (!fence || gl.isContextLost()) return false;
+    if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return true;
+    gl.deleteSync(fence);
+    this.fence = null;
+    return false;
+  }
+
   render(p: Project, t: number, frameOf: FrameProvider, width = p.width, height = p.height) {
-    const { gl, canvas } = this;
+    const { gl, canvas, targets } = this;
     if (gl.isContextLost()) return;
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-    gl.viewport(0, 0, width, height);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(this.at('frame'), width, height);
-    for (const layer of layersAt(p, t)) {
-      const frame = layer.media ? frameOf(layer) : this.title(layer, width, height);
-      if (frame) this.draw(layer, frame);
+    const visuals = visualsAt(p, t);
+    this.show(visuals, width, height, frameOf);
+    if (this.comparing) {
+      this.bare = true;
+      gl.enable(gl.SCISSOR_TEST);
+      this.show(visuals, width, height, frameOf);
+      gl.disable(gl.SCISSOR_TEST);
+      this.bare = false;
     }
+    targets.sweep();
+    if (this.fence) gl.deleteSync(this.fence);
+    this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+  }
+
+  private show(visuals: Visual[], width: number, height: number, frameOf: FrameProvider) {
+    const { gl } = this;
+    gl.scissor(0, 0, width, height);
+    const base = this.blank(width, height, 1);
+    for (const visual of visuals) this.compose(visual, base, frameOf);
+    if (this.bare) gl.scissor(0, 0, width >> 1, height);
+    this.present(base);
+    this.targets.give(base);
   }
 
   private setup() {
     const { gl } = this;
+    this.programs.clear();
+    this.fence = null;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.activeTexture(gl.TEXTURE0);
-    this.blur = new Blur(gl);
-    this.image = makeTexture(gl);
-    this.program = new Program(gl, VERTEX, FRAGMENT);
-    this.program.use();
-    gl.uniform1i(this.at('image'), 0);
-    gl.uniform1i(this.at('lut'), 1);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    gl.clearColor(0, 0, 0, 1);
-    gl.enable(gl.BLEND);
+    this.targets = new Targets(gl, this.deep);
+    this.grading = new Grading(gl);
+    this.image = makeTexture(gl);
   }
 
-  private at(name: string) { return this.program.at(name); }
-
-  private title(l: Layer, width: number, height: number): Frame {
-    return { image: this.titles.get(l.side, l.progress, width, height), width, height };
-  }
-
-  private draw(l: Layer, f: Frame) {
-    const { gl } = this;
-    const fill = l.side.fillBlur && l.media !== null;
-    const mipmaps = fill || l.side.blur > 0;
-    gl.bindTexture(gl.TEXTURE_2D, this.image);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f.image);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mipmaps ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    if (mipmaps) gl.generateMipmap(gl.TEXTURE_2D);
-
-    this.setBlend(l.side.blend);
-    this.setColor(l);
-    gl.uniform1f(this.at('opacity'), l.opacity);
-    gl.uniform1f(this.at('reveal'), l.reveal);
-    gl.uniform1i(this.at('mirror'), l.side.mirror ? 1 : 0);
-
-    const { width: w, height: h } = this.canvas;
-    const [contain, cover] = [Math.min(w / f.width, h / f.height), Math.max(w / f.width, h / f.height)];
-    if (fill) this.quad(f, cover * 1.1, 0, 0, 0, FILL_BLUR);
-    this.quad(f, contain * l.scale, l.x, l.y, l.rotation, l.side.blur);
-  }
-
-  private quad(f: Frame, scale: number, x: number, y: number, degrees: number, blur: number) {
-    const { gl, canvas } = this;
-    let texture = this.image;
-    if (blur > 0) {
-      texture = this.blur.apply(this.image, f.width, f.height, blur);
-      this.program.use();
-      gl.viewport(0, 0, canvas.width, canvas.height);
+  /** Cada shader é preparado na primeira vez em que é usado. */
+  private program(key: string, fragment: () => string, vertex = FULL_VERTEX) {
+    let program = this.programs.get(key);
+    if (!program) {
+      program = new Program(this.gl, vertex, fragment());
+      this.programs.set(key, program);
     }
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.uniform2f(this.at('size'), f.width * scale, f.height * scale);
-    gl.uniform2f(this.at('offset'), x, y);
-    gl.uniform1f(this.at('rotation'), degrees * Math.PI / 180);
+    program.use();
+    return program;
+  }
+
+  private blank(width: number, height: number, alpha: 0 | 1): Target {
+    const { gl } = this;
+    const target = this.targets.take(width, height);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.buffer);
+    gl.clearColor(0, 0, 0, alpha);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    return target;
+  }
+
+  private drawTo(target: Pick<Target, 'width' | 'height'> & { buffer: WebGLFramebuffer | null }) {
+    const { gl } = this;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.buffer);
+    gl.viewport(0, 0, target.width, target.height);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  private setBlend(mode: Blend) {
-    const { gl } = this;
-    const factors: Record<Blend, [number, number]> = {
-      normal: [gl.ONE, gl.ONE_MINUS_SRC_ALPHA],
-      multiply: [gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA],
-      screen: [gl.ONE, gl.ONE_MINUS_SRC_COLOR],
-      add: [gl.ONE, gl.ONE],
-    };
-    gl.blendFunc(...factors[mode]);
+  private compose({ layer, transition }: Visual, base: Target, frameOf: FrameProvider) {
+    const type = transition && transitionById(transition.type);
+    // Uma camada de ajuste não tem imagem própria para a transição deformar: ela entra aos poucos.
+    if (!type || layer.side.adjust) {
+      this.paint(transition ? { ...layer, opacity: layer.opacity * transition.k } : layer, base, layer.side.blend, frameOf);
+      return;
+    }
+    const { width, height } = base;
+    const from = this.blank(width, height, 0), to = this.blank(width, height, 0), out = this.targets.take(width, height);
+    if (transition.from) this.paint(transition.from, from, 'normal', frameOf);
+    this.paint(layer, to, 'normal', frameOf);
+    const program = this.program(`t:${type.id}`, () => transitionFragment(type));
+    program.bind({ from: from.texture, to: to.texture });
+    program.float('aspect', width / height);
+    program.float('k', transition.k);
+    this.drawTo(out);
+    this.place(out, { width, height, x: 0, y: 0, rotation: 0 }, null, 1, layer.side.blend, base);
+    for (const t of [from, to, out]) this.targets.give(t);
   }
 
-  private setColor({ side: { color, chroma } }: Layer) {
-    const { gl } = this;
-    for (const tone of TONES) gl.uniform1f(this.at(tone), color[tone]);
-    for (const [name, rgb] of Object.entries(gradeOf(color))) gl.uniform3f(this.at(name), ...rgb);
-    gl.uniform1f(this.at('vignette'), color.vignette);
-    gl.uniform1i(this.at('keyOn'), chroma.on ? 1 : 0);
-    if (chroma.on) {
-      gl.uniform3f(this.at('keyColor'), ...hexToRgb(chroma.color));
-      gl.uniform1f(this.at('keySimilarity'), chroma.similarity);
-      gl.uniform1f(this.at('keySoftness'), chroma.softness);
+  /** Trata a imagem de uma camada e a coloca sobre `onto`. */
+  private paint(l: Layer, onto: Target, mode: Blend, frameOf: FrameProvider) {
+    const { width: w, height: h } = onto;
+    if (l.side.adjust) {
+      const adjusted = this.develop(l, onto);
+      if (adjusted) this.place(adjusted, { width: w, height: h, x: 0, y: 0, rotation: 0 }, l.side, l.opacity, mode, onto, false);
+      if (adjusted) this.targets.give(adjusted);
+      return;
     }
-    const lut = color.lutId ? this.lutOf(color.lutId) : null;
-    gl.uniform1f(this.at('lutMix'), lut ? color.lutMix : 0);
-    if (lut) {
-      this.bindLut(lut);
-      gl.uniform1f(this.at('lutSize'), lut.size);
+    const frame = l.media ? frameOf(l) : { image: this.titles.get(l.side, l.progress, w, h), width: w, height: h };
+    if (!frame?.width || !frame.height) return;
+    const contain = Math.min(w / frame.width, h / frame.height), cover = Math.max(w / frame.width, h / frame.height);
+    const source = this.upload(frame, contain * l.scale);
+    // Trabalha só com os pixels que vão aparecer: um 4K num preview pequeno custa como um vídeo pequeno.
+    const ratio = Math.min(1, Math.max(contain * l.scale, l.side.fillBlur ? contain : 0));
+    const developed = this.develop(l, source, Math.max(1, Math.ceil(frame.width * ratio)), Math.max(1, Math.ceil(frame.height * ratio)));
+    const picture: Picture = developed ?? source;
+    if (l.side.fillBlur && l.media) {
+      const soft = blur(this.gl, this.program('blur', () => BLUR_FRAGMENT), this.targets, picture, FILL_BLUR);
+      this.place(soft, { width: frame.width * cover * 1.1, height: frame.height * cover * 1.1, x: 0, y: 0, rotation: 0 }, null, l.opacity, mode, onto);
+      this.targets.give(soft);
     }
+    const scale = contain * l.scale;
+    this.place(picture, { width: frame.width * scale, height: frame.height * scale, x: l.x, y: l.y, rotation: l.rotation }, l.side, l.opacity, mode, onto);
+    if (developed) this.targets.give(developed);
   }
 
-  private bindLut(lut: Lut) {
+  private upload(f: Frame, scale: number): Picture {
     const { gl } = this;
-    gl.activeTexture(gl.TEXTURE1);
-    const known = this.luts.get(lut);
-    if (known) gl.bindTexture(gl.TEXTURE_3D, known);
-    else {
-      const texture = gl.createTexture();
-      this.luts.set(lut, texture);
-      gl.bindTexture(gl.TEXTURE_3D, texture);
-      // Estas opções de envio não valem para texturas 3D.
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB16F, lut.size, lut.size, lut.size, 0, gl.RGB, gl.FLOAT, lut.data);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-      for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, wrap, gl.CLAMP_TO_EDGE);
-      for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, filter, gl.LINEAR);
-    }
+    const shrinks = scale * MIPMAP_RATIO < 1;
     gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.image);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f.image);
+    if (shrinks) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, shrinks ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    return { texture: this.image, width: f.width, height: f.height };
+  }
+
+  /** Recorte por cor, nós, efeitos e desfoque, nesta ordem. Devolve null quando não há nada a fazer. */
+  private develop(l: Layer, source: Picture, width = source.width, height = source.height): Target | null {
+    const { side } = l;
+    const aspect = width / height;
+    let current: Target | null = null;
+    const pass = (prepare: (input: WebGLTexture) => void) => {
+      const out = this.targets.take(width, height);
+      prepare((current ?? source).texture);
+      this.gl.disable(this.gl.BLEND);
+      this.drawTo(out);
+      if (current) this.targets.give(current);
+      current = out;
+    };
+    if (side.chroma.on) pass(input => this.useKey(side, input));
+    if (this.bare) return current;
+    for (const node of Grading.active(side.nodes, this.highlighted)) {
+      pass(input => this.grading.use(node, input, aspect, node.lutId ? this.lutOf(node.lutId) : null, node.id === this.highlighted));
+    }
+    for (const effect of side.effects) {
+      const type = effect.on && effectById(effect.type);
+      if (type) pass(input => this.useEffect(type, effect.values, input, aspect, l.local));
+    }
+    if (side.blur > 0) {
+      const input: Picture = current ?? source;
+      this.gl.disable(this.gl.BLEND);
+      const soft = blur(this.gl, this.program('blur', () => BLUR_FRAGMENT), this.targets, input, side.blur);
+      if (current) this.targets.give(current);
+      current = soft;
+    }
+    return current;
+  }
+
+  private useKey({ chroma }: Side, image: WebGLTexture) {
+    const program = this.program('key', () => KEY_FRAGMENT);
+    program.bind({ image });
+    this.gl.uniform3f(program.at('keyColor'), ...hexToRgb(chroma.color));
+    program.float('similarity', chroma.similarity);
+    program.float('softness', chroma.softness);
+  }
+
+  private useEffect(type: EffectType, values: number[], image: WebGLTexture, aspect: number, time: number) {
+    const program = this.program(`e:${type.id}`, () => effectFragment(type));
+    program.bind({ image });
+    program.float('aspect', aspect);
+    program.float('time', time);
+    type.params.forEach((q, i) => program.float(`p${i}`, values[i] ?? q.initial));
+  }
+
+  private place(picture: Picture, at: Place, side: Side | null, opacity: number, mode: Blend, onto: Target, mirrored = side?.mirror ?? false) {
+    const { gl } = this;
+    const native = this.nativeBlend(mode);
+    const behind = native ? null : this.copy(onto);
+    const program = this.program('place', () => PLACE_FRAGMENT, PLACE_VERTEX);
+    program.bind({ image: picture.texture, behind: (behind ?? picture).texture });
+    program.int('mode', native ? -1 : BLENDS.indexOf(mode));
+    program.float('opacity', opacity);
+    program.int('mirror', mirrored);
+    setWindow(program, gl, side?.mask ?? NO_MASK, at.width / at.height);
+    gl.uniform2f(program.at('frame'), onto.width, onto.height);
+    gl.uniform2f(program.at('size'), at.width, at.height);
+    gl.uniform2f(program.at('offset'), at.x, at.y);
+    program.float('rotation', at.rotation * Math.PI / 180);
+    if (native) { gl.enable(gl.BLEND); gl.blendFunc(...native); } else gl.disable(gl.BLEND);
+    this.drawTo(onto);
+    gl.disable(gl.BLEND);
+    if (behind) this.targets.give(behind);
+  }
+
+  /** Misturas que a placa de vídeo faz sozinha, sem copiar o fundo. */
+  private nativeBlend(mode: Blend): [number, number] | null {
+    const { gl } = this;
+    if (mode === 'normal') return [gl.ONE, gl.ONE_MINUS_SRC_ALPHA];
+    if (mode === 'multiply') return [gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA];
+    return mode === 'screen' ? [gl.ONE, gl.ONE_MINUS_SRC_COLOR] : null;
+  }
+
+  private copy(source: Target): Target {
+    const { gl } = this;
+    const { width, height } = source;
+    const copy = this.targets.take(width, height);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, source.buffer);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, copy.buffer);
+    gl.blitFramebuffer(0, 0, width, height, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    return copy;
+  }
+
+  private present(base: Target) {
+    const program = this.program('present', () => PRESENT_FRAGMENT);
+    program.bind({ image: base.texture });
+    this.drawTo({ buffer: null, width: base.width, height: base.height });
   }
 }

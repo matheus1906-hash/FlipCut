@@ -4,7 +4,7 @@ Pesquisa de dezembro de 2026 em páginas oficiais, fóruns e sites de avaliaçã
 
 | Editor | Ponto forte | Queixa comum | No FlipCut |
 | --- | --- | --- | --- |
-| DaVinci Resolve | [Rodas lift, gamma e gain](https://www.blackmagicdesign.com/products/davinciresolve/training/color), cor e áudio | Usa muito a placa de vídeo | Rodas, tons, LUT, scopes e melhoria de voz |
+| DaVinci Resolve | [Rodas lift, gamma e gain](https://www.blackmagicdesign.com/products/davinciresolve/training/color), cor e áudio | Usa muito a placa de vídeo | Nós, rodas, curvas, seleção por cor, janelas, LUT, quatro instrumentos de medição e equalizador |
 | Premiere | [Máscara de objeto e recursos de IA](https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects), padrão do mercado | [Travamentos e assinatura](https://discury.io/reddit-research/video-editing-software) | Trilhas ilimitadas, keyframes, chroma key; máscaras por IA ainda não |
 | Final Cut Pro | [Linha do tempo magnética](https://support.apple.com/guide/final-cut-pro/verb8fcfc133/mac) e [Auditions](https://support.apple.com/guide/final-cut-pro/verbbd34df0/mac) | [Atrasado em IA](https://www.trustradius.com/reviews/final-cut-pro-2026-02-22-04-18-33), só no Mac | Trilha magnética, clipes conectados e lados A e B |
 | CapCut | Rapidez para vídeos curtos e legendas | [Recursos que viraram pagos](https://www.eesel.ai/blog/capcut-reviews) e [termos sobre o conteúdo](https://www.veed.io/learn/capcut-review) | Legendas palavra a palavra, fundo desfocado, tudo local |
@@ -17,9 +17,25 @@ As fontes sobre o CapCut são em parte concorrentes dele, então podem ser parci
 
 As Auditions do Final Cut também guardam alternativas de um clipe. Nos lados A e B, cada lado tem ainda corte, cor, velocidade, som e animação próprios, e uma tecla alterna entre eles.
 
+## Segunda varredura: recurso por recurso
+
+Lida nas páginas oficiais do [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve/color) (cor, [edição](https://www.blackmagicdesign.com/products/davinciresolve/edit) e [som](https://www.blackmagicdesign.com/products/davinciresolve/fairlight)) e do [CapCut](https://www.capcut.com/resource/capcut-standard-vs-pro). No Premiere, a página de [novidades](https://helpx.adobe.com/premiere-pro/using/whats-new.html) e o anúncio de [mais de 90 efeitos e transições](https://blog.adobe.com/en/publish/2025/09/09/introducing-more-than-90-new-effects-transitions-animations-in-premiere-pro); a lista completa de efeitos não abriu.
+
+| Área | Eles oferecem | FlipCut hoje | Falta |
+| --- | --- | --- | --- |
+| Cor | Nós, rodas, curvas, qualificador, janelas, igualar planos (Resolve) | Todos estes | Rodas HDR, color warper, rastreamento de janelas, redução de ruído temporal, ACES |
+| Efeitos | Mais de 90 ResolveFX; mais de 90 efeitos e transições novos no Premiere | 168 efeitos | Extensões de terceiros (OpenFX) |
+| Transições | Mais de 100 no Resolve | 186 | Smooth cut |
+| Desempenho | Proxies e visualização em resolução menor | Proxies, visualização automática, exportação paralela | |
+| Som | Equalizador de 6 faixas, compressor, medidores, automação (Fairlight) | Equalizador de 3 faixas, baixar na fala, nivelar volume | Compressor manual, medidor de loudness, gravação de voz |
+| IA | Legenda automática, recorte de pessoas, rastreamento | Ainda não | Tudo |
+| Edição | Sete tipos de inserção, multicâmera, rampas de velocidade | Ripple, roll, slip, lados A e B | Multicâmera, sobrescrever, rampas |
+
+Falta de memória na placa de vídeo é uma [queixa frequente no Resolve](https://davinciresolveclub.com/davinci-resolve-gpu-memory-full/). Por isso o FlipCut trata só os pixels que aparecem na tela e limita os processos pela memória.
+
 ## Próximas etapas, pela procura
 
 1. Legenda automática e edição pelo texto, com transcrição local
-2. Máscaras e recorte de pessoas
-3. Curvas de cor e estabilização
-4. Rampas de velocidade
+2. Rastreamento, máscaras e recorte de pessoas
+3. Rampas de velocidade e estabilização
+4. Compressor, medidor de loudness e gravação de voz

@@ -33,6 +33,8 @@ export const FORMATS: Format[] = [
   sound('wav', 'WAV · só o som', 'Sem perda, para estúdio. Arquivo grande.', 'audio/wav', 'pcm-s16', () => new WavOutputFormat()),
 ];
 
+export const formatById = (id: string) => FORMATS.find(f => f.id === id)!;
+
 export type Quality = 'low' | 'medium' | 'high' | 'max';
 export const QUALITIES = { low: QUALITY_LOW, medium: QUALITY_MEDIUM, high: QUALITY_HIGH, max: QUALITY_VERY_HIGH };
 

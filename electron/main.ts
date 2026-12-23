@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { totalmem } from 'node:os';
 import { join } from 'node:path';
 import { BrowserWindow, Menu, app, protocol, session } from 'electron';
 import { CONTENT_SECURITY_POLICY, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
@@ -49,7 +50,8 @@ function openWindow() {
     },
   });
   window.once('ready-to-show', () => window.show());
-  void window.loadURL(START_URL);
+  // A memória total ajuda a página a decidir quanto pode usar, sem abrir nenhum canal com o sistema.
+  void window.loadURL(`${START_URL}?memory=${Math.round(totalmem() / 2 ** 30)}`);
   return window;
 }
 

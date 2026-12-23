@@ -32,6 +32,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm run test:studio
+      - run: npm run test:catalog
       # O isolamento do Chromium precisa desta função do sistema, desligada por padrão no Ubuntu 24.04.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: xvfb-run -a npm run test:desktop
@@ -43,7 +45,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, nome: windows }
-          - { os: macos-latest, nome: mac }
+          - { os: macos-15-intel, nome: mac }
           - { os: ubuntu-24.04, nome: linux }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30

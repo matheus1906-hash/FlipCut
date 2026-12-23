@@ -1,7 +1,7 @@
 // Decide o que aparece e o que soa em cada instante. O preview e a exportação seguem o mesmo plano.
 import { valueAt } from './animate';
 import { EPS, activeSide, clamp, clipEnd, isTimed, mediaOf } from './project';
-import type { Clip, Media, Project, Side, Track, TransitionType } from './types';
+import type { Clip, Media, Project, Side, Track } from './types';
 
 const POP_TIME = 0.18;
 
@@ -11,24 +11,46 @@ export interface Span { clip: Clip; side: Side; media: Media | null; enter: numb
 export interface Layer {
   clip: Clip; side: Side; media: Media | null;
   source: number;
+  /** Segundos desde o início do clipe; move os efeitos animados. */
+  local: number;
   /** Andamento do clipe, de 0 a 1; anima legendas. */
   progress: number;
   opacity: number; scale: number; x: number; y: number; rotation: number;
-  /** Fração da largura já revelada pela transição "wipe". */
-  reveal: number;
 }
+
+/** O que uma trilha mostra: uma camada, ou duas durante uma transição. */
+export interface Visual { layer: Layer; transition: { type: string; from: Layer | null; k: number } | null }
 
 const enterTime = (c: Clip) => c.transition ? Math.min(c.transition.duration, activeSide(c).duration) : 0;
 
-export function spansOf(p: Project, track: Track): Span[] {
-  return track.clips.map((clip, i) => {
-    const side = activeSide(clip);
-    const next = track.clips[i + 1];
-    const end = clipEnd(clip);
-    const touches = next && Math.abs(next.start - end) < EPS;
-    return { clip, side, media: mediaOf(p, side), enter: enterTime(clip), end, tail: touches ? enterTime(next) : 0 };
-  });
+function spanAt(p: Project, clips: Clip[], i: number): Span {
+  const clip = clips[i], next = clips[i + 1], side = activeSide(clip), end = clipEnd(clip);
+  const touches = next && Math.abs(next.start - end) < EPS;
+  return { clip, side, media: mediaOf(p, side), enter: enterTime(clip), end, tail: touches ? enterTime(next) : 0 };
 }
+
+/** Índice do último clipe que começa até `t`; os clipes estão sempre em ordem. */
+function lastStarted(clips: Clip[], t: number): number {
+  let low = 0, high = clips.length;
+  while (low < high) {
+    const mid = (low + high) >> 1;
+    if (clips[mid].start <= t + EPS) low = mid + 1; else high = mid;
+  }
+  return low - 1;
+}
+
+/** Clipes presentes entre `from` e `to`, sem percorrer a trilha inteira. */
+export function spansBetween(p: Project, track: Track, from: number, to: number): Span[] {
+  const spans: Span[] = [];
+  // O clipe anterior ao atual ainda pode estar saindo por uma transição.
+  for (let i = Math.max(0, lastStarted(track.clips, from) - 1); i < track.clips.length && track.clips[i].start <= to; i++) {
+    const span = spanAt(p, track.clips, i);
+    if (span.end + span.tail > from) spans.push(span);
+  }
+  return spans;
+}
+
+export const spansOf = (p: Project, track: Track): Span[] => track.clips.map((_, i) => spanAt(p, track.clips, i));
 
 export const isActive = (s: Span, t: number) => t >= s.clip.start - EPS && t < s.end + s.tail - EPS;
 
@@ -38,39 +60,41 @@ export function spanSource(s: Span, t: number): number {
   return s.media && isTimed(s.media) ? clamp(source, 0, Math.max(0, s.media.duration - 0.02)) : source;
 }
 
-type Mover = (l: Layer, k: number) => void;
-const TRANSITION: Record<TransitionType, { enter: Mover; leave: Mover }> = {
-  dissolve: { enter: (l, k) => { l.opacity *= k; }, leave: () => {} },
-  wipe: { enter: (l, k) => { l.reveal = k; }, leave: () => {} },
-  slide: { enter: (l, k) => { l.x += 1 - k; }, leave: (l, k) => { l.x -= k; } },
-  zoom: {
-    enter: (l, k) => { l.opacity *= k; l.scale *= 1.35 - 0.35 * k; },
-    leave: (l, k) => { l.scale *= 1 + 0.35 * k; },
-  },
-};
 const smooth = (k: number) => k * k * (3 - 2 * k);
 
-function layerOf(s: Span, next: Span | undefined, t: number): Layer {
-  const local = t - s.clip.start;
+function layerOf(s: Span, t: number): Layer {
+  const local = Math.max(0, t - s.clip.start);
   const at = (prop: 'opacity' | 'scale' | 'x' | 'y' | 'rotation') => valueAt(s.side, prop, local);
-  const layer: Layer = {
-    clip: s.clip, side: s.side, media: s.media, source: spanSource(s, t),
-    progress: clamp(local / s.side.duration, 0, 1), reveal: 1,
-    opacity: at('opacity'), scale: at('scale'), x: at('x'), y: at('y'), rotation: at('rotation'),
+  const popping = !s.media && s.side.textAnimation === 'pop' && local < POP_TIME;
+  return {
+    clip: s.clip, side: s.side, media: s.media, source: spanSource(s, t), local, progress: clamp(local / s.side.duration, 0, 1),
+    opacity: at('opacity'), scale: at('scale') * (popping ? 0.6 + 0.4 * smooth(local / POP_TIME) : 1),
+    x: at('x'), y: at('y'), rotation: at('rotation'),
   };
-  if (!s.media && s.side.textAnimation === 'pop' && local < POP_TIME) layer.scale *= 0.6 + 0.4 * smooth(clamp(local / POP_TIME, 0, 1));
-  if (s.enter && local < s.enter) TRANSITION[s.clip.transition!.type].enter(layer, smooth(clamp(local / s.enter, 0, 1)));
-  if (s.tail && next && t >= s.end) TRANSITION[next.clip.transition!.type].leave(layer, smooth(clamp((t - s.end) / s.tail, 0, 1)));
-  return layer;
 }
 
-/** Camadas visíveis em `t`, de baixo para cima. */
-export function layersAt(p: Project, t: number): Layer[] {
-  return p.tracks.filter(k => k.kind !== 'audio' && !k.hidden).reverse().flatMap(track => {
-    const spans = spansOf(p, track);
-    return spans.flatMap((s, i) => isActive(s, t) ? [layerOf(s, spans[i + 1], t)] : []);
-  });
+/** O que compor em `t`, de baixo para cima. */
+export function visualsAt(p: Project, t: number): Visual[] {
+  const visuals: Visual[] = [];
+  for (let i = p.tracks.length - 1; i >= 0; i--) {
+    const track = p.tracks[i];
+    if (track.kind === 'audio' || track.hidden) continue;
+    const active = spansBetween(p, track, t, t).filter(s => isActive(s, t));
+    const current = active.at(-1);
+    if (!current) continue;
+    const layer = layerOf(current, t);
+    const entering = current.enter > 0 && layer.local < current.enter;
+    visuals.push({ layer, transition: entering ? {
+      type: current.clip.transition!.type, from: active.length > 1 ? layerOf(active[active.length - 2], t) : null,
+      k: smooth(clamp(layer.local / current.enter, 0, 1)),
+    } : null });
+  }
+  return visuals;
 }
+
+/** Todas as camadas necessárias em `t`, inclusive as que estão saindo. */
+export const layersAt = (p: Project, t: number): Layer[] =>
+  visualsAt(p, t).flatMap(v => v.transition?.from ? [v.transition.from, v.layer] : [v.layer]);
 
 /** Volume final do clipe em `t`, com keyframes, fades e a passagem de som das transições. */
 export function gainAt(track: Track, s: Span, t: number): number {

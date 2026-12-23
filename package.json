@@ -1,6 +1,6 @@
 {
   "name": "flipcut",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,8 @@
     "desktop": "npm run build && electron .",
     "dist": "npm run build && electron-builder --publish never",
     "test:e2e": "node tests/e2e/web.mjs",
+    "test:studio": "node tests/e2e/studio.mjs",
+    "test:catalog": "node tests/e2e/catalog.mjs",
     "test:desktop": "node tests/e2e/desktop.mjs",
     "test:exports": "node tests/e2e/exports.mjs",
     "test:packaged": "node tests/e2e/packaged.mjs"

@@ -4,6 +4,7 @@ import { LEVELS_PER_SECOND } from '../core/silence';
 import type { Store } from '../core/store';
 import type { Clip, Side, Track } from '../core/types';
 import type { Library } from '../engine/library';
+import { tr } from '../i18n';
 import { $, h, trackPointer } from './dom';
 import { icon } from './icons';
 
@@ -11,7 +12,12 @@ export const MEDIA_DRAG = 'application/x-flipcut-media';
 const SNAP_PX = 8;
 const DRAG_START_PX = 4;
 const MAX_WAVE_PX = 8000;
+/** Quanto além da área visível fica pronto, em telas. */
+const MARGIN = 1;
 const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
+
+/** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
+const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio)/, word => tr(word));
 
 interface Hooks { time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
 
@@ -27,6 +33,10 @@ export class Timeline {
     for (const e of entries) if (e.isIntersecting) { this.waves.unobserve(e.target); this.drawWave(e.target as HTMLCanvasElement); }
   }, { root: this.scroll, rootMargin: '200px' });
 
+  /** Trecho desenhado, em pixels. Só ele tem elementos na tela. */
+  private drawn = { from: 0, to: 0 };
+  private dragging = false;
+
   constructor(private store: Store, private lib: Library, private hooks: Hooks) {
     this.ruler.onpointerdown = e => {
       const go = (ev: PointerEvent) => hooks.seek(this.timeAt(ev.clientX));
@@ -38,7 +48,12 @@ export class Timeline {
       e.preventDefault();
       this.setZoom(this.zoom * Math.exp(-e.deltaY / 300));
     }, { passive: false });
-    new ResizeObserver(() => this.renderRuler()).observe(this.scroll);
+    this.scroll.addEventListener('scroll', () => {
+      const { scrollLeft, clientWidth } = this.scroll;
+      const outside = scrollLeft < this.drawn.from && this.drawn.from > 0 || scrollLeft + clientWidth > this.drawn.to;
+      if (outside && !this.dragging) this.render();
+    });
+    new ResizeObserver(() => this.render()).observe(this.scroll);
   }
 
   setZoom(z: number) {
@@ -50,6 +65,8 @@ export class Timeline {
 
   render() {
     this.waves.disconnect();
+    const { scrollLeft, clientWidth } = this.scroll;
+    this.drawn = { from: Math.max(0, scrollLeft - clientWidth * MARGIN), to: scrollLeft + clientWidth * (1 + MARGIN) };
     this.lanes.replaceChildren(...this.store.project.tracks.flatMap(t => [this.header(t), this.lane(t)]));
     this.renderRuler();
     this.tick(false);
@@ -76,30 +93,31 @@ export class Timeline {
     this.content.style.setProperty('--width', `${width}px`);
     const step = RULER_STEPS.find(s => s * this.zoom >= 64) ?? 3600;
     const marks: Node[] = [];
-    for (let t = 0; t * this.zoom < width; t += step) {
+    const last = Math.min(width, this.drawn.to);
+    for (let t = Math.floor(this.drawn.from / this.zoom / step) * step; t * this.zoom < last; t += step) {
       const label = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}${t % 1 ? ',5' : ''}`;
       marks.push(h('span', { style: `left:${t * this.zoom}px` }, label));
     }
-    for (const t of this.store.project.markers) marks.push(h('i', { style: `left:${t * this.zoom}px`, title: 'Marcador' }));
+    for (const t of this.store.project.markers) marks.push(h('i', { style: `left:${t * this.zoom}px`, title: tr('Marcador') }));
     this.ruler.replaceChildren(...marks);
   }
 
   private header(t: Track) {
     const toggle = (on: boolean, off: 'mute' | 'hidden', normal: 'sound' | 'eye', label: string, change: (x: Track) => void) =>
-      h('button', { className: 'icon', title: label, 'aria-label': `${label}: ${t.name}`, 'aria-pressed': on,
+      h('button', { className: 'icon', title: tr(label), 'aria-label': `${tr(label)}: ${trackName(t)}`, 'aria-pressed': on,
         onclick: () => this.store.update(p => change(p.tracks.find(x => x.id === t.id)!)) }, icon(on ? off : normal));
     const buttons = [toggle(t.muted, 'mute', 'sound', 'Silenciar', x => { x.muted = !x.muted; })];
     if (t.kind !== 'audio') buttons.unshift(toggle(t.hidden, 'hidden', 'eye', 'Ocultar', x => { x.hidden = !x.hidden; }));
     if (t.kind !== 'main' && !t.clips.length) {
-      buttons.push(h('button', { className: 'icon', title: 'Apagar trilha', 'aria-label': `Apagar trilha ${t.name}`,
+      buttons.push(h('button', { className: 'icon', title: tr('Apagar trilha'), 'aria-label': `${tr('Apagar trilha')} ${trackName(t)}`,
         onclick: () => this.store.update(p => edit.removeTrack(p, t.id)) }, icon('trash')));
     }
-    return h('div', { className: `track-head ${t.kind}` }, h('span', { title: t.name }, t.name), ...buttons);
+    return h('div', { className: `track-head ${t.kind}` }, h('span', { title: trackName(t) }, trackName(t)), ...buttons);
   }
 
   private lane(t: Track) {
     const lane = h('div', { className: `lane ${t.kind}${t.muted && t.kind === 'audio' || t.hidden ? ' off' : ''}`, 'data-track': t.id },
-      ...t.clips.map(c => this.clip(c, t)));
+      ...t.clips.filter(c => this.isDrawn(c)).map(c => this.clip(c, t)));
     lane.onpointerdown = e => {
       if (e.target !== lane) return;
       this.hooks.select(null);
@@ -126,11 +144,15 @@ export class Timeline {
     return lane;
   }
 
+  private isDrawn(c: Clip) {
+    return c.id === this.hooks.selected() || c.start * this.zoom <= this.drawn.to && clipEnd(c) * this.zoom >= this.drawn.from;
+  }
+
   private clip(c: Clip, track: Track) {
     const side = activeSide(c);
     const media = mediaOf(this.store.project, side);
-    const name = media?.name ?? (side.text.replace(/\n/g, ' ') || 'Título');
-    const kind = media?.kind ?? 'text';
+    const name = side.adjust ? tr('Camada de ajuste') : media?.name ?? (side.text.replace(/\n/g, ' ') || tr('Título'));
+    const kind = side.adjust ? 'adjust' : media?.kind ?? 'text';
     const selected = c.id === this.hooks.selected();
     const el = h('div', {
       className: ['clip', kind, c.active ? 'b' : 'a', c.sides[1] ? 'two' : '', selected ? 'selected' : ''].join(' '),
@@ -234,6 +256,7 @@ export class Timeline {
     // A seleção redesenhou a linha do tempo: usa o elemento atual.
     const el = this.lanes.querySelector<HTMLElement>(`[data-id="${CSS.escape(c.id)}"]`)!;
     let start = c.start, to = track.id, moved = false;
+    this.dragging = true;
     trackPointer(ev => {
       const dx = ev.clientX - e.clientX;
       if (!moved && Math.hypot(dx, ev.clientY - e.clientY) < DRAG_START_PX) return;
@@ -250,6 +273,7 @@ export class Timeline {
         if (el.parentElement !== lane) lane.append(el);
       }
     }, () => {
+      this.dragging = false;
       if (!moved) return;
       this.store.update(p => edit.moveClip(p, c.id, to, start));
       this.render(); // volta ao lugar mesmo se nada mudou

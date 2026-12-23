@@ -1,4 +1,5 @@
-import { $, h } from './dom';
+import { tr } from '../i18n';
+import { $, h, plain } from './dom';
 import { icon, type IconName } from './icons';
 
 export interface Command {
@@ -11,7 +12,7 @@ const MAC = navigator.platform.startsWith('Mac');
 const KEY_NAMES: Record<string, string> = {
   mod: MAC ? '⌘' : 'Ctrl', shift: 'Shift', space: 'Espaço', arrowleft: '←', arrowright: '→', delete: 'Del', home: 'Home', end: 'End',
 };
-export const showKeys = (combo: string) => combo.split('+').map(k => KEY_NAMES[k] ?? k.toUpperCase()).join(' ');
+export const showKeys = (combo: string) => combo.split('+').map(k => tr(KEY_NAMES[k] ?? k.toUpperCase())).join(' ');
 
 const TYPING = 'textarea, select, input:not([type=range]):not([type=checkbox])';
 
@@ -29,11 +30,21 @@ export class Commands {
   mount(parent: HTMLElement, ids: string[], withText = false) {
     for (const id of ids) {
       const c = this.get(id);
-      const hint = c.keys ? `${c.label} (${showKeys(c.keys[0])})` : c.label;
-      const button = h('button', { id: `cmd-${id}`, title: hint, 'aria-label': c.label, onclick: () => c.run() }, icon(c.icon!));
-      if (withText) button.append(c.label); else button.className = 'icon';
+      const button = h('button', { id: `cmd-${id}`, onclick: () => c.run() }, icon(c.icon!));
+      if (withText) button.append(h('span')); else button.className = 'icon';
       parent.append(button);
       this.buttons.push([button, c]);
+    }
+  }
+
+  /** Escreve os nomes no idioma atual. */
+  translate() {
+    for (const [button, c] of this.buttons) {
+      const label = tr(c.label);
+      button.title = c.keys ? `${label} (${showKeys(c.keys[0])})` : label;
+      button.setAttribute('aria-label', label);
+      const text = button.querySelector('span');
+      if (text) text.textContent = label;
     }
   }
 
@@ -55,11 +66,9 @@ export class Commands {
   }
 }
 
-const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-
 /** Busca de comandos: tudo que o app faz, a poucas letras de distância. */
 export function openPalette(commands: Command[]) {
-  const input = h('input', { type: 'text', placeholder: 'O que você quer fazer?', 'aria-label': 'Buscar comando' });
+  const input = h('input', { type: 'text', placeholder: tr('O que você quer fazer?'), 'aria-label': tr('Buscar comando') });
   const list = h('div', { className: 'results' });
   const dialog = h('dialog', { className: 'palette' }, input, list);
   let found: Command[] = [], index = 0;
@@ -68,13 +77,13 @@ export function openPalette(commands: Command[]) {
   const draw = () => {
     list.replaceChildren(...found.length ? found.map((c, i) => h('button', {
       className: i === index ? 'current' : '', onclick: () => choose(c),
-    }, ...(c.icon ? [icon(c.icon)] : []), h('span', {}, c.label), ...(c.keys ? [h('kbd', {}, showKeys(c.keys[0]))] : [])))
-      : [h('p', { className: 'hint' }, 'Nenhum comando encontrado. Tente outra palavra.')]);
+    }, ...(c.icon ? [icon(c.icon)] : []), h('span', {}, tr(c.label)), ...(c.keys ? [h('kbd', {}, showKeys(c.keys[0]))] : [])))
+      : [h('p', { className: 'hint' }, tr('Nenhum comando encontrado. Tente outra palavra.'))]);
     list.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
   };
   const search = () => {
     const words = plain(input.value).split(/\s+/);
-    found = commands.filter(c => (c.enabled?.() ?? true) && words.every(w => plain(c.label).includes(w)));
+    found = commands.filter(c => (c.enabled?.() ?? true) && words.every(w => plain(tr(c.label)).includes(w)));
     index = 0;
     draw();
   };

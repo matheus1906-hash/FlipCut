@@ -1,27 +1,141 @@
-export const VERTEX = `#version 300 es
+// Convenção: em toda imagem de trabalho, v = 0 é o topo. Só a passagem final, para a tela, inverte.
+import type { EffectType } from '../core/catalog/effects';
+import type { TransitionType } from '../core/catalog/transitions';
+import { BLENDS } from '../core/types';
+
+const HEAD = `#version 300 es
+precision highp float; precision highp sampler3D;
+in vec2 uv; out vec4 result;
+const vec3 LUMA = vec3(.2126, .7152, .0722);
+float luma(vec3 c) { return dot(c, LUMA); }
+mat2 rot(float a) { float s = sin(a), c = cos(a); return mat2(c, s, -s, c); }
+`;
+
+const RANDOM = `
+float rnd(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y);
+}
+`;
+
+/** Forma com borda macia, usada para limitar um nó de cor ou recortar um clipe. */
+const WINDOW = `
+uniform int wShape; uniform vec2 wCenter, wSize; uniform float wRotation, wFeather, aspect; uniform bool wInvert;
+float window(vec2 p) {
+  if (wShape == 0) return 1.;
+  vec2 d = rot(-wRotation) * ((p - wCenter) * vec2(aspect, 1)) / (wSize * .5 * vec2(aspect, 1));
+  float r = wShape == 1 ? length(d) : wShape == 2 ? max(abs(d.x), abs(d.y)) : 1. + d.y * .5;
+  float m = smoothstep(1. + wFeather * .5 + .004, 1. - wFeather * .5 - .004, r);
+  return wInvert ? 1. - m : m;
+}
+`;
+
+/** Preenche a imagem de trabalho inteira. */
+export const FULL_VERTEX = `#version 300 es
 in vec2 pos; out vec2 uv;
+void main() { uv = pos; gl_Position = vec4(pos * 2. - 1., 0, 1); }`;
+
+/** Posiciona o clipe no quadro. */
+export const PLACE_VERTEX = `#version 300 es
+in vec2 pos; out vec2 uv, place;
 uniform vec2 frame, size, offset; uniform float rotation; uniform bool mirror;
 void main() {
+  place = pos;
   uv = vec2(mirror ? 1. - pos.x : pos.x, pos.y);
   vec2 p = (pos - .5) * size;
   float s = sin(rotation), c = cos(rotation);
   p = vec2(p.x * c - p.y * s, p.x * s + p.y * c) + offset * frame;
-  gl_Position = vec4(p.x / frame.x * 2., -p.y / frame.y * 2., 0, 1);
+  gl_Position = vec4(p / frame * 2., 0, 1);
 }`;
 
-export const FRAGMENT = `#version 300 es
-precision highp float; precision highp sampler3D;
-in vec2 uv; out vec4 result;
-uniform sampler2D image; uniform sampler3D lut;
-uniform vec2 frame;
-uniform float opacity, reveal, vignette, lutMix, lutSize;
-uniform float exposure, contrast, saturation, temperature, tint, shadows, highlights;
-uniform vec3 lift, gamma, gain, keyColor;
-uniform float keySimilarity, keySoftness; uniform bool keyOn;
+const HSL = `
+float lumOf(vec3 c) { return dot(c, vec3(.3, .59, .11)); }
+float satOf(vec3 c) { return max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)); }
+vec3 setLum(vec3 c, float l) {
+  c += l - lumOf(c);
+  float n = min(c.r, min(c.g, c.b)), x = max(c.r, max(c.g, c.b));
+  if (n < 0.) c = l + (c - l) * l / max(l - n, 1e-5);
+  if (x > 1.) c = l + (c - l) * (1. - l) / max(x - l, 1e-5);
+  return c;
+}
+vec3 setSat(vec3 c, float s) { float n = min(c.r, min(c.g, c.b)), d = satOf(c); return d > 0. ? (c - n) * s / d : vec3(0); }
+`;
 
-const vec3 LUMA = vec3(.2126, .7152, .0722);
+const HARD = 'mix(2. * b * s, 1. - 2. * (1. - b) * (1. - s), step(.5, s))';
+const BLEND_CODE: Record<(typeof BLENDS)[number], string> = {
+  normal: 's', multiply: 'b * s', screen: 'b + s - b * s', add: 'min(b + s, 1.)',
+  overlay: 'mix(2. * b * s, 1. - 2. * (1. - b) * (1. - s), step(.5, b))', hardlight: HARD,
+  softlight: 'mix(b - (1. - 2. * s) * b * (1. - b), b + (2. * s - 1.) * (sqrt(b) - b), step(.5, s))',
+  darken: 'min(b, s)', lighten: 'max(b, s)', dodge: 'min(b / max(1. - s, 1e-4), 1.)', burn: '1. - min((1. - b) / max(s, 1e-4), 1.)',
+  linearburn: 'max(b + s - 1., 0.)', vividlight: 'mix(1. - min((1. - b) / max(2. * s, 1e-4), 1.), min(b / max(2. - 2. * s, 1e-4), 1.), step(.5, s))',
+  difference: 'abs(b - s)', exclusion: 'b + s - 2. * b * s', subtract: 'max(b - s, 0.)', divide: 'min(b / max(s, 1e-4), 1.)',
+  hue: 'setLum(setSat(s, satOf(b)), lumOf(b))', saturation: 'setLum(setSat(b, satOf(s)), lumOf(b))',
+  color: 'setLum(s, lumOf(b))', luminosity: 'setLum(b, lumOf(s))',
+};
 
+/** Coloca o clipe sobre o que já foi desenhado. Com `mode` negativo, a própria placa faz a mistura. */
+export const PLACE_FRAGMENT = `${HEAD}${WINDOW}${HSL}
+in vec2 place;
+uniform sampler2D image, behind; uniform vec2 frame; uniform float opacity; uniform int mode;
+vec3 blend(vec3 b, vec3 s) {
+  switch (mode) {
+${BLENDS.map((name, i) => `    case ${i}: return ${BLEND_CODE[name]};`).join('\n')}
+  }
+  return s;
+}
+void main() {
+  // Suaviza a borda de clipes girados.
+  vec2 edge = min(place, 1. - place) / max(fwidth(place), vec2(1e-6));
+  vec4 s = texture(image, uv) * opacity * window(place) * clamp(min(edge.x, edge.y) + .5, 0., 1.);
+  if (mode < 0) { result = s; return; }
+  vec4 b = texture(behind, gl_FragCoord.xy / frame);
+  vec3 mixed = blend(clamp(b.rgb / max(b.a, 1e-5), 0., 1.), clamp(s.rgb / max(s.a, 1e-5), 0., 1.));
+  result = vec4(s.rgb * (1. - b.a) + b.rgb * (1. - s.a) + mixed * s.a * b.a, s.a + b.a - s.a * b.a);
+}`;
+
+/** Recorta pela cor do fundo. */
+export const KEY_FRAGMENT = `${HEAD}
+uniform sampler2D image; uniform vec3 keyColor; uniform float similarity, softness;
 vec2 chroma(vec3 c) { return vec2(dot(c, vec3(-.1146, -.3854, .5)), dot(c, vec3(.5, -.4542, -.0458))); }
+void main() {
+  vec4 t = texture(image, uv);
+  vec3 c = t.rgb / max(t.a, 1e-5);
+  float a = t.a * smoothstep(similarity * .5, similarity * .5 + softness * .5 + .001, distance(chroma(c), chroma(keyColor)));
+  // Tira o reflexo verde ou azul que sobra nas bordas.
+  if (keyColor.g > keyColor.b) c.g = min(c.g, max(c.r, c.b)); else c.b = min(c.b, max(c.r, c.g));
+  result = vec4(c * a, a);
+}`;
+
+/** Um nó de cor: primárias, rodas, curvas, LUT e vinheta, limitados pela janela e pelo qualificador. */
+export const NODE_FRAGMENT = `${HEAD}${WINDOW}
+uniform sampler2D image, curves; uniform sampler3D lut;
+uniform float amount, vignette, lutMix, lutSize;
+uniform float exposure, contrast, saturation, temperature, tint, shadows, highlights;
+uniform vec3 lift, gamma, gain;
+uniform bool curvesOn, qualifierOn, showSelection;
+uniform float hue, hueWidth, satMin, satMax, lumMin, lumMax, softness;
+
+vec3 hsl(vec3 c) {
+  float x = max(c.r, max(c.g, c.b)), d = x - min(c.r, min(c.g, c.b));
+  float h = d < 1e-5 ? 0. : x == c.r ? mod((c.g - c.b) / d, 6.) : x == c.g ? (c.b - c.r) / d + 2. : (c.r - c.g) / d + 4.;
+  return vec3(h / 6., d / max(x, 1e-5), luma(c));
+}
+vec4 curveAt(float x, float row) { return texture(curves, vec2((clamp(x, 0., 1.) * 255. + .5) / 256., row)); }
+
+vec3 applyCurves(vec3 c) {
+  c = vec3(curveAt(c.r, .25).a, curveAt(c.g, .25).a, curveAt(c.b, .25).a);
+  c = clamp(vec3(curveAt(c.r, .25).r, curveAt(c.g, .25).g, curveAt(c.b, .25).b), 0., 1.);
+  vec3 q = hsl(c), k = curveAt(q.x, .75).rgb - .5;
+  float l = q.z, strength = smoothstep(0., .1, q.y);
+  // Gira a cor em torno do eixo dos cinzas.
+  float a = k.x * 2.0944 * strength, ca = cos(a);
+  const vec3 axis = vec3(.57735);
+  c = c * ca - cross(axis, c) * sin(a) + axis * dot(axis, c) * (1. - ca);
+  c += l - luma(c);
+  c = mix(vec3(l), c, 1. + k.y * 2.);
+  return clamp(c * exp2(k.z * 2. * strength), 0., 1.);
+}
 
 vec3 grade(vec3 c) {
   // Exposição e balanço de branco em luz linear, como numa câmera.
@@ -31,38 +145,56 @@ vec3 grade(vec3 c) {
   c = pow(pow(c, vec3(2.2)) * light, vec3(1. / 2.2));
   c = c * gain + lift * (1. - c);
   c = pow(max(c, 0.), gamma);
-  float l = clamp(dot(c, LUMA), 0., 1.);
+  float l = clamp(luma(c), 0., 1.);
   c += shadows * 1.05 * (1. - l) * (1. - l) * l + highlights * .35 * l * l;
   c = (c - .5) * (contrast >= 0. ? 1. + contrast : 1. + contrast * .8) + .5;
-  c = clamp(mix(vec3(dot(c, LUMA)), c, 1. + saturation), 0., 1.);
+  c = clamp(mix(vec3(luma(c)), c, 1. + saturation), 0., 1.);
+  if (curvesOn) c = applyCurves(c);
   if (lutMix > 0.) c = mix(c, texture(lut, c * (lutSize - 1.) / lutSize + .5 / lutSize).rgb, lutMix);
-  return c;
+  return c * (1. - vignette * smoothstep(.35, .95, length((uv - .5) * 1.3)));
+}
+
+float range(float v, float low, float high) {
+  return smoothstep(low - softness - .001, low, v) * smoothstep(high + softness + .001, high, v);
+}
+float selection(vec3 c) {
+  float m = window(uv);
+  if (!qualifierOn) return m;
+  vec3 q = hsl(c);
+  float away = abs(fract(q.x - hue + .5) - .5);
+  return m * smoothstep(hueWidth * .5 + softness * .3 + .001, hueWidth * .5, away) * range(q.y, satMin, satMax) * range(q.z, lumMin, lumMax);
 }
 
 void main() {
-  if (gl_FragCoord.x > reveal * frame.x) discard;
   vec4 t = texture(image, uv);
-  vec3 c = t.a > 0. ? t.rgb / t.a : vec3(0);
-  float a = t.a * opacity;
-  if (keyOn) {
-    float d = distance(chroma(c), chroma(keyColor));
-    a *= smoothstep(keySimilarity * .5, keySimilarity * .5 + keySoftness * .5 + .001, d);
-    // Tira o reflexo verde ou azul que sobra nas bordas.
-    if (keyColor.g > keyColor.b) c.g = min(c.g, max(c.r, c.b)); else c.b = min(c.b, max(c.r, c.g));
-  }
-  c = grade(c);
-  c *= 1. - vignette * smoothstep(.35, .95, length((uv - .5) * 1.3));
-  result = vec4(clamp(c, 0., 1.) * a, a);
+  vec3 c = clamp(t.rgb / max(t.a, 1e-5), 0., 1.);
+  float m = selection(c);
+  if (showSelection) c = mix(vec3(luma(c) * .25), c, m); else c = mix(c, clamp(grade(c), 0., 1.), m * amount);
+  result = vec4(c * t.a, t.a);
 }`;
 
-export const BLUR_VERTEX = `#version 300 es
-in vec2 pos; out vec2 uv;
-void main() { uv = pos; gl_Position = vec4(pos * 2. - 1., 0, 1); }`;
+/** Efeitos medem detalhes numa tela de referência de 1080 linhas: o preview leve e a exportação em 4K saem iguais. */
+export const effectFragment = (e: EffectType) => `${HEAD}${RANDOM}
+uniform sampler2D image; uniform float aspect, time, p0, p1, p2, p3;
+vec4 src(vec2 p) { return texture(image, p); }
+void main() {
+  vec2 size = vec2(aspect, 1) * 1080.; vec4 c;
+  ${e.code}
+  c.a = clamp(c.a, 0., 1.); result = vec4(clamp(c.rgb, 0., c.a), c.a);
+}`;
+
+export const transitionFragment = (t: TransitionType) => `${HEAD}${RANDOM}
+uniform sampler2D from, to; uniform float aspect, k;
+vec4 A(vec2 p) { return texture(from, p); }
+vec4 B(vec2 p) { return texture(to, p); }
+void main() {
+  vec4 c;
+  ${t.code}
+  c.a = clamp(c.a, 0., 1.); result = vec4(clamp(c.rgb, 0., c.a), c.a);
+}`;
 
 /** Média gaussiana sobre um nível já reduzido da imagem: desfoque amplo com poucas leituras. */
-export const BLUR_FRAGMENT = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 result;
+export const BLUR_FRAGMENT = `${HEAD}
 uniform sampler2D image; uniform vec2 spread; uniform float lod;
 void main() {
   vec4 sum = vec4(0); float total = 0.;
@@ -73,4 +205,12 @@ void main() {
     total += w;
   }
   result = sum / total;
+}`;
+
+/** Leva o resultado à tela. O ruído de menos de um nível evita faixas em céus e degradês. */
+export const PRESENT_FRAGMENT = `${HEAD}${RANDOM}
+uniform sampler2D image;
+void main() {
+  vec3 c = texture(image, vec2(uv.x, 1. - uv.y)).rgb;
+  result = vec4(c + (rnd(gl_FragCoord.xy) - .5) / 256., 1);
 }`;

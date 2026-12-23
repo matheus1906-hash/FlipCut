@@ -1,3 +1,5 @@
+import { tr } from '../i18n';
+
 export const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
 type Props = Record<string, unknown>;
@@ -29,7 +31,10 @@ export function toast(message: string) {
   timer = window.setTimeout(() => el.classList.remove('show'), 5000);
 }
 
-export const messageOf = (e: unknown) => e instanceof Error ? e.message : String(e);
+export const messageOf = (e: unknown) => tr(e instanceof Error ? e.message : String(e));
+
+/** Texto sem acentos nem maiúsculas, para buscas. */
+export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export function formatTime(t: number, fps: number) {
   const frames = Math.round(t * fps);

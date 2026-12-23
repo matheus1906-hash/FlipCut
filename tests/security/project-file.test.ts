@@ -27,7 +27,7 @@ describe('arquivo de projeto não confiável', () => {
     ['número nulo (NaN em JSON)', p => { p.tracks[1].clips[0].start = null; }],
     ['lado A ausente', p => { p.tracks[1].clips[0].sides[0] = null; }],
     ['mídia inexistente', p => { p.tracks[1].clips[0].sides[0].mediaId = 'fantasma'; }],
-    ['LUT inexistente', p => { p.tracks[1].clips[0].sides[0].color.lutId = 'fantasma'; }],
+    ['LUT inexistente', p => { p.tracks[1].clips[0].sides[0].nodes[0].lutId = 'fantasma'; }],
     ['ids repetidos', p => { p.media[1].id = p.media[0].id; }],
     ['sem trilha principal', p => { p.tracks.splice(1, 1); }],
     ['trilhas demais', p => { p.tracks = Array(201).fill(p.tracks[0]); }],

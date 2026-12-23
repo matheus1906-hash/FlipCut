@@ -3,6 +3,8 @@ import type { Project } from '../core/types';
 import { exportProject, type ExportOptions } from '../engine/exporter';
 import { FORMATS, FRAME_RATES, SIZES, outputSize, supportedFormats, type Quality } from '../engine/formats';
 import type { Library } from '../engine/library';
+import type { Budget } from '../core/resources';
+import { tr } from '../i18n';
 import { $, download, h, messageOf, safeFileName, toast } from './dom';
 
 const QUALITIES: [Quality, string][] = [['low', 'Leve, para enviar rápido'], ['medium', 'Boa'], ['high', 'Alta'], ['max', 'Máxima']];
@@ -16,35 +18,57 @@ async function chooseFile(name: string): Promise<FileSystemFileHandle | null> {
   return pick ? pick.call(window, { suggestedName: name }) : null;
 }
 
+const showTime = (s: number) => s < 60 ? `${Math.ceil(s)} s` : `${Math.ceil(s / 60)} min`;
+
 const wasCancelled = (e: unknown) => e instanceof DOMException && e.name === 'AbortError';
 
 function select(options: [string | number, string][], chosen: string | number) {
-  return h('select', {}, ...options.map(([value, label]) => h('option', { value, selected: value === chosen }, label)));
+  return h('select', {}, ...options.map(([value, label]) => h('option', { value, selected: value === chosen }, tr(label))));
 }
-const row = (label: string, control: Node) => h('label', { className: 'row' }, h('span', {}, label), control);
+const row = (label: string, control: Node) => h('label', { className: 'row' }, h('span', {}, tr(label)), control);
+
+/** Combinações prontas; o formato da imagem continua sendo o do projeto. */
+const PRESETS: { label: string; format: string; size: number; rate: number | null; quality: Quality }[] = [
+  { label: 'YouTube', format: 'mp4-h264', size: 2160, rate: null, quality: 'high' },
+  { label: 'Instagram, TikTok e Shorts', format: 'mp4-h264', size: 1080, rate: 30, quality: 'high' },
+  { label: 'WhatsApp e e-mail', format: 'mp4-h264', size: 480, rate: 30, quality: 'low' },
+  { label: 'Arquivo mestre', format: 'mov-h264', size: 2160, rate: null, quality: 'max' },
+];
 
 class ExportDialog {
+  private preset = select([['', 'Personalizado'], ...PRESETS.map((p, i): [number, string] => [i, p.label])], '');
   private format = select(FORMATS.map(f => [f.id, f.label]), FORMATS[0].id);
   private size = select(SIZES, 1080);
   private rate: HTMLSelectElement;
   private quality = select(QUALITIES, 'high');
   private details = h('p', { className: 'hint' });
   private progress = h('progress', { max: 1, value: 0, hidden: true });
-  private start = h('button', { className: 'primary', onclick: () => this.run() }, 'Exportar');
+  private start = h('button', { className: 'primary', onclick: () => this.run() }, tr('Exportar'));
   private dialog: HTMLDialogElement;
   private ctl = new AbortController();
   private check = 0;
 
-  constructor(private p: Project, private lib: Library) {
+  constructor(private p: Project, private lib: Library, private budget: Budget) {
     const rates = [...new Set([...FRAME_RATES, p.fps])].sort((a, b) => a - b);
     this.rate = select(rates.map(r => [r, `${r} fps`]), p.fps);
-    this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, 'Exportar'), row('Formato', this.format), row('Tamanho', this.size),
+    this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, tr('Exportar')), row('Destino', this.preset), row('Formato', this.format), row('Tamanho', this.size),
       row('Quadros', this.rate), row('Qualidade', this.quality), this.details, this.progress,
-      h('div', { className: 'buttons' }, h('button', { onclick: () => this.dialog.close() }, 'Cancelar'), this.start));
+      h('div', { className: 'buttons' }, h('button', { onclick: () => this.dialog.close() }, tr('Cancelar')), this.start));
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); };
-    for (const control of this.controls) control.onchange = () => this.refresh();
+    for (const control of this.controls) control.onchange = () => { this.preset.value = ''; void this.refresh(); };
+    this.preset.onchange = () => this.usePreset();
     $('body').append(this.dialog);
     this.dialog.showModal();
+    void this.refresh();
+  }
+
+  private usePreset() {
+    const preset = PRESETS[+this.preset.value];
+    if (this.preset.value === '') return;
+    this.format.value = preset.format;
+    this.size.value = String(preset.size);
+    this.rate.value = String(preset.rate ?? this.p.fps);
+    this.quality.value = preset.quality;
     void this.refresh();
   }
 
@@ -61,7 +85,7 @@ class ExportDialog {
     let supported: Set<string>;
     try { supported = await supportedFormats(size, +this.rate.value); } catch (e) {
       console.error(e);
-      this.details.textContent = 'Não foi possível verificar os formatos deste computador.';
+      this.details.textContent = tr('Não foi possível verificar os formatos deste computador.');
       return;
     }
     if (turn !== this.check) return;
@@ -70,41 +94,45 @@ class ExportDialog {
     for (const control of [this.size, this.rate, this.quality]) control.disabled = !format.video;
     const available = supported.has(format.id);
     this.start.disabled = !available;
-    if (available) this.details.textContent = format.video ? `${size.width} × ${size.height}. ${format.hint}${this.advice(size, frameRate)}` : format.hint;
-    else if (supported.size) this.details.textContent = `Este computador não grava ${format.label} em ${size.width} × ${size.height} a ${frameRate} fps. Escolha outro formato, tamanho ou taxa de quadros.`;
-    else this.details.textContent = 'Este computador não consegue gravar vídeo. Atualize o sistema ou use o Chrome ou o Edge.';
+    if (available) this.details.textContent = format.video ? `${size.width} × ${size.height}. ${tr(format.hint)}${this.advice(size, frameRate)}` : tr(format.hint);
+    else if (supported.size) this.details.textContent = tr('Este computador não grava {format} em {size} a {rate} fps. Escolha outro formato, tamanho ou taxa de quadros.',
+      { format: format.label, size: `${size.width} × ${size.height}`, rate: frameRate });
+    else this.details.textContent = tr('Este computador não consegue gravar vídeo. Atualize o sistema ou use o Chrome ou o Edge.');
   }
 
   private advice({ width, height }: { width: number; height: number }, frameRate: number) {
     const sharpest = this.p.tracks.flatMap(t => t.clips).map(c => mediaOf(this.p, activeSide(c)))
       .reduce((max, m) => Math.max(max, m ? Math.min(m.width, m.height) : 0), 0);
-    if (sharpest && Math.min(width, height) > sharpest) return ` Suas mídias vão até ${sharpest}p: acima disso o arquivo cresce sem ganhar detalhe.`;
-    return width * height * frameRate > HEAVY ? ' Arquivo pesado: a exportação pode demorar.' : '';
+    if (sharpest && Math.min(width, height) > sharpest) return ` ${tr('Suas mídias vão até {size}p: acima disso o arquivo cresce sem ganhar detalhe.', { size: sharpest })}`;
+    return width * height * frameRate > HEAVY ? ` ${tr('Arquivo pesado: a exportação pode demorar.')}` : '';
   }
 
   private async run() {
     const { options } = this;
-    for (const control of [...this.controls, this.start]) control.disabled = true;
+    for (const control of [this.preset, ...this.controls, this.start]) control.disabled = true;
+    this.lib.proxies.pause();
     try {
       await this.save(options);
-      toast(options.format.video ? 'Vídeo exportado.' : 'Áudio exportado.');
+      toast(tr(options.format.video ? 'Vídeo exportado.' : 'Áudio exportado.'));
     } catch (e) {
-      if (!this.ctl.signal.aborted && !wasCancelled(e)) { console.error(e); toast(`A exportação falhou: ${messageOf(e)}`); }
-    } finally { this.dialog.close(); }
+      if (!this.ctl.signal.aborted && !wasCancelled(e)) { console.error(e); toast(tr('A exportação falhou: {reason}', { reason: messageOf(e) })); }
+    } finally { this.lib.proxies.resume(); this.dialog.close(); }
   }
 
   private async save(o: ExportOptions) {
-    const name = `${safeFileName(this.p.name)}.${o.format.extension}`;
+    const name = `${safeFileName(tr(this.p.name))}.${o.format.extension}`;
     const handle = await chooseFile(name);
     // Se falhar ou for cancelado, o gravador é descartado e o arquivo anterior fica intacto.
-    const stream = handle ? await handle.createWritable() : null;
-    const blob = await exportProject(this.p, this.lib, o, stream, r => {
+    const open = async () => handle ? handle.createWritable() : null;
+    const started = performance.now();
+    const blob = await exportProject(this.p, this.lib, o, this.budget, open, r => {
       this.progress.hidden = false;
       this.progress.value = r;
-      this.details.textContent = `${Math.floor(r * 100)}% pronto`;
+      const left = (performance.now() - started) / 1000 * (1 - r) / r;
+      this.details.textContent = tr('{percent}% pronto', { percent: Math.floor(r * 100) }) + (r > 0.03 && left > 5 ? ` · ${tr('faltam cerca de {time}', { time: showTime(left) })}` : '');
     }, this.ctl.signal);
     if (blob) download(blob, name);
   }
 }
 
-export const openExportDialog = (p: Project, lib: Library) => { new ExportDialog(p, lib); };
+export const openExportDialog = (p: Project, lib: Library, budget: Budget) => { new ExportDialog(p, lib, budget); };

@@ -1,8 +1,10 @@
-import { ALL_FORMATS, AudioBufferSink, BlobSource, CanvasSink, Input, type InputAudioTrack } from 'mediabunny';
+import { AudioBufferSink, CanvasSink, type InputAudioTrack } from 'mediabunny';
 import { parseCube, type Lut } from '../core/lut';
 import { uid } from '../core/project';
 import { LEVELS_PER_SECOND } from '../core/silence';
 import type { Media, Project } from '../core/types';
+import { openInput } from './input';
+import { Proxies } from './proxies';
 import * as storage from './storage';
 
 const LUT_LIMIT = 20 * 1024 * 1024;
@@ -15,7 +17,10 @@ export class Library {
   readonly luts = new Map<string, Lut>();
   /** Volume ao longo do tempo: ondas na linha do tempo e detecção de silêncio. */
   readonly levels = new Map<string, Float32Array>();
+  readonly proxies = new Proxies();
   onLevels = () => {};
+  /** Um vídeo ficou disponível e ainda não tem cópia leve. */
+  onVideo = (_media: Media, _file: Blob) => {};
 
   /** Reabre as mídias de um projeto. Devolve as que não estão neste computador. */
   async restore(p: Project): Promise<Media[]> {
@@ -32,7 +37,7 @@ export class Library {
   async clear() {
     for (const url of this.urls.values()) URL.revokeObjectURL(url);
     for (const map of [this.files, this.urls, this.images, this.luts, this.levels]) map.clear();
-    await Promise.all([storage.clear('files'), storage.clear('levels')]);
+    await Promise.all([storage.clear('files'), storage.clear('levels'), this.proxies.clear()]);
   }
 
   async import(file: File): Promise<Media> {
@@ -52,6 +57,7 @@ export class Library {
     if (m.kind === 'image') this.images.set(m.id, await createImageBitmap(file));
     this.files.set(m.id, file);
     this.urls.set(m.id, URL.createObjectURL(file));
+    if (m.kind === 'video' && !(await this.proxies.restore(m))) this.onVideo(m, file);
     if (m.hasAudio) void this.loadLevels(m, file).catch(e => console.error('Falha ao medir o áudio', e));
   }
 
@@ -66,8 +72,6 @@ export class Library {
     this.onLevels();
   }
 }
-
-export const openInput = (file: Blob) => new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
 
 function probe(file: File): Promise<Media> {
   if (/\.cube$/i.test(file.name)) return probeLut(file);

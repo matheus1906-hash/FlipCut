@@ -1,33 +1,46 @@
-import { gainAt, isActive, spanSource, spansOf, type Layer, type Span } from '../core/plan';
+import { gainAt, isActive, spanSource, spansBetween, type Layer, type Span } from '../core/plan';
 import { FRAME_NUDGE, clamp, isTimed, projectDuration } from '../core/project';
+import { QualityGovernor } from '../core/resources';
 import type { Project, Track } from '../core/types';
-import { connectVoice } from './audio';
+import { connectSound, isPlainSound, type SoundSettings } from './audio';
 import type { Library } from './library';
 import type { Frame, Renderer } from './renderer';
 
-interface Voice { el: HTMLVideoElement; source: MediaElementAudioSourceNode; gain: GainNode; output: GainNode; target: number }
+/** `sound` identifica o tratamento de som atual. */
+interface Voice { sound: string; el: HTMLVideoElement; source: MediaElementAudioSourceNode; gain: GainNode; output: GainNode; target: number }
 
 const PRELOAD = 2; // segundos de antecedência para preparar o próximo clipe
 const MAX_DRIFT = 0.2;
 const MAX_RATE = 8;
 
-const keyOf = ({ clip, side, media }: Pick<Span, 'clip' | 'side' | 'media'>) =>
-  `${clip.id}:${clip.active}:${media!.id}:${side.voice}`;
+const keyOf = ({ clip, media }: Pick<Span, 'clip' | 'media'>) => `${clip.id}:${clip.active}:${media!.id}`;
+const soundOf = (s: SoundSettings) => isPlainSound(s) ? '' : JSON.stringify([s.voice, s.pan, s.eq]);
 
 /** Reprodução em tempo real para o preview. */
 export class Player {
   time = 0;
   /** 0 parado; negativo volta; acima de 1 acelera (J, K, L). */
   rate = 0;
-  /** Resolução do preview em relação ao projeto; menor é mais leve. */
-  quality = 0.5;
+  /** Editar com as cópias leves quando existirem. */
+  useProxies = true;
   onFrame = () => {};
   private audio = new AudioContext();
   private voices = new Map<string, Voice>();
   private anchor = { clock: 0, time: 0 };
   private queued = false;
+  private governor = new QualityGovernor(1);
+  private fixedQuality: number | null = null;
+  private lastFrame = -1;
 
   constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {}
+
+  /** `quality` fixa a nitidez; null deixa o app ajustar, até `limit`. */
+  setQuality(quality: number | null, limit: number) {
+    this.fixedQuality = quality;
+    this.governor.setLimit(limit);
+    this.refresh();
+  }
+  get quality() { return this.fixedQuality ?? this.governor.scale; }
 
   get playing() { return this.rate !== 0; }
 
@@ -45,7 +58,7 @@ export class Player {
     this.play(this.rate * direction > 0 ? this.rate * 2 : direction);
   }
 
-  pause() { this.rate = 0; this.refresh(); }
+  pause() { this.rate = 0; this.lastFrame = -1; this.refresh(); }
   toggle() { if (this.playing) this.pause(); else this.play(); }
 
   seek(t: number) {
@@ -80,9 +93,26 @@ export class Player {
     // No fim exato não há clipe: mostra o último quadro em vez de tela preta.
     const shown = end && this.time >= end ? end - 0.001 : this.time;
     this.sync(p, shown);
-    const size = (v: number) => Math.max(2, Math.round(v * this.quality));
-    this.renderer.render(p, shown, l => this.frameOf(l), size(p.width), size(p.height));
+    if (this.playing) this.playFrame(p, shown); else this.draw(p, shown);
     this.onFrame();
+  }
+
+  /** Durante a reprodução, desenha só quadros novos e nunca acumula trabalho na placa de vídeo. */
+  private playFrame(p: Project, t: number) {
+    const index = Math.floor(t * p.fps + 1e-6);
+    if (index === this.lastFrame || this.renderer.busy) return;
+    const skipped = this.lastFrame >= 0 && index > this.lastFrame ? index - this.lastFrame : 1;
+    const start = performance.now();
+    this.draw(p, t);
+    this.lastFrame = index;
+    const budget = 1000 / p.fps;
+    // Quadros pulados também são sinal de falta de fôlego, mesmo que este tenha sido rápido.
+    if (this.fixedQuality === null) this.governor.report(Math.max(performance.now() - start, skipped > 1 && this.rate === 1 ? budget * skipped : 0), budget);
+  }
+
+  private draw(p: Project, t: number) {
+    const size = (v: number) => Math.max(2, Math.round(v * this.quality));
+    this.renderer.render(p, t, l => this.frameOf(l), size(p.width), size(p.height));
   }
 
   private frameOf(layer: Layer): Frame | null {
@@ -97,13 +127,18 @@ export class Player {
 
   private sync(p: Project, t: number) {
     const used = new Set<string>();
-    for (const track of p.tracks) for (const span of spansOf(p, track)) {
-      if (span.clip.start > t + PRELOAD || span.end + span.tail <= t || !span.media || !isTimed(span.media)) continue;
-      const url = this.lib.urls.get(span.media.id);
+    for (const track of p.tracks) for (const span of spansBetween(p, track, t, t + PRELOAD)) {
+      if (!span.media || !isTimed(span.media)) continue;
+      const url = (this.useProxies && this.lib.proxies.urls.get(span.media.id)) || this.lib.urls.get(span.media.id);
       if (!url) continue;
       const key = keyOf(span);
       used.add(key);
-      this.drive(this.voices.get(key) ?? this.open(key, url, span.side.voice), track, span, t);
+      let voice = this.voices.get(key);
+      // A cópia leve ficou pronta: troca assim que a reprodução parar.
+      if (voice && voice.el.src !== url && !this.playing) { this.close(key, voice); voice = undefined; }
+      voice ??= this.open(key, url);
+      this.shape(voice, span.side);
+      this.drive(voice, track, span, t);
     }
     for (const [key, voice] of this.voices) if (!used.has(key)) this.close(key, voice);
   }
@@ -125,19 +160,26 @@ export class Player {
     if (!v.el.seeking && v.target !== wanted) { v.target = wanted; v.el.currentTime = wanted + FRAME_NUDGE; }
   }
 
-  private open(key: string, url: string, enhance: boolean): Voice {
+  private open(key: string, url: string): Voice {
     const el = document.createElement('video');
     el.preload = 'auto'; el.playsInline = true; el.preservesPitch = false;
     el.onseeked = el.onloadeddata = () => this.refresh();
     el.src = url;
     const source = this.audio.createMediaElementSource(el);
     const gain = this.audio.createGain(), output = this.audio.createGain();
-    source.connect(gain);
-    connectVoice(this.audio, gain, output, enhance);
-    output.connect(this.audio.destination);
-    const voice = { el, source, gain, output, target: NaN };
+    source.connect(gain).connect(output).connect(this.audio.destination);
+    const voice = { sound: '', el, source, gain, output, target: NaN };
     this.voices.set(key, voice);
     return voice;
+  }
+
+  /** Refaz o caminho do som quando equalizador, voz ou posição mudam. */
+  private shape(v: Voice, side: SoundSettings) {
+    const sound = soundOf(side);
+    if (v.sound === sound) return;
+    v.sound = sound;
+    v.gain.disconnect();
+    connectSound(this.audio, v.gain, v.output, side);
   }
 
   private close(key: string, v: Voice) {

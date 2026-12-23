@@ -1,5 +1,6 @@
 import { clamp } from '../core/project';
 import type { Wheel } from '../core/types';
+import { tr } from '../i18n';
 import { h, trackPointer } from './dom';
 
 const NUDGE = 0.02;
@@ -8,8 +9,8 @@ const NUDGE = 0.02;
 export function colorWheel(label: string, value: Wheel, onInput: (w: Wheel) => void, onCommit: () => void) {
   const w = { ...value };
   const dot = h('span', { className: 'dot' });
-  const disc = h('div', { className: 'disc', tabIndex: 0, role: 'slider', 'aria-label': `Cor: ${label}`, title: 'Clique duplo zera' }, dot);
-  const level = h('input', { type: 'range', min: -1, max: 1, step: 0.01, value: w.level, 'aria-label': `Nível: ${label}` });
+  const disc = h('div', { className: 'disc', tabIndex: 0, role: 'slider', 'aria-label': tr('Cor: {name}', { name: label }), title: tr('Clique duplo zera') }, dot);
+  const level = h('input', { type: 'range', min: -1, max: 1, step: 0.01, value: w.level, 'aria-label': tr('Nível: {name}', { name: label }) });
 
   const show = () => {
     dot.style.left = `${50 + w.x * 50}%`;

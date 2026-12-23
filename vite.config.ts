@@ -13,5 +13,6 @@ export default defineConfig({
   base: './',
   plugins: [contentSecurityPolicy()],
   build: { target: 'es2022', chunkSizeWarningLimit: 1200, modulePreload: { polyfill: false } },
+  worker: { format: 'es' },
   test: { include: ['tests/**/*.test.ts'] },
 } as Parameters<typeof defineConfig>[0]);

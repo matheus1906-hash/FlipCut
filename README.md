@@ -11,11 +11,16 @@ Aperte **F** para virar um clipe entre o **lado A** e o **lado B**. Cada lado gu
 ## O que já faz
 
 - **Montagem:** trilha principal magnética com clipes conectados, trilhas ilimitadas, ripple, roll, slip, marcadores e som separado para cortes em J e L
-- **Cor:** rodas de sombras, médios e luzes, sete ajustes de tom, vinheta, LUT `.cube` e scope RGB
-- **Movimento:** keyframes de posição, tamanho, rotação, opacidade e volume; quatro transições
-- **Composição:** chroma key, modos de mistura, desfoque e fundo desfocado
+- **Cor:** nós em sequência, cada um com rodas de sombras, médios e luzes, sete ajustes de tom, curvas de brilho, RGB e por matiz, seleção por cor, janelas e LUT `.cube`; 26 visuais prontos
+- **Cor automática:** equilíbrio, igualar um clipe a um quadro de referência e comparação lado a lado com a imagem sem tratamento
+- **Medição:** parada RGB, forma de onda, vetorscópio e histograma
+- **Efeitos:** 168, ajustáveis e combináveis no mesmo clipe, com busca e prévia animada
+- **Transições:** 186, inclusive 3D
+- **Camadas:** 21 modos de mistura, recorte por forma, camada de ajuste, chroma key e fundo desfocado
+- **Movimento:** keyframes de posição, tamanho, rotação, opacidade e volume
 - **Texto:** títulos animados e legendas palavra a palavra, com importação de SRT e VTT e exportação em SRT
-- **Som:** remoção de silêncios, melhoria de voz, fades e ondas na linha do tempo
+- **Som:** equalizador, esquerda e direita, melhoria de voz, remoção de silêncios, música que baixa durante a fala, volume nivelado entre clipes e fades
+- **Idiomas:** português, inglês, espanhol, francês, alemão, japonês e chinês, com troca na hora
 
 A origem de cada escolha está em [docs/PESQUISA.md](docs/PESQUISA.md).
 
@@ -29,6 +34,14 @@ A origem de cada escolha está em [docs/PESQUISA.md](docs/PESQUISA.md).
 | Só o som | MP3, M4A e WAV |
 
 O app mostra o que o seu computador consegue gravar em cada combinação. H.265, 8K e taxas muito altas dependem da máquina. Na dúvida, use **MP4 · H.264**.
+
+## Desempenho
+
+O botão **Desempenho** define quanto do computador usar. Uma parte dos núcleos e pelo menos 2 GB de memória sempre ficam para o sistema.
+
+- **Exportação paralela:** o vídeo é dividido em trechos feitos ao mesmo tempo, conforme os núcleos e a memória. Se a placa de vídeo recusar, o app refaz com um trecho por vez.
+- **Visualização automática:** a nitidez baixa quando a máquina perde o fôlego e volta depois.
+- **Cópias leves (proxies):** versões menores dos vídeos, só para editar. A exportação usa sempre os originais. São criadas sozinhas acima de 1080p ou quando você pedir.
 
 ## Como rodar
 
@@ -48,6 +61,9 @@ npm run desktop
 | Espaço, J K L | Reproduzir; voltar, parar e avançar (repita J ou L para acelerar) |
 | S / F | Cortar / virar o clipe |
 | T / M | Título / marcador |
+| Shift+T | Camada de ajuste |
+| C | Comparar com a imagem sem tratamento |
+| Ctrl+Shift+C / V | Copiar / colar a cor |
 | ← → | Um quadro (com Shift, dez) |
 | Alt + arrastar a borda | Roll |
 | Alt + arrastar o clipe | Slip |
@@ -68,6 +84,7 @@ npm run desktop
 | `src/core` | Regras de edição, sem tela nem navegador |
 | `src/engine` | Imagem, som, reprodução e exportação |
 | `src/ui` | Interface |
+| `src/i18n` | Traduções, uma linha por texto em `strings.txt` |
 | `electron` | App de computador e política de segurança |
 | `tests` | Testes das regras, de segurança e de uso real |
 
@@ -76,4 +93,6 @@ npm run desktop
 - As mídias importadas são copiadas para dentro do app e ocupam espaço em disco.
 - O arquivo `.flipcut` guarda a edição, não as mídias. Em outro computador, importe os mesmos arquivos para religar.
 - Exportar em uma taxa maior que a da gravação repete quadros do vídeo; só animações ficam mais fluidas.
+- Ainda não há legenda automática, recorte de pessoas, rastreamento, estabilização nem rampas de velocidade.
+- As traduções não foram revisadas por falantes nativos.
 - Mudar a velocidade também muda o tom do som.

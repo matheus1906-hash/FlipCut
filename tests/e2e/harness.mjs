@@ -44,7 +44,7 @@ export function editor(page) {
       return [...g.getImageData(Math.floor(view.width * fx), Math.floor(view.height * fy), 1, 1).data].slice(0, 3);
     }, [x, y]),
     slider: async (label, value) => {
-      const input = page.locator('.field', { hasText: label }).locator('input');
+      const input = page.locator('.field', { hasText: label }).locator('input').first();
       await input.fill(String(value));
       await input.dispatchEvent('change');
       await page.waitForTimeout(120);
@@ -110,4 +110,4 @@ export function inspect(path) {
 export const SOFTWARE_GPU = ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
 /** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra. */
 export const launchApp = () => _electron.launch({
-  args: [ROOT, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });
+  args: [ROOT, '--lang=pt-BR', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });

@@ -13,7 +13,7 @@ export function parseCube(text: string): Lut {
     if (words[0] === 'LUT_1D_SIZE') throw new Error('só LUTs 3D são aceitas');
     if (words[0] === 'LUT_3D_SIZE') {
       size = Number(words[1]);
-      if (!Number.isInteger(size) || size < 2 || size > MAX_SIZE) throw new Error(`tamanho de LUT inválido (use de 2 a ${MAX_SIZE})`);
+      if (!Number.isInteger(size) || size < 2 || size > MAX_SIZE) throw new Error('tamanho de LUT inválido (use de 2 a 65)');
     } else if (/^[-+.\d]/.test(line)) {
       const rgb = words.map(Number);
       if (rgb.length !== 3 || !rgb.every(Number.isFinite)) throw new Error('linha de cor inválida na LUT');

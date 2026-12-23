@@ -1,10 +1,13 @@
 // Arquivos de projeto podem vir de qualquer lugar. Nada deles é usado sem passar por aqui:
 // só campos conhecidos são copiados, com tipo, tamanho e faixa conferidos.
 import { settle } from './edit';
-import { clamp, makeSide, mediaById, neutralColor } from './project';
+import { effectById } from './catalog/effects';
+import { TRANSITIONS } from './catalog/transitions';
+import { clamp, fullWindow, makeNode, makeSide, mediaById, neutralCurves } from './project';
 import {
-  ANIMATED, BLENDS, EASES, TEXT_ANIMATIONS, TEXT_STYLES, TRANSITIONS,
-  type Clip, type Color, type Keyframe, type Media, type Project, type Side, type Track, type Wheel,
+  ANIMATED, BLENDS, EASES, HUE_CURVES, TEXT_ANIMATIONS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
+  type Clip, type ColorNode, type Curves, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Side,
+  type Track, type Wheel, type Window,
 } from './types';
 
 export class InvalidProject extends Error {
@@ -59,10 +62,39 @@ const hex = matching(/^#[0-9a-f]{6}$/i, 7);
 const unit = num(-1, 1);
 
 const wheel = record<Wheel>({ x: unit, y: unit, level: unit });
-const color = record<Color>({
+const fraction = num(0, 1);
+
+const curve = list(record<Point>({ x: fraction, y: fraction }), 32);
+const curves = record<Curves>(
+  Object.fromEntries([...TONE_CURVES, ...HUE_CURVES].map(name => [name, curve])) as Shape<Curves>, neutralCurves);
+const window_ = record<Window>({
+  shape: oneOf(WINDOW_SHAPES), x: num(-1, 2), y: num(-1, 2), width: num(0.01, 3), height: num(0.01, 3),
+  rotation: num(-360, 360), feather: fraction, invert: bool,
+}, fullWindow);
+const qualifier = record<Qualifier>({
+  on: bool, hue: fraction, hueWidth: fraction, satMin: fraction, satMax: fraction, lumMin: fraction, lumMax: fraction, softness: fraction,
+});
+const decibels = num(-24, 24);
+const equalizer = record<Equalizer>({ low: decibels, mid: decibels, high: decibels }, () => ({ low: 0, mid: 0, high: 0 }));
+const node = record<ColorNode>({
+  id, name: text(100), on: bool, mix: fraction,
   exposure: unit, contrast: unit, shadows: unit, highlights: unit, temperature: unit, tint: unit, saturation: unit,
-  lift: wheel, gamma: wheel, gain: wheel, vignette: num(0, 1), lutId: nullable(id), lutMix: num(0, 1),
-}, neutralColor);
+  lift: wheel, gamma: wheel, gain: wheel, vignette: fraction, lutId: nullable(id), lutMix: fraction,
+  curves, window: window_, qualifier,
+}, makeNode);
+
+/** Cada valor fica na faixa do seu parâmetro; os que faltam usam o padrão. */
+const effect: Check<Effect> = (v, w) => {
+  const raw = record<Effect>({ type: text(64), on: bool, values: list(num(-1e6, 1e6), 16) })(v, w);
+  const type = effectById(raw.type);
+  if (!type) throw new InvalidProject(`${w}.type`);
+  return { ...raw, values: type.params.map((q, i) => clamp(raw.values[i] ?? q.initial, q.min, q.max)) };
+};
+
+/** Projetos da versão 0.2 tinham uma única correção de cor, em `color`. */
+const upgradeSide = (v: unknown): unknown =>
+  typeof v === 'object' && v !== null && Object.hasOwn(v, 'color') && !Object.hasOwn(v, 'nodes')
+    ? { ...v, nodes: [(v as { color: unknown }).color] } : v;
 
 const keyframes: Check<Side['keys']> = (v, w) => {
   if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
@@ -76,13 +108,15 @@ const keyframes: Check<Side['keys']> = (v, w) => {
   return out;
 };
 
-const side = record<Side>({
+const currentSide = record<Side>({
   mediaId: nullable(id), text: text(5000), textColor: hex, textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
-  in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), voice: bool,
-  volume: num(0, 4), opacity: num(0, 1), scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600),
-  mirror: bool, blend: oneOf(BLENDS), blur: num(0, 1), fillBlur: bool, color,
-  chroma: record({ on: bool, color: hex, similarity: num(0, 1), softness: num(0, 1) }), keys: keyframes,
+  in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), voice: bool, pan: unit, eq: equalizer,
+  volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600),
+  mirror: bool, blend: oneOf(BLENDS), blur: fraction, fillBlur: bool,
+  nodes: list(node, 32), effects: list(effect, 64), mask: window_, adjust: bool,
+  chroma: record({ on: bool, color: hex, similarity: fraction, softness: fraction }), keys: keyframes,
 }, () => makeSide(null));
+const side: Check<Side> = (v, w) => currentSide(upgradeSide(v), w);
 
 const sides: Check<Clip['sides']> = (v, w) => {
   if (!Array.isArray(v) || v.length !== 2) throw new InvalidProject(w);
@@ -90,7 +124,7 @@ const sides: Check<Clip['sides']> = (v, w) => {
 };
 const clip = record<Clip>({
   id, start: num(0, DAY), sides, active: oneOf([0, 1] as const), linked: bool,
-  transition: nullable(record({ type: oneOf(TRANSITIONS), duration: num(0.05, 10) })),
+  transition: nullable(record({ type: oneOf(TRANSITIONS.map(t => t.id)), duration: num(0.05, 10) })),
 }, () => ({ transition: null, linked: true }));
 
 const media = record<Media>({
@@ -116,7 +150,7 @@ function checkReferences(p: Project) {
     for (const s of c.sides) {
       if (!s) continue;
       if (s.mediaId && (mediaById(p, s.mediaId)?.kind ?? 'lut') === 'lut') throw new InvalidProject('mídia do clipe');
-      if (s.color.lutId && mediaById(p, s.color.lutId)?.kind !== 'lut') throw new InvalidProject('LUT do clipe');
+      if (s.nodes.some(n => n.lutId && mediaById(p, n.lutId)?.kind !== 'lut')) throw new InvalidProject('LUT do clipe');
     }
   }
 }

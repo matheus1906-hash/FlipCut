@@ -1,20 +1,29 @@
 import { AudioBufferSink, type InputAudioTrack } from 'mediabunny';
 import { gainAt, spansOf, type Span } from '../core/plan';
 import { isTimed } from '../core/project';
-import type { Project, Track } from '../core/types';
+import type { Project, Side, Track } from '../core/types';
 
 export const SAMPLE_RATE = 48_000;
 /** Aquecimento do compressor antes de cada bloco, descartado na saída. */
 const PREROLL = 0.5;
 const CURVE_RATE = 100;
 
-/** Liga `input` à saída, com tratamento de voz opcional: corta graves, realça a fala e nivela o volume. */
-export function connectVoice(ctx: BaseAudioContext, input: AudioNode, output: AudioNode, enhance: boolean) {
-  if (!enhance) { input.connect(output); return; }
-  const rumble = new BiquadFilterNode(ctx, { type: 'highpass', frequency: 90 });
-  const presence = new BiquadFilterNode(ctx, { type: 'peaking', frequency: 3200, Q: 0.8, gain: 3.5 });
-  const level = new DynamicsCompressorNode(ctx, { threshold: -26, ratio: 4, attack: 0.005, release: 0.15, knee: 12 });
-  input.connect(rumble).connect(presence).connect(level).connect(output);
+export type SoundSettings = Pick<Side, 'voice' | 'pan' | 'eq'>;
+export const isPlainSound = ({ voice, pan, eq }: SoundSettings) => !voice && !pan && !eq.low && !eq.mid && !eq.high;
+
+/** Liga `input` à saída passando por equalizador, melhoria de voz e posição no estéreo. */
+export function connectSound(ctx: BaseAudioContext, input: AudioNode, output: AudioNode, { voice, pan, eq }: SoundSettings) {
+  const chain: AudioNode[] = [];
+  if (eq.low) chain.push(new BiquadFilterNode(ctx, { type: 'lowshelf', frequency: 180, gain: eq.low }));
+  if (eq.mid) chain.push(new BiquadFilterNode(ctx, { type: 'peaking', frequency: 1200, Q: 0.7, gain: eq.mid }));
+  if (eq.high) chain.push(new BiquadFilterNode(ctx, { type: 'highshelf', frequency: 6000, gain: eq.high }));
+  // Corta graves, realça a fala e nivela o volume.
+  if (voice) chain.push(
+    new BiquadFilterNode(ctx, { type: 'highpass', frequency: 90 }),
+    new BiquadFilterNode(ctx, { type: 'peaking', frequency: 3200, Q: 0.8, gain: 3.5 }),
+    new DynamicsCompressorNode(ctx, { threshold: -26, ratio: 4, attack: 0.005, release: 0.15, knee: 12 }));
+  if (pan) chain.push(new StereoPannerNode(ctx, { pan }));
+  [...chain, output].reduce((from, to) => from.connect(to), input);
 }
 
 /** Mistura o som em blocos, para a memória não crescer com a duração do vídeo. */
@@ -50,7 +59,7 @@ export class AudioMixer {
     const curve = Float32Array.from({ length: points }, (_, i) => gainAt(track, s, Math.min(end - 1e-4, begin + (end - begin) * i / (points - 1))));
     if (curve.every(v => v === 0)) return;
     gain.gain.setValueCurveAtTime(curve, begin - blockStart, end - begin);
-    connectVoice(ctx, gain, ctx.destination, s.side.voice);
+    connectSound(ctx, gain, ctx.destination, s.side);
 
     const sink = await this.sinkOf(s.media!.id);
     if (!sink) return;
