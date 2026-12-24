@@ -1,3 +1,4 @@
+import { familyOf } from './fonts';
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -9,7 +10,7 @@ import { shapesOf, simplify, trace } from './outline';
 
 const TAU = Math.PI * 2;
 const KEPT_SCENES = 4;
-const FONT = '"Inter", "Segoe UI", "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif';
+const FONT = familyOf('sans');
 const GLYPH = 120; // altura, em pixels, em que cada letra é desenhada antes de ganhar volume
 export type ModelProvider = (id: string) => Blob | null;
 
@@ -235,7 +236,7 @@ export class Stage3D implements SceneSource {
     trash.push(material, sideMaterial);
     const items: Item[] = [];
     const measure = new OffscreenCanvas(8, 8).getContext('2d')!;
-    measure.font = `800 ${GLYPH}px ${FONT}`;
+    measure.font = `${GLYPH}px ${FONT}`;
     const letters = lines.map(line => [...new Intl.Segmenter().segment(line)].map(x => x.segment));
     const widths = letters.map(l => measure.measureText(l.join('')).width / GLYPH);
     // Frases longas encolhem para caber na largura da cena.
@@ -260,7 +261,7 @@ export class Stage3D implements SceneSource {
     let geometry = this.glyphs.get(key);
     if (!geometry) {
       const side = GLYPH * 2, canvas = new OffscreenCanvas(side, side), g = canvas.getContext('2d', { willReadFrequently: true })!;
-      g.font = `800 ${GLYPH}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `${GLYPH}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(letter, side / 2, side / 2);
       const { data } = g.getImageData(0, 0, side, side);
       const shapes = shapesOf(trace((x, y) => data[(y * side + x) * 4 + 3] / 255, side, side).map(l => simplify(l, 0.28))).map(({ outer, holes }) => {

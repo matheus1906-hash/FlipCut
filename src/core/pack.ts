@@ -9,7 +9,6 @@ const BLOCK = 512, PROJECT = 'projeto.json', FOLDER = 'midias/';
 const PROJECT_LIMIT = 100 * 1024 * 1024, MOST_FILES = 10_000;
 const text = new TextEncoder();
 
-export class PasswordNeeded extends Error { constructor() { super('este projeto é privado: digite a senha'); } }
 export class WrongPassword extends Error { constructor() { super('senha errada ou arquivo alterado'); } }
 
 function header(name: string, size: number): Uint8Array<ArrayBuffer> {

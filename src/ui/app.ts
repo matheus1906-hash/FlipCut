@@ -7,7 +7,9 @@ import { findSilences } from '../core/silence';
 import { makeScene, makeSolid } from '../core/scene';
 import { Store } from '../core/store';
 import type { Clip, ColorNode, Media, Project } from '../core/types';
-import { parseProject } from '../core/validate';
+import { fitMedia } from '../core/imports/edit';
+import { parseProject, validateProject } from '../core/validate';
+import { openImportDialog } from './import-dialog';
 import { sampleById, sampleUrl } from '../core/catalog/samples';
 import { buildTemplate, type Template } from '../core/catalog/templates';
 import { PACK_FILE, WrongPassword, asNew, isLocked, readPack, unlock } from '../core/pack';
@@ -81,7 +83,7 @@ class App {
     create: (w, height) => void this.createProject(w, height),
     open: id => void this.openSaved(id).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }),
     openFile: () => $('#file').click(),
-    importEdit: () => {},
+    importEdit: () => this.importEdit(),
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
     share: id => this.share(id),
     language: l => this.changeLanguage(l),
@@ -126,7 +128,11 @@ class App {
     this.agents.projectChanged();
     this.library.renderMedia();
     $<HTMLInputElement>('#name').value = tr(p.name);
-    $<HTMLSelectElement>('#format').value = `${p.width}x${p.height}`;
+    const format = $<HTMLSelectElement>('#format'), size = `${p.width}x${p.height}`;
+    // Projetos trazidos de fora podem ter outro tamanho.
+    format.querySelector('[data-own]')?.remove();
+    if (![...format.options].some(o => o.value === size)) format.append(h('option', { value: size, 'data-own': '' }, `${p.width}×${p.height}`));
+    format.value = size;
     $<HTMLSelectElement>('#fps').value = String(p.fps);
     this.player.seek(this.player.time);
     clearTimeout(this.saving);
@@ -273,6 +279,19 @@ class App {
     const files = new Map<string, Blob>();
     for (const m of project.media) { const file = this.lib.files.get(m.id) ?? await this.lib.stored(m.id); if (file) files.set(m.id, file); }
     openShareDialog(structuredClone(project), files);
+  }
+
+  /** Traz uma edição feita em outro programa. Os arquivos achados entram no lugar dos que ela cita. */
+  private importEdit() {
+    openImportDialog(this.tuning.budget.usableCores, async ({ project, wanted }, files) => {
+      const ready = new Map<string, Blob>();
+      for (const { media } of wanted) {
+        const file = files.get(media.id);
+        if (!file) continue;
+        try { const { media: real, playable } = await this.lib.prepare(file); fitMedia(project, media.id, real); ready.set(media.id, playable); } catch (e) { console.error(e); toast(`${file.name}: ${messageOf(e)}`); }
+      }
+      await this.switchTo(uid(), validateProject(project), ready);
+    });
   }
 
   private async openPack(file: File) {
@@ -548,9 +567,13 @@ class App {
       return;
     }
     if (PLUGIN_FILES.test(file.name)) { const type = await installFile(file); this.library.render(); toast(tr('Plugin instalado: {name}.', { name: type.label })); return; }
-    const lost = this.store.project.media.find(m => !this.lib.files.has(m.id) && m.name === file.name && m.size === file.size);
+    const lost = this.store.project.media.find(m => !this.lib.files.has(m.id) && m.name === file.name && (m.size === file.size || !m.size));
     if (lost) {
-      await this.lib.relink(lost, file);
+      if (lost.size) { await this.lib.relink(lost, file); this.onChange(false); return; }
+      // Veio de outro editor, que não dizia o tamanho: agora dá para completar.
+      const { media: real, playable } = await this.lib.prepare(file);
+      this.store.update(p => fitMedia(p, lost.id, real));
+      await this.lib.adopt(this.store.project.media.find(m => m.id === lost.id)!, playable);
       this.onChange(false);
       return;
     }
@@ -635,6 +658,7 @@ class App {
       { id: 'redo', label: 'Refazer', icon: 'redo', keys: ['mod+shift+z', 'mod+y'], enabled: () => this.store.canRedo, run: () => this.store.redo() },
       { id: 'home', label: 'Meus projetos', icon: 'home', run: () => this.goHome() },
       { id: 'new', label: 'Projeto novo', icon: 'file', run: () => this.createProject(this.store.project.width, this.store.project.height) },
+      { id: 'import-edit', label: 'Trazer uma edição pronta', icon: 'film', run: () => this.importEdit() },
       { id: 'share', label: 'Compartilhar projeto', icon: 'share', run: () => this.share(this.current).catch((e: unknown) => toast(messageOf(e))) },
       { id: 'save', label: 'Salvar arquivo do projeto', icon: 'save', keys: ['mod+s'], run: () => this.saveProjectFile() },
       { id: 'srt', label: 'Exportar legendas (.srt)', enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions() },

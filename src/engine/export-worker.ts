@@ -8,6 +8,7 @@ import { parseCube, type Lut } from '../core/lut';
 import { layersAt } from '../core/plan';
 import type { Project } from '../core/types';
 import { QUALITIES, formatById, outputSize, type Quality } from './formats';
+import { loadFonts } from './fonts';
 import { FrameReader } from './frames';
 import { openInput } from './input';
 import { Renderer } from './renderer';
@@ -45,6 +46,7 @@ class SegmentWriter {
       if (file && m.kind === 'image') images.set(m.id, await createImageBitmap(file));
       if (file && m.kind === 'lut') luts.set(m.id, parseCube(await file.text()));
     }
+    await loadFonts();
     const writer = new SegmentWriter(job, images, luts);
     await attachScenes(writer.renderer, job.project, id => job.files.get(id) ?? null);
     return writer;

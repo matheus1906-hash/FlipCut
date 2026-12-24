@@ -69,9 +69,11 @@ export interface Keyframe { t: number; v: number; ease: Ease }
 export const BLENDS = ['normal', 'multiply', 'screen', 'add', 'overlay', 'softlight', 'hardlight', 'darken', 'lighten', 'dodge', 'burn',
   'linearburn', 'vividlight', 'difference', 'exclusion', 'subtract', 'divide', 'hue', 'saturation', 'color', 'luminosity'] as const;
 export type Blend = (typeof BLENDS)[number];
-export const TEXT_STYLES = ['title', 'box', 'outline', 'karaoke'] as const;
+export const TEXT_STYLES = ['title', 'box', 'outline', 'karaoke', 'plain', 'tape', 'neon', 'hollow', 'solid'] as const;
 export type TextStyle = (typeof TEXT_STYLES)[number];
-export const TEXT_ANIMATIONS = ['none', 'pop', 'type'] as const;
+export const TEXT_FONTS = ['sans', 'impact', 'poster', 'narrow', 'elegant', 'script', 'hand', 'mono', 'marker', 'comic', 'pixel', 'epic', 'retro'] as const;
+export type TextFont = (typeof TEXT_FONTS)[number];
+export const TEXT_ANIMATIONS = ['none', 'pop', 'type', 'words', 'fade', 'rise', 'drop', 'slide', 'slam', 'spring', 'turn', 'flip', 'spin', 'shake', 'flicker'] as const;
 export type TextAnimation = (typeof TEXT_ANIMATIONS)[number];
 /** `type` é o id de uma transição do catálogo. */
 export interface Transition { type: string; duration: number }
@@ -80,7 +82,9 @@ export interface Transition { type: string; duration: number }
 export interface Side extends Record<AnimatedProp, number> {
   mediaId: string | null;
   /** `timing`: momento de cada palavra, de 0 a 1 da duração; vazio quando não foi medido. */
-  text: string; timing: number[]; textColor: string; textStyle: TextStyle; textAnimation: TextAnimation;
+  text: string; timing: number[]; textColor: string; textFont: TextFont; textStyle: TextStyle;
+  /** Cor da caixa, do contorno, do brilho ou do volume, conforme o estilo. */
+  textBack: string; textAnimation: TextAnimation;
   /** Ponto de entrada na mídia original, em segundos. */
   in: number;
   duration: number; speed: number;

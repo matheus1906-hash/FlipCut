@@ -43,7 +43,7 @@ export class Home {
   async render() {
     let cards: ProjectCard[] = [];
     try { cards = await projects.list(); } catch (e) { console.error(e); toast(messageOf(e)); }
-    const big = (name: IconName, title: string, detail: string, id: string, run: () => void) => h('button', { className: 'start', 'data-start': id, onclick: run }, icon(name), h('b', {}, tr(title)), h('span', {}, tr(detail)));
+    const big = (name: IconName, title: string, detail: string, id: string, run: () => void) => h('button', { className: 'way', 'data-start': id, onclick: run }, icon(name), h('b', {}, tr(title)), h('span', {}, tr(detail)));
     const search = h('input', { type: 'search', placeholder: tr('Buscar projeto'), 'aria-label': tr('Buscar projeto'), value: this.words });
     const list = h('div', { className: 'projects' });
     const draw = () => {

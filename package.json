@@ -24,11 +24,32 @@
     "test:packaged": "node tests/e2e/packaged.mjs"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/monoton": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/pacifico": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "@huggingface/transformers": "4.3.2",
     "@mediabunny/aac-encoder": "^1.66.8",
     "@mediabunny/mp3-encoder": "^1.66.8",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/deu": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/fra": "^1.0.0",
+    "@tesseract.js-data/jpn": "^1.0.0",
+    "@tesseract.js-data/por": "^1.0.0",
+    "@tesseract.js-data/spa": "^1.0.0",
     "mediabunny": "^1.66.8",
     "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
+    "tesseract.js": "^7.0.0",
     "three": "^0.188.0"
   },
   "devDependencies": {
@@ -57,7 +78,10 @@
       "!node_modules"
     ],
     "extraFiles": [
-      { "from": "docs/LICENCAS.txt", "to": "LICENCAS.txt" }
+      {
+        "from": "docs/LICENCAS.txt",
+        "to": "LICENCAS.txt"
+      }
     ],
     "directories": {
       "output": "release",

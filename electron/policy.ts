@@ -10,7 +10,7 @@ export const START_URL = `${SCHEME}://${HOST}/index.html`;
  * 'wasm-unsafe-eval' libera apenas WebAssembly, usado pelos gravadores de AAC e MP3 e pela transcrição; o eval de JavaScript segue proibido.
  */
 export const CONTENT_SECURITY_POLICY = [
-  "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self'", "img-src 'self' blob: data:", 'media-src blob:',
+  "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self'", "font-src 'self'", "img-src 'self' blob: data:", 'media-src blob:',
   "connect-src 'self' blob:", "worker-src 'self' blob:", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 
@@ -20,7 +20,7 @@ export const ISOLATION = { 'cross-origin-opener-policy': 'same-origin', 'cross-o
 const TYPES: Record<string, string> = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml',
   mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm', json: 'application/json; charset=utf-8', onnx: 'application/octet-stream',
-  mp4: 'video/mp4', mp3: 'audio/mpeg', webp: 'image/webp',
+  mp4: 'video/mp4', mp3: 'audio/mpeg', webp: 'image/webp', woff2: 'font/woff2', gz: 'application/octet-stream',
 };
 export const contentType = (file: string) => TYPES[file.split('.').pop() ?? ''] ?? null;
 

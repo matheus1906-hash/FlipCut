@@ -2,9 +2,8 @@
 import { valueAt } from './animate';
 import { EPS, activeSide, clamp, clipEnd, isTimed, mediaById, mediaOf } from './project';
 import { mediaOfScene } from './scene';
+import { moveText } from './text-motion';
 import type { AnimatedProp, Clip, Media, Project, Side, Track } from './types';
-
-const POP_TIME = 0.18;
 
 /** Um clipe com o trecho extra em que ele ainda aparece sob a transição do próximo. */
 export interface Span { clip: Clip; side: Side; media: Media | null; enter: number; end: number; tail: number }
@@ -68,12 +67,12 @@ const smooth = (k: number) => k * k * (3 - 2 * k);
 function layerOf(s: Span, t: number): Layer {
   const local = Math.max(0, t - s.clip.start);
   const at = (prop: Exclude<AnimatedProp, 'volume'>) => valueAt(s.side, prop, local);
-  const popping = !s.media && s.side.textAnimation === 'pop' && local < POP_TIME;
-  return {
+  const layer: Layer = {
     clip: s.clip, side: s.side, media: s.media, source: spanSource(s, t), local, progress: clamp(local / s.side.duration, 0, 1),
-    opacity: at('opacity'), scale: at('scale') * (popping ? 0.6 + 0.4 * smooth(local / POP_TIME) : 1),
+    opacity: at('opacity'), scale: at('scale'),
     x: at('x'), y: at('y'), rotation: at('rotation'), tiltX: at('tiltX'), tiltY: at('tiltY'), depth: at('depth'),
   };
+  return s.media || !s.side.text ? layer : moveText(s.side.textAnimation, local, layer);
 }
 
 /** O que compor em `t`, de baixo para cima. */

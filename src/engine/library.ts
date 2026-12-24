@@ -61,7 +61,7 @@ export class Library {
   async relink(media: Media, file: File) { await this.adopt(media, (await this.prepare(file)).playable); }
 
   /** Descobre o que é o arquivo; o que o navegador não toca vira uma cópia de edição. */
-  private async prepare(file: File): Promise<{ media: Media; playable: Blob }> {
+  async prepare(file: File): Promise<{ media: Media; playable: Blob }> {
     const closed = closedFormat(file.name);
     if (closed) throw new Error(closed);
     try { return { media: await probe(file), playable: file }; } catch (e) {
@@ -105,7 +105,7 @@ export class Library {
   }
 }
 
-function probe(file: File): Promise<Media> {
+export function probe(file: File): Promise<Media> {
   if (/\.cube$/i.test(file.name)) return probeLut(file);
   if (/\.glb$/i.test(file.name)) return probeModel(file);
   return file.type.startsWith('image/') ? probeImage(file) : probeTimed(file);

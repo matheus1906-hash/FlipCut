@@ -7,6 +7,7 @@ import type { AnimatedProp, Blend, Clip, Media, Side, Track } from '../core/type
 import type { Renderer } from '../engine/renderer';
 import { formatNumber, tr } from '../i18n';
 import { ColorPage, windowFields } from './color-page';
+import { TEXT_ANIMATION_NAMES, TEXT_FONT_NAMES, TEXT_STYLE_NAMES } from './text-names';
 import { $, h } from './dom';
 import { effectsPage } from './effects-page';
 import { Fields, decibels, degrees, percent, seconds, signed, type Range } from './fields';
@@ -190,9 +191,11 @@ export class Inspector {
     area.onchange = () => this.store.commit();
     return [
       area,
-      this.fields.choice('Estilo', side.textStyle, { title: 'Título', box: 'Caixa', outline: 'Contorno', karaoke: 'Palavra a palavra' }, (s, v) => { s.textStyle = v; }),
-      this.fields.choice('Animação', side.textAnimation, { none: 'Nenhuma', pop: 'Surgir', type: 'Digitar' }, (s, v) => { s.textAnimation = v; }),
+      this.fields.choice('Estilo', side.textStyle, TEXT_STYLE_NAMES, (s, v) => { s.textStyle = v; }),
+      this.fields.choice('Animação', side.textAnimation, TEXT_ANIMATION_NAMES, (s, v) => { s.textAnimation = v; }),
+      this.fields.choice('Fonte', side.textFont, TEXT_FONT_NAMES, (s, v) => { s.textFont = v; }),
       this.fields.color('Cor', side.textColor, (s, v) => { s.textColor = v; }),
+      ...side.textStyle === 'title' || side.textStyle === 'plain' || side.textStyle === 'hollow' ? [] : [this.fields.color('Cor de trás', side.textBack, (s, v) => { s.textBack = v; })],
       this.durationField(findClip(this.store.project, this.selected())!.clip, side),
     ];
   }

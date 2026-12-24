@@ -2,7 +2,8 @@
 // Cada arquivo é preso a uma versão e conferido por SHA-256.
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,4 +48,11 @@ await Promise.all(Object.entries(models).flatMap(([name, model]) => FILES.map(as
   await rename(`${path}.parcial`, path);
 })));
 if (locking) await writeFile(LIST, `${JSON.stringify(models, null, 2)}\n`);
-console.log('Modelos de fala prontos.');
+
+// Leitor de textos na imagem: já vem conferido pelo npm; aqui só vai para a pasta que entra no instalador.
+const { resolve } = createRequire(import.meta.url), READER = join(FOLDER, 'reader');
+await mkdir(READER, { recursive: true });
+await copyFile(join(dirname(resolve('tesseract.js/package.json')), 'dist/worker.min.js'), join(READER, 'worker.js'));
+await copyFile(join(dirname(resolve('tesseract.js-core/package.json')), 'tesseract-core-simd-lstm.wasm.js'), join(READER, 'core.js'));
+await Promise.all(['por', 'eng', 'spa', 'fra', 'deu', 'jpn', 'chi_sim'].map(l => copyFile(join(dirname(resolve(`@tesseract.js-data/${l}/package.json`)), `4.0.0_best_int/${l}.traineddata.gz`), join(READER, `${l}.traineddata.gz`))));
+console.log('Modelos de fala e de leitura prontos.');

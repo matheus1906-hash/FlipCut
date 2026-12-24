@@ -4,10 +4,10 @@ import { tonesOf } from '../core/match';
 import type { Media } from '../core/types';
 import { openInput } from './input';
 
-const [W, H] = [96, 54];
+export const [W, H] = [96, 54];
 const STEP = 0.5, MOST = 240;
 /** Diferença entre dois quadros a partir da qual a cena mudou. */
-const CUT = 0.3;
+export const CUT = 0.3;
 const REFINE = 4;
 
 /** Mede luz, cor, nitidez e movimento de quadros espalhados pela mídia. */
@@ -51,7 +51,7 @@ export async function analyze(media: Media, file: Blob, image: ImageBitmap | und
 }
 
 /** Compara as cores por região: um objeto passando muda pouco, uma cena nova muda tudo. */
-function apart(a: Uint8ClampedArray, b: Uint8ClampedArray) {
+export function apart(a: Uint8ClampedArray, b: Uint8ClampedArray) {
   const cells = 6 * 3, bins = 12;
   const histogram = (d: Uint8ClampedArray) => {
     const h = new Float32Array(cells * bins * 3);

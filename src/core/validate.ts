@@ -7,7 +7,7 @@ import { effectById } from './catalog/effects';
 import { clamp, fullWindow, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
 import { BACKDROPS, CAMERAS, FINISHES, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeScene, makeSolid, mediaOfScene, type Scene3D, type Solid } from './scene';
 import {
-  ANIMATED, BLENDS, EASES, HUE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
+  ANIMATED, BLENDS, EASES, HUE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
   type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Side,
   type Track, type Wheel, type Window,
 } from './types';
@@ -128,7 +128,7 @@ const scene = record<Scene3D>({
 }, () => makeScene([]));
 
 const currentSide = record<Side>({
-  mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), textColor: hex, textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
+  mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), textColor: hex, textBack: hex, textFont: oneOf(TEXT_FONTS), textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
   in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), voice: bool, pan: unit, eq: equalizer, audio: sounds,
   volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600), tiltX: num(-3600, 3600), tiltY: num(-3600, 3600), depth: num(-4, 0.9),
   mirror: bool, blend: oneOf(BLENDS), blur: fraction, fillBlur: bool,
