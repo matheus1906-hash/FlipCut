@@ -8,8 +8,9 @@ export type Locale = keyof typeof LOCALES;
 const KEY = 'flipcut-idioma';
 const TAGS: Record<Locale, string> = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', ja: 'ja', zh: 'zh-CN' };
 
-export function dictionaryOf(to: Locale): Dictionary {
-  const [header, ...lines] = table.trim().split('\n').filter(l => !l.startsWith('#')).map(l => l.split('|'));
+/** Aceita os dois tipos de fim de linha: o Git do Windows pode trocar um pelo outro ao baixar o código. */
+export function dictionaryOf(to: Locale, text = table): Dictionary {
+  const [header, ...lines] = text.trim().split(/\r?\n/).filter(l => !l.startsWith('#')).map(l => l.split('|'));
   const column = header.indexOf(to);
   return Object.fromEntries(lines.map(cells => [cells[0], cells[column]]));
 }

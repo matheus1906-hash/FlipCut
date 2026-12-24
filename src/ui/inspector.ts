@@ -177,7 +177,7 @@ export class Inspector {
     if (track.kind === 'main') return [];
     const input = h('input', { type: 'checkbox', checked: clip.linked });
     input.onchange = () => this.store.update(p => { findClip(p, clip.id)!.clip.linked = input.checked; });
-    return [h('label', { className: 'check' }, input, 'Acompanhar a trilha principal')];
+    return [h('label', { className: 'check' }, input, tr('Acompanhar a trilha principal'))];
   }
 
   private soundPage(sel: Selection): Node[] {

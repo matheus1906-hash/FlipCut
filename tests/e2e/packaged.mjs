@@ -35,6 +35,12 @@ try {
   const page = context.pages()[0] ?? await context.waitForEvent('page');
   const ed = editor(page);
   await step('abre a tela de edição', () => page.waitForSelector('#cmd-play', { timeout: 30_000 }));
+  await step('todos os idiomas aparecem completos', async () => {
+    for (const id of ['en', 'es', 'fr', 'de', 'ja', 'zh', 'pt']) {
+      await page.selectOption('#language', id);
+      assert.doesNotMatch(await page.textContent('body'), /undefined/, id);
+    }
+  });
   // O app abre no idioma do sistema; os testes procuram os textos em português.
   await page.selectOption('#language', 'pt');
   await step('edita e exporta', async () => {

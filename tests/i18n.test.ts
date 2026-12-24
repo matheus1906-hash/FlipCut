@@ -43,3 +43,9 @@ describe.each(Object.keys(LOCALES) as Locale[])('idioma %s', id => {
     for (const items of [EFFECTS, LOOKS]) expect(new Set(items.map(e => dictionary[e.label])).size).toBe(items.length);
   });
 });
+
+it.each(Object.keys(LOCALES) as Locale[])('lê %s com fim de linha do Windows', id => {
+  const text = 'pt|en|es|fr|de|ja|zh\r\nCor|a|b|c|d|e|f\r\n';
+  expect(dictionaryOf(id, text)).toEqual(dictionaryOf(id, text.replaceAll('\r', '')));
+  expect(dictionaryOf(id, text).Cor).toBeTruthy();
+});
