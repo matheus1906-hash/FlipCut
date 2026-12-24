@@ -10,20 +10,20 @@
 <body>
   <header id="topbar">
     <h1><img src="/icon.svg" alt="" width="22" height="22">FlipCut</h1>
+    <nav id="spaces" data-t-label aria-label="Áreas de trabalho"></nav>
     <input id="name" data-t-label aria-label="Nome do projeto" maxlength="80">
     <span class="space"></span>
     <button id="search"><span data-t>Buscar comando</span><kbd>Ctrl K</kbd></button>
-    <span class="space"></span>
     <span class="group" id="history"></span>
     <span class="group" id="files"></span>
     <select id="language" data-t-label aria-label="Idioma"></select>
     <button id="export" class="primary" data-t>Exportar</button>
   </header>
   <main>
-    <section id="library" class="panel" data-t-label aria-label="Mídias">
-      <div class="toolbar" id="library-tools"></div>
-      <input id="file" type="file" multiple hidden accept="video/*,audio/*,image/*,.mkv,.mov,.cube,.srt,.vtt,.flipcut">
-      <div id="media"></div>
+    <section id="library" class="panel" data-t-label aria-label="Biblioteca">
+      <nav id="rail" data-t-label aria-label="Biblioteca"></nav>
+      <div id="shelf-area"><div class="toolbar" id="library-tools"></div><div id="shelf"></div></div>
+      <input id="file" type="file" multiple hidden accept="video/*,audio/*,image/*,.mkv,.mov,.mxf,.mts,.m2ts,.cube,.srt,.vtt,.glb,.fs,.isf,.glsl,.r3d,.braw,.ari,.crm,.flipcut">
     </section>
     <section id="stage" class="panel" data-t-label aria-label="Visualização">
       <div id="screen"><canvas id="view"></canvas></div>
@@ -48,6 +48,7 @@
     </section>
     <section id="inspector" class="panel" data-t-label aria-label="Ajustes do clipe"></section>
   </main>
+  <section id="desk" class="panel" data-t-label aria-label="Mesa" hidden></section>
   <div id="resize" role="separator" data-t-label aria-label="Altura da linha do tempo"></div>
   <section id="timeline" class="panel" data-t-label aria-label="Linha do tempo">
     <div class="toolbar"><span class="group" id="edit-tools"></span><span class="space"></span><span class="group" id="track-tools"></span>

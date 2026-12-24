@@ -1,3 +1,4 @@
+import { CAMERA_PROFILES } from '../core/catalog/cameras';
 import { LOOKS, nodeFromLook } from '../core/catalog/looks';
 import { hexToRgb, rgbToHsl } from '../core/color';
 import { makeNode, neutralCurves } from '../core/project';
@@ -48,14 +49,44 @@ export class ColorPage {
   /** Sai do destaque da seleção quando a página fecha ou o clipe muda. */
   leave() { this.showing = false; this.renderer.highlighted = null; }
 
-  render(side: Side): Node[] {
+  private nodeOf(side: Side) {
     const node = side.nodes.find(n => n.id === this.nodeId) ?? side.nodes[0] ?? null;
     if (node?.id !== this.nodeId) this.leave();
     this.nodeId = node?.id ?? '';
     this.renderer.highlighted = this.showing ? this.nodeId : null;
+    return node;
+  }
+
+  /** Tudo numa coluna, para a área Editar. */
+  render(side: Side): Node[] {
+    const node = this.nodeOf(side);
+    return [...this.scope(), this.strip(side), ...this.profile(side),
+      ...(node ? [this.nodeTools(node), this.wheels(node), ...this.tones(node), ...this.curveFields(node), ...this.selectionFields(node), ...this.lutFields(node)] : [])];
+  }
+
+  /** Coluna da direita na área Cor: medição, nós e a área em que o nó age. */
+  side(side: Side): Node[] {
+    const node = this.nodeOf(side);
+    return [...this.scope(), this.strip(side), ...this.profile(side), ...(node ? [this.nodeTools(node), ...this.selectionFields(node), ...this.lutFields(node)] : [])];
+  }
+
+  /** Mesa larga da área Cor: rodas, tons e curvas lado a lado. */
+  desk(side: Side): Node[] {
+    const node = this.nodeOf(side);
+    if (!node) return [h('p', { className: 'empty' }, tr('Crie um nó de cor para começar.'))];
+    const column = (...nodes: Node[]) => h('div', {}, ...nodes);
+    return [column(this.wheels(node)), column(...this.tones(node)), column(...this.curveFields(node))];
+  }
+
+  private scope() {
     const scope = this.f.select<ScopeKind>(this.scopes.kind, SCOPES, k => { this.scopes.kind = k; this.scopes.update(true); });
     scope.setAttribute('aria-label', tr('Instrumento de medição'));
-    return [this.scopes.canvas, h('div', { className: 'scope-kind' }, scope), this.strip(side), ...(node ? this.nodeFields(node) : [])];
+    return [this.scopes.canvas, h('div', { className: 'scope-kind' }, scope)];
+  }
+
+  private profile(side: Side): Node[] {
+    if (!side.mediaId) return [];
+    return [this.f.choice('Câmera', side.profile, { '': 'Vídeo comum', ...Object.fromEntries(CAMERA_PROFILES.map(p => [p.id, p.label])) }, (s, v) => { s.profile = v; })];
   }
 
   private edit(live: boolean, fn: (n: ColorNode) => void) {
@@ -69,30 +100,33 @@ export class ColorPage {
       onclick: () => { this.leave(); this.nodeId = n.id; this.redraw(); },
     }, String(i + 1));
     const add = (n: ColorNode) => { this.nodeId = n.id; this.f.change(s => { s.nodes.push(n); }); };
+    const byId = (id: string) => nodeFromLook(LOOKS.find(l => l.id === id)!);
     return h('div', { className: 'nodes', role: 'group', 'aria-label': tr('Nós de cor') }, ...side.nodes.map(chip),
       h('button', { className: 'icon', title: tr('Novo nó'), 'aria-label': tr('Novo nó'), onclick: () => add(makeNode(`Nó ${side.nodes.length + 1}`)) }, icon('plus')),
       h('span', { className: 'space' }),
-      h('button', { onclick: () => openGallery('Visuais de cor', LOOKS.map(l => ({ id: l.id, label: l.label, category: '' })),
-        id => ({ nodes: [nodeFromLook(LOOKS.find(l => l.id === id)!)] }), id => add(nodeFromLook(LOOKS.find(l => l.id === id)!))) }, tr('Visuais')));
+      h('button', { onclick: () => openGallery('Visuais de cor', LOOKS, id => ({ nodes: [byId(id)] }), id => add(byId(id))) }, tr('Visuais')));
   }
 
-  private nodeFields(n: ColorNode): Node[] {
+  private slide(n: ColorNode, label: string, value: number, min: number, reset: number, set: (x: ColorNode, v: number) => void) {
+    return this.f.slider({ label, min, max: 1, reset, show: min < 0 ? signed : percent }, value, (s, v) => { const x = s.nodes.find(y => y.id === n.id); if (x) set(x, v); });
+  }
+
+  private nodeTools(n: ColorNode) {
     const { f } = this;
-    const nodeOf = (s: Side) => s.nodes.find(x => x.id === n.id)!;
-    const slide = (label: string, value: number, min: number, reset: number, set: (x: ColorNode, v: number) => void) =>
-      f.slider({ label, min, max: 1, reset, show: min < 0 ? signed : percent }, value, (s, v) => set(nodeOf(s), v));
-    return [
-      h('div', { className: 'node-tools' },
-        f.check('Ligado', n.on, s => { const x = nodeOf(s); x.on = !x.on; }),
-        f.button('Zerar cor', () => this.edit(false, x => Object.assign(x, makeNode(x.name), { id: x.id }))),
-        f.button('Apagar nó', () => f.change(s => { s.nodes = s.nodes.filter(x => x.id !== n.id); }))),
-      slide('Intensidade', n.mix, 0, 1, (x, v) => { x.mix = v; }),
-      h('div', { className: 'wheels' }, ...WHEELS.map(([name, label]) =>
-        colorWheel(tr(label), n[name], w => this.edit(true, x => { x[name] = w; }), () => f.store.commit()))),
-      ...Object.entries(TONE_LABELS).map(([tone, label]) => slide(label, n[tone as Tone], -1, 0, (x, v) => { x[tone as Tone] = v; })),
-      slide('Vinheta', n.vignette, 0, 0, (x, v) => { x.vignette = v; }),
-      ...this.curveFields(n), ...this.selectionFields(n, nodeOf), ...this.lutFields(n),
-    ];
+    return h('div', {}, h('div', { className: 'node-tools' },
+      f.check('Ligado', n.on, s => { const x = s.nodes.find(y => y.id === n.id)!; x.on = !x.on; }),
+      f.button('Zerar cor', () => this.edit(false, x => Object.assign(x, makeNode(x.name), { id: x.id }))),
+      f.button('Apagar nó', () => f.change(s => { s.nodes = s.nodes.filter(x => x.id !== n.id); }))), this.slide(n, 'Intensidade', n.mix, 0, 1, (x, v) => { x.mix = v; }));
+  }
+
+  private wheels(n: ColorNode) {
+    return h('div', { className: 'wheels' }, ...WHEELS.map(([name, label]) =>
+      colorWheel(tr(label), n[name], w => this.edit(true, x => { x[name] = w; }), () => this.f.store.commit())));
+  }
+
+  private tones(n: ColorNode): Node[] {
+    return [...Object.entries(TONE_LABELS).map(([tone, label]) => this.slide(n, label, n[tone as Tone], -1, 0, (x, v) => { x[tone as Tone] = v; })),
+      this.slide(n, 'Vinheta', n.vignette, 0, 0, (x, v) => { x.vignette = v; })];
   }
 
   private curveFields(n: ColorNode): Node[] {
@@ -104,8 +138,9 @@ export class ColorPage {
       f.button('Zerar curvas', () => this.edit(false, x => { x.curves = neutralCurves(); }))];
   }
 
-  private selectionFields(n: ColorNode, nodeOf: (s: Side) => ColorNode): Node[] {
+  private selectionFields(n: ColorNode): Node[] {
     const { f } = this;
+    const nodeOf = (s: Side) => s.nodes.find(x => x.id === n.id)!;
     const q = n.qualifier;
     const slide = (key: Exclude<keyof typeof q, 'on'>, label: string, reset: number) =>
       f.slider({ label, min: 0, max: 1, reset, show: percent }, q[key], (s, v) => { nodeOf(s).qualifier[key] = v; });

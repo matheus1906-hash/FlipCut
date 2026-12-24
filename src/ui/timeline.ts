@@ -6,6 +6,7 @@ import type { Clip, Side, Track } from '../core/types';
 import type { Library } from '../engine/library';
 import { tr } from '../i18n';
 import { $, h, trackPointer } from './dom';
+import { ITEM_DRAG } from './gallery';
 import { icon } from './icons';
 
 export const MEDIA_DRAG = 'application/x-flipcut-media';
@@ -17,9 +18,9 @@ const MARGIN = 1;
 const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
 
 /** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
-const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
+export const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
 
-interface Hooks { time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
+interface Hooks { drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
 
 export class Timeline {
   zoom = 50; // pixels por segundo
@@ -35,6 +36,9 @@ export class Timeline {
 
   /** Trecho desenhado, em pixels. Só ele tem elementos na tela. */
   private drawn = { from: 0, to: 0 };
+  /** Elementos já montados: só o clipe que mudou é refeito. */
+  private kept = new Map<string, { key: string; el: HTMLElement }>();
+  private queued = false;
   private dragging = false;
 
   constructor(private store: Store, private lib: Library, private hooks: Hooks) {
@@ -56,6 +60,12 @@ export class Timeline {
     new ResizeObserver(() => this.render()).observe(this.scroll);
   }
 
+  /** Aproxima ou afasta até o projeto caber na tela. */
+  fit() { this.setZoom((this.scroll.clientWidth - this.ruler.offsetLeft - 24) / Math.max(1, projectDuration(this.store.project))); this.scroll.scrollLeft = 0; }
+
+  /** Refaz tudo: os textos mudaram de idioma. */
+  forget() { this.kept.clear(); }
+
   setZoom(z: number) {
     const keep = this.hooks.time() * this.zoom - this.scroll.scrollLeft;
     this.zoom = clamp(z, 2, 600);
@@ -63,14 +73,23 @@ export class Timeline {
     this.scroll.scrollLeft = this.hooks.time() * this.zoom - keep;
   }
 
+  /** Durante um arraste chegam muitos movimentos por quadro: desenha uma vez só. */
+  private renderSoon() {
+    if (this.queued) return;
+    this.queued = true;
+    requestAnimationFrame(() => { this.queued = false; this.render(); });
+  }
+
   render() {
-    this.waves.disconnect();
     const { scrollLeft, clientWidth } = this.scroll;
     this.drawn = { from: Math.max(0, scrollLeft - clientWidth * MARGIN), to: scrollLeft + clientWidth * (1 + MARGIN) };
     this.lanes.replaceChildren(...this.store.project.tracks.flatMap(t => [this.header(t), this.lane(t)]));
+    for (const id of this.kept.keys()) if (!this.seen.has(id)) this.kept.delete(id);
+    this.seen.clear();
     this.renderRuler();
     this.tick(false);
   }
+  private seen = new Set<string>();
 
   tick(follow: boolean) {
     const x = this.hooks.time() * this.zoom;
@@ -124,13 +143,20 @@ export class Timeline {
       this.hooks.seek(this.timeAt(e.clientX));
     };
     lane.ondragover = e => {
-      if (!e.dataTransfer?.types.includes(MEDIA_DRAG)) return;
+      const item = e.dataTransfer?.types.includes(ITEM_DRAG);
+      if (!item && !e.dataTransfer?.types.includes(MEDIA_DRAG)) return;
       e.preventDefault();
       lane.classList.add('over');
+      const under = item ? (e.target as HTMLElement).closest('.clip') : null;
+      for (const el of lane.querySelectorAll('.clip.target')) if (el !== under) el.classList.remove('target');
+      under?.classList.add('target');
     };
-    lane.ondragleave = () => lane.classList.remove('over');
+    const leave = () => { lane.classList.remove('over'); for (const el of lane.querySelectorAll('.clip.target')) el.classList.remove('target'); };
+    lane.ondragleave = leave;
     lane.ondrop = e => {
-      lane.classList.remove('over');
+      leave();
+      const item = e.dataTransfer?.getData(ITEM_DRAG);
+      if (item) { e.preventDefault(); this.hooks.drop(item, { clip: (e.target as HTMLElement).closest<HTMLElement>('.clip')?.dataset.id ?? null, time: this.timeAt(e.clientX), track: t.id }); return; }
       const media = this.store.project.media.find(m => m.id === e.dataTransfer?.getData(MEDIA_DRAG));
       if (!media) return;
       e.preventDefault();
@@ -151,22 +177,32 @@ export class Timeline {
   private clip(c: Clip, track: Track) {
     const side = activeSide(c);
     const media = mediaOf(this.store.project, side);
-    const name = side.adjust ? tr('Camada de ajuste') : media?.name ?? (side.text.replace(/\n/g, ' ') || tr('Título'));
-    const kind = side.adjust ? 'adjust' : media?.kind ?? 'text';
-    const selected = c.id === this.hooks.selected();
+    const name = side.adjust ? tr('Camada de ajuste') : side.scene ? side.scene.solids.find(x => x.text)?.text || tr('Cena 3D') : media?.name ?? (side.text.replace(/\n/g, ' ') || tr('Título'));
+    const kind = side.adjust ? 'adjust' : side.scene ? 'scene' : media?.kind ?? 'text';
+    const selected = c.id === this.hooks.selected(), wavy = !!media?.hasAudio && this.lib.levels.has(media.id);
+    const key = JSON.stringify([name, kind, c.active, !!c.sides[1], selected, c.start, side.duration, this.zoom, track.kind, wavy, side.in, side.speed, side.mediaId, c.transition?.duration, side.keys, side.effects.length + side.audio.length]);
+    this.seen.add(c.id);
+    const old = this.kept.get(c.id);
+    if (old?.key === key && !old.el.classList.contains('dragging')) {
+      const wave = old.el.querySelector<HTMLElement>('.wave:not([data-drawn])');
+      if (wave) this.waves.observe(wave);
+      return old.el;
+    }
     const el = h('div', {
       className: ['clip', kind, c.active ? 'b' : 'a', c.sides[1] ? 'two' : '', selected ? 'selected' : ''].join(' '),
       title: name, 'data-id': c.id, style: `left:${c.start * this.zoom}px;width:${Math.max(4, side.duration * this.zoom - 2)}px`,
     }, h('span', { className: 'label' }, name));
     if (media?.thumb && track.kind !== 'audio') el.style.backgroundImage = `url(${media.thumb})`;
-    if (media?.hasAudio && this.lib.levels.has(media.id)) {
+    if (side.effects.length + side.audio.length) el.append(h('span', { className: 'fx' }, `fx ${side.effects.length + side.audio.length}`));
+    if (wavy) {
       const wave = h('canvas', { className: 'wave', 'data-clip': c.id });
       el.append(wave);
       this.waves.observe(wave);
     }
     if (c.transition) el.append(h('span', { className: 'transition', style: `width:${c.transition.duration * this.zoom}px` }));
     el.append(...this.keyMarks(side), h('span', { className: 'edge start' }), h('span', { className: 'edge end' }));
-    el.onpointerdown = e => this.grab(e, c, track);
+    el.onpointerdown = e => { const now = findClip(this.store.project, c.id); if (now) this.grab(e, now.clip, now.track); };
+    this.kept.set(c.id, { key, el });
     return el;
   }
 
@@ -183,6 +219,7 @@ export class Timeline {
     if (!levels) return;
     const width = canvas.width = Math.min(MAX_WAVE_PX, Math.max(1, Math.round(side.duration * this.zoom)));
     const height = canvas.height = 40;
+    canvas.dataset.drawn = '';
     const g = canvas.getContext('2d')!;
     g.fillStyle = getComputedStyle(canvas).color;
     const perPixel = side.duration * side.speed * LEVELS_PER_SECOND / width;
@@ -239,7 +276,7 @@ export class Timeline {
       const raw = from + (ev.clientX - e.clientX) / this.zoom;
       const delta = (snapFor ? this.snap(raw, snapFor) : raw) - from;
       this.store.live(p => { applied += apply(p, delta - applied); });
-      this.render();
+      this.renderSoon();
     }, () => this.store.commit());
   }
 

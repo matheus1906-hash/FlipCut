@@ -1,23 +1,40 @@
 /** Programa WebGL com o quadrado padrão no atributo 0 e as posições dos uniforms guardadas. */
 export class Program {
   private program: WebGLProgram;
+  private shaders: WebGLShader[];
   private uniforms = new Map<string, WebGLUniformLocation | null>();
+  private checked = false;
 
-  constructor(private gl: WebGL2RenderingContext, vertex: string, fragment: string) {
+  /** Só pede a compilação: ela segue em paralelo até alguém precisar do resultado. */
+  constructor(private gl: WebGL2RenderingContext, vertex: string, fragment: string, private parallel: { COMPLETION_STATUS_KHR: number } | null) {
     this.program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    this.shaders = ([[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const).map(([type, source]) => {
       const shader = gl.createShader(type)!;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? 'shader');
       gl.attachShader(this.program, shader);
-    }
+      return shader;
+    });
     gl.bindAttribLocation(this.program, 0, 'pos');
     gl.linkProgram(this.program);
-    if (!gl.getProgramParameter(this.program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(this.program) ?? 'shader');
   }
 
-  use() { this.gl.useProgram(this.program); }
+  /** Pode ser usado sem travar a tela? */
+  get ready(): boolean { return this.checked || !this.parallel || !!this.gl.getProgramParameter(this.program, this.parallel.COMPLETION_STATUS_KHR); }
+
+  use() {
+    if (!this.checked) this.check();
+    this.gl.useProgram(this.program);
+  }
+
+  private check() {
+    const { gl, program } = this;
+    if (!gl.isContextLost() && !gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(this.shaders.map(s => gl.getShaderInfoLog(s)).find(Boolean) ?? gl.getProgramInfoLog(program) ?? 'shader');
+    }
+    for (const s of this.shaders) gl.deleteShader(s);
+    this.checked = true;
+  }
 
   /** Liga cada textura 2D a uma entrada do shader, na ordem dada. */
   bind(textures: Record<string, WebGLTexture>) {

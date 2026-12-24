@@ -28,7 +28,7 @@ export class Grading {
   private luts = new Map<Lut, WebGLTexture>();
   private curves = new Map<string, WebGLTexture>();
 
-  constructor(private gl: WebGL2RenderingContext) { this.program = new Program(gl, FULL_VERTEX, NODE_FRAGMENT); }
+  constructor(private gl: WebGL2RenderingContext) { this.program = new Program(gl, FULL_VERTEX, NODE_FRAGMENT, null); }
 
   /** Nós que realmente mudam a imagem; `highlighted` aparece mesmo neutro, para mostrar a seleção. */
   static active(nodes: ColorNode[], highlighted: string | null) {

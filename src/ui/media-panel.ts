@@ -2,7 +2,7 @@ import type { Media, Project } from '../core/types';
 import type { Library } from '../engine/library';
 import type { ProxyState } from '../engine/proxies';
 import { tr } from '../i18n';
-import { $, h } from './dom';
+import { h } from './dom';
 import { MEDIA_DRAG } from './timeline';
 
 const KINDS: Record<Media['kind'], string> = { video: 'Vídeo', image: 'Foto', audio: 'Áudio', lut: 'LUT', model: 'Modelo 3D' };
@@ -13,7 +13,7 @@ function proxyLabel(state: ProxyState | undefined) {
   return state.status === 'working' ? `${Math.round(state.progress * 100)}%` : state.status === 'ready' ? 'Proxy' : '…';
 }
 
-export function renderMediaPanel(p: Project, lib: Library, onPick: (m: Media) => void) {
+export function mediaCards(p: Project, lib: Library, onPick: (m: Media) => void): Node[] {
   const card = (m: Media) => {
     const missing = !lib.files.has(m.id);
     const thumb = h('span', { className: 'thumb' }, m.thumb ? '' : tr(KINDS[m.kind]));
@@ -22,12 +22,13 @@ export function renderMediaPanel(p: Project, lib: Library, onPick: (m: Media) =>
     const proxy = proxyLabel(lib.proxies.states.get(m.id));
     if (proxy) thumb.append(h('span', { className: 'proxy' }, proxy));
     return h('button', {
-      className: `card ${m.kind}${missing ? ' missing' : ''}`, draggable: m.kind !== 'lut' && !missing,
+      className: `card ${m.kind}${missing ? ' missing' : ''}`, draggable: m.kind !== 'lut' && m.kind !== 'model' && !missing,
       title: missing ? tr('{name}: importe o arquivo de novo para religar', { name: m.name }) : m.name,
       onclick: () => onPick(m), ondragstart: (e: DragEvent) => e.dataTransfer?.setData(MEDIA_DRAG, m.id),
     }, thumb, h('span', { className: 'label' }, missing ? tr('Ausente: {name}', { name: m.name }) : m.name));
   };
-  $('#media').replaceChildren(...p.media.length ? p.media.map(card) : [h('div', { className: 'empty' },
+  const busy = lib.converting && h('div', { className: 'converting' }, h('span', {}, tr('Preparando {name} para edição…', { name: lib.converting.name })), h('progress', { value: lib.converting.progress, max: 1 }));
+  return [...(busy ? [busy] : []), ...p.media.length ? p.media.map(card) : [h('div', { className: 'empty' },
     h('p', {}, tr('Arraste vídeos, fotos e músicas para cá.')),
-    h('p', {}, tr('Também aceita legendas (.srt), LUTs (.cube) e projetos (.flipcut). Nada sai do seu computador.')))]);
+    h('p', {}, tr('Também aceita vídeo de câmera (.mxf, ProRes, DNx, CineForm), modelos 3D (.glb), legendas (.srt), LUTs (.cube), plugins (.fs, .glsl) e projetos (.flipcut). Nada sai do seu computador.')))]];
 }

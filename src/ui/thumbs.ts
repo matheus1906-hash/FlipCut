@@ -25,9 +25,10 @@ export class Thumbs {
   private renderer = new Renderer(new OffscreenCanvas(W, H), () => null, false);
   private second = scene(['#13315c', '#8a4f9e', '#f2a65a'], '#ffe9b0', '#123026');
 
-  private constructor(private first: ImageBitmap | OffscreenCanvas) {}
+  private first: OffscreenCanvas = this.second;
 
-  static async create(view: HTMLCanvasElement) {
+  /** Usa a imagem que está na tela como amostra. */
+  retake(view: HTMLCanvasElement) {
     const small = new OffscreenCanvas(W, H), g = small.getContext('2d', { willReadFrequently: true })!;
     if (view.width && view.height) {
       const k = Math.max(W / view.width, H / view.height);
@@ -36,7 +37,12 @@ export class Thumbs {
     // Telas vazias ou de poucas cores não mostram o que um efeito faz: nesse caso vale mais a paisagem de exemplo.
     const { data } = g.getImageData(0, 0, W, H), shades = new Set<number>();
     for (let i = 0; i < data.length; i += 4) shades.add((data[i] >> 4) << 8 | (data[i + 1] >> 4) << 4 | data[i + 2] >> 4);
-    return new Thumbs(shades.size < MIN_SHADES ? scene(['#1f5fa8', '#8fc7e8', '#fbe3c0'], '#fff6d8', '#2f6b46') : small);
+    this.first = shades.size < MIN_SHADES ? scene(['#1f5fa8', '#8fc7e8', '#fbe3c0'], '#fff6d8', '#2f6b46') : small;
+  }
+
+  /** Desenhar agora não vai travar a tela? */
+  ready(what: Partial<Side> | { transition: string }) {
+    return 'transition' in what ? this.renderer.warm([], what.transition) : this.renderer.warm((what.effects ?? []).map(e => e.type));
   }
 
   /** `at` vai de 0 a 1 e move a animação. */
@@ -49,7 +55,15 @@ export class Thumbs {
       clips[1].transition = { type: what.transition, duration: TRANSITION };
       time = CLIP + at * TRANSITION * 0.999;
     } else Object.assign(clips[0].sides[0], what);
+    // Um título não tem imagem própria: aparece sobre a do projeto.
+    const text = 'text' in what && what.text;
     p.tracks.find(t => t.kind === 'main')!.clips = clips;
+    if (text) {
+      const back = makeClip(makeSide(p.media[0], { duration: CLIP }));
+      p.tracks.find(t => t.kind === 'main')!.clips = [back];
+      p.tracks.find(t => t.kind === 'video')!.clips = [makeClip({ ...clips[0].sides[0], mediaId: null })];
+      time = 0.05 + at * (CLIP - 0.1);
+    }
     this.renderer.render(p, time, l => ({ image: l.media!.id === 'a' ? this.first : this.second, width: W, height: H }));
     target.drawImage(this.renderer.canvas, 0, 0, target.canvas.width, target.canvas.height);
   }

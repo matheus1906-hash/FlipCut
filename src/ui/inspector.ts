@@ -1,5 +1,5 @@
 import { keyAt, setValue, toggleKey, valueAt } from '../core/animate';
-import { TRANSITIONS, transitionById } from '../core/catalog/transitions';
+import { allTransitions, transitionById } from '../core/catalog/transitions';
 import * as edit from '../core/edit';
 import { activeSide, clamp, findClip, isTimed, mediaOf } from '../core/project';
 import type { Store } from '../core/store';
@@ -12,16 +12,25 @@ import { effectsPage } from './effects-page';
 import { Fields, decibels, degrees, percent, seconds, signed, type Range } from './fields';
 import { openGallery } from './gallery';
 import { icon } from './icons';
+import { chromaFields } from './chroma';
+import { MASTER, channelOf } from './mixer';
+import { ScenePage } from './scene-page';
+import { SoundRack } from './sound-rack';
+import { trackName } from './timeline';
+import type { Player } from '../engine/player';
 import type { Scopes } from './scopes';
 
-type Tab = 'image' | 'color' | 'effects' | 'sound';
-const TABS: [Tab, string][] = [['image', 'Imagem'], ['color', 'Cor'], ['effects', 'Efeitos'], ['sound', 'Som']];
+type Tab = 'scene' | 'image' | 'color' | 'effects' | 'sound';
+const TABS: [Tab, string][] = [['scene', '3D'], ['image', 'Imagem'], ['color', 'Cor'], ['effects', 'Efeitos'], ['sound', 'Som']];
 const BLEND_LABELS: Record<Blend, string> = {
   normal: 'Normal', darken: 'Escurecer', multiply: 'Multiplicar', burn: 'Queimar cores', linearburn: 'Queimar linear', lighten: 'Clarear', screen: 'Tela', dodge: 'Subexpor cores', add: 'Somar luz',
   overlay: 'Sobrepor', softlight: 'Luz suave', hardlight: 'Luz forte', vividlight: 'Luz viva', difference: 'Diferença', exclusion: 'Exclusão', subtract: 'Subtrair', divide: 'Dividir',
   hue: 'Matiz', saturation: 'Saturação', color: 'Cor', luminosity: 'Brilho',
 };
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
+
+/** Onde a área de trabalho muda o que o painel mostra. */
+export type Focus = 'clip' | 'color' | 'sound';
 
 interface Selection { clip: Clip; side: Side; track: Track; media: Media | null }
 
@@ -33,18 +42,60 @@ export class Inspector {
   /** Atualizam os controles animados quando o cursor anda. */
   private followers: (() => void)[] = [];
 
-  constructor(private store: Store, private scopes: Scopes, renderer: Renderer, private selected: () => string | null,
+  private scenePage: ScenePage;
+  readonly rack: SoundRack;
+  private focus: Focus = 'clip';
+  /** Canal da mesa em edição; null mostra o clipe selecionado. */
+  channel: string | null = null;
+
+  constructor(private store: Store, private scopes: Scopes, renderer: Renderer, private player: Player, private selected: () => string | null,
     private time: () => number, private flip: () => void, private refreshView: () => void) {
     this.fields = new Fields(store, selected);
+    this.scenePage = new ScenePage(this.fields, () => this.render());
+    this.rack = new SoundRack(store, this.fields);
     this.colorPage = new ColorPage(this.fields, scopes, renderer, () => { this.render(); this.refreshView(); });
   }
 
   onFrame() { for (const f of this.followers) f(); }
 
+  setFocus(focus: Focus, tab?: Tab) { this.focus = focus; if (tab) this.tab = tab; this.render(); }
+
+  /** Rodas, tons e curvas do clipe, para a mesa larga da área Cor. */
+  colorDesk(): Node[] {
+    const found = findClip(this.store.project, this.selected());
+    if (!found || found.track.kind === 'audio') return [h('p', { className: 'empty' }, tr('Selecione um clipe na linha do tempo para tratar a cor.'))];
+    return this.colorPage.desk(activeSide(found.clip));
+  }
+
+  private soundFocus(found: { clip: Clip; track: Track } | null): Node[] {
+    const p = this.store.project, clip = found && mediaOf(p, activeSide(found.clip))?.hasAudio ? found.clip : null;
+    if (this.channel && !channelOf(p, this.channel)) this.channel = null;
+    const id = this.channel;
+    const pick = this.fields.select(id ?? '', { '': clip ? 'Clipe selecionado' : 'Nenhum clipe com som selecionado', ...Object.fromEntries(p.tracks.map(t => [t.id, trackName(t)])), [MASTER]: 'Geral' }, v => { this.channel = v || null; this.render(); });
+    pick.setAttribute('aria-label', tr('Canal'));
+    const body = id ? this.rack.render(channelOf(p, id)!.audio, q => channelOf(q, id)?.audio ?? null)
+      : found && clip ? this.soundPage({ ...found, side: activeSide(clip), media: mediaOf(p, activeSide(clip)) }) : [h('p', { className: 'empty' }, tr('Clique num clipe com som ou no nome de um canal da mesa.'))];
+    return [this.fields.row('Tratar', pick), ...body];
+  }
+
+  private place(key: string, ...nodes: Node[]) {
+    const old = this.root.querySelector<HTMLElement>('.page'), scroll = old?.dataset.key === key ? old.scrollTop : 0;
+    const page = h('div', { className: 'page' }, ...nodes);
+    page.dataset.key = key;
+    return { page, settle: () => { page.scrollTop = scroll; this.scopes.update(true); } };
+  }
+
   render() {
     this.followers = [];
     const found = findClip(this.store.project, this.selected());
     this.root.classList.toggle('side-b', found?.clip.active === 1);
+    if (this.focus === 'sound') {
+      this.colorPage.leave();
+      const { page, settle } = this.place(`sound:${this.channel ?? this.selected()}`, ...this.soundFocus(found));
+      this.root.replaceChildren(page);
+      settle();
+      return;
+    }
     if (!found) {
       this.colorPage.leave();
       this.root.replaceChildren(h('div', { className: 'empty' }, h('p', {}, tr('Selecione um clipe na linha do tempo para ajustar imagem, cor e som.'))));
@@ -54,20 +105,25 @@ export class Inspector {
     const sel: Selection = { ...found, side, media: mediaOf(this.store.project, side) };
     const tabs = TABS.filter(([id]) => this.supports(id, sel));
     if (!tabs.some(([id]) => id === this.tab)) this.tab = tabs[0]?.[0] ?? 'image';
+    if (this.focus === 'color' && found.track.kind !== 'audio') {
+      const { page, settle } = this.place(`color:${found.clip.id}`, ...this.colorPage.side(side));
+      this.root.replaceChildren(this.sides(sel), page);
+      settle();
+      return;
+    }
     if (this.tab !== 'color') this.colorPage.leave();
     const pages: Record<Tab, () => Node[]> = {
-      image: () => this.imagePage(sel), color: () => this.colorPage.render(side), effects: () => effectsPage(this.fields, side), sound: () => this.soundPage(sel),
+      scene: () => this.scenePage.render(side), image: () => this.imagePage(sel), color: () => this.colorPage.render(side), effects: () => effectsPage(this.fields, side), sound: () => this.soundPage(sel),
     };
-    const scroll = this.root.querySelector('.page')?.scrollTop ?? 0;
-    const page = h('div', { className: 'page' }, ...pages[this.tab]());
+    const { page, settle } = this.place(`${this.tab}:${found.clip.id}`, ...pages[this.tab]());
     this.root.replaceChildren(this.sides(sel), h('div', { className: 'tabs', role: 'tablist' }, ...tabs.map(([id, label]) =>
       h('button', { role: 'tab', 'aria-selected': id === this.tab, onclick: () => { this.tab = id; this.render(); this.refreshView(); } }, tr(label)))), page);
-    page.scrollTop = scroll;
-    this.scopes.update(true);
+    settle();
   }
 
-  private supports(tab: Tab, { track, media }: Selection) {
+  private supports(tab: Tab, { track, media, side }: Selection) {
     if (tab === 'sound') return !!media?.hasAudio;
+    if (tab === 'scene') return !!side.scene;
     return track.kind !== 'audio';
   }
 
@@ -81,19 +137,22 @@ export class Inspector {
   private imagePage(sel: Selection): Node[] {
     const { clip, side, media } = sel;
     return [
-      ...(side.adjust ? [this.adjustHint(), this.durationField(clip, side)] : media ? this.mediaFields(sel) : this.textFields(side)),
+      ...(side.adjust ? [this.adjustHint(), this.durationField(clip, side)] : side.scene ? [this.durationField(clip, side)] : media ? this.mediaFields(sel) : this.textFields(side)),
       this.fields.title('Enquadramento'),
       this.animated('scale', { label: 'Tamanho', min: 0.1, max: 4, reset: 1, show: percent }),
       this.animated('x', { label: 'Horizontal', min: -1, max: 1, reset: 0, show: signed }),
       this.animated('y', { label: 'Vertical', min: -1, max: 1, reset: 0, show: signed }),
       this.animated('rotation', { label: 'Rotação', min: -180, max: 180, step: 1, reset: 0, show: degrees }),
+      this.animated('tiltY', { label: 'Virar para o lado', min: -90, max: 90, step: 1, reset: 0, show: degrees }),
+      this.animated('tiltX', { label: 'Deitar', min: -90, max: 90, step: 1, reset: 0, show: degrees }),
+      this.animated('depth', { label: 'Profundidade', min: -3, max: 0.8, reset: 0, show: signed }),
       this.animated('opacity', { label: 'Opacidade', min: 0, max: 1, reset: 1, show: percent }),
       this.fields.check('Espelhar', side.mirror, s => { s.mirror = !s.mirror; }),
       ...(media ? [this.fields.check('Preencher o fundo com desfoque', side.fillBlur, s => { s.fillBlur = !s.fillBlur; })] : []),
       this.fields.title('Composição'),
       this.fields.choice('Mistura', side.blend, BLEND_LABELS, (s, v) => { s.blend = v; }),
       this.fields.slider({ label: 'Desfoque', min: 0, max: 1, reset: 0, show: percent }, side.blur, (s, v) => { s.blur = v; }),
-      ...this.chromaFields(side),
+      ...(media ? chromaFields(this.fields, clip, side, this.player) : []),
       this.fields.title('Recorte'),
       ...windowFields(this.fields, side.mask, s => s.mask),
       this.fields.title('Entrada'),
@@ -106,7 +165,7 @@ export class Inspector {
 
   private mediaFields({ clip, side, media, track }: Selection): Node[] {
     const p = this.store.project;
-    const options = p.media.filter(m => m.kind !== 'lut' && (m.kind === 'audio') === (track.kind === 'audio'));
+    const options = p.media.filter(m => m.kind !== 'lut' && m.kind !== 'model' && (m.kind === 'audio') === (track.kind === 'audio'));
     const pick = h('select', { 'aria-label': tr('Mídia deste lado') }, ...options.map(m => h('option', { value: m.id, selected: m.id === media!.id }, m.name)));
     pick.onchange = () => {
       const chosen = p.media.find(m => m.id === pick.value);
@@ -140,21 +199,13 @@ export class Inspector {
     return this.fields.row('Duração (s)', input);
   }
 
-  private chromaFields({ chroma }: Side): Node[] {
-    const nodes: Node[] = [this.fields.check('Remover fundo colorido', chroma.on, s => { s.chroma.on = !s.chroma.on; })];
-    if (!chroma.on) return nodes;
-    return [...nodes, this.fields.color('Cor do fundo', chroma.color, (s, v) => { s.chroma.color = v; }),
-      this.fields.slider({ label: 'Alcance', min: 0, max: 1, reset: 0.3, show: percent }, chroma.similarity, (s, v) => { s.chroma.similarity = v; }),
-      this.fields.slider({ label: 'Suavidade', min: 0, max: 1, reset: 0.15, show: percent }, chroma.softness, (s, v) => { s.chroma.softness = v; })];
-  }
-
   private transitionFields(clip: Clip) {
     const current = clip.transition && transitionById(clip.transition.type);
     const set = (type: string | null) => this.store.update(p => {
       const c = findClip(p, clip.id)!.clip;
       c.transition = type ? { type, duration: c.transition?.duration ?? 0.5 } : null;
     });
-    const pick = h('button', { className: 'pick', onclick: () => openGallery('Transições', TRANSITIONS, id => ({ transition: id }), set) }, tr(current?.label ?? 'Escolher'));
+    const pick = h('button', { className: 'pick', onclick: () => openGallery('Transições', allTransitions(), id => ({ transition: id }), set) }, current ? tr(current.label) : clip.transition ? tr('{name} (plugin não instalado)', { name: clip.transition.type }) : tr('Escolher'));
     const duration = h('input', { type: 'number', min: 0.1, max: 10, step: 0.1, value: clip.transition?.duration ?? 0.5,
       disabled: !clip.transition, 'aria-label': tr('Duração da transição em segundos') });
     duration.onchange = () => this.store.update(p => {
@@ -189,7 +240,9 @@ export class Inspector {
       this.fields.slider({ label: 'Surgir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeIn, (s, v) => { s.fadeIn = v; }),
       this.fields.slider({ label: 'Sumir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeOut, (s, v) => { s.fadeOut = v; }),
       this.fields.slider({ label: 'Esquerda e direita', min: -1, max: 1, reset: 0, show: signed }, side.pan, (s, v) => { s.pan = v; }),
-      this.fields.title('Equalizador'),
+      this.fields.title('Efeitos de som'),
+      ...this.rack.render(side.audio, q => { const f = findClip(q, this.selected()); return f ? activeSide(f.clip).audio : null; }),
+      this.fields.title('Ajuste rápido'),
       ...([['low', 'Graves'], ['mid', 'Médios'], ['high', 'Agudos']] as const).map(([band, label]) =>
         this.fields.slider({ label, min: -18, max: 18, step: 0.5, reset: 0, show: decibels }, side.eq[band], (s, v) => { s.eq[band] = v; })),
       this.fields.check('Melhorar voz', side.voice, s => { s.voice = !s.voice; }),

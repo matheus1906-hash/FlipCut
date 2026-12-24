@@ -39,6 +39,7 @@ export class Renderer {
   private grading!: Grading;
   private programs = new Map<string, Program>();
   private titles = new Titles();
+  private parallel: { COMPLETION_STATUS_KHR: number } | null = null;
   private fence: WebGLSync | null = null;
   scenes: SceneSource | null = null;
 
@@ -98,6 +99,7 @@ export class Renderer {
 
   private setup() {
     const { gl } = this;
+    this.parallel = gl.getExtension('KHR_parallel_shader_compile') as typeof this.parallel;
     this.programs.clear();
     this.fence = null;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -112,13 +114,26 @@ export class Renderer {
 
   /** Cada shader é preparado na primeira vez em que é usado. */
   private program(key: string, fragment: () => string, vertex = FULL_VERTEX) {
-    let program = this.programs.get(key);
-    if (!program) {
-      program = new Program(this.gl, vertex, fragment());
-      this.programs.set(key, program);
-    }
+    const program = this.prepare(key, fragment, vertex);
     program.use();
     return program;
+  }
+
+  private prepare(key: string, fragment: () => string, vertex = FULL_VERTEX) {
+    let program = this.programs.get(key);
+    if (!program) {
+      program = new Program(this.gl, vertex, fragment(), this.parallel);
+      this.programs.set(key, program);
+    }
+    return program;
+  }
+
+  /** Adianta a preparação de efeitos e transições que vão aparecer. Devolve true quando desenhar não trava mais. */
+  warm(effects: string[], transition?: string): boolean {
+    const list = effects.flatMap(id => { const e = effectById(id); return e ? [this.prepare(`e:${e.id}`, () => effectFragment(e))] : []; });
+    const t = transition && transitionById(transition);
+    if (t) list.push(this.prepare(`t:${t.id}`, () => transitionFragment(t)));
+    return list.every(p => p.ready);
   }
 
   private blank(width: number, height: number, alpha: 0 | 1): Target {

@@ -1,10 +1,11 @@
 import { gainAt, isActive, screensOf, spanSource, spansBetween, type Layer, type Span } from '../core/plan';
-import { FRAME_NUDGE, clamp, isHeard, isTimed, projectDuration } from '../core/project';
+import { FRAME_NUDGE, activeSide, clamp, isHeard, isTimed, projectDuration } from '../core/project';
 import { QualityGovernor } from '../core/resources';
-import type { Channel, Effect, Project, Side, Track } from '../core/types';
+import type { Channel, Clip, Effect, Project, Side, Track } from '../core/types';
 import { connectSound } from './audio';
 import type { Library } from './library';
 import type { Frame, Renderer } from './renderer';
+import { attachScenes, scenesOf } from './scenes';
 import { Chain, needsWorklet, prepareSound, tailOfAll } from './sound';
 
 interface Voice {
@@ -33,6 +34,9 @@ export class Player {
   /** Editar com as cópias leves quando existirem. */
   useProxies = true;
   onFrame = () => {};
+  onProblem = (_: unknown) => {};
+  private scenes = '';
+  private preparing = Promise.resolve();
   private audio = new AudioContext();
   private voices = new Map<string, Voice>();
   private anchor = { clock: 0, time: 0 };
@@ -48,7 +52,7 @@ export class Player {
   constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {}
 
   /** Avisa que o projeto mudou: volumes, efeitos e canais são conferidos no próximo quadro. */
-  changed() { this.version++; this.refresh(); }
+  changed() { this.version++; this.prepareScenes(this.project()); this.refresh(); }
 
   /** Volume de um canal agora, de 0 a 1 por lado; sem `id`, o do som final. */
   meter(id = MASTER): number {
@@ -158,12 +162,29 @@ export class Player {
     return el && el.readyState >= 2 ? { image: el, width: el.videoWidth, height: el.videoHeight } : null;
   }
 
+  /** Imagem original do clipe no cursor, sem efeitos. */
+  sourceOf(clip: Clip): CanvasImageSource | null {
+    const id = activeSide(clip).mediaId;
+    if (!id) return null;
+    const el = this.voices.get(`${clip.id}:${clip.active}:${id}`)?.el;
+    return this.lib.images.get(id) ?? (el && el.readyState >= 2 ? el : null);
+  }
+
+  /** Prepara as cenas 3D do projeto. Só carrega o motor 3D quando alguma existe. */
+  private prepareScenes(p: Project) {
+    const wanted = JSON.stringify(scenesOf(p));
+    if (wanted === this.scenes || wanted === '[]' && !this.scenes) return;
+    this.scenes = wanted;
+    this.preparing = this.preparing.then(() => attachScenes(this.renderer, p, id => this.lib.files.get(id) ?? null)).then(() => this.refresh(), e => { console.error('Cena 3D', e); this.onProblem(e); });
+  }
+
   private sync(p: Project, t: number) {
     const used = new Set<string>(), now = performance.now();
     const master = this.bus(MASTER, p.master, null, true);
     for (const track of p.tracks) {
       const bus = this.bus(track.id, track, master, isHeard(p, track));
       const spans = spansBetween(p, track, t, t + PRELOAD);
+      if (track.kind !== 'audio') for (const { side, clip } of spans) this.renderer.warm(side.effects.filter(e => e.on).map(e => e.type), clip.transition?.type);
       for (const span of [...spans, ...spans.flatMap(x => screensOf(p, x))]) {
         if (!span.media || !isTimed(span.media)) continue;
         const url = (this.useProxies && this.lib.proxies.urls.get(span.media.id)) || this.lib.urls.get(span.media.id);
