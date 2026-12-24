@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { editor, inspect, launchApp, step } from './harness.mjs';
+import { editor, inspect, launchApp, skipHome, step } from './harness.mjs';
 
 const EXPORTS = [
   ['mp4-h264', 144, 24, 'mp4', 'h264 256x144', 'aac'], ['mp4-h264', 240, 30, 'mp4', 'h264 426x240', 'aac'],
@@ -22,7 +22,7 @@ const app = await launchApp();
 try {
   const page = await app.firstWindow();
   const ed = editor(page);
-  await page.waitForSelector('#cmd-play');
+  await skipHome(page);
   await step('prepara um vídeo curto', async () => {
     await ed.import('fala.webm');
     await ed.card('fala.webm').click();

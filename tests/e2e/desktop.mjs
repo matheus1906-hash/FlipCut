@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict';
-import { editor, launchApp, step } from './harness.mjs';
+import { editor, launchApp, skipHome, step } from './harness.mjs';
 
 
 const app = await launchApp();
 try {
   const page = await app.firstWindow();
   const ed = editor(page);
-  await page.waitForSelector('#cmd-play');
+  await step('a tela inicial deixa escolher se avisa de versão nova', async () => {
+    await page.waitForSelector('#home .starts', { timeout: 30_000 });
+    const option = page.locator('#home label', { hasText: 'Avisar quando sair versão nova' }).locator('input');
+    assert.equal(await option.isChecked(), true);
+    await option.uncheck();
+    assert.equal(await page.evaluate(() => localStorage.getItem('flipcut-sem-atualizacoes')), '1');
+  });
+  await skipHome(page);
 
   await step('a página não alcança o sistema', async () => {
     assert.deepEqual(await page.evaluate(() => [typeof require, typeof process, typeof module]), ['undefined', 'undefined', 'undefined']);
@@ -40,6 +47,24 @@ try {
       s.click();
       setTimeout(() => done(window.invadido === undefined), 50);
     })), true);
+  });
+  await step('os serviços do programa só atendem aos pedidos previstos', async () => {
+    const ask = (route, method = 'GET') => page.evaluate(([r, m]) => fetch(`servicos/${r}`, { method: m }).then(async x => [x.status, await x.json().catch(() => null)]), [route, method]);
+    const [status, clouds] = await ask('nuvens');
+    assert.equal(status, 200);
+    assert.ok(clouds.length >= 4 && clouds.every(c => !JSON.stringify(c).includes('/')), 'a página não deve ver caminhos do computador');
+    assert.deepEqual(Object.keys((await ask('atualizacao'))[1]), ['state']);
+    const refused = [['musica/999999999'], ['musica/..%2f..%2fpackage.json'], ['nuvens/arquivo/00000000-0000-0000-0000-000000000000'], ['atualizacao/instalar'], ['nuvens/drive/apagar', 'POST'], ['http://example.com']];
+    for (const [route, method] of refused) assert.equal((await ask(route, method))[0], 404, route);
+    assert.equal((await ask('atualizacao/instalar', 'POST'))[0], 502, 'sem atualização baixada, nada é instalado');
+    await page.waitForTimeout(100);
+    assert.equal(ed.problems.splice(0).filter(p => !/status of (404|502)/.test(p)).length, 0);
+  });
+  await step('a janela da nuvem mostra os serviços', async () => {
+    await page.click('#cmd-cloud');
+    await page.locator('dialog', { hasText: 'Google Drive' }).waitFor();
+    if (process.env.E2E_OUT) await page.screenshot({ path: `${process.env.E2E_OUT}/nuvem-app.png` });
+    await page.keyboard.press('Escape');
   });
   await step('não abre janelas, não navega e não lê arquivos fora do app', async () => {
     assert.equal(await page.evaluate(() => window.open('https://example.com')), null);

@@ -113,8 +113,13 @@ const CLASSICS: Template[] = [
     ['', 'teal-orange', 'golden', 'noir', 'cyber'].forEach((x, i) => { k.main(0, 1.8, { ...(x ? { nodes: look(x) } : {}), in: 0 }); k.title('subtitle', x ? LOOKS.find(l => l.id === x)!.label : 'Original', i * 1.8, 1.7); });
   }),
 ];
-/** Os roteiros avulsos e, depois, cada técnica com os assuntos em que ela funciona. */
-export const TEMPLATES: readonly Template[] = [...CLASSICS, ...THEMED];
+/** Uma de cada técnica por vez, sempre com outro assunto: a galeria mostra variedade desde a primeira linha. */
+function mixed(list: readonly Template[]): Template[] {
+  const groups = [...list.reduce((m, x) => { const id = x.id.split('--')[0]; return m.set(id, [...m.get(id) ?? [], x]); }, new Map<string, Template[]>()).values()], turns = Math.max(...groups.map(g => g.length));
+  return Array.from({ length: turns }, (_, turn) => groups.flatMap((g, i) => turn < g.length ? [g[(turn + i * 3) % g.length]] : [])).flat();
+}
+/** Cada técnica com os assuntos em que ela funciona e, no fim, os roteiros avulsos. */
+export const TEMPLATES: readonly Template[] = [...mixed(THEMED), ...CLASSICS];
 const BY_ID = new Map(TEMPLATES.map(x => [x.id, x]));
 /** Miniatura parada; as dos modelos com assunto ficam em pasta própria. */
 export const stillOf = (t: Template) => t.theme ? `stills/modelos/${t.id}.webp` : `stills/${t.id}.webp`;

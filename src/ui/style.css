@@ -10,6 +10,7 @@ button, select, textarea, input:not([type=range]):not([type=checkbox]) {
   font: inherit; color: inherit; background: var(--raise); border: 1px solid transparent; border-radius: 7px; padding: 6px 10px; min-width: 0;
 }
 button { cursor: pointer; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; justify-content: center; transition: background-color .12s; }
+button svg { flex: none; }
 button:hover:not(:disabled) { background: var(--hover); }
 button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { color: #626975; cursor: default; }
@@ -64,7 +65,7 @@ main { display: grid; grid-template-columns: var(--library, 372px) 6px minmax(0,
 #shelf .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; flex: none; }
 #shelf .chips button { padding: 3px 10px; font-size: 12px; flex: none; }
 #library .toolbar { flex-wrap: wrap; }
-#library .toolbar button { flex: 1 1 40%; }
+#library .toolbar button { flex: 1 1 auto; }
 /* Textos longos ocupam a linha inteira, em qualquer idioma. */
 #library #cmd-captions { flex-basis: 100%; }
 .field > span:first-child { overflow: hidden; text-overflow: ellipsis; }
@@ -344,8 +345,8 @@ body:is([data-space=color], [data-space=sound]) #timeline { height: max(120px, m
 .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0b0c0e; display: grid; place-items: center; } .frame img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; } .frame > div { position: absolute; inset: auto 6px 6px; display: flex; gap: 6px; justify-content: flex-end; }
 .shot textarea { width: 100%; resize: vertical; font: inherit; font-size: 13px; background: var(--bg); color: var(--text); border: 0; border-radius: 6px; padding: 6px 8px; } .shot .row { display: flex; gap: 6px; } .shot .row select { flex: 1; min-width: 0; } .shot .row input { width: 58px; }
 .shot summary { font-size: 12.5px; cursor: pointer; } .stage { display: flex; align-items: center; justify-content: space-between; padding: 2px 0; font-size: 12.5px; } .stage.none { opacity: .55; } .stage.done span { color: #6fd08c; } .stage.review span { color: var(--a); }
-.crews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; } .crew { contain-intrinsic-height: 170px; } .crew h3 { font-size: 14px; margin: 0; } .crew p { margin: 0; font-size: 13px; flex: 1; } .crew .row { display: flex; gap: 6px; } .crew input { flex: 1; min-width: 0; }
-.sketching { width: min(960px, 92vw); } .sketching header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .sketch { width: 100%; border-radius: 8px; cursor: crosshair; touch-action: none; } .dot { width: 26px; height: 26px; padding: 0 !important; border-radius: 50% !important; } .dot[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--b); }
+.crews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; } .crew { contain-intrinsic-height: 170px; } .crew h3 { font-size: 14px; margin: 0; } .crew p { margin: 0; font-size: 13px; flex: 1; } .crew .row { display: flex; gap: 6px; } .crew input { flex: 1; min-width: 0; } .crew input, .crew button { background: var(--bg); }
+.sketching { width: min(960px, 92vw); } .sketching header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .sketching .chips { flex: none; flex-wrap: nowrap; padding: 4px; } .dot { flex: none; } .sketch { width: 100%; border-radius: 8px; cursor: crosshair; touch-action: none; } .dot { width: 26px; height: 26px; padding: 0 !important; border-radius: 50% !important; } .dot[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--b); }
 
 /* Seguir e estabilizar */
 dialog.track { width: min(920px, 95vw); max-height: 96vh; overflow: auto; }

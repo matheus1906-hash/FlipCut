@@ -1,9 +1,11 @@
 import * as projects from '../engine/projects';
 import type { ProjectCard } from '../engine/projects';
 import { LOCALES, locale, localeTag, tr, type Locale } from '../i18n';
+import { isDesktop } from '../engine/services';
 import { $, h, messageOf, plain, toast } from './dom';
 import { icon, type IconName } from './icons';
 import { openMenu } from './menu';
+import { looksForUpdates, setLooksForUpdates } from './update-bar';
 
 const SKIP = 'flipcut-abrir-ultimo';
 const FORMATS: [string, string, number, number][] = [['16:9', 'YouTube e cinema', 1920, 1080], ['9:16', 'TikTok, Reels e Shorts', 1080, 1920], ['1:1', 'Quadrado', 1080, 1080], ['4:5', 'Feed do Instagram', 1080, 1350], ['21:9', 'Tela larga', 2560, 1080]];
@@ -18,6 +20,8 @@ export interface HomeHooks {
   templates(): void;
   share(id: string): Promise<void>;
   language(l: Locale): void;
+  /** Mudou de nome: o que está aberto também precisa mudar. */
+  renamed(id: string, name: string): void;
   /** Um projeto foi apagado: se era o aberto, a edição precisa saber. */
   removed(id: string): void;
 }
@@ -54,9 +58,10 @@ export class Home {
     const language = h('select', { 'aria-label': tr('Idioma') }, ...Object.entries(LOCALES).map(([id, name]) => h('option', { value: id, selected: id === locale() }, name)));
     language.onchange = () => { this.hooks.language(language.value as Locale); void this.render(); };
     const skip = h('input', { type: 'checkbox', checked: skipsHome(), onchange: () => localStorage.setItem(SKIP, skip.checked ? '1' : '0') });
+    const updates = h('input', { type: 'checkbox', checked: looksForUpdates(), onchange: () => setLooksForUpdates(updates.checked) });
     draw();
     this.root.replaceChildren(
-      h('header', {}, h('h1', {}, h('img', { src: 'icon.svg', alt: '', width: 34, height: 34 }), 'FlipCut'), h('span', { className: 'space' }), h('label', { className: 'check' }, skip, tr('Abrir direto no último projeto')), language),
+      h('header', {}, h('h1', {}, h('img', { src: 'icon.svg', alt: '', width: 34, height: 34 }), 'FlipCut'), h('span', { className: 'space' }), ...isDesktop() ? [h('label', { className: 'check' }, updates, tr('Avisar quando sair versão nova'))] : [], h('label', { className: 'check' }, skip, tr('Abrir direto no último projeto')), language),
       h('section', { className: 'starts' },
         h('div', { className: 'new' }, h('b', {}, tr('Novo projeto')), h('div', { className: 'formats' }, ...FORMATS.map(([ratio, use, w, height]) => {
           const shape = h('i');
@@ -84,7 +89,7 @@ export class Home {
     const item = (name: IconName, label: string, id: string, onclick: () => void) => h('button', { 'data-do': id, onclick }, icon(name), tr(label));
     const menu = openMenu(anchor, () => [
       item('open', 'Abrir', 'open', () => { menu.close(); this.hooks.open(c.id); }),
-      item('text', 'Mudar o nome', 'rename', () => { menu.close(); void this.ask(tr(c.name)).then(name => name ? projects.rename(c.id, name) : null).then(() => this.render()); }),
+      item('text', 'Mudar o nome', 'rename', () => { menu.close(); void this.ask(tr(c.name)).then(async name => { if (name) { await projects.rename(c.id, name); this.hooks.renamed(c.id, name); } await this.render(); }).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }); }),
       item('copy', 'Duplicar', 'copy', act(() => projects.duplicate(c.id, tr('{name} (cópia)', { name: tr(c.name) }).slice(0, 80)))),
       item('share', 'Compartilhar', 'share', act(() => this.hooks.share(c.id))),
       item('trash', 'Apagar', 'delete', act(async () => {

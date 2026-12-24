@@ -88,7 +88,7 @@ try {
     const file = join(folder, 'cena.webm');
     writeFileSync(file, await ed.export({ format: 'webm-vp9', size: 360, rate: 30 }, 'webm'));
     assert.ok(inspect(file).packets > 100);
-    const at = Number(await page.$eval('.clip.scene', e => parseFloat(e.style.left))) / 50 + 2.5;
+    const at = Number(await page.$eval('.clip.scene', e => parseFloat(e.style.left))) / await ed.zoom() + 2.5;
     const raw = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(at), '-i', file, '-frames:v', '1', '-vf', 'scale=64:36', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']), shades = new Set();
     for (let i = 0; i < raw.length; i += 3) shades.add(raw[i] >> 4 << 8 | raw[i + 1] >> 4 << 4 | raw[i + 2] >> 4);
     assert.ok(shades.size > 12, `cena vazia no arquivo: ${shades.size} cores`);
@@ -123,7 +123,7 @@ try {
     await page.setInputFiles('#file', mov);
     await page.waitForFunction(() => [...document.querySelectorAll('.card')].some(c => c.textContent.includes('camera.mov') && !c.querySelector('progress')), null, { timeout: 40_000 });
     await ed.card('camera.mov').click();
-    const left = (await ed.clips('main')).at(-1).left / 50;
+    const left = (await ed.clips('main')).at(-1).left / await ed.zoom();
     await ed.seek(left + 0.5);
     await nearSoon(() => ed.pixel(0.5, 0.5), [0, 192, 64], 14, 'verde da câmera');
   });

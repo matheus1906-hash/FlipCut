@@ -31,6 +31,26 @@ const alike = (a: Patch, b: Patch) => { let s = 0; for (let i = 0; i < a.values.
 /** Contraste do lugar: áreas lisas não dão para seguir. */
 export const isTrackable = (g: Gray, x: number, y: number) => patchAt(g, x, y).norm / SIDE > 4;
 
+const CELL = 8, FAR = 12;
+/** Imagem reduzida, para achar de longe para onde a cena inteira andou. */
+export function shrink(g: Gray): Gray {
+  const width = Math.floor(g.width / CELL), height = Math.floor(g.height / CELL), data = new Float32Array(width * height);
+  for (let y = 0; y < height * CELL; y++) for (let x = 0; x < width * CELL; x++) data[Math.floor(y / CELL) * width + Math.floor(x / CELL)] += g.data[y * g.width + x] / CELL ** 2;
+  return { width, height, data };
+}
+/** Quanto a cena andou entre dois quadros reduzidos, em pixels do quadro inteiro. Tremor forte passa do alcance de cada ponto; este não. */
+export function sceneShift(before: Gray, now: Gray): { x: number; y: number } {
+  const { width: w, height: h } = now, [mx, my] = [Math.min(FAR, w >> 2), Math.min(FAR, h >> 2)];
+  let best = { x: 0, y: 0 }, least = Infinity;
+  for (let dy = -my; dy <= my; dy++) for (let dx = -mx; dx <= mx; dx++) {
+    let sum = 0, square = 0, n = 0;
+    for (let y = Math.max(0, dy); y < Math.min(h, h + dy); y++) for (let x = Math.max(0, dx); x < Math.min(w, w + dx); x++) { const d = now.data[y * w + x] - before.data[(y - dy) * w + x - dx]; sum += d; square += d * d; n++; }
+    const off = square / n - (sum / n) ** 2 + Math.hypot(dx, dy) * 0.01;
+    if (off < least) { least = off; best = { x: dx * CELL, y: dy * CELL }; }
+  }
+  return best;
+}
+
 export class PointTracker {
   private first: Patch; private last: Patch;
   private speed = { x: 0, y: 0 };
@@ -48,9 +68,14 @@ export class PointTracker {
     return best;
   }
 
-  next(frame: Gray): Spot {
+  /** Volta para onde os outros pontos dizem que este deveria estar. */
+  moveTo(x: number, y: number) { this.at = { ...this.at, x, y }; }
+
+  /** `hint`: quanto a cena inteira andou desde o quadro anterior. */
+  next(frame: Gray, hint?: { x: number; y: number }): Spot {
     const x = this.at.x + this.speed.x, y = this.at.y + this.speed.y;
     let found = this.best(frame, this.last, x, y, REACH, 3);
+    if (hint && Math.hypot(hint.x - this.speed.x, hint.y - this.speed.y) > 4) { const other = this.best(frame, this.last, this.at.x + hint.x, this.at.y + hint.y, REACH, 3); if (other.sure > found.sure) found = other; }
     found = this.best(frame, this.last, found.x, found.y, 3, 1);
     // O ponto original corrige o desvio que se acumula de um quadro para o outro.
     const origin = this.best(frame, this.first, found.x, found.y, 2, 1), model = origin.sure > FRESH ? this.first : this.last;
@@ -80,6 +105,18 @@ function fit(from: Point[], to: Point[]) {
   return { angle, scale, apply: (p: Point): Point => ({ x: b.x + (p.x - a.x) * c - (p.y - a.y) * n, y: b.y + (p.x - a.x) * n + (p.y - a.y) * c }) };
 }
 
+/** O movimento em que a maioria dos pontos concorda, e quais concordam. Aguenta até quase metade fugindo. */
+export function agree(from: Point[], to: Point[]) {
+  const everyone = from.map((_, i) => i);
+  if (from.length < 4) return { ...fit(from, to), good: everyone };
+  const offBy = (f: ReturnType<typeof fit>) => to.map((p, i) => { const q = f.apply(from[i]); return Math.hypot(p.x - q.x, p.y - q.y); });
+  const usual = (off: number[]) => [...off].sort((a, b) => a - b)[off.length >> 1];
+  let best = offBy(fit(from, to)), least = usual(best);
+  for (const i of everyone) for (let j = i + 1; j < from.length; j++) { const off = offBy(fit([from[i], from[j]], [to[i], to[j]])), u = usual(off); if (u < least) { least = u; best = off; } }
+  const good = everyone.filter(i => best[i] <= least * 2.5 + 1e-3);
+  return { ...fit(good.map(i => from[i]), good.map(i => to[i])), good };
+}
+
 /**
  * Com um ponto, só posição. Com mais, também giro e tamanho; a partir de quatro, os que fogem do conjunto não contam.
  * `about`: lugar cujo caminho interessa; sem ele, o meio dos pontos. `aspect`: largura ÷ altura da tela.
@@ -89,13 +126,7 @@ export function motionOf(path: Path[], aspect: number, about?: Point): Motion[] 
   const square = (p: Point): Point => ({ x: p.x * aspect, y: p.y }), start = path[0].points.map(square), centre = about ? square(about) : middleOf(start);
   let turns = 0, before = 0;
   return path.map(({ t, points }) => {
-    const now = points.map(square);
-    let found = fit(start, now);
-    if (now.length >= 4) {
-      const off = now.map((p, i) => { const q = found.apply(start[i]); return Math.hypot(p.x - q.x, p.y - q.y); }), usual = [...off].sort((a, b) => a - b)[now.length >> 1];
-      const good = now.map((_, i) => i).filter(i => off[i] <= usual * 2.5 + 1e-4);
-      if (good.length >= 3) found = fit(good.map(i => start[i]), good.map(i => now[i]));
-    }
+    const found = agree(start, points.map(square));
     let angle = found.angle * 180 / Math.PI + turns;
     while (angle - before > 180) { angle -= 360; turns -= 360; }
     while (angle - before < -180) { angle += 360; turns += 360; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PointTracker, goodSpots, isTrackable, motionOf, steady, thin, type Gray } from '../../src/core/tracking';
+import { PointTracker, goodSpots, isTrackable, motionOf, sceneShift, shrink, steady, thin, type Gray } from '../../src/core/tracking';
 
 const W = 320, H = 180;
 /** Textura contínua que pode ser deslocada em frações de pixel. */
@@ -15,6 +15,12 @@ describe('rastreio de ponto', () => {
     let worst = 0;
     for (let i = 1; i <= 40; i++) { const dx = 30 * Math.sin(i / 9), dy = i * 0.9, at = tracker.next(picture(dx, dy, 1 - i * 0.008)); worst = Math.max(worst, Math.hypot(at.x - 150 - dx, at.y - 90 - dy)); }
     expect(worst).toBeLessThan(1);
+  });
+  it('tremor forte: a cena inteira mostra o caminho para o ponto', () => {
+    const at = (i: number) => [24 * Math.sin(i * 0.9), 16 * Math.cos(i * 1.3)] as const, tracker = new PointTracker(picture(...at(0)), 150 + at(0)[0], 90 + at(0)[1]);
+    let worst = 0;
+    for (let i = 1; i <= 30; i++) { const now = picture(...at(i)), found = tracker.next(now, sceneShift(shrink(picture(...at(i - 1))), shrink(now))); worst = Math.max(worst, Math.hypot(found.x - 150 - at(i)[0], found.y - 90 - at(i)[1])); }
+    expect(worst).toBeLessThan(1.5);
   });
   it('avisa quando perde o ponto e recusa área lisa', () => {
     const tracker = new PointTracker(picture(0, 0), 150, 90), noise: Gray = { width: W, height: H, data: Float32Array.from({ length: W * H }, (_, i) => (i * 7919 % 251)) };

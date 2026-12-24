@@ -15,11 +15,13 @@ const EXPECTED = /ruim\.mp4|formato não reconhecido|Content Security Policy|ERR
 /** Sem placa de vídeo, 4K a 120 fps passa de um minuto nos servidores do GitHub. */
 const EXPORT_LIMIT = 150_000;
 
-export function editor(page) {
+export function editor(page, { home = false } = {}) {
   const problems = [];
   page.on('pageerror', e => problems.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !EXPECTED.test(m.text())) problems.push(m.text()); });
   page.setDefaultTimeout(8000);
+  // Estes testes começam direto na edição; a tela inicial tem os seus.
+  if (!home) void page.addInitScript(() => localStorage.setItem('flipcut-abrir-ultimo', '1'));
 
   const clips = kind => page.$$eval(`.lane${kind ? `.${kind}` : ''} .clip`, els => els.map(e => ({
     name: e.title, left: parseFloat(e.style.left), width: parseFloat(e.style.width), side: e.classList.contains('b') ? 'B' : 'A' })));
@@ -33,8 +35,13 @@ export function editor(page) {
     },
     card: name => page.locator('.card', { hasText: name }),
     clip: (kind, i) => page.locator(`.lane.${kind} .clip`).nth(i),
+    /** Pixels por segundo da linha do tempo, lidos das marcas da régua. */
+    zoom: () => page.$$eval('#ruler span', marks => {
+      const [t, x] = marks.map(m => [m.textContent.split(':').reduce((sum, n) => sum * 60 + Number(n), 0), parseFloat(m.style.left)]).find(([seconds]) => seconds > 0);
+      return x / t;
+    }),
     seek: async seconds => {
-      const zoom = 50;
+      const zoom = await api.zoom();
       await page.locator('#ruler').click({ position: { x: seconds * zoom, y: 10 } });
       await page.waitForTimeout(350);
     },
@@ -127,3 +134,11 @@ export const SOFTWARE_GPU = process.platform === 'darwin' ? [] : ['--enable-unsa
 /** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra. */
 export const launchApp = () => _electron.launch({
   args: [ROOT, '--lang=pt-BR', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });
+
+/** O programa abre na tela inicial: daqui em diante os testes caem direto na edição. */
+export async function skipHome(page) {
+  await page.waitForSelector('#home .starts', { timeout: 30_000 });
+  await page.evaluate(() => localStorage.setItem('flipcut-abrir-ultimo', '1'));
+  await page.reload();
+  await page.waitForSelector('#cmd-play');
+}

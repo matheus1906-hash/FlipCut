@@ -25,6 +25,7 @@ import * as projects from '../engine/projects';
 import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
 import { Commands, openPalette, type Command } from './commands';
 import { $, download, formatTime, h, messageOf, safeFileName, toast } from './dom';
+import { redraw } from './redraw';
 import { backdropOf } from './chroma';
 import { openCutDialog } from './cut-dialog';
 import { openLayerDialog } from './layer-dialog';
@@ -97,6 +98,7 @@ class App {
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
     share: id => this.share(id),
     language: l => this.changeLanguage(l),
+    renamed: (id, name) => { if (this.current === id) this.store.update(p => { p.name = name; }); },
     removed: id => { if (this.current === id) { this.current = null; this.lib.close(); this.store.replace(newProject()); } },
   });
   private workspace = new Workspace(() => this.commands?.refresh());
@@ -146,10 +148,7 @@ class App {
     const p = this.store.project;
     if (!findClip(p, this.selected)) this.selected = null;
     this.player.changed();
-    this.renderSelection();
-    this.agents.projectChanged();
-    this.film.render();
-    this.library.renderMedia();
+    redraw(() => { this.renderSelection(); this.agents.projectChanged(); this.film.render(); this.library.renderMedia(); });
     $<HTMLInputElement>('#name').value = tr(p.name);
     const format = $<HTMLSelectElement>('#format'), size = `${p.width}x${p.height}`;
     // Projetos trazidos de fora podem ter outro tamanho.

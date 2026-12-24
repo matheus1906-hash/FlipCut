@@ -57,7 +57,9 @@ Object.assign(window, { bench: {
     };
     // A capa é o primeiro momento com imagem de verdade.
     let cover = 0.42, most = -1;
-    for (const at of [0.42, 0.3, 0.55, 0.7, 0.2]) { shot(full * at); const d = detail(); if (d > most) { most = d; cover = at; } if (d > 34) break; }
+    // Explosão e raio duram um instante: vale o momento mais forte, não o primeiro bom.
+    const brief = id.startsWith('film-') && id !== 'film-title-storm';
+    for (const at of brief ? [0.06, 0.1, 0.15, 0.2, 0.3, 0.42, 0.55, 0.7] : [0.42, 0.3, 0.55, 0.7, 0.2]) { shot(full * at); const d = detail(); if (d > most) { most = d; cover = at; } if (!brief && d > 34) break; }
     return [full * cover, ...Array.from({ length: count - 1 }, (_, i) => full * (i + 0.5) / (count - 1))].map(t => { shot(t); return out.toDataURL(type, 0.72); });
   },
 } });

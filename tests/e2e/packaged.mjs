@@ -6,7 +6,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, SOFTWARE_GPU, editor, inspect, inspectWithoutFfprobe, step } from './harness.mjs';
+import { ROOT, SOFTWARE_GPU, editor, inspect, inspectWithoutFfprobe, skipHome, step } from './harness.mjs';
 
 const PORT = 9333;
 const path = [
@@ -34,7 +34,7 @@ try {
   const [context] = browser.contexts();
   const page = context.pages()[0] ?? await context.waitForEvent('page');
   const ed = editor(page);
-  await step('abre a tela de edição', () => page.waitForSelector('#cmd-play', { timeout: 30_000 }));
+  await step('abre a tela inicial e a edição', () => skipHome(page));
   await step('todos os idiomas aparecem completos', async () => {
     for (const id of ['en', 'es', 'fr', 'de', 'ja', 'zh', 'pt']) {
       await page.selectOption('#language', id);

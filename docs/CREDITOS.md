@@ -20,12 +20,38 @@ A legenda automática usa projetos abertos, que vão dentro do instalador:
 
 O FlipCut adaptou o código para rodar nele, com controles no lugar de valores fixos quando o formato permite.
 
+## Leitura de edições prontas
+
+- **[Tesseract.js](https://github.com/naptha/tesseract.js) 7** e os dados de idioma do **[Tesseract](https://github.com/tesseract-ocr/tesseract)**: leem os textos da imagem. Licença Apache 2.0.
+
+## Fontes
+
+Anton, Bangers, Bebas Neue, Caveat, Cinzel, Inter, Monoton, Oswald, Pacifico, Playfair Display, Press Start 2P e Space Mono: SIL Open Font License 1.1. Permanent Marker: Apache 2.0. Vêm pelo projeto [Fontsource](https://fontsource.org).
+
+## Fotos e sons dos modelos
+
+- **160 fotos** em domínio público ou CC0, quase todas do Wikimedia Commons.
+- **813 sons** em CC0: 523 do [Freesound](https://freesound.org) e 290 do [SFX Kit](https://huggingface.co/datasets/wyzowl/sfx-kit), da Wyzowl.
+
+A origem de cada arquivo está em [ORIGENS.tsv](ORIGENS.tsv).
+
+## Músicas
+
+O acervo lista 2.742 músicas do [Free Music Archive](https://freemusicarchive.org). Elas não vão no instalador: são baixadas quando você ouve ou usa. Todas permitem uso comercial e mudanças, e a licença de cada uma aparece na lista:
+
+| Licença | Músicas | Pede crédito |
+| --- | --- | --- |
+| CC0 1.0 | 139 | Não |
+| CC BY 2.0, 2.5, 3.0 e 4.0 | 2.603 | Sim |
+
+O comando **Copiar créditos das músicas** monta o texto para a descrição do vídeo.
+
 ## Vídeos e músicas de exemplo
 
 - **[Big Buck Bunny](https://peach.blender.org)**, © 2008 Blender Foundation, licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `borboleta`, `coelho`, `floresta`, a imagem de `narracao` e a música `orquestra`.
 - **[Sintel](https://durian.blender.org)**, © Blender Foundation, licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `deserto`.
 - **[FLEURS](https://huggingface.co/datasets/google/fleurs)**, do Google, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): a voz de `narracao`.
-- As outras músicas e todos os sons foram criados do zero por [scripts/build-sounds.mjs](../scripts/build-sounds.mjs).
+- As outras músicas de exemplo e os primeiros sons foram criados do zero por [scripts/build-sounds.mjs](../scripts/build-sounds.mjs).
 
 Os trechos foram cortados, reduzidos e recomprimidos. Se publicar um vídeo com eles, mantenha o crédito.
 

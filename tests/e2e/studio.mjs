@@ -33,7 +33,8 @@ try {
     await nearSoon(() => ed.pixel(0.5, 0.5), [0, 0, 255], 4, 'antes');
     await tab('Efeitos');
     await page.getByRole('button', { name: 'Adicionar efeito' }).click();
-    assert.ok(await page.locator('.gallery button').count() >= 290);
+    const [, count] = /\((\d+)\)/.exec(await page.getAttribute('.catalog [type=search]', 'placeholder'));
+    assert.ok(Number(count) >= 290);
     await page.waitForFunction(() => [...document.querySelectorAll('.gallery canvas')].slice(0, 12)
       .every(c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)));
     await shot('efeitos');
@@ -45,7 +46,9 @@ try {
   });
   await step('camada de ajuste recolore o que está embaixo', async () => {
     await ed.seek(1);
-    await page.click('#cmd-adjustment');
+    await page.click('#cmd-layer');
+    await page.click('dialog.add-layer [data-tab=adjust]');
+    await page.click('dialog.add-layer .catalog-body .primary');
     await tab('Cor');
     await page.getByRole('button', { name: 'Novo nó' }).click();
     await ed.slider('Saturação', -1);

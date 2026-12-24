@@ -121,11 +121,13 @@ try {
   await ed.seek(1);
   if (OUT) await page.screenshot({ path: `${OUT}/tela.png` });
   await step('sobrevive a recarregar a página', async () => {
-    const before = await ed.clips();
+    // Ao abrir, a linha do tempo mostra o projeto inteiro: compara em segundos, não em pixels.
+    const seconds = async () => { const zoom = await ed.zoom(); return (await ed.clips()).map(c => ({ ...c, left: (c.left / zoom).toFixed(1), width: ((c.width + 2) / zoom).toFixed(1) })); };
+    const before = await seconds();
     await wait(600);
     await page.reload();
     await page.waitForSelector('.clip');
-    assert.deepEqual(await ed.clips(), before);
+    assert.deepEqual(await seconds(), before);
   });
   await step('exporta direto para o disco', async () => {
     await ed.stubSavePicker();

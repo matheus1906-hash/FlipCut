@@ -30,5 +30,5 @@ export function mediaCards(p: Project, lib: Library, onPick: (m: Media) => void)
   const busy = lib.converting && h('div', { className: 'converting' }, h('span', {}, tr('Preparando {name} para edição…', { name: lib.converting.name })), h('progress', { value: lib.converting.progress, max: 1 }));
   return [...(busy ? [busy] : []), ...p.media.length ? p.media.map(card) : [h('div', { className: 'empty' },
     h('p', {}, tr('Arraste vídeos, fotos e músicas para cá.')),
-    h('p', {}, tr('Também aceita vídeo de câmera (.mxf, ProRes, DNx, CineForm), modelos 3D (.glb), legendas (.srt), LUTs (.cube), plugins (.fs, .glsl) e projetos (.flipcut). Nada sai do seu computador.')))]];
+    h('p', {}, tr('Também aceita vídeo de câmera (.mxf, ProRes, DNx, CineForm), modelos 3D (.glb, .fbx, .obj, .stl, .ply, .bvh), legendas (.srt), LUTs (.cube), plugins (.fs, .glsl) e projetos (.flipcut). Nada sai do seu computador.')))]];
 }

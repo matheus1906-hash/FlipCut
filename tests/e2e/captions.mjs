@@ -1,6 +1,6 @@
 // Legenda automática no app de verdade, com a rede bloqueada: voz real entra, texto certo sai no tempo certo.
 import assert from 'node:assert/strict';
-import { editor, launchApp, step } from './harness.mjs';
+import { editor, launchApp, skipHome, step } from './harness.mjs';
 
 const LIMIT = 150_000;
 const OUT = process.env.E2E_OUT;
@@ -9,7 +9,7 @@ const app = await launchApp();
 try {
   const page = await app.firstWindow();
   const ed = editor(page);
-  await page.waitForSelector('#cmd-play');
+  await skipHome(page);
   const captions = () => page.$$eval('.lane .clip', els => els.map(e => ({ text: e.title, left: parseFloat(e.style.left) })).filter(c => !c.text.endsWith('.webm')));
   const create = async (options, answer = /Legendas criadas/) => {
     await page.click('#cmd-captions');
