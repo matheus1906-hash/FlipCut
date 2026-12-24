@@ -1,15 +1,16 @@
+import { join, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CONTENT_SECURITY_POLICY, ISOLATION, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from '../../electron/policy';
 
-const ROOT = '/opt/flipcut/dist';
+const ROOT = resolve('/opt/flipcut/dist'); // no Windows vira D:\opt\flipcut\dist
 
 describe('arquivos servidos ao app', () => {
   it('entrega o que está na pasta do app', () => {
-    expect(resolveAsset(ROOT, 'app://flipcut/assets/index.js')).toBe(`${ROOT}/assets/index.js`);
+    expect(resolveAsset(ROOT, 'app://flipcut/assets/index.js')).toBe(join(ROOT, 'assets', 'index.js'));
   });
   it('entrega o motor e os modelos de fala com o tipo certo', () => {
     expect(contentType('ort.wasm')).toBe('application/wasm');
-    expect(resolveAsset(ROOT, 'app://flipcut/models/whisper-base/onnx/encoder_model_quantized.onnx')).toContain(`${ROOT}/models/`);
+    expect(resolveAsset(ROOT, 'app://flipcut/models/whisper-base/onnx/encoder_model_quantized.onnx')).toContain(join(ROOT, 'models') + sep);
   });
   it.each([
     'app://flipcut/../../etc/passwd.html', 'app://flipcut/%2e%2e%2f%2e%2e%2fsegredo.js', 'app://flipcut/..%5c..%5csegredo.js',
@@ -17,7 +18,7 @@ describe('arquivos servidos ao app', () => {
   ])('recusa %s', url => {
     const file = resolveAsset(ROOT, url);
     // Subidas simples são normalizadas pela própria URL e continuam presas à pasta.
-    if (file) expect(file.startsWith(`${ROOT}/`)).toBe(true); else expect(file).toBeNull();
+    if (file) expect(file.startsWith(ROOT + sep)).toBe(true); else expect(file).toBeNull();
   });
 });
 
