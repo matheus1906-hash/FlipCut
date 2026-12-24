@@ -45,6 +45,7 @@ export class Inspector {
   private scenePage: ScenePage;
   readonly rack: SoundRack;
   private focus: Focus = 'clip';
+  private lastClip = '';
   /** Canal da mesa em edição; null mostra o clipe selecionado. */
   channel: string | null = null;
 
@@ -111,6 +112,9 @@ export class Inspector {
       settle();
       return;
     }
+    // Quem escolhe uma cena 3D quer mexer nela, não no enquadramento.
+    if (side.scene && found.clip.id !== this.lastClip) this.tab = 'scene';
+    this.lastClip = found.clip.id;
     if (this.tab !== 'color') this.colorPage.leave();
     const pages: Record<Tab, () => Node[]> = {
       scene: () => this.scenePage.render(side), image: () => this.imagePage(sel), color: () => this.colorPage.render(side), effects: () => effectsPage(this.fields, side), sound: () => this.soundPage(sel),

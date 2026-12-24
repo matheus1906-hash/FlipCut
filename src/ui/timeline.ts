@@ -64,7 +64,7 @@ export class Timeline {
   fit() { this.setZoom((this.scroll.clientWidth - this.ruler.offsetLeft - 24) / Math.max(1, projectDuration(this.store.project))); this.scroll.scrollLeft = 0; }
 
   /** Refaz tudo: os textos mudaram de idioma. */
-  forget() { this.kept.clear(); }
+  forget() { this.kept.clear(); this.ruled = ''; }
 
   setZoom(z: number) {
     const keep = this.hooks.time() * this.zoom - this.scroll.scrollLeft;
@@ -90,12 +90,14 @@ export class Timeline {
     this.tick(false);
   }
   private seen = new Set<string>();
+  private ruled = '';
 
   tick(follow: boolean) {
     const x = this.hooks.time() * this.zoom;
     this.playhead.style.transform = `translateX(${x}px)`;
+    if (!follow) return; // medir a tela obrigaria o navegador a recalcular tudo a cada quadro
     const view = this.scroll.clientWidth - this.ruler.offsetLeft;
-    if (follow && (x < this.scroll.scrollLeft || x > this.scroll.scrollLeft + view - 40)) this.scroll.scrollLeft = x - 80;
+    if ( (x < this.scroll.scrollLeft || x > this.scroll.scrollLeft + view - 40)) this.scroll.scrollLeft = x - 80;
   }
 
   /** Gira o clipe na linha do tempo, revelando o outro lado. */
@@ -110,9 +112,11 @@ export class Timeline {
   private renderRuler() {
     const width = Math.max(this.scroll.clientWidth - this.ruler.offsetLeft, (projectDuration(this.store.project) + 5) * this.zoom);
     this.content.style.setProperty('--width', `${width}px`);
+    const last = Math.min(width, this.drawn.to), key = JSON.stringify([this.zoom, this.drawn.from, last, this.store.project.markers]);
+    if (key === this.ruled) return;
+    this.ruled = key;
     const step = RULER_STEPS.find(s => s * this.zoom >= 64) ?? 3600;
     const marks: Node[] = [];
-    const last = Math.min(width, this.drawn.to);
     for (let t = Math.floor(this.drawn.from / this.zoom / step) * step; t * this.zoom < last; t += step) {
       const label = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}${t % 1 ? ',5' : ''}`;
       marks.push(h('span', { style: `left:${t * this.zoom}px` }, label));

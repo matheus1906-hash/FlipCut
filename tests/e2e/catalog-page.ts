@@ -1,3 +1,4 @@
+import { loadPlugins } from '../../src/engine/plugin-store';
 import { addEffects, allEffects, defaultValues } from '../../src/core/catalog/effects';
 import { parsePlugin } from '../../src/core/plugins';
 import { LOOKS, nodeFromLook } from '../../src/core/catalog/looks';
@@ -60,6 +61,8 @@ const PART = 60;
 const part = <T>(items: T[], from: number) => items.slice(from, from + PART);
 const plain = draw(() => {});
 const second = draw(() => {}, 3.5);
+
+if (location.search === '?packs') await loadPlugins();
 
 Object.assign(window, { bench: {
   /** Lê plugins e devolve os tipos e os que foram recusados. */

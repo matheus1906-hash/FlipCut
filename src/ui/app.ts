@@ -54,7 +54,7 @@ class App {
   private applier = new Applier(this.store, { channel: () => this.space === 'sound' ? this.inspector.channel : null, selected: () => this.selected, select: id => this.select(id), time: () => this.player.time });
   private library = new LibraryPanel(this.lib, {
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
-    addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.changed(); }),
+    addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
     openTemplate: id => openTemplateDialog(id, this.store.project, (t, own) => this.useTemplate(t, own).catch((e: unknown) => { console.error(e); toast(messageOf(e)); })),
   });
   private agents = new AgentsPanel(this.store, this.lib, { captions: () => this.autoCaptions(), show: id => { const c = findClip(this.store.project, id)?.clip; if (c) { this.select(id); this.player.seek(c.start + 0.01); } } });
@@ -72,6 +72,7 @@ class App {
   async start() {
     setLocale(preferredLocale());
     this.mountControls();
+    this.commands.refresh(); // enquanto o projeto não chega, nada fica disponível por engano
     this.mountLanguage();
     this.tuning.onChange(() => this.applyTuning());
     this.lib.onVideo = (m, file) => {
@@ -96,7 +97,7 @@ class App {
   // Estado e tela
 
   private onChange(live: boolean) {
-    if (live) { this.player.changed(); return; }
+    if (live) { this.player.changed(true); return; }
     const p = this.store.project;
     if (!findClip(p, this.selected)) this.selected = null;
     this.player.changed();

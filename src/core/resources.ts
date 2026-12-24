@@ -71,3 +71,17 @@ export class QualityGovernor {
   private top() { return QualityGovernor.STEPS.findLastIndex(s => s <= this.limit); }
   private move(step: number) { this.index += step; this.slow = this.fast = 0; return true; }
 }
+
+/** Num arraste, se os quadros demoram, a imagem fica em meia resolução até a pessoa soltar. */
+export class DraftGovernor {
+  private last = 0;
+  private slow = 0;
+  get scale() { return this.slow >= 3 ? 0.5 : 1; }
+  report(live: boolean, now: number) {
+    const gap = now - this.last;
+    this.last = now;
+    if (!live) this.slow = 0;
+    // Uma pausa longa é a mão parada, não lentidão.
+    else if (gap > 28 && gap < 400) this.slow++;
+  }
+}

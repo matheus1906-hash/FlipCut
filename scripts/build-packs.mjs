@@ -11,7 +11,7 @@ const read = async (folder, extension, skip = () => false) => Promise.all((await
 const files = [...await read(join(transitionsFolder, 'transitions'), '.glsl'),
   ...await read(isfFolder, '.fs', f => existsSync(join(isfFolder, f.replace(/fs$/, 'vs'))) || /test|mask/i.test(f))];
 
-const { page, close } = await openCatalog();
+const { page, close } = await openCatalog(4190, 'tests/e2e/catalog.html');
 try {
   const { effects, transitions, refused } = await page.evaluate(f => window.bench.load(f), files);
   const problems = [...await checkAll(page, 'effects'), ...await checkAll(page, 'transitions')];

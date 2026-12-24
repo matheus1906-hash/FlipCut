@@ -1,6 +1,6 @@
 {
   "name": "flipcut",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,6 +15,8 @@
     "dist": "npm run build && electron-builder --publish never",
     "test:e2e": "node tests/e2e/web.mjs",
     "test:studio": "node tests/e2e/studio.mjs",
+    "test:workspaces": "node tests/e2e/workspaces.mjs",
+    "test:audio": "node tests/e2e/audio.mjs",
     "test:captions": "node tests/e2e/captions.mjs",
     "test:catalog": "node tests/e2e/catalog.mjs",
     "test:desktop": "node tests/e2e/desktop.mjs",
@@ -51,7 +53,11 @@
       "dist",
       "dist-electron",
       "docs/CREDITOS.md",
+      "docs/LICENCAS.txt",
       "!node_modules"
+    ],
+    "extraFiles": [
+      { "from": "docs/LICENCAS.txt", "to": "LICENCAS.txt" }
     ],
     "directories": {
       "output": "release",

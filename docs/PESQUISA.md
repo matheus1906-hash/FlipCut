@@ -24,18 +24,24 @@ Lida nas páginas oficiais do [DaVinci Resolve](https://www.blackmagicdesign.com
 | Área | Eles oferecem | FlipCut hoje | Falta |
 | --- | --- | --- | --- |
 | Cor | Nós, rodas, curvas, qualificador, janelas, igualar planos (Resolve) | Todos estes | Rodas HDR, color warper, rastreamento de janelas, redução de ruído temporal, ACES |
-| Efeitos | Mais de 90 ResolveFX; mais de 90 efeitos e transições novos no Premiere | 168 efeitos | Extensões de terceiros (OpenFX) |
-| Transições | Mais de 100 no Resolve | 186 | Smooth cut |
+| Efeitos | Mais de 90 ResolveFX; mais de 90 efeitos e transições novos no Premiere | 298 efeitos; instala plugins ISF | Extensões OpenFX, que exigem acesso ao sistema |
+| Transições | Mais de 100 no Resolve | 685; instala gl-transitions | Smooth cut |
 | Desempenho | Proxies e visualização em resolução menor | Proxies, visualização automática, exportação paralela | |
-| Som | Equalizador de 6 faixas, compressor, medidores, automação (Fairlight) | Equalizador de 3 faixas, baixar na fala, nivelar volume | Compressor manual, medidor de loudness, gravação de voz |
+| Som | Equalizador de 6 faixas, compressor, medidores, automação (Fairlight) | Mesa com canais, equalizador paramétrico, compressores, 73 efeitos, medidor de LUFS, baixar na fala | Automação dos efeitos, gravação de voz |
 | IA | Legenda automática, recorte de pessoas, rastreamento | Legenda automática local, com tempo por palavra | Recorte de pessoas e rastreamento |
 | Edição | Sete tipos de inserção, multicâmera, rampas de velocidade | Ripple, roll, slip, lados A e B | Multicâmera, sobrescrever, rampas |
 
 Falta de memória na placa de vídeo é uma [queixa frequente no Resolve](https://davinciresolveclub.com/davinci-resolve-gpu-memory-full/). Por isso o FlipCut trata só os pixels que aparecem na tela e limita os processos pela memória.
+
+## Som, plugins e câmeras
+
+- **Som:** a base foi a [lista de efeitos de áudio do Premiere](https://helpx.adobe.com/premiere-pro/using/audio-effects-transitions.html).
+- **Plugins:** VST e OpenFX rodam código com acesso ao sistema, o que quebraria o isolamento do app. Por isso o FlipCut usa os formatos abertos [ISF](https://isf.video) e [gl-transitions](https://gl-transitions.com), que só alcançam a placa de vídeo.
+- **RAW fechado:** R3D exige o [kit da RED](https://www.red.com/legal/red-r3d-sdk-license-agreement), ARRIRAW passa pelo [programa de parceiros da ARRI](https://www.arri.com/en/company/the-arri-philosophy/arri-partner-program) e BRAW usa o [kit da Blackmagic](https://www.blackmagicdesign.com/au/developer/products/braw/sdk-and-software). Nenhum deles veio no FlipCut.
 
 ## Próximas etapas, pela procura
 
 1. Edição pelo texto, aproveitando a transcrição que já existe
 2. Rastreamento, máscaras e recorte de pessoas
 3. Rampas de velocidade e estabilização
-4. Compressor, medidor de loudness e gravação de voz
+4. Gravação de voz e automação dos efeitos de som

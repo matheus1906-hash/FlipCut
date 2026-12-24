@@ -6,7 +6,7 @@ import { isNeutral, rgbToHsl } from '../../src/core/color';
 import { sampleCurve, sampleHueCurve } from '../../src/core/curves';
 import { spansBetween } from '../../src/core/plan';
 import { activeSide, makeNode } from '../../src/core/project';
-import { QualityGovernor, budgetFor, workersFor } from '../../src/core/resources';
+import { DraftGovernor, QualityGovernor, budgetFor, workersFor } from '../../src/core/resources';
 import { validateProject } from '../../src/core/validate';
 import { add, sample, track } from './helpers';
 
@@ -99,6 +99,23 @@ describe('uso da máquina', () => {
     for (let i = 0; i < 119; i++) g.report(2, 16);
     expect(g.scale).toBe(0.75);
     g.report(2, 16);
+    expect(g.scale).toBe(1);
+  });
+});
+
+describe('nitidez durante um arraste', () => {
+  it('cai quando os quadros demoram e volta ao soltar', () => {
+    const g = new DraftGovernor();
+    for (const t of [1000, 1016, 1032, 1048]) g.report(true, t);
+    expect(g.scale).toBe(1);
+    for (const t of [1100, 1150, 1200]) g.report(true, t);
+    expect(g.scale).toBe(0.5);
+    g.report(false, 1250);
+    expect(g.scale).toBe(1);
+  });
+  it('mão parada não conta como lentidão', () => {
+    const g = new DraftGovernor();
+    for (const t of [1000, 2000, 3000, 4000, 5000]) g.report(true, t);
     expect(g.scale).toBe(1);
   });
 });

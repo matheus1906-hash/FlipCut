@@ -10,7 +10,7 @@ export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 export const fixture = name => fileURLToPath(new URL(`../fixtures/${name}`, import.meta.url));
 
 /** Erros de console que o teste provoca de propósito. */
-const EXPECTED = /ruim\.mp4|formato não reconhecido|Content Security Policy|ERR_BLOCKED_BY_CLIENT|ReadPixels/;
+const EXPECTED = /ruim\.mp4|formato não reconhecido|Content Security Policy|ERR_BLOCKED_BY_CLIENT|ReadPixels|'nada' : undeclared|R3D é o RAW/;
 
 /** Sem placa de vídeo, 4K a 120 fps passa de um minuto nos servidores do GitHub. */
 const EXPORT_LIMIT = 150_000;

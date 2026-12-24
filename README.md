@@ -8,22 +8,49 @@ FlipCut: editor de vídeo profissional que une a precisão dos grandes estúdios
 
 Aperte **F** para virar um clipe entre o **lado A** e o **lado B**. Cada lado guarda sua própria mídia, corte, cor, velocidade, som e animação. Compare dois takes ou dois tratamentos de cor no mesmo lugar, sem duplicar a linha do tempo.
 
+## Cinco áreas de trabalho
+
+| Área | Para quê |
+| --- | --- |
+| **Editar** (Shift+1) | Montagem, com efeitos, transições, visuais, títulos, modelos e exemplos sempre à vista |
+| **Cor** (Shift+2) | Rodas, tons, curvas, nós e instrumentos de medição |
+| **Áudio** (Shift+3) | Mesa de som, equalizador, efeitos por clipe ou canal e medição de volume |
+| **3D** (Shift+4) | Cenas prontas, objetos, luz, câmera e modelos `.glb` |
+| **Agentes** (Shift+5) | Você escreve o pedido, vê o plano e decide o que aplicar |
+
 ## O que já faz
 
 - **Montagem:** trilha principal magnética com clipes conectados, trilhas ilimitadas, ripple, roll, slip, marcadores e som separado para cortes em J e L
-- **Cor:** nós em sequência, cada um com rodas de sombras, médios e luzes, sete ajustes de tom, curvas de brilho, RGB e por matiz, seleção por cor, janelas e LUT `.cube`; 26 visuais prontos
+- **Cor:** nós em sequência, cada um com rodas de sombras, médios e luzes, sete ajustes de tom, curvas de brilho, RGB e por matiz, seleção por cor, janelas e LUT `.cube`; 71 visuais prontos
 - **Cor automática:** equilíbrio, igualar um clipe a um quadro de referência e comparação lado a lado com a imagem sem tratamento
 - **Medição:** parada RGB, forma de onda, vetorscópio e histograma
-- **Efeitos:** 168, ajustáveis e combináveis no mesmo clipe, com busca e prévia animada
-- **Transições:** 186, inclusive 3D
-- **Camadas:** 21 modos de mistura, recorte por forma, camada de ajuste, chroma key e fundo desfocado
+- **Efeitos:** 298, ajustáveis e combináveis no mesmo clipe, com busca e prévia animada
+- **Transições:** 685, inclusive 3D
+- **3D:** 53 cenas prontas, texto com volume, formas, aparelhos com o seu vídeo na tela, partículas e modelos `.glb`
+- **Modelos:** 30 projetos prontos, que aceitam as suas mídias ou as de exemplo
+- **Plugins:** instala efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`), os dois formatos abertos
+- **Camadas:** 21 modos de mistura, recorte por forma, camada de ajuste, recorte de fundo por cor ou por brilho e fundo desfocado
 - **Movimento:** keyframes de posição, tamanho, rotação, opacidade e volume
 - **Legenda automática:** transcreve a fala no próprio computador, descobre o idioma, acende cada palavra na hora em que ela é dita e pode traduzir para o inglês
 - **Texto:** títulos animados e legendas palavra a palavra, com importação de SRT e VTT e exportação em SRT
-- **Som:** equalizador, esquerda e direita, melhoria de voz, remoção de silêncios, música que baixa durante a fala, volume nivelado entre clipes e fades
+- **Som:** mesa com canais, 73 efeitos e 135 predefinições, equalizador paramétrico, medição de volume em LUFS, remoção de silêncios, música que baixa durante a fala, volume nivelado entre clipes e fades
 - **Idiomas:** português, inglês, espanhol, francês, alemão, japonês e chinês, com troca na hora
 
 A origem de cada escolha está em [docs/PESQUISA.md](docs/PESQUISA.md).
+
+## Agentes
+
+Seis especialistas (montagem, efeitos, cor, som, legendas e revisão) leem o pedido em sete idiomas, medem o vídeo e propõem mudanças. Nada muda antes de você aceitar, e um desfazer volta tudo.
+
+Eles rodam no próprio computador: um classificador pequeno, treinado em [scripts/train-assistant.mjs](scripts/train-assistant.mjs), entende o pedido, e regras de edição decidem o que fazer. Não são um modelo de conversa. Em 147 frases que não entraram no treino, o classificador acertou 81%.
+
+## Câmeras profissionais
+
+| Abre direto | Não abre |
+| --- | --- |
+| ProRes, DNxHD e DNxHR, CineForm, XAVC, XDCAM, AVC-Intra, em MXF e MOV | R3D (RED), BRAW (Blackmagic), ARRIRAW, X-OCN (Sony) e Cinema RAW Light (Canon) |
+
+Os formatos da direita são fechados e só abrem com o programa do fabricante; o app explica como converter. Os da esquerda viram uma cópia de edição em H.264 de 8 bits, que também é usada na exportação. Há perfis de cor para ARRI, RED, Sony, Blackmagic, Canon, Panasonic e outros.
 
 ## Exportação
 
@@ -78,6 +105,7 @@ npm run desktop
 | Alt + arrastar a borda | Roll |
 | Alt + arrastar o clipe | Slip |
 | Ctrl + roda do mouse | Zoom |
+| Shift+1 a 5 | Trocar de área |
 | Ctrl+K | Buscar qualquer comando |
 
 ## Segurança
@@ -103,6 +131,7 @@ npm run desktop
 - As mídias importadas são copiadas para dentro do app e ocupam espaço em disco.
 - O arquivo `.flipcut` guarda a edição, não as mídias. Em outro computador, importe os mesmos arquivos para religar.
 - Exportar em uma taxa maior que a da gravação repete quadros do vídeo; só animações ficam mais fluidas.
+- Plugins VST e OFX não funcionam: eles exigem acesso ao sistema, que o app bloqueia por segurança.
 - Ainda não há recorte de pessoas, rastreamento, estabilização nem rampas de velocidade.
 - A legenda automática usa o processador, não a placa de vídeo. Vídeos longos demoram.
 - As traduções não foram revisadas por falantes nativos.

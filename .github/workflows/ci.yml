@@ -14,6 +14,13 @@ concurrency:
 
 jobs:
   testes:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { parte: telas, comandos: 'test:e2e test:studio test:workspaces test:audio' }
+          - { parte: catálogo, comandos: 'test:catalog' }
+          - { parte: app, comandos: 'test:desktop test:captions test:exports' }
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -31,14 +38,9 @@ jobs:
       - run: npm run build
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - run: npm run test:studio
-      - run: npm run test:catalog
       # O isolamento do Chromium precisa desta função do sistema, desligada por padrão no Ubuntu 24.04.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - run: xvfb-run -a npm run test:desktop
-      - run: xvfb-run -a npm run test:captions
-      - run: xvfb-run -a npm run test:exports
+      - run: for t in ${{ matrix.comandos }}; do xvfb-run -a npm run "$t" || exit 1; done
 
   instaladores:
     strategy:

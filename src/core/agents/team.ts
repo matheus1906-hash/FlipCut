@@ -45,15 +45,19 @@ const soundOf = (c: Clip, levelsOf: LevelsOf) => {
   const s = activeSide(c), levels = s.mediaId ? levelsOf(s.mediaId) : undefined;
   return levels?.subarray(Math.floor(s.in * LEVELS_PER_SECOND), Math.ceil((s.in + s.duration * s.speed) * LEVELS_PER_SECOND));
 };
-/** Fala tem pausas; música quase não para. */
-function isSpeech(c: Clip, levelsOf: LevelsOf) {
+/** Tem trechos com som e trechos calados; música quase não para. */
+function hasPauses(c: Clip, levelsOf: LevelsOf) {
   const levels = soundOf(c, levelsOf);
   if (!levels || levels.length < LEVELS_PER_SECOND) return false;
   const loud = levels.reduce((n, v) => n + Number(v > SPEECH), 0) / levels.length, quiet = levels.reduce((n, v) => n + Number(v < SPEECH / 2), 0) / levels.length;
-  // Uma batida ou explosão também tem som e silêncio; fala tem várias subidas.
+  return loud > 0.15 && quiet > 0.08;
+}
+/** Uma batida ou explosão também tem som e silêncio; fala tem várias subidas. */
+function isSpeech(c: Clip, levelsOf: LevelsOf) {
+  if (!hasPauses(c, levelsOf)) return false;
   let rises = 0, low = true;
-  for (const v of levels) if (low && v > SPEECH) { rises++; low = false; } else if (v < SPEECH / 2) low = true;
-  return loud > 0.15 && quiet > 0.08 && rises >= 3;
+  for (const v of soundOf(c, levelsOf)!) if (low && v > SPEECH) { rises++; low = false; } else if (v < SPEECH / 2) low = true;
+  return rises >= 3;
 }
 /** Pausas da fala, sem deixar migalhas de som entre duas pausas. */
 function pausesOf(levels: Float32Array) {
@@ -67,6 +71,7 @@ function pausesOf(levels: Float32Array) {
 const noiseFloor = (c: Clip, levelsOf: LevelsOf) => { const l = soundOf(c, levelsOf); return l?.length ? 20 * Math.log10(Math.max(1e-5, [...l].sort((a, b) => a - b)[Math.floor(l.length * 0.08)])) : -100; };
 const heard = (p: Project) => p.tracks.flatMap(t => t.clips).filter(c => mediaOf(p, activeSide(c))?.hasAudio && activeSide(c).volume > 0);
 const speechClips = (p: Project, levelsOf: LevelsOf) => heard(p).filter(c => isSpeech(c, levelsOf));
+const pausing = (p: Project, levelsOf: LevelsOf) => heard(p).filter(c => findClip(p, c.id)!.track.kind === 'main' && hasPauses(c, levelsOf));
 const musicClips = (p: Project, levelsOf: LevelsOf) => p.tracks.filter(t => t.kind === 'audio').flatMap(t => t.clips).filter(c => activeSide(c).duration > 3 && mediaOf(p, activeSide(c))?.hasAudio && !isSpeech(c, levelsOf));
 
 const averageTones = (list: Tones[]): Tones => [0, 1, 2].map(ch => list[0][ch].map((_, i) => list.reduce((s, t) => s + t[ch][i], 0) / list.length)) as Tones;
@@ -80,13 +85,13 @@ const look = (intent: Intent, id: string, title: string): Maker => ({ project })
 
 const MAKERS: Record<Intent, Maker> = {
   silence: ({ project, levelsOf }) => {
-    const ranges = speechClips(project, levelsOf).filter(c => findClip(project, c.id)!.track.kind === 'main').map(c => {
+    const ranges = pausing(project, levelsOf).map(c => {
       const s = activeSide(c), from = s.in, to = s.in + s.duration * s.speed;
       return pausesOf(levelsOf(s.mediaId!)!).map(([a, b]) => Math.min(b, to) - Math.max(a, from)).filter(d => d > 0.1);
     }).flat();
     if (!ranges.length) return [];
     return [{ agent: 'editor', intent: 'silence', title: say('Cortar as pausas da fala ({count})', { count: ranges.length }), why: say('O vídeo fica {seconds} s mais curto, com um respiro em cada corte.', { seconds: Math.round(ranges.reduce((a, b) => a + b, 0) * 10) / 10 }),
-      apply: p => { for (const c of speechClips(p, levelsOf)) if (findClip(p, c.id)?.track.kind === 'main') edit.removeRanges(p, c.id, pausesOf(levelsOf(activeSide(c).mediaId!)!)); } }];
+      apply: p => { for (const c of pausing(p, levelsOf)) edit.removeRanges(p, c.id, pausesOf(levelsOf(activeSide(c).mediaId!)!)); } }];
   },
   badshots: ({ project, factsOf }) => {
     const bad = (c: Clip): [number, number][] => {

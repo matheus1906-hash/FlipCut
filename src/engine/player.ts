@@ -1,6 +1,6 @@
-import { gainAt, isActive, screensOf, spanSource, spansBetween, type Layer, type Span } from '../core/plan';
+import { gainAt, isActive, screensOf, spanSource, spansBetween, visualsAt, type Layer, type Span } from '../core/plan';
 import { FRAME_NUDGE, activeSide, clamp, isHeard, isTimed, projectDuration } from '../core/project';
-import { QualityGovernor } from '../core/resources';
+import { DraftGovernor, QualityGovernor } from '../core/resources';
 import type { Channel, Clip, Effect, Project, Side, Track } from '../core/types';
 import { connectSound } from './audio';
 import type { Library } from './library';
@@ -41,6 +41,10 @@ export class Player {
   private voices = new Map<string, Voice>();
   private anchor = { clock: 0, time: 0 };
   private queued = false;
+  private live = false;
+  /** O que está na tela, para não redesenhar uma imagem idêntica. */
+  private shown = '';
+  private draft = new DraftGovernor();
   private governor = new QualityGovernor(1);
   private fixedQuality: number | null = null;
   private lastFrame = -1;
@@ -51,7 +55,8 @@ export class Player {
   constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {}
 
   /** Avisa que o projeto mudou: volumes, efeitos e canais são conferidos no próximo quadro. */
-  changed() { this.version++; this.prepareScenes(this.project()); this.refresh(); }
+  /** O projeto mudou. `live`: no meio de um arraste, quando responder rápido vale mais que nitidez. */
+  changed(live = false) { this.version++; this.live = live; this.prepareScenes(this.project()); this.request(); }
 
   /** Volume de um canal agora, de 0 a 1 por lado; sem `id`, o do som final. */
   meter(id = MASTER): number {
@@ -104,17 +109,20 @@ export class Player {
 
   private reanchor() {
     this.anchor = { clock: performance.now(), time: this.time };
-    this.refresh();
+    this.request();
   }
 
-  /** Pede um novo quadro; várias chamadas no mesmo instante viram uma só. */
-  refresh() {
+  /** Pede um novo quadro mesmo que o projeto seja o mesmo: chegou imagem, mudou a nitidez, ligou a comparação. */
+  refresh() { this.shown = ''; this.request(); }
+
+  /** Várias chamadas no mesmo instante viram uma só. */
+  private request() {
     if (this.queued) return;
     this.queued = true;
     requestAnimationFrame(() => {
       this.queued = false;
       this.frame();
-      if (this.playing) this.refresh();
+      if (this.playing) this.request();
     });
   }
 
@@ -129,7 +137,7 @@ export class Player {
     // No fim exato não há clipe: mostra o último quadro em vez de tela preta.
     const shown = end && this.time >= end ? end - 0.001 : this.time;
     this.sync(p, shown);
-    if (this.playing) this.playFrame(p, shown); else this.draw(p, shown);
+    if (this.playing) this.playFrame(p, shown); else this.drawStill(p, shown);
     this.onFrame();
   }
 
@@ -146,8 +154,20 @@ export class Player {
     if (this.fixedQuality === null) this.governor.report(Math.max(performance.now() - start, skipped > 1 && this.rate === 1 ? budget * skipped : 0), budget);
   }
 
-  private draw(p: Project, t: number) {
-    const size = (v: number) => Math.max(2, Math.round(v * this.quality));
+  /** Parado: só desenha se a imagem mudou, e nunca enfileira na placa de vídeo mais do que ela dá conta. */
+  private drawStill(p: Project, t: number) {
+    const scale = this.live ? this.draft.scale : 1;
+    const wanted = JSON.stringify([p.width, p.height, scale, visualsAt(p, t)]);
+    if (wanted === this.shown) return;
+    if (this.renderer.busy) { this.request(); return; }
+    this.draft.report(this.live, performance.now());
+    this.shown = wanted;
+    this.draw(p, t, scale);
+  }
+
+  private draw(p: Project, t: number, scale = 1) {
+    if (this.playing) this.shown = '';
+    const size = (v: number) => Math.max(2, Math.round(v * this.quality * scale));
     this.renderer.render(p, t, l => this.frameOf(l), size(p.width), size(p.height));
   }
 

@@ -10,6 +10,7 @@ import { TEMPLATES, buildTemplate } from '../src/core/catalog/templates';
 import { TITLES } from '../src/core/catalog/titles';
 import { AGENTS } from '../src/core/agents/team';
 import { TRANSITIONS } from '../src/core/catalog/transitions';
+import { closedFormat } from '../src/engine/camera';
 import { FORMATS } from '../src/engine/formats';
 import { LOCALES, dictionaryOf, keyOf, type Locale } from '../src/i18n';
 import page from '../index.html?raw';
@@ -36,7 +37,7 @@ const catalog = [
   ...EFFECTS.flatMap(e => [e.label, e.category, ...e.params.map(p => p.label)]), ...TRANSITIONS.flatMap(t => [t.label, t.category]),
   ...LOOKS.flatMap(l => [l.label, l.category]), ...AUDIO_EFFECTS.flatMap(e => [e.label, e.category, ...e.params.flatMap(p => [p.label, ...p.steps ?? []])]), ...AUDIO_PRESETS.flatMap(x => [x.label, x.category]),
   ...SCENES.flatMap(s => [s.label, s.category]), ...TITLES.flatMap(t => [t.label, t.category, t.text]), ...SAMPLES.flatMap(s => [s.label, s.category]), ...Object.values(AGENTS).flatMap(a => [a.name, a.does]), ...templateTexts(),
-  ...FORMATS.map(f => f.hint),
+  ...FORMATS.map(f => f.hint), ...['r3d', 'braw', 'ari', 'crm', 'nev'].map(x => closedFormat(`a.${x}`)!),
 ].filter(t => !/^[\d.]+( k?Hz)?$/.test(t));
 
 /** Nome, categoria e tudo que o modelo escreve na tela. */
