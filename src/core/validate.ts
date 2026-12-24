@@ -4,6 +4,8 @@ import { settle } from './edit';
 import { audioById } from './catalog/audio';
 import type { EffectParam } from './catalog/define';
 import { effectById } from './catalog/effects';
+import { CREW } from './catalog/crew';
+import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, makeFilm, makeStates, type Film, type Shot } from './film';
 import { clamp, fullWindow, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
 import { BACKDROPS, CAMERAS, FINISHES, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeScene, makeSolid, mediaOfScene, type Scene3D, type Solid } from './scene';
 import {
@@ -118,7 +120,7 @@ const keyframes: Check<Side['keys']> = (v, w) => {
 const keysOf = <T extends object>(o: T) => Object.keys(o) as (keyof T & string)[];
 const place = num(-1000, 1000), angle = num(-3600, 3600);
 const solid = record<Solid>({
-  kind: oneOf(keysOf(SOLIDS)), text: text(500), media: list(id, 64), x: place, y: place, z: place, rx: angle, ry: angle, rz: angle, size: num(0.01, 100), thick: num(0, 2),
+  kind: oneOf(keysOf(SOLIDS)), text: text(500), action: text(200), media: list(id, 64), x: place, y: place, z: place, rx: angle, ry: angle, rz: angle, size: num(0.01, 100), thick: num(0, 2),
   color: hex, accent: hex, finish: oneOf(keysOf(FINISHES)), layout: oneOf(keysOf(LAYOUTS)), count: whole(1, 400), spread: num(0.05, 20),
   motion: oneOf(keysOf(MOTIONS)), speed: num(-20, 20), amount: num(0, 10),
 }, () => makeSolid('box'));
@@ -149,15 +151,24 @@ const clip = record<Clip>({
 const media = record<Media>({
   id, name: text(500), kind: oneOf(['video', 'image', 'audio', 'lut', 'model'] as const), size: num(0, 2 ** 50),
   duration: num(0, DAY), width: num(0, 32_768), height: num(0, 32_768), hasAudio: bool,
-  thumb: matching(/^(data:image\/jpeg;base64,[A-Za-z0-9+/=]*)?$/, 200_000),
+  thumb: matching(/^(data:image\/jpeg;base64,[A-Za-z0-9+/=]*)?$/, 200_000), credit: (v, w) => v === undefined ? undefined : text(1000)(v, w),
 });
 const channel = { volume: num(0, 4), pan: unit, audio: sounds };
 const track = record<Track>({
   id, kind: oneOf(['video', 'main', 'audio'] as const), name: text(100), muted: bool, hidden: bool, solo: bool, ...channel, clips: list(clip, 50_000),
 }, () => ({ solo: false, ...makeChannel() }));
+const state = oneOf(keysOf(STATES));
+const shot = record<Shot>({
+  id, scene: text(300), action: text(2000), size: oneOf(keysOf(SHOT_SIZES)), move: oneOf(keysOf(CAMERA_MOVES)), seconds: num(0.1, 3600), picture: nullable(id),
+  states: record(Object.fromEntries(keysOf(STAGES).map(x => [x, state])) as Shape<Shot['states']>, makeStates),
+});
+const film = record<Film>({
+  script: text(500_000), shots: list(shot, 5000), team: record(Object.fromEntries(CREW.map(c => [c.id, text(200)])) as Shape<Film['team']>, () => Object.fromEntries(CREW.map(c => [c.id, '']))),
+}, makeFilm);
 const project = record<Project>({
   name: text(200), width: num(16, 8192), height: num(16, 8192), fps: num(1, 240),
   media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel),
+  film: (v, w) => v === undefined ? undefined : film(v, w),
 }, () => ({ markers: [], master: makeChannel() }));
 
 function checkReferences(p: Project) {

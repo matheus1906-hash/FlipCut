@@ -6,6 +6,7 @@ import { FORMATS, FRAME_RATES, SIZES, outputSize, supportedFormats, type Quality
 import type { Library } from '../engine/library';
 import type { Budget } from '../core/resources';
 import { tr } from '../i18n';
+import { copyCredits, creditsOf } from './credits';
 import { $, download, h, messageOf, safeFileName, toast } from './dom';
 
 const QUALITIES: [Quality, string][] = [['low', 'Leve, para enviar rápido'], ['medium', 'Boa'], ['high', 'Alta'], ['max', 'Máxima']];
@@ -43,7 +44,7 @@ class ExportDialog {
     const rates = [...new Set([...FRAME_RATES, p.fps])].sort((a, b) => a - b);
     this.rate = select(rates.map(r => [r, `${r} fps`]), p.fps);
     this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, tr('Exportar')), row('Destino', this.preset), row('Formato', this.format), row('Tamanho', this.size),
-      row('Quadros', this.rate), row('Qualidade', this.quality), this.details, this.progress,
+      row('Quadros', this.rate), row('Qualidade', this.quality), this.details, ...(creditsOf(p).length ? [h('p', { className: 'hint' }, tr('Este vídeo usa músicas que pedem crédito.') + ' ', h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []), this.progress,
       h('div', { className: 'buttons' }, h('button', { onclick: () => this.dialog.close() }, tr('Cancelar')), this.start));
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); };
     for (const control of this.controls) control.onchange = () => { this.preset.value = ''; void this.refresh(); };

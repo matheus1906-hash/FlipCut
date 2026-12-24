@@ -1,5 +1,5 @@
 import { SLOT } from '../core/catalog/scenes';
-import { BACKDROPS, CAMERAS, FINISHES, HAS_SCREEN, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeSolid, type Scene3D, type Solid, type SolidKind } from '../core/scene';
+import { BACKDROPS, CAMERAS, FINISHES, HAS_SCREEN, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, isSimulation, makeSolid, type Scene3D, type Solid, type SolidKind } from '../core/scene';
 import type { Media, Side } from '../core/types';
 import { tr } from '../i18n';
 import { h } from './dom';
@@ -13,7 +13,7 @@ const MAX_MEDIA = 24;
 export class ScenePage {
   private index = 0;
 
-  constructor(private f: Fields, private redraw: () => void) {}
+  constructor(private f: Fields, private redraw: () => void, private actionsOf: (mediaId: string) => string[]) {}
 
   render(side: Side): Node[] {
     const scene = side.scene!;
@@ -56,6 +56,14 @@ export class ScenePage {
     }
     if (HAS_SCREEN.has(x.kind)) nodes.push(this.mediaPicker(x, change, m => m.kind === 'image' || m.kind === 'video', false));
     if (x.kind === 'model') nodes.push(this.mediaPicker(x, change, m => m.kind === 'model', true));
+    const actions = x.kind === 'model' ? this.actionsOf(x.media[0]) : [];
+    if (actions.length) nodes.push(pick('Animação do modelo', x.action || actions[0], Object.fromEntries(actions.map(a => [a, a])), (s, v) => { s.action = v; }));
+    if (isSimulation(x.kind)) return [...nodes,
+      color('Cor', 'color'), ...x.kind === 'rain' || x.kind === 'debris' ? [] : [color('Segunda cor', 'accent')],
+      num('size', 'Tamanho', 0.1, 6, 1), num('amount', 'Força', 0, 3, 1), num('speed', 'Velocidade', 0.05, 3, 1), num('spread', 'Abertura', 0.2, 4, 1), num('thick', 'Espessura', 0.01, 1.5, 0.25), num('count', 'Quantidade', 1, 150, 40, v => String(Math.round(v)), 1),
+      ...x.kind === 'debris' || x.kind === 'explosion' ? [f.check('Sem gravidade', x.motion === 'float', s => { const t = s.scene?.solids[index]; if (t) t.motion = t.motion === 'float' ? 'none' : 'float'; })] : [],
+      f.title('Posição e giro'), num('x', 'Horizontal', -6, 6, 0), num('y', 'Vertical', -4, 4, 0), num('z', 'Profundidade', -20, 4, 0),
+      num('rx', 'Giro para a frente', -180, 180, 0, degrees, 1), num('ry', 'Giro para o lado', -180, 180, 0, degrees, 1), num('rz', 'Inclinação', -180, 180, 0, degrees, 1)];
     return [...nodes,
       pick('Acabamento', x.finish, FINISHES, (s, v) => { s.finish = v; }), color('Cor', 'color'), color('Segunda cor', 'accent'),
       num('size', 'Tamanho', 0.1, 6, 1), num('thick', 'Espessura', 0.01, 1.5, 0.25),
@@ -68,7 +76,7 @@ export class ScenePage {
   /** Uma ou várias mídias: numa parede de telas, cada tela mostra a próxima da lista. */
   private mediaPicker(x: Solid, change: (fn: (s: Solid) => void) => void, fits: (m: Media) => boolean, single: boolean) {
     const options = this.f.store.project.media.filter(fits), chosen = x.media.filter(id => id !== SLOT);
-    if (!options.length) return h('p', { className: 'hint' }, tr(single ? 'Importe um modelo 3D (.glb) para usá-lo aqui.' : 'Importe fotos ou vídeos para colocá-los nesta superfície.'));
+    if (!options.length) return h('p', { className: 'hint' }, tr(single ? 'Importe um modelo 3D (GLB, FBX, OBJ, STL, PLY ou BVH) para usá-lo aqui.' : 'Importe fotos ou vídeos para colocá-los nesta superfície.'));
     return h('fieldset', { className: 'pictures' }, h('legend', {}, tr(single ? 'Modelo' : 'Fotos e vídeos')), ...options.map(m => {
       const on = chosen.includes(m.id), el = h('button', { 'aria-pressed': on, title: m.name, onclick: () => change(s => { s.media = single ? [m.id] : (on ? chosen.filter(id => id !== m.id) : [...chosen, m.id].slice(0, MAX_MEDIA)); }) }, m.thumb ? '' : m.name);
       if (m.thumb) el.style.backgroundImage = `url(${m.thumb})`;

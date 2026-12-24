@@ -19,7 +19,7 @@ export type LutProvider = (id: string) => Lut | null;
 type Picture = Pick<Target, 'texture' | 'width' | 'height'>;
 type Place = { width: number; height: number; x: number; y: number; rotation: number; tilt?: [number, number, number] };
 /** Desenha as cenas 3D; carregado só quando um projeto usa alguma. */
-export interface SceneSource { draw(l: Layer, width: number, height: number, frameOf: FrameProvider): Frame | null; dispose(): void }
+export interface SceneSource { actionsOf(mediaId: string): string[]; draw(l: Layer, width: number, height: number, frameOf: FrameProvider): Frame | null; dispose(): void }
 
 const FILL_BLUR = 0.9;
 /** A partir desta redução, a imagem precisa de versões menores para não serrilhar. */

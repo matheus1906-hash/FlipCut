@@ -1,93 +1,16 @@
 // Projetos prontos: um roteiro que monta trilhas, textos, sons e movimentos em volta das mídias que receber.
-import { activeSide, clipEnd, mainTrack, makeClip, makeSide, newProject } from '../project';
-import type { Scene3D } from '../scene';
-import type { Clip, Effect, Keyframe, Media, Project, Side, Track } from '../types';
+import type { Media, Project } from '../types';
 import { AUDIO_PRESETS, effectsOfPreset } from './audio-presets';
-import { defaultValues, effectById } from './effects';
-import { LOOKS, nodeFromLook } from './looks';
-import { fillScene, sceneById } from './scenes';
-import { TITLES, sideOfTitle } from './titles';
-import { addTrack } from '../edit';
+import { Kit, SQUARE, TALL, WIDE, fx, key, look, push, type Template, type TemplateCategory } from './kit';
+import { LOOKS } from './looks';
+import { THEMED } from './techniques';
 
-export type TemplateCategory = 'Redes sociais' | 'Empresa e produto' | 'Momentos' | 'Cinema' | 'Aberturas' | '3D' | 'Aprendizado';
-export interface Template {
-  id: string; label: string; category: TemplateCategory; size: [number, number]; fps: number;
-  /** Vídeos de exemplo usados quando a pessoa não traz os dela, e sons que acompanham sempre. */
-  clips: string[]; sounds: string[];
-  build(k: Kit): void;
-}
-
-const WIDE: [number, number] = [1920, 1080], TALL: [number, number] = [1080, 1920], SQUARE: [number, number] = [1080, 1080];
-const key = (t: number, v: number, ease: Keyframe['ease'] = 'linear'): Keyframe => ({ t, v, ease });
-const fx = (id: string, ...values: number[]): Effect => ({ type: id, on: true, values: defaultValues(effectById(id)!).map((v, i) => values[i] ?? v) });
-const look = (id: string) => [nodeFromLook(LOOKS.find(l => l.id === id)!)];
-/** Aproximação lenta: dá vida a um plano parado. */
-const push = (duration: number, from = 1, to = 1.12) => ({ scale: [key(0, from), key(duration, to)] });
-
-/** Peças usadas pelos roteiros. */
-export class Kit {
-  readonly p: Project;
-  constructor(t: Pick<Template, 'label' | 'size' | 'fps'>, private pictures: Media[], private sounds: Map<string, Media>, private say: (text: string) => string) {
-    this.p = { ...newProject(), name: say(t.label), width: t.size[0], height: t.size[1], fps: t.fps };
-    this.p.media = [...new Set([...pictures, ...sounds.values()])];
-  }
-  /** Mídia da vez; com poucas, elas se repetem. */
-  picture(i: number): Media { return this.pictures[i % this.pictures.length]; }
-  get end() { return mainTrack(this.p).clips.reduce((e, c) => Math.max(e, clipEnd(c)), 0); }
-
-  private side(i: number, duration: number, over: Partial<Side>): Side {
-    const media = this.picture(i);
-    // Cada repetição usa outro trecho do mesmo vídeo.
-    const turn = Math.floor(i / this.pictures.length), room = Math.max(0, media.duration - duration * (over.speed ?? 1));
-    const start = media.kind === 'video' ? Math.min(room, room * ((turn * 0.37 + 0.1) % 1)) : 0;
-    const longest = media.kind === 'video' ? (media.duration - start) / (over.speed ?? 1) : Infinity;
-    return makeSide(media, { in: start, duration: Math.min(duration, longest), fillBlur: true, ...over });
-  }
-  private place(track: Track, side: Side, start: number, transition?: [string, number]): Clip {
-    const clip = makeClip(side, { start, transition: transition ? { type: transition[0], duration: transition[1] } : null });
-    track.clips.push(clip);
-    return clip;
-  }
-  /** Trilha de vídeo livre naquele trecho. */
-  private layer(start: number, duration: number) {
-    return this.p.tracks.filter(t => t.kind === 'video').reverse().find(t => !t.clips.some(c => c.start < start + duration && clipEnd(c) > start)) ?? addTrack(this.p, 'video');
-  }
-  main(i: number, duration: number, over: Partial<Side> = {}, transition?: [string, number]) { return this.place(mainTrack(this.p), this.side(i, duration, over), this.end, transition); }
-  scene(id: string, duration: number, text?: string, over: Partial<Side> = {}, transition?: [string, number]) {
-    return this.place(mainTrack(this.p), makeSide(null, { scene: this.sceneOf(id, text), duration, ...over }), this.end, transition);
-  }
-  sceneOf(id: string, text?: string): Scene3D { return fillScene(sceneById(id)!.make(), [...new Set(this.pictures.map(m => m.id))].slice(0, 12), text && this.say(text)); }
-  over(i: number, start: number, duration: number, over: Partial<Side> = {}) { return this.place(this.layer(start, duration), this.side(i, duration, { fillBlur: false, ...over }), start); }
-  adjust(start: number, duration: number, over: Partial<Side>) { return this.place(this.layer(start, duration), makeSide(null, { adjust: true, duration, ...over }), start); }
-  title(id: string, text: string, start: number, duration: number, over: Partial<Side> = {}) {
-    const side = { ...sideOfTitle(TITLES.find(t => t.id === `title-${id}`)!, this.say(text)), duration, ...over };
-    return this.place(this.layer(start, duration), side, start);
-  }
-  music(id: string, volume = 0.6) {
-    const media = this.sounds.get(id);
-    if (!media) return;
-    const total = this.end, track = this.p.tracks.find(t => t.kind === 'audio')!;
-    for (let start = 0; start < total - 0.05; start += media.duration) {
-      const duration = Math.min(media.duration, total - start), last = start + duration >= total - 0.05;
-      this.place(track, makeSide(media, { duration, volume, fadeIn: start ? 0 : 0.3, fadeOut: last ? Math.min(1.5, duration / 2) : 0 }), start);
-    }
-  }
-  sound(id: string, start: number, volume = 0.8) {
-    const media = this.sounds.get(id);
-    if (!media) return;
-    const free = this.p.tracks.filter(t => t.kind === 'audio').slice(1).find(t => !t.clips.some(c => c.start < start + media.duration && clipEnd(c) > start)) ?? addTrack(this.p, 'audio');
-    this.place(free, makeSide(media, { volume }), Math.max(0, start));
-  }
-  /** Baixa o som original dos vídeos para a música aparecer. */
-  quiet(volume = 0) { for (const c of mainTrack(this.p).clips) activeSide(c).volume = volume; }
-  master(preset: string) { this.p.master.audio = effectsOfPreset(AUDIO_PRESETS.find(x => x.id === preset)!); }
-}
-
+export type { Template, TemplateCategory };
 const t = (category: TemplateCategory, id: string, label: string, size: [number, number], clips: string[], sounds: string[], build: Template['build'], fps = 30): Template =>
   ({ id, label, category, size, fps, clips, sounds, build });
 const ALL = ['borboleta', 'coelho', 'floresta', 'deserto'];
 
-export const TEMPLATES: Template[] = [
+const CLASSICS: Template[] = [
   t('Redes sociais', 'short-cuts', 'Cortes rápidos', TALL, ALL, ['musica-animada', 'passagem-rapida'], k => {
     ['zoom-blur', 'whip', 'zoom-spin', 'rgb', 'slide-blur', 'zoom-bounce', 'flash', 'whip'].forEach((x, i) => { k.main(i, 1, { ...(i % 2 ? { effects: [fx('zoom-beat')] } : {}), scale: 1 }, i ? [x, 0.3] : undefined); if (i) k.sound('passagem-rapida', i - 0.15, 0.5); });
     k.title('hook', 'ESPERA ATÉ O FIM', 0.2, 2.6); k.title('shake', 'SÉRIO?!', 4, 1.5); k.title('follow', 'Siga para mais', 6, 2);
@@ -190,10 +113,16 @@ export const TEMPLATES: Template[] = [
     ['', 'teal-orange', 'golden', 'noir', 'cyber'].forEach((x, i) => { k.main(0, 1.8, { ...(x ? { nodes: look(x) } : {}), in: 0 }); k.title('subtitle', x ? LOOKS.find(l => l.id === x)!.label : 'Original', i * 1.8, 1.7); });
   }),
 ];
-export const templateById = (id: string) => TEMPLATES.find(x => x.id === id)!;
+/** Os roteiros avulsos e, depois, cada técnica com os assuntos em que ela funciona. */
+export const TEMPLATES: readonly Template[] = [...CLASSICS, ...THEMED];
+const BY_ID = new Map(TEMPLATES.map(x => [x.id, x]));
+/** Miniatura parada; as dos modelos com assunto ficam em pasta própria. */
+export const stillOf = (t: Template) => t.theme ? `stills/modelos/${t.id}.webp` : `stills/${t.id}.webp`;
+export const templateById = (id: string) => BY_ID.get(id)!;
 export function buildTemplate(x: Template, pictures: Media[], sounds: Map<string, Media>, say: (text: string) => string = v => v): Project {
   const kit = new Kit(x, pictures, sounds, say);
   x.build(kit);
+  kit.fill();
   kit.p.tracks = kit.p.tracks.filter(track => track.kind === 'main' || track.clips.length || track.name === 'Áudio 1');
   for (const track of kit.p.tracks) track.clips.sort((a, b) => a.start - b.start);
   return kit.p;

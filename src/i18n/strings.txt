@@ -1462,3 +1462,881 @@ BRAW é o RAW fechado da Blackmagic. No DaVinci Resolve (gratuito), exporte em P
 ARRIRAW é o RAW fechado da ARRI. No ARRI Reference Tool (gratuito), exporte em ProRes e importe aqui.|ARRIRAW is ARRI's closed RAW. In ARRI Reference Tool (free), export to ProRes and import it here.|ARRIRAW es el RAW cerrado de ARRI. En ARRI Reference Tool (gratis), exporta a ProRes e impórtalo aquí.|ARRIRAW est le RAW fermé d'ARRI. Dans ARRI Reference Tool (gratuit), exportez en ProRes et importez ici.|ARRIRAW ist das geschlossene RAW von ARRI. Exportiere im ARRI Reference Tool (kostenlos) als ProRes und importiere es hier.|ARRIRAWはARRIの非公開RAWです。無料のARRI Reference ToolでProResに書き出し、ここに読み込んでください。|ARRIRAW 是 ARRI 的封闭 RAW。请用免费的 ARRI Reference Tool 导出为 ProRes 后再导入。
 Cinema RAW Light é o RAW fechado da Canon. No Cinema RAW Development (gratuito), exporte em ProRes e importe aqui.|Cinema RAW Light is Canon's closed RAW. In Cinema RAW Development (free), export to ProRes and import it here.|Cinema RAW Light es el RAW cerrado de Canon. En Cinema RAW Development (gratis), exporta a ProRes e impórtalo aquí.|Cinema RAW Light est le RAW fermé de Canon. Dans Cinema RAW Development (gratuit), exportez en ProRes et importez ici.|Cinema RAW Light ist das geschlossene RAW von Canon. Exportiere in Cinema RAW Development (kostenlos) als ProRes und importiere es hier.|Cinema RAW LightはCanonの非公開RAWです。無料のCinema RAW DevelopmentでProResに書き出し、ここに読み込んでください。|Cinema RAW Light 是佳能的封闭 RAW。请用免费的 Cinema RAW Development 导出为 ProRes 后再导入。
 Este RAW ainda não abre direto. Exporte em ProRes ou DNxHR no programa da câmera e importe aqui.|This RAW does not open directly yet. Export to ProRes or DNxHR in the camera's software and import it here.|Este RAW aún no se abre directamente. Exporta a ProRes o DNxHR en el programa de la cámara e impórtalo aquí.|Ce RAW ne s'ouvre pas encore directement. Exportez en ProRes ou DNxHR avec le logiciel de la caméra et importez ici.|Dieses RAW lässt sich noch nicht direkt öffnen. Exportiere mit der Kamerasoftware als ProRes oder DNxHR und importiere es hier.|このRAWはまだ直接開けません。カメラのソフトでProResかDNxHRに書き出し、ここに読み込んでください。|此 RAW 暂时无法直接打开。请用摄影机软件导出为 ProRes 或 DNxHR 后再导入。
+# Projetos, filme, nuvem, camadas e atualização
+pacote danificado ou incompleto|package is damaged or incomplete|paquete dañado o incompleto|paquet endommagé ou incomplet|Paket beschädigt oder unvollständig|パッケージが壊れているか不完全です|安装包已损坏或不完整
+este arquivo não tem imagem para analisar|this file has no picture to analyze|este archivo no tiene imagen para analizar|ce fichier n’a pas d’image à analyser|diese Datei hat kein Bild zum Analysieren|このファイルには解析できる映像がありません|此文件没有可分析的画面
+não reconheci este modelo 3D; use GLB, FBX, OBJ, STL, PLY ou BVH|3D model not recognized; use GLB, FBX, OBJ, STL, PLY or BVH|no reconocí este modelo 3D; usa GLB, FBX, OBJ, STL, PLY o BVH|modèle 3D non reconnu ; utilisez GLB, FBX, OBJ, STL, PLY ou BVH|3D-Modell nicht erkannt; nutze GLB, FBX, OBJ, STL, PLY oder BVH|この3Dモデルは認識できません。GLB、FBX、OBJ、STL、PLY、BVHを使ってください|无法识别此3D模型；请使用GLB、FBX、OBJ、STL、PLY或BVH
+este modelo 3D está vazio|this 3D model is empty|este modelo 3D está vacío|ce modèle 3D est vide|dieses 3D-Modell ist leer|この3Dモデルは空です|此3D模型为空
+este projeto não está mais guardado|this project is no longer saved|este proyecto ya no está guardado|ce projet n’est plus enregistré|dieses Projekt ist nicht mehr gespeichert|このプロジェクトはもう保存されていません|此项目已不再保存
+Isto funciona no programa instalado.|This works in the installed program.|Esto funciona en el programa instalado.|Cela fonctionne dans le programme installé.|Das funktioniert im installierten Programm.|これはインストール版で使えます。|此功能需使用安装版程序。
+Sem internet para buscar a música. Tente de novo mais tarde.|No internet to fetch the song. Try again later.|Sin internet para traer la canción. Inténtalo más tarde.|Pas d’internet pour récupérer la musique. Réessayez plus tard.|Kein Internet, um den Song zu laden. Versuche es später noch einmal.|曲を取得するネット接続がありません。後でもう一度お試しください。|没有网络，无法获取音乐。请稍后再试。
+este lugar é liso demais para seguir; escolha um canto ou uma marca com contraste|this spot is too smooth to follow; pick a corner or a mark with contrast|este lugar es demasiado liso para seguirlo; elige una esquina o una marca con contraste|cet endroit est trop uni pour être suivi ; choisissez un coin ou une marque contrastée|diese Stelle ist zu glatt zum Verfolgen; wähle eine Ecke oder eine kontrastreiche Marke|ここは平らすぎて追跡できません。角やコントラストのある目印を選んでください|此处过于平滑，无法跟踪；请选择角点或对比明显的标记
+Importe um vídeo ou uma imagem primeiro.|Import a video or an image first.|Importa primero un video o una imagen.|Importez d’abord une vidéo ou une image.|Importiere zuerst ein Video oder ein Bild.|先に動画か画像を読み込んでください。|请先导入视频或图片。
+Espere a exportação terminar para atualizar.|Wait for the export to finish before updating.|Espera a que termine la exportación para actualizar.|Attendez la fin de l’exportation pour mettre à jour.|Warte vor dem Update, bis der Export fertig ist.|書き出しが終わってから更新してください。|请等导出完成后再更新。
+Crie os planos primeiro.|Create the shots first.|Crea primero los planos.|Créez d’abord les plans.|Lege zuerst die Einstellungen an.|先にショットを作ってください。|请先创建镜头。
+Plano {n}|Shot {n}|Plano {n}|Plan {n}|Einstellung {n}|ショット{n}|镜头{n}
+{n} planos na linha do tempo. Troque cada um pela filmagem quando ela chegar.|{n} shots on the timeline. Swap each one for the footage when it arrives.|{n} planos en la línea de tiempo. Cambia cada uno por la filmación cuando llegue.|{n} plans sur la timeline. Remplacez chacun par le tournage dès qu’il arrive.|{n} Einstellungen in der Zeitleiste. Ersetze jede durch das gedrehte Material, sobald es da ist.|タイムラインに{n}ショット。撮影素材が届いたら差し替えてください。|时间线上有{n}个镜头。素材到位后逐一替换。
+Esta música pede crédito. Ao exportar, copie os créditos e cole na descrição do vídeo.|This song asks for credit. When exporting, copy the credits and paste them in the video description.|Esta canción pide crédito. Al exportar, copia los créditos y pégalos en la descripción del video.|Cette musique demande un crédit. À l’exportation, copiez les crédits et collez-les dans la description.|Dieser Song verlangt eine Nennung. Kopiere beim Export die Credits in die Videobeschreibung.|この曲はクレジット表記が必要です。書き出し時にクレジットをコピーし、動画の説明欄に貼ってください。|此音乐需要署名。导出时请复制署名并粘贴到视频简介中。
+Som adicionado: {name}.|Sound added: {name}.|Sonido añadido: {name}.|Son ajouté : {name}.|Ton hinzugefügt: {name}.|音を追加しました：{name}。|已添加声音：{name}。
+Selecione um clipe de vídeo.|Select a video clip.|Selecciona un clip de video.|Sélectionnez un clip vidéo.|Wähle einen Videoclip aus.|動画クリップを選んでください。|请选择一个视频片段。
+Usar mídia|Use media|Usar medio|Utiliser un média|Medium verwenden|メディアを使う|使用媒体
+Seguir e estabilizar|Track and stabilize|Seguir y estabilizar|Suivre et stabiliser|Verfolgen und stabilisieren|追跡と手ぶれ補正|跟踪与稳定
+Camada por cima|Layer on top|Capa encima|Calque au-dessus|Ebene darüber|上に重ねる|叠加图层
+Arrumar a tela|Arrange the screen|Organizar la pantalla|Organiser l’écran|Oberfläche anordnen|画面の配置|调整界面布局
+Visualização em tela cheia|Full-screen preview|Vista previa en pantalla completa|Aperçu en plein écran|Vorschau im Vollbild|プレビューを全画面表示|全屏预览
+Mostrar ou esconder a biblioteca|Show or hide the library|Mostrar u ocultar la biblioteca|Afficher ou masquer la bibliothèque|Bibliothek ein- oder ausblenden|ライブラリの表示切替|显示或隐藏素材库
+Mostrar ou esconder os ajustes|Show or hide the settings|Mostrar u ocultar los ajustes|Afficher ou masquer les réglages|Einstellungen ein- oder ausblenden|設定パネルの表示切替|显示或隐藏调节面板
+Mostrar ou esconder a linha do tempo|Show or hide the timeline|Mostrar u ocultar la línea de tiempo|Afficher ou masquer la timeline|Zeitleiste ein- oder ausblenden|タイムラインの表示切替|显示或隐藏时间线
+Trazer da nuvem|From the cloud|Traer de la nube|Depuis le cloud|Aus der Cloud|クラウドから|从云端导入
+Copiar créditos das músicas|Copy song credits|Copiar créditos de las canciones|Copier les crédits des musiques|Musik-Credits kopieren|曲のクレジットをコピー|复制音乐署名
+Procurar atualizações|Check for updates|Buscar actualizaciones|Rechercher des mises à jour|Nach Updates suchen|更新を確認|检查更新
+Meus projetos|My projects|Mis proyectos|Mes projets|Meine Projekte|マイプロジェクト|我的项目
+Trazer uma edição pronta|Bring in a finished edit|Traer una edición lista|Importer un montage existant|Fertigen Schnitt übernehmen|編集済みを取り込む|导入已完成的剪辑
+Compartilhar projeto|Share project|Compartir proyecto|Partager le projet|Projekt teilen|プロジェクトを共有|分享项目
+Exportar lista de cortes (.edl)|Export cut list (.edl)|Exportar lista de cortes (.edl)|Exporter la liste de coupes (.edl)|Schnittliste exportieren (.edl)|カットリストを書き出す (.edl)|导出剪辑列表 (.edl)
+Trazendo {name}…|Bringing in {name}…|Trayendo {name}…|Import de {name}…|{name} wird geholt…|{name}を取り込み中…|正在导入{name}…
+Pasta encontrada neste computador|Folder found on this computer|Carpeta encontrada en este equipo|Dossier trouvé sur cet ordinateur|Ordner auf diesem Computer gefunden|このパソコンにフォルダが見つかりました|已在本机找到文件夹
+Baixe pelo site ou instale o programa deles|Download from the website or install their program|Descarga desde el sitio o instala su programa|Téléchargez depuis le site ou installez leur programme|Lade über die Website oder installiere deren Programm|サイトからダウンロードするか専用アプリを入れてください|从网站下载或安装其客户端
+Escolher arquivos|Choose files|Elegir archivos|Choisir des fichiers|Dateien wählen|ファイルを選ぶ|选择文件
+Abrir o site|Open the website|Abrir el sitio|Ouvrir le site|Website öffnen|サイトを開く|打开网站
+Escolha de onde vêm os arquivos. O FlipCut nunca vê sua senha: ele abre a pasta que o serviço já mantém no computador.|Choose where the files come from. FlipCut never sees your password: it opens the folder the service already keeps on your computer.|Elige de dónde vienen los archivos. FlipCut nunca ve tu contraseña: abre la carpeta que el servicio ya mantiene en el equipo.|Choisissez d’où viennent les fichiers. FlipCut ne voit jamais votre mot de passe : il ouvre le dossier que le service garde déjà sur l’ordinateur.|Wähle, woher die Dateien kommen. FlipCut sieht nie dein Passwort: Es öffnet den Ordner, den der Dienst schon auf dem Computer führt.|ファイルの取り込み元を選びます。FlipCutがパスワードを見ることはなく、サービスがパソコン内に置いているフォルダを開くだけです。|选择文件来源。FlipCut不会看到你的密码：它只打开该服务在电脑上已有的文件夹。
+No navegador, baixe o arquivo pelo site da nuvem e escolha aqui.|In the browser, download the file from the cloud website and choose it here.|En el navegador, descarga el archivo desde el sitio de la nube y elígelo aquí.|Dans le navigateur, téléchargez le fichier depuis le site du cloud et choisissez-le ici.|Lade die Datei im Browser von der Cloud-Website und wähle sie hier aus.|ブラウザでは、クラウドのサイトからダウンロードしてここで選んでください。|在浏览器中，请从云盘网站下载文件后在此选择。
+Escolher neste computador|Choose on this computer|Elegir en este equipo|Choisir sur cet ordinateur|Auf diesem Computer wählen|このパソコンから選ぶ|从本机选择
+Músicas:|Songs:|Canciones:|Musiques :|Songs:|曲：|音乐：
+Créditos copiados. Cole na descrição do vídeo.|Credits copied. Paste them in the video description.|Créditos copiados. Pégalos en la descripción del video.|Crédits copiés. Collez-les dans la description de la vidéo.|Credits kopiert. Füge sie in die Videobeschreibung ein.|クレジットをコピーしました。動画の説明欄に貼ってください。|署名已复制。请粘贴到视频简介。
+Entre estas duas cenas|Between these two scenes|Entre estas dos escenas|Entre ces deux scènes|Zwischen diesen beiden Szenen|この2つのシーンの間|这两个场景之间
+Ver como ficou|See the result|Ver cómo quedó|Voir le résultat|Ergebnis ansehen|仕上がりを見る|查看效果
+Transição usada em {count} cortes.|Transition used on {count} cuts.|Transición usada en {count} cortes.|Transition utilisée sur {count} coupes.|Übergang bei {count} Schnitten verwendet.|{count}か所のカットに適用しました。|已将转场用于{count}处剪切。
+Tirar a transição|Remove the transition|Quitar la transición|Retirer la transition|Übergang entfernen|トランジションを外す|移除转场
+Escolha como uma cena vira a outra.|Choose how one scene turns into the next.|Elige cómo una escena se convierte en la otra.|Choisissez comment une scène devient la suivante.|Wähle, wie eine Szene in die nächste übergeht.|シーンの切り替わり方を選びます。|选择一个场景如何过渡到下一个。
+O som entra bem na hora do corte.|The sound lands right on the cut.|El sonido entra justo en el corte.|Le son tombe pile sur la coupe.|Der Ton sitzt genau auf dem Schnitt.|音はカットの瞬間に入ります。|声音正好落在剪切点。
+Efeito adicionado: {name}.|Effect added: {name}.|Efecto añadido: {name}.|Effet ajouté : {name}.|Effekt hinzugefügt: {name}.|エフェクトを追加しました：{name}。|已添加效果：{name}。
+Só na passagem|Only at the cut|Solo en el paso|Seulement au passage|Nur am Übergang|切り替わりだけ|仅在切换处
+No clipe de antes|On the clip before|En el clip de antes|Sur le clip d’avant|Auf dem Clip davor|前のクリップ|前一个片段
+No clipe de depois|On the clip after|En el clip de después|Sur le clip d’après|Auf dem Clip danach|後のクリップ|后一个片段
+Este vídeo usa músicas que pedem crédito.|This video uses songs that ask for credit.|Este video usa canciones que piden crédito.|Cette vidéo utilise des musiques qui demandent un crédit.|Dieses Video nutzt Songs, die eine Nennung verlangen.|この動画にはクレジットが必要な曲が使われています。|此视频使用了需要署名的音乐。
+{shots} planos · {time} · {done}% pronto|{shots} shots · {time} · {done}% done|{shots} planos · {time} · {done}% listo|{shots} plans · {time} · {done}% terminé|{shots} Einstellungen · {time} · {done}% fertig|{shots}ショット · {time} · {done}%完了|{shots}个镜头 · {time} · 完成{done}%
+Plano novo|New shot|Plano nuevo|Nouveau plan|Neue Einstellung|新しいショット|新建镜头
+Baixar planilha|Download spreadsheet|Descargar planilla|Télécharger le tableau|Tabelle herunterladen|表をダウンロード|下载表格
+Pôr na linha do tempo|Put on the timeline|Poner en la línea de tiempo|Mettre sur la timeline|In die Zeitleiste legen|タイムラインに並べる|放到时间线
+Roteiro|Script|Guion|Scénario|Drehbuch|脚本|剧本
+Escreva uma cena primeiro.|Write a scene first.|Escribe primero una escena.|Écrivez d’abord une scène.|Schreibe zuerst eine Szene.|先にシーンを書いてください。|请先写一个场景。
+Atualizar os planos pelo roteiro|Update the shots from the script|Actualizar los planos con el guion|Mettre à jour les plans depuis le scénario|Einstellungen aus dem Drehbuch aktualisieren|脚本からショットを更新|根据剧本更新镜头
+Abrir arquivo de roteiro|Open script file|Abrir archivo de guion|Ouvrir un fichier de scénario|Drehbuchdatei öffnen|脚本ファイルを開く|打开剧本文件
+Cada cena começa com INT. ou EXT. Antes da fala vai o nome do personagem em maiúsculas.|Each scene starts with INT. or EXT. The character’s name goes in capitals before the line.|Cada escena empieza con INT. o EXT. Antes del diálogo va el nombre del personaje en mayúsculas.|Chaque scène commence par INT. ou EXT. Le nom du personnage va en majuscules avant la réplique.|Jede Szene beginnt mit INT. oder EXT. Vor dem Dialog steht der Name der Figur in Großbuchstaben.|各シーンはINT.かEXT.で始めます。セリフの前に人物名を大文字で書きます。|每个场景以INT.或EXT.开头。台词前写大写的角色名。
+Cenas|Scenes|Escenas|Scènes|Szenen|シーン|场景
+Sem cabeçalho|No heading|Sin encabezado|Sans en-tête|Ohne Überschrift|見出しなし|无标题
+{n} falas|{n} lines|{n} diálogos|{n} répliques|{n} Dialogzeilen|セリフ{n}|{n}句台词
+Nenhum plano ainda. Escreva o roteiro ou crie um plano.|No shots yet. Write the script or create a shot.|Aún no hay planos. Escribe el guion o crea un plano.|Aucun plan pour l’instant. Écrivez le scénario ou créez un plan.|Noch keine Einstellungen. Schreibe das Drehbuch oder lege eine an.|まだショットがありません。脚本を書くかショットを作ってください。|还没有镜头。请写剧本或新建镜头。
+O que acontece|What happens|Qué ocurre|Ce qui se passe|Was passiert|何が起きるか|发生了什么
+Segundos|Seconds|Segundos|Secondes|Sekunden|秒|秒
+Sem desenho|No drawing|Sin dibujo|Sans dessin|Keine Zeichnung|絵なし|无草图
+Desenhar|Draw|Dibujar|Dessiner|Zeichnen|描く|绘制
+Etapas|Stages|Etapas|Étapes|Schritte|工程|阶段
+Quem cuida disto|Who takes care of this|Quién se encarga|Qui s’en occupe|Wer sich darum kümmert|担当者|负责人
+Abrir|Open|Abrir|Ouvrir|Öffnen|開く|打开
+As áreas de uma grande produção e onde cada trabalho acontece aqui dentro. {n} áreas.|The areas of a big production and where each job happens in here. {n} areas.|Las áreas de una gran producción y dónde ocurre cada trabajo aquí dentro. {n} áreas.|Les métiers d’une grande production et où chaque travail se fait ici. {n} métiers.|Die Bereiche einer großen Produktion und wo jede Arbeit hier passiert. {n} Bereiche.|大きな制作の各部門と、その作業がここのどこでできるか。{n}部門。|大型制作的各个部门，以及每项工作在这里的位置。共{n}个部门。
+Planos|Shots|Planos|Plans|Einstellungen|ショット|镜头
+Equipe|Crew|Equipo|Équipe|Team|スタッフ|团队
+INT. LABORATÓRIO - NOITE\n\nA cientista encara a máquina desligada. Uma luz pisca.\n\nLIA\nFuncionou. Eu acho.\n\nEXT. TELHADO - NOITE\n\nUma explosão ilumina a cidade. Lia corre até a beirada.\n\nLIA\nIsso não estava no plano.|INT. LAB - NIGHT\n\nThe scientist stares at the machine, switched off. A light blinks.\n\nLIA\nIt worked. I think.\n\nEXT. ROOFTOP - NIGHT\n\nAn explosion lights up the city. Lia runs to the edge.\n\nLIA\nThat wasn’t in the plan.|INT. LABORATORIO - NOCHE\n\nLa científica mira la máquina apagada. Una luz parpadea.\n\nLIA\nFuncionó. Creo.\n\nEXT. AZOTEA - NOCHE\n\nUna explosión ilumina la ciudad. Lia corre hasta el borde.\n\nLIA\nEso no estaba en el plan.|INT. LABORATOIRE - NUIT\n\nLa scientifique fixe la machine éteinte. Une lumière clignote.\n\nLIA\nÇa a marché. Je crois.\n\nEXT. TOIT - NUIT\n\nUne explosion illumine la ville. Lia court jusqu’au bord.\n\nLIA\nÇa, ce n’était pas prévu.|INT. LABOR - NACHT\n\nDie Forscherin starrt auf die ausgeschaltete Maschine. Ein Licht blinkt.\n\nLIA\nEs hat geklappt. Glaube ich.\n\nEXT. DACH - NACHT\n\nEine Explosion erhellt die Stadt. Lia rennt bis zur Kante.\n\nLIA\nDas war nicht geplant.|INT. 研究室 - 夜\n\n科学者が止まった機械を見つめる。光が点滅する。\n\nLIA\n動いた。たぶん。\n\nEXT. 屋上 - 夜\n\n爆発が街を照らす。リアが端まで走る。\n\nLIA\nこんなの計画になかった。|INT. 实验室 - 夜\n\n科学家盯着关闭的机器。一盏灯在闪。\n\nLIA\n成功了。我想是的。\n\nEXT. 屋顶 - 夜\n\n爆炸照亮城市。莉娅跑到边缘。\n\nLIA\n这可不在计划里。
+Criar os planos do roteiro|Create the shots from the script|Crear los planos del guion|Créer les plans du scénario|Einstellungen aus dem Drehbuch anlegen|脚本からショットを作る|根据剧本创建镜头
+Apagar plano|Delete shot|Borrar plano|Supprimer le plan|Einstellung löschen|ショットを削除|删除镜头
+Buscar projeto|Search projects|Buscar proyecto|Rechercher un projet|Projekt suchen|プロジェクトを検索|搜索项目
+Abrir direto no último projeto|Open straight into the last project|Abrir directo en el último proyecto|Ouvrir directement le dernier projet|Direkt das letzte Projekt öffnen|前回のプロジェクトを直接開く|直接打开上次的项目
+Novo projeto|New project|Nuevo proyecto|Nouveau projet|Neues Projekt|新規プロジェクト|新建项目
+Opções|Options|Opciones|Options|Optionen|オプション|选项
+{name} (cópia)|{name} (copy)|{name} (copia)|{name} (copie)|{name} (Kopie)|{name}（コピー）|{name}（副本）
+Apagar "{name}"? As cópias das mídias dele também saem do FlipCut. Seus arquivos originais não mudam.|Delete "{name}"? FlipCut’s copies of its media go too. Your original files don’t change.|¿Borrar "{name}"? Las copias de sus medios también salen de FlipCut. Tus archivos originales no cambian.|Supprimer « {name} » ? Les copies de ses médias quittent aussi FlipCut. Vos fichiers d’origine ne changent pas.|"{name}" löschen? Auch die Medienkopien in FlipCut verschwinden. Deine Originaldateien bleiben unverändert.|「{name}」を削除しますか？FlipCut内のメディアのコピーも消えます。元のファイルは変わりません。|删除“{name}”？FlipCut中其媒体副本也会一并移除。你的原始文件不受影响。
+Mudar o nome|Rename|Cambiar el nombre|Renommer|Umbenennen|名前を変更|重命名
+Salvar|Save|Guardar|Enregistrer|Speichern|保存|保存
+Quadrado|Square|Cuadrado|Carré|Quadratisch|正方形|方形
+Feed do Instagram|Instagram feed|Feed de Instagram|Fil Instagram|Instagram-Feed|Instagramフィード|Instagram帖子
+Tela larga|Widescreen|Pantalla ancha|Écran large|Breitbild|ワイド画面|宽屏
+Seus projetos aparecem aqui. Tudo o que você editar é salvo sozinho.|Your projects show up here. Everything you edit is saved by itself.|Tus proyectos aparecen aquí. Todo lo que edites se guarda solo.|Vos projets apparaissent ici. Tout ce que vous montez est enregistré automatiquement.|Hier erscheinen deine Projekte. Alles, was du bearbeitest, wird automatisch gespeichert.|プロジェクトはここに並びます。編集内容は自動で保存されます。|你的项目会显示在这里。所有编辑都会自动保存。
+Começar de um modelo|Start from a template|Empezar con una plantilla|Partir d’un modèle|Mit einer Vorlage beginnen|テンプレートから始める|从模板开始
+Edições prontas para trocar as mídias|Finished edits where you swap the media|Ediciones listas para cambiar los medios|Montages prêts où vous remplacez les médias|Fertige Schnitte, bei denen du die Medien tauschst|素材を差し替えるだけの完成編集|现成剪辑，替换素材即可
+Do CapCut, Premiere, DaVinci ou um vídeo já editado|From CapCut, Premiere, DaVinci or an already edited video|De CapCut, Premiere, DaVinci o un video ya editado|De CapCut, Premiere, DaVinci ou une vidéo déjà montée|Aus CapCut, Premiere, DaVinci oder einem bereits geschnittenen Video|CapCut、Premiere、DaVinci、または編集済みの動画から|来自CapCut、Premiere、DaVinci或已剪好的视频
+Abrir arquivo|Open file|Abrir archivo|Ouvrir un fichier|Datei öffnen|ファイルを開く|打开文件
+Projeto recebido de alguém|Project someone sent you|Proyecto recibido de alguien|Projet reçu de quelqu’un|Projekt, das du erhalten hast|受け取ったプロジェクト|别人发来的项目
+Duplicar|Duplicate|Duplicar|Dupliquer|Duplizieren|複製|复制
+Compartilhar|Share|Compartir|Partager|Teilen|共有|分享
+Apagar|Delete|Borrar|Supprimer|Löschen|削除|删除
+Onde fica a pasta do projeto do CapCut?|Where is the CapCut project folder?|¿Dónde está la carpeta del proyecto de CapCut?|Où se trouve le dossier du projet CapCut ?|Wo liegt der CapCut-Projektordner?|CapCutのプロジェクトフォルダはどこ？|CapCut项目文件夹在哪里？
+No Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. No Mac: Filmes, CapCut, User Data, Projects, com.lveditor.draft. Cada projeto é uma pasta. O CapCut do celular não guarda uma pasta que dê para abrir: nesse caso, use o vídeo exportado.|On Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. On Mac: Movies, CapCut, User Data, Projects, com.lveditor.draft. Each project is a folder. CapCut on the phone keeps no folder that can be opened: in that case, use the exported video.|En Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. En Mac: Películas, CapCut, User Data, Projects, com.lveditor.draft. Cada proyecto es una carpeta. CapCut del celular no guarda una carpeta que se pueda abrir: en ese caso, usa el video exportado.|Sous Windows : AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. Sur Mac : Vidéos, CapCut, User Data, Projects, com.lveditor.draft. Chaque projet est un dossier. CapCut sur téléphone ne garde pas de dossier ouvrable : utilisez alors la vidéo exportée.|Unter Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. Auf dem Mac: Filme, CapCut, User Data, Projects, com.lveditor.draft. Jedes Projekt ist ein Ordner. CapCut auf dem Handy legt keinen Ordner an, der sich öffnen lässt: Nutze dann das exportierte Video.|Windows：AppData、Local、CapCut、User Data、Projects、com.lveditor.draft。Mac：ムービー、CapCut、User Data、Projects、com.lveditor.draft。プロジェクトごとに1フォルダです。スマホ版CapCutには開けるフォルダがないため、書き出した動画を使ってください。|Windows：AppData、Local、CapCut、User Data、Projects、com.lveditor.draft。Mac：影片、CapCut、User Data、Projects、com.lveditor.draft。每个项目是一个文件夹。手机版CapCut没有可打开的文件夹，请使用导出的视频。
+não achei um projeto do CapCut nesta pasta|no CapCut project found in this folder|no encontré un proyecto de CapCut en esta carpeta|aucun projet CapCut trouvé dans ce dossier|kein CapCut-Projekt in diesem Ordner gefunden|このフォルダにCapCutのプロジェクトが見つかりません|此文件夹中未找到CapCut项目
+Idioma dos textos|Language of the texts|Idioma de los textos|Langue des textes|Sprache der Texte|文字の言語|文字语言
+Feito no seu computador: nada é enviado.|Done on your computer: nothing is sent.|Se hace en tu equipo: no se envía nada.|Fait sur votre ordinateur : rien n’est envoyé.|Läuft auf deinem Computer: Nichts wird gesendet.|パソコン内で処理します。何も送信しません。|在你的电脑上完成：不会上传任何内容。
+Analisar|Analyze|Analizar|Analyser|Analysieren|解析する|分析
+Voltar|Back|Volver|Retour|Zurück|戻る|返回
+Faltam {count} arquivos que esta edição usa. Mostre a pasta onde eles estão.|{count} files used by this edit are missing. Show the folder where they are.|Faltan {count} archivos que usa esta edición. Muestra la carpeta donde están.|Il manque {count} fichiers utilisés par ce montage. Indiquez le dossier où ils se trouvent.|{count} Dateien dieses Schnitts fehlen. Zeige den Ordner, in dem sie liegen.|この編集で使う{count}個のファイルが見つかりません。フォルダを指定してください。|此剪辑缺少{count}个文件。请指定它们所在的文件夹。
+Procurar numa pasta|Search in a folder|Buscar en una carpeta|Chercher dans un dossier|In einem Ordner suchen|フォルダ内を探す|在文件夹中查找
+Todos os arquivos foram encontrados.|All files were found.|Se encontraron todos los archivos.|Tous les fichiers ont été trouvés.|Alle Dateien wurden gefunden.|すべてのファイルが見つかりました。|已找到所有文件。
+Abrir para editar|Open for editing|Abrir para editar|Ouvrir pour monter|Zum Bearbeiten öffnen|編集用に開く|打开编辑
+Veio igual|Came in the same|Llegó igual|Importé à l’identique|Unverändert übernommen|そのまま再現|完全一致
+Veio parecido|Came in similar|Llegó parecido|Importé de façon proche|Ähnlich übernommen|近い形で再現|近似还原
+Precisa ser refeito|Needs redoing|Hay que rehacerlo|À refaire|Muss neu gemacht werden|作り直しが必要|需要重做
+Procurando cortes e passagens: {percent}%|Looking for cuts and transitions: {percent}%|Buscando cortes y transiciones: {percent}%|Recherche des coupes et transitions : {percent} %|Schnitte und Übergänge werden gesucht: {percent}%|カットと切り替わりを検出中：{percent}%|正在查找剪切与转场：{percent}%
+Lendo os textos da imagem: {percent}%|Reading the texts in the picture: {percent}%|Leyendo los textos de la imagen: {percent}%|Lecture des textes de l’image : {percent} %|Texte im Bild werden gelesen: {percent}%|画面の文字を読み取り中：{percent}%|正在识别画面文字：{percent}%
+Projeto do CapCut|CapCut project|Proyecto de CapCut|Projet CapCut|CapCut-Projekt|CapCutプロジェクト|CapCut项目
+Escolha a pasta do projeto. Cada corte, texto, transição e animação vem separado.|Choose the project folder. Every cut, text, transition and animation comes in separately.|Elige la carpeta del proyecto. Cada corte, texto, transición y animación llega por separado.|Choisissez le dossier du projet. Chaque coupe, texte, transition et animation arrive séparément.|Wähle den Projektordner. Jeder Schnitt, Text, Übergang und jede Animation kommt einzeln an.|プロジェクトのフォルダを選びます。カット、文字、切り替え、アニメーションが別々に入ります。|选择项目文件夹。每个剪切、文字、转场和动画都会单独导入。
+Premiere, DaVinci Resolve ou Vegas|Premiere, DaVinci Resolve or Vegas|Premiere, DaVinci Resolve o Vegas|Premiere, DaVinci Resolve ou Vegas|Premiere, DaVinci Resolve oder Vegas|Premiere、DaVinci Resolve、Vegas|Premiere、DaVinci Resolve或Vegas
+No outro programa, exporte como "Final Cut Pro XML" e escolha o arquivo aqui.|In the other program, export as "Final Cut Pro XML" and choose the file here.|En el otro programa, exporta como "Final Cut Pro XML" y elige el archivo aquí.|Dans l’autre programme, exportez en « Final Cut Pro XML » et choisissez le fichier ici.|Exportiere im anderen Programm als "Final Cut Pro XML" und wähle die Datei hier.|元のソフトで「Final Cut Pro XML」として書き出し、そのファイルを選んでください。|在另一软件中导出为“Final Cut Pro XML”，然后在此选择该文件。
+Vídeo já exportado|Already exported video|Video ya exportado|Vidéo déjà exportée|Bereits exportiertes Video|書き出し済みの動画|已导出的视频
+A análise separa cenas, textos, fala e som. O que foi gravado dentro da imagem não volta a ser o original.|The analysis separates scenes, texts, speech and sound. What was burned into the picture doesn’t go back to the original.|El análisis separa escenas, textos, voz y sonido. Lo que quedó grabado en la imagen no vuelve a ser el original.|L’analyse sépare scènes, textes, paroles et son. Ce qui est incrusté dans l’image ne redevient pas l’original.|Die Analyse trennt Szenen, Texte, Sprache und Ton. Was ins Bild eingebrannt ist, wird nicht wieder zum Original.|シーン、文字、話し声、音を分けます。映像に焼き込まれたものは元には戻りません。|分析会分离场景、文字、语音和声音。已烧录进画面的内容无法还原为原始素材。
+Ler os textos da imagem e criar textos editáveis|Read the texts in the picture and create editable texts|Leer los textos de la imagen y crear textos editables|Lire les textes de l’image et créer des textes modifiables|Texte im Bild lesen und bearbeitbare Texte anlegen|画面の文字を読み取り、編集できる文字にする|识别画面文字并创建可编辑文字
+Cobrir o texto original com desfoque, para o novo aparecer no lugar|Cover the original text with blur so the new one takes its place|Cubrir el texto original con desenfoque para que aparezca el nuevo|Couvrir le texte d’origine d’un flou pour que le nouveau prenne sa place|Originaltext mit Unschärfe abdecken, damit der neue an seine Stelle tritt|元の文字をぼかしで隠し、新しい文字を重ねる|用模糊遮住原文字，让新文字取而代之
+Criar legendas a partir da fala|Create captions from speech|Crear subtítulos a partir de la voz|Créer des sous-titres à partir de la parole|Untertitel aus der Sprache erstellen|話し声から字幕を作る|根据语音生成字幕
+Separar o som da imagem|Separate the sound from the picture|Separar el sonido de la imagen|Séparer le son de l’image|Ton vom Bild trennen|音と映像を分ける|将声音与画面分离
+Fonte|Font|Fuente|Police|Schrift|フォント|字体
+Cor de trás|Back color|Color de atrás|Couleur arrière|Hintergrundfarbe|背面の色|背面颜色
+Nova camada por cima|New layer on top|Nueva capa encima|Nouveau calque au-dessus|Neue Ebene darüber|上に新しいレイヤー|新建叠加图层
+Lugar na tela|Place on screen|Lugar en la pantalla|Place à l’écran|Platz im Bild|画面での位置|屏幕位置
+Importe um vídeo ou uma imagem para pôr por cima.|Import a video or an image to put on top.|Importa un video o una imagen para poner encima.|Importez une vidéo ou une image à placer au-dessus.|Importiere ein Video oder Bild, das darüberliegen soll.|上に重ねる動画か画像を読み込んでください。|导入要叠加的视频或图片。
+Importar outro arquivo|Import another file|Importar otro archivo|Importer un autre fichier|Andere Datei importieren|別のファイルを読み込む|导入其他文件
+Depois de adicionar, tudo pode ser mudado no painel da direita, em Imagem.|After adding, everything can be changed in the panel on the right, under Image.|Después de añadir, todo se puede cambiar en el panel derecho, en Imagen.|Après l’ajout, tout se modifie dans le panneau de droite, sous Image.|Nach dem Hinzufügen lässt sich alles rechts unter Bild ändern.|追加後は、右側のパネルの「画像」ですべて変更できます。|添加后，可在右侧面板的“图像”中修改一切。
+Adicionar camada|Add layer|Añadir capa|Ajouter le calque|Ebene hinzufügen|レイヤーを追加|添加图层
+Uma camada de ajuste não tem imagem: a cor e os efeitos dela valem para tudo o que está embaixo.|An adjustment layer has no picture: its color and effects apply to everything below it.|Una capa de ajuste no tiene imagen: su color y sus efectos valen para todo lo que está debajo.|Un calque de réglage n’a pas d’image : sa couleur et ses effets s’appliquent à tout ce qui est en dessous.|Eine Einstellungsebene hat kein Bild: Farbe und Effekte gelten für alles darunter.|調整レイヤーには画像がありません。色とエフェクトは下にあるすべてに効きます。|调整图层没有画面：其颜色和效果作用于下方所有内容。
+Vídeo ou imagem|Video or image|Video o imagen|Vidéo ou image|Video oder Bild|動画か画像|视频或图片
+Ajuste|Adjustment|Ajuste|Réglage|Anpassung|調整|调整
+Tela inteira|Full screen|Pantalla completa|Plein écran|Ganzes Bild|画面全体|全屏
+No centro|Center|En el centro|Au centre|In der Mitte|中央|居中
+Canto de cima, à esquerda|Top left corner|Esquina superior izquierda|Coin supérieur gauche|Ecke oben links|左上|左上角
+Canto de cima, à direita|Top right corner|Esquina superior derecha|Coin supérieur droit|Ecke oben rechts|右上|右上角
+Canto de baixo, à esquerda|Bottom left corner|Esquina inferior izquierda|Coin inférieur gauche|Ecke unten links|左下|左下角
+Canto de baixo, à direita|Bottom right corner|Esquina inferior derecha|Coin inférieur droit|Ecke unten rechts|右下|右下角
+Metade esquerda|Left half|Mitad izquierda|Moitié gauche|Linke Hälfte|左半分|左半边
+Metade direita|Right half|Mitad derecha|Moitié droite|Rechte Hälfte|右半分|右半边
+Embaixo|Bottom|Abajo|En bas|Unten|下|下方
+Em cima|Top|Arriba|En haut|Oben|上|上方
+Manter o fundo|Keep the background|Mantener el fondo|Garder le fond|Hintergrund behalten|背景を残す|保留背景
+Fundo verde|Green screen|Fondo verde|Fond vert|Grüner Hintergrund|グリーンバック|绿幕
+Fundo azul|Blue screen|Fondo azul|Fond bleu|Blauer Hintergrund|ブルーバック|蓝幕
+Fundo branco|White background|Fondo blanco|Fond blanc|Weißer Hintergrund|白背景|白色背景
+Somar|Add up|Sumar|Additionner|Addieren|加算|相加
+Arraste as divisórias entre os painéis para mudar o tamanho. Clique duplo volta ao padrão.|Drag the dividers between panels to change their size. Double-click resets them.|Arrastra los divisores entre los paneles para cambiar el tamaño. Doble clic vuelve al valor inicial.|Faites glisser les séparateurs entre les panneaux pour changer leur taille. Un double-clic rétablit la taille.|Ziehe die Trenner zwischen den Bereichen, um die Größe zu ändern. Doppelklick setzt zurück.|パネルの境目をドラッグすると大きさが変わります。ダブルクリックで元に戻ります。|拖动面板之间的分隔线可调整大小。双击恢复默认。
+Padrão|Default|Predeterminado|Par défaut|Standard|標準|默认
+Linha do tempo grande|Large timeline|Línea de tiempo grande|Grande timeline|Große Zeitleiste|タイムラインを大きく|大时间线
+Visualização grande|Large preview|Vista previa grande|Grand aperçu|Große Vorschau|プレビューを大きく|大预览
+Biblioteca grande|Large library|Biblioteca grande|Grande bibliothèque|Große Bibliothek|ライブラリを大きく|大素材库
+Só a imagem e o corte|Just the picture and the cut|Solo la imagen y el corte|Juste l’image et la coupe|Nur Bild und Schnitt|映像とカットだけ|仅画面与剪辑
+sem crédito|no credit|sin crédito|sans crédit|ohne Nennung|表記不要|无需署名
+pede crédito|asks for credit|pide crédito|crédit demandé|Nennung nötig|表記が必要|需要署名
+Assunto|Topic|Tema|Sujet|Thema|テーマ|主题
+Sem voz|No vocals|Sin voz|Sans voix|Ohne Gesang|ボーカルなし|无人声
+Sem crédito|No credit needed|Sin crédito|Sans crédit|Ohne Nennung|クレジット不要|无需署名
+Músicas livres do Free Music Archive. Precisa de internet só para ouvir ou trazer; depois ela fica no projeto.|Free music from the Free Music Archive. Internet is only needed to listen or bring it in; after that it stays in the project.|Música libre del Free Music Archive. Solo necesita internet para escuchar o traer; después queda en el proyecto.|Musiques libres du Free Music Archive. Internet n’est requis que pour écouter ou importer ; ensuite la musique reste dans le projet.|Freie Musik aus dem Free Music Archive. Internet brauchst du nur zum Anhören oder Holen; danach bleibt sie im Projekt.|Free Music Archiveのフリー音楽です。ネット接続は試聴と取り込みのときだけ必要で、その後はプロジェクトに残ります。|来自Free Music Archive的免费音乐。仅试听或导入时需要网络；之后会保留在项目中。
+As músicas do acervo funcionam no programa instalado.|The music collection works in the installed program.|El acervo de música funciona en el programa instalado.|La collection de musiques fonctionne dans le programme installé.|Die Musiksammlung funktioniert im installierten Programm.|音楽コレクションはインストール版で使えます。|音乐库需使用安装版程序。
+Básicos|Basics|Básicos|Essentiels|Grundlagen|基本|基础
+Escape|Escape|Escape|Échappement|Auspuff|排気音|排气声
+Importe um modelo 3D (GLB, FBX, OBJ, STL, PLY ou BVH) para usá-lo aqui.|Import a 3D model (GLB, FBX, OBJ, STL, PLY or BVH) to use it here.|Importa un modelo 3D (GLB, FBX, OBJ, STL, PLY o BVH) para usarlo aquí.|Importez un modèle 3D (GLB, FBX, OBJ, STL, PLY ou BVH) pour l’utiliser ici.|Importiere ein 3D-Modell (GLB, FBX, OBJ, STL, PLY oder BVH), um es hier zu nutzen.|ここで使う3Dモデル（GLB、FBX、OBJ、STL、PLY、BVH）を読み込んでください。|导入3D模型（GLB、FBX、OBJ、STL、PLY或BVH）以在此使用。
+Animação do modelo|Model animation|Animación del modelo|Animation du modèle|Animation des Modells|モデルのアニメーション|模型动画
+Sem gravidade|No gravity|Sin gravedad|Sans gravité|Ohne Schwerkraft|無重力|无重力
+Senha|Password|Contraseña|Mot de passe|Passwort|パスワード|密码
+Repita a senha|Repeat the password|Repite la contraseña|Répétez le mot de passe|Passwort wiederholen|パスワードを再入力|再次输入密码
+Ninguém consegue recuperar esta senha, nem o FlipCut. Mande-a por outro caminho, separada do arquivo.|Nobody can recover this password, not even FlipCut. Send it another way, apart from the file.|Nadie puede recuperar esta contraseña, ni FlipCut. Envíala por otro medio, separada del archivo.|Personne ne peut récupérer ce mot de passe, pas même FlipCut. Envoyez-le par un autre moyen, séparément du fichier.|Niemand kann dieses Passwort wiederherstellen, auch FlipCut nicht. Schicke es auf einem anderen Weg, getrennt von der Datei.|このパスワードは誰にも復元できません。FlipCutにもできません。ファイルとは別の方法で伝えてください。|没有人能找回此密码，FlipCut也不能。请通过其他途径单独发送。
+Criar arquivo|Create file|Crear archivo|Créer le fichier|Datei erstellen|ファイルを作成|创建文件
+Use uma senha com pelo menos {count} letras ou números.|Use a password with at least {count} letters or numbers.|Usa una contraseña con al menos {count} letras o números.|Utilisez un mot de passe d’au moins {count} lettres ou chiffres.|Nutze ein Passwort mit mindestens {count} Buchstaben oder Ziffern.|{count}文字以上のパスワードにしてください。|密码至少需要{count}个字母或数字。
+As duas senhas estão diferentes.|The two passwords are different.|Las dos contraseñas son diferentes.|Les deux mots de passe sont différents.|Die beiden Passwörter sind verschieden.|2つのパスワードが一致しません。|两次输入的密码不同。
+Gravando…|Saving…|Guardando…|Enregistrement…|Wird gespeichert…|保存中…|正在保存…
+Projeto pronto para enviar. Quem receber abre no FlipCut, em Abrir arquivo.|Project ready to send. Whoever gets it opens it in FlipCut, under Open file.|Proyecto listo para enviar. Quien lo reciba lo abre en FlipCut, en Abrir archivo.|Projet prêt à envoyer. Le destinataire l’ouvre dans FlipCut, via Ouvrir un fichier.|Projekt versandbereit. Wer es bekommt, öffnet es in FlipCut unter Datei öffnen.|送る準備ができました。受け取った人はFlipCutの「ファイルを開く」で開けます。|项目已可发送。收件人可在FlipCut的“打开文件”中打开。
+Levar os vídeos, fotos e sons junto ({size})|Include the videos, photos and sounds ({size})|Llevar también los videos, fotos y sonidos ({size})|Joindre les vidéos, photos et sons ({size})|Videos, Fotos und Töne mitnehmen ({size})|動画・写真・音も一緒に入れる（{size}）|一并包含视频、照片和声音（{size}）
+Você manda o arquivo por onde preferir: nuvem, mensagem ou pen drive. O FlipCut não envia nada para a internet.|Send the file however you like: cloud, message or USB drive. FlipCut sends nothing to the internet.|Envía el archivo como prefieras: nube, mensaje o memoria USB. FlipCut no envía nada a internet.|Envoyez le fichier comme vous voulez : cloud, message ou clé USB. FlipCut n’envoie rien sur internet.|Verschicke die Datei, wie du willst: Cloud, Nachricht oder USB-Stick. FlipCut sendet nichts ins Internet.|クラウド、メッセージ、USBなど好きな方法で送れます。FlipCutはネットに何も送りません。|你可以用任何方式发送文件：云盘、消息或U盘。FlipCut不会向互联网发送任何内容。
+Projeto privado|Private project|Proyecto privado|Projet privé|Privates Projekt|非公開プロジェクト|私密项目
+Senha errada ou arquivo alterado. Tente de novo.|Wrong password or altered file. Try again.|Contraseña incorrecta o archivo alterado. Inténtalo de nuevo.|Mot de passe erroné ou fichier modifié. Réessayez.|Falsches Passwort oder veränderte Datei. Versuche es noch einmal.|パスワードが違うか、ファイルが変更されています。もう一度お試しください。|密码错误或文件被改动。请重试。
+Público|Public|Público|Public|Öffentlich|公開|公开
+Qualquer pessoa que receber o arquivo pode abrir e editar.|Anyone who gets the file can open and edit it.|Cualquiera que reciba el archivo puede abrirlo y editarlo.|Toute personne qui reçoit le fichier peut l’ouvrir et le modifier.|Wer die Datei bekommt, kann sie öffnen und bearbeiten.|ファイルを受け取った人は誰でも開いて編集できます。|收到文件的任何人都能打开并编辑。
+Privado|Private|Privado|Privé|Privat|非公開|私密
+Só abre com a senha que você escolher.|Opens only with the password you choose.|Solo se abre con la contraseña que elijas.|S’ouvre seulement avec le mot de passe choisi.|Öffnet sich nur mit dem Passwort, das du wählst.|決めたパスワードでしか開けません。|只能用你设定的密码打开。
+Digite a senha que veio com o arquivo.|Type the password that came with the file.|Escribe la contraseña que vino con el archivo.|Saisissez le mot de passe reçu avec le fichier.|Gib das Passwort ein, das zur Datei gehört.|ファイルと一緒に届いたパスワードを入力してください。|请输入随文件提供的密码。
+Desenho do plano|Shot drawing|Dibujo del plano|Dessin du plan|Zeichnung der Einstellung|ショットの絵|镜头草图
+Borracha|Eraser|Borrador|Gomme|Radierer|消しゴム|橡皮擦
+Desenho|Drawing|Dibujo|Dessin|Zeichnung|絵|草图
+Desenhar o plano|Draw the shot|Dibujar el plano|Dessiner le plan|Einstellung zeichnen|ショットを描く|绘制镜头
+Limpar|Clear|Limpiar|Effacer|Leeren|消去|清空
+Usar este desenho|Use this drawing|Usar este dibujo|Utiliser ce dessin|Diese Zeichnung verwenden|この絵を使う|使用此草图
+Ouvir {name}|Listen to {name}|Escuchar {name}|Écouter {name}|{name} anhören|{name}を聴く|试听{name}
+Ouvir|Listen|Escuchar|Écouter|Anhören|聴く|试听
+Usar {name}|Use {name}|Usar {name}|Utiliser {name}|{name} verwenden|{name}を使う|使用{name}
+Colocar na linha do tempo|Add to the timeline|Añadir a la línea de tiempo|Ajouter à la timeline|In die Zeitleiste einfügen|タイムラインに追加|添加到时间线
+Filme|Film|Película|Film|Film|映画|电影
+Sem sombra|No shadow|Sin sombra|Sans ombre|Ohne Schatten|影なし|无阴影
+Fita|Tape|Cinta|Ruban|Band|テープ|胶带
+Só a borda|Outline only|Solo el borde|Contour seul|Nur Umriss|輪郭だけ|仅描边
+Com volume|With depth|Con volumen|En volume|Mit Tiefe|立体|立体
+Moderna|Modern|Moderna|Moderne|Modern|モダン|现代
+Cartaz|Poster|Cartel|Affiche|Plakat|ポスター|海报
+Estreita|Narrow|Estrecha|Étroite|Schmal|細身|窄体
+Elegante|Elegant|Elegante|Élégante|Elegant|エレガント|优雅
+Cursiva|Cursive|Cursiva|Cursive|Schreibschrift|筆記体|草书
+Escrita à mão|Handwritten|Escrita a mano|Manuscrite|Handschrift|手書き|手写
+Máquina|Typewriter|Máquina de escribir|Machine à écrire|Schreibmaschine|タイプライター|打字机
+Videogame|Video game|Videojuego|Jeu vidéo|Videospiel|ゲーム|电子游戏
+Épica|Epic|Épica|Épique|Episch|壮大|史诗
+Letreiro|Neon sign|Letrero|Enseigne|Leuchtschrift|看板|霓虹招牌
+Uma palavra por vez|One word at a time|Una palabra a la vez|Un mot à la fois|Wort für Wort|1語ずつ|逐词出现
+Aparecer aos poucos|Appear slowly|Aparecer poco a poco|Apparaître peu à peu|Langsam erscheinen|少しずつ現れる|渐渐出现
+Subir|Rise|Subir|Monter|Aufsteigen|上がる|上升
+Cair|Fall|Caer|Tomber|Fallen|落ちる|落下
+Entrar pelo lado|Come in from the side|Entrar por el lado|Entrer par le côté|Von der Seite herein|横から入る|从侧面进入
+Bater na tela|Slam onto the screen|Golpear la pantalla|Claquer sur l’écran|Auf den Bildschirm knallen|画面に叩きつける|砸向屏幕
+Girar como porta|Swing like a door|Girar como puerta|Pivoter comme une porte|Wie eine Tür drehen|ドアのように回る|像门一样转动
+Rodar|Spin around|Rodar|Tourner|Rotieren|回る|旋转
+Tremer|Shake|Temblar|Trembler|Wackeln|揺れる|抖动
+Mudar a transição deste corte|Change the transition of this cut|Cambiar la transición de este corte|Changer la transition de cette coupe|Übergang dieses Schnitts ändern|このカットのトランジションを変更|更改此剪切的转场
+Adicionar transição ou efeito neste corte|Add a transition or effect at this cut|Añadir transición o efecto en este corte|Ajouter une transition ou un effet à cette coupe|Übergang oder Effekt an diesem Schnitt einfügen|このカットに切り替えや効果を追加|在此剪切处添加转场或效果
+Texto novo|New text|Texto nuevo|Nouveau texte|Neuer Text|新しい文字|新文字
+Começar|Start|Empezar|Commencer|Starten|開始|开始
+O que vai acompanhar|What will follow|Qué va a acompañar|Ce qui va suivre|Was mitlaufen soll|追従させるもの|要跟随的内容
+Marcar dois pontos, para também girar e mudar de tamanho|Mark two points, to also rotate and change size|Marcar dos puntos, para también girar y cambiar de tamaño|Marquer deux points, pour aussi tourner et changer de taille|Zwei Punkte setzen, um auch Drehung und Größe zu übernehmen|2点を指定して回転と大きさにも追従|标记两个点，可同时跟随旋转和大小
+Agora clique no segundo ponto, longe do primeiro.|Now click the second point, away from the first.|Ahora haz clic en el segundo punto, lejos del primero.|Cliquez maintenant sur le second point, loin du premier.|Klicke jetzt auf den zweiten Punkt, weit weg vom ersten.|次に、1点目から離れた2点目をクリックします。|现在点击第二个点，离第一个远一些。
+Seguindo a imagem: {percent}%|Following the picture: {percent}%|Siguiendo la imagen: {percent}%|Suivi de l’image : {percent} %|Bild wird verfolgt: {percent}%|映像を追跡中：{percent}%|正在跟踪画面：{percent}%
+não consegui seguir a imagem; tente outro ponto|couldn’t follow the picture; try another point|no pude seguir la imagen; prueba otro punto|impossible de suivre l’image ; essayez un autre point|Bild konnte nicht verfolgt werden; versuche einen anderen Punkt|映像を追跡できませんでした。別の点を試してください|无法跟踪画面；请换一个点
+Pronto. O caminho virou quadros-chave que você pode ajustar.|Done. The path became keyframes you can adjust.|Listo. El recorrido se convirtió en fotogramas clave que puedes ajustar.|Terminé. Le trajet est devenu des images clés que vous pouvez ajuster.|Fertig. Der Weg wurde zu Keyframes, die du anpassen kannst.|完了。軌跡は調整できるキーフレームになりました。|完成。路径已变为可调整的关键帧。
+Segui até {time} s; dali em diante o ponto sumiu. Coloque o cursor lá e continue com outro ponto.|Followed until {time} s; after that the point was lost. Put the playhead there and continue with another point.|Seguí hasta {time} s; de ahí en adelante el punto desapareció. Pon el cursor allí y continúa con otro punto.|Suivi jusqu’à {time} s ; ensuite le point a disparu. Placez-y le curseur et continuez avec un autre point.|Bis {time} s verfolgt; danach war der Punkt weg. Setze den Cursor dorthin und mach mit einem anderen Punkt weiter.|{time}秒まで追跡し、その後は見失いました。そこにカーソルを置いて別の点で続けてください。|已跟踪到{time}秒，之后该点消失。请将光标移到那里并用另一个点继续。
+Seu texto|Your text|Tu texto|Votre texte|Dein Text|テキスト|你的文字
+Prender algo a um ponto|Attach something to a point|Fijar algo a un punto|Fixer quelque chose à un point|Etwas an einen Punkt heften|点に貼り付ける|将内容固定到一个点
+O texto ou a camada acompanha o que você marcar no vídeo.|The text or layer follows whatever you mark in the video.|El texto o la capa acompaña lo que marques en el video.|Le texte ou le calque suit ce que vous marquez dans la vidéo.|Text oder Ebene folgt dem, was du im Video markierst.|文字やレイヤーが、動画で指定したものを追いかけます。|文字或图层会跟随你在视频中标记的位置。
+Tirar o tremor|Remove shake|Quitar el temblor|Retirer les tremblements|Verwackeln entfernen|手ぶれを取る|去除抖动
+O movimento da câmera fica; só o balanço da mão some.|The camera movement stays; only the hand shake goes away.|El movimiento de la cámara queda; solo desaparece el temblor de la mano.|Le mouvement de caméra reste ; seul le tremblement disparaît.|Die Kamerabewegung bleibt; nur das Zittern verschwindet.|カメラの動きは残し、手の揺れだけを消します。|保留镜头运动，只消除手抖。
+Travar a câmera|Lock the camera|Fijar la cámara|Verrouiller la caméra|Kamera feststellen|カメラを固定|锁定镜头
+A imagem fica parada, como num tripé.|The picture stands still, like on a tripod.|La imagen queda quieta, como en un trípode.|L’image reste fixe, comme sur un trépied.|Das Bild steht still, wie auf einem Stativ.|三脚のように映像が止まります。|画面静止，如同使用三脚架。
+Clipe|Clip|Clip|Clip|Clip|クリップ|片段
+Clique num canto ou numa marca com contraste.|Click a corner or a mark with contrast.|Haz clic en una esquina o una marca con contraste.|Cliquez sur un coin ou une marque contrastée.|Klicke auf eine Ecke oder eine kontrastreiche Marke.|角やコントラストのある目印をクリックしてください。|点击角点或对比明显的标记。
+Procurando atualizações…|Checking for updates…|Buscando actualizaciones…|Recherche de mises à jour…|Suche nach Updates…|更新を確認中…|正在检查更新…
+Você já tem a versão mais recente.|You already have the latest version.|Ya tienes la versión más reciente.|Vous avez déjà la dernière version.|Du hast bereits die neueste Version.|最新バージョンです。|你已是最新版本。
+Não foi possível procurar atualizações. Verifique a internet.|Couldn’t check for updates. Check your internet.|No se pudieron buscar actualizaciones. Revisa tu internet.|Impossible de rechercher des mises à jour. Vérifiez votre connexion.|Updates konnten nicht gesucht werden. Prüfe dein Internet.|更新を確認できません。接続を確かめてください。|无法检查更新。请检查网络。
+FlipCut {version} chegou|FlipCut {version} is here|Llegó FlipCut {version}|FlipCut {version} est arrivé|FlipCut {version} ist da|FlipCut {version}が出ました|FlipCut {version} 已发布
+Baixe sem parar de editar ({size} MB).|Download without leaving your edit ({size} MB).|Descarga sin dejar de editar ({size} MB).|Téléchargez sans arrêter de monter ({size} Mo).|Lade es, ohne die Arbeit zu unterbrechen ({size} MB).|編集を続けたままダウンロードできます（{size} MB）。|下载时可继续编辑（{size} MB）。
+Baixar|Download|Descargar|Télécharger|Herunterladen|ダウンロード|下载
+Baixando a atualização|Downloading the update|Descargando la actualización|Téléchargement de la mise à jour|Update wird geladen|更新をダウンロード中|正在下载更新
+{done} de {size} MB|{done} of {size} MB|{done} de {size} MB|{done} sur {size} Mo|{done} von {size} MB|{done} / {size} MB|{done} / {size} MB
+FlipCut {version} está pronto|FlipCut {version} is ready|FlipCut {version} está listo|FlipCut {version} est prêt|FlipCut {version} ist bereit|FlipCut {version}の準備ができました|FlipCut {version} 已就绪
+O projeto é salvo antes, e o programa abre de novo na versão nova.|The project is saved first, and the program opens again in the new version.|El proyecto se guarda antes, y el programa se abre de nuevo en la versión nueva.|Le projet est d’abord enregistré, puis le programme rouvre dans la nouvelle version.|Das Projekt wird vorher gespeichert, dann startet das Programm in der neuen Version.|先にプロジェクトを保存し、新しいバージョンで開き直します。|会先保存项目，然后以新版本重新打开。
+Reiniciar e atualizar|Restart and update|Reiniciar y actualizar|Redémarrer et mettre à jour|Neu starten und aktualisieren|再起動して更新|重启并更新
+A atualização não baixou|The update didn’t download|La actualización no se descargó|La mise à jour n’a pas été téléchargée|Das Update wurde nicht geladen|更新をダウンロードできませんでした|更新未能下载
+Tentar de novo|Try again|Intentar de nuevo|Réessayer|Noch einmal versuchen|もう一度|重试
+O instalador do sistema foi aberto. Conclua por lá e abra o FlipCut de novo.|The system installer has opened. Finish there and open FlipCut again.|Se abrió el instalador del sistema. Termina allí y abre FlipCut de nuevo.|L’installateur du système s’est ouvert. Terminez là-bas, puis rouvrez FlipCut.|Das Installationsprogramm des Systems ist offen. Schließe dort ab und öffne FlipCut erneut.|システムのインストーラーが開きました。完了後にFlipCutを開き直してください。|系统安装程序已打开。请在其中完成安装，然后重新打开FlipCut。
+Largura da biblioteca|Library width|Ancho de la biblioteca|Largeur de la bibliothèque|Breite der Bibliothek|ライブラリの幅|素材库宽度
+Largura dos ajustes|Settings width|Ancho de los ajustes|Largeur des réglages|Breite der Einstellungen|設定パネルの幅|调节面板宽度
+Altura da mesa|Desk height|Altura de la mesa|Hauteur du pupitre|Höhe des Pults|操作卓の高さ|操作台高度
+Trilhas|Tracks|Pistas|Pistes|Spuren|トラック|轨道
+# Cenas de cinema em 3D
+Explosão|Explosion|Explosión|Explosion|Explosion|爆発|爆炸
+Explosão de energia|Energy explosion|Explosión de energía|Explosion d’énergie|Energieexplosion|エネルギー爆発|能量爆炸
+Fogueira|Bonfire|Fogata|Feu de camp|Lagerfeuer|たき火|篝火
+Parede de fogo|Wall of fire|Pared de fuego|Mur de feu|Feuerwand|炎の壁|火墙
+Coluna de fumaça|Smoke column|Columna de humo|Colonne de fumée|Rauchsäule|煙の柱|烟柱
+Fumaça preta de incêndio|Black fire smoke|Humo negro de incendio|Fumée noire d’incendie|Schwarzer Brandrauch|火災の黒煙|火灾黑烟
+Destroços voando|Flying debris|Escombros volando|Débris volants|Fliegende Trümmer|飛び散るがれき|飞溅的碎片
+Chuva forte|Heavy rain|Lluvia fuerte|Forte pluie|Starkregen|大雨|大雨
+Tempestade com raios|Storm with lightning|Tormenta con rayos|Orage avec éclairs|Gewitter mit Blitzen|雷雨|雷暴
+Campo de força|Force field|Campo de fuerza|Champ de force|Kraftfeld|フォースフィールド|力场
+Escudo sob ataque|Shield under attack|Escudo bajo ataque|Bouclier attaqué|Schild unter Beschuss|攻撃を受けるシールド|受攻击的护盾
+Portal de faíscas|Portal of sparks|Portal de chispas|Portail d’étincelles|Funkenportal|火花のポータル|火花传送门
+Portal para outro mundo|Portal to another world|Portal a otro mundo|Portail vers un autre monde|Portal in eine andere Welt|異世界へのポータル|通往异世界的传送门
+Raio de energia|Energy ray|Rayo de energía|Rayon d’énergie|Energiestrahl|エネルギー光線|能量射线
+Duelo de feixes|Clash of beams|Duelo de rayos|Duel de faisceaux|Strahlenduell|ビームのぶつかり合い|光束对决
+Cidade em guerra|City at war|Ciudad en guerra|Ville en guerre|Stadt im Krieg|戦場の街|战火之城
+Batalha no espaço|Space battle|Batalla en el espacio|Bataille spatiale|Weltraumschlacht|宇宙戦|太空战
+Título em chamas|Title on fire|Título en llamas|Titre en flammes|Titel in Flammen|燃えるタイトル|燃烧的标题
+Título na tempestade|Title in the storm|Título en la tormenta|Titre dans l’orage|Titel im Sturm|嵐の中のタイトル|暴风雨中的标题
+Título depois da explosão|Title after the blast|Título tras la explosión|Titre après l’explosion|Titel nach der Explosion|爆発後のタイトル|爆炸后的标题
+# Banco de sons
+Passagem de ar|Whoosh|Paso de aire|Souffle d’air|Luftzug|風切り音|呼啸声
+Passagens|Whooshes|Pasos|Passages|Übergänge|切り替え音|过渡音
+Movimento rápido|Fast movement|Movimiento rápido|Mouvement rapide|Schnelle Bewegung|素早い動き|快速移动
+Passagem ao contrário|Reverse whoosh|Paso al revés|Passage inversé|Rückwärts-Luftzug|逆再生の風切り|反向呼啸
+Subida e descida|Riser and fall|Subida y bajada|Montée et descente|Anstieg und Abfall|上昇と下降|上升与下降
+Assinatura de logo|Logo sting|Firma de logo|Signature de logo|Logo-Jingle|ロゴ音|标志音效
+Vento de passagem|Wind passing|Viento de paso|Vent qui passe|Vorbeiziehender Wind|通り過ぎる風|掠过的风
+Passagem grave|Deep whoosh|Paso grave|Passage grave|Tiefer Luftzug|低い風切り音|低沉呼啸
+Chicotada|Whip|Latigazo|Coup de fouet|Peitschenhieb|ムチの音|鞭声
+Subida|Riser|Subida|Montée|Anstieg|上昇音|上升音
+Fita rebobinando|Tape rewinding|Cinta rebobinando|Bande qui rembobine|Band spult zurück|テープの巻き戻し|磁带倒带
+Batida seca|Dry hit|Golpe seco|Coup sec|Trockener Schlag|乾いた打撃|干脆的敲击
+Impactos|Impacts|Impactos|Impacts|Einschläge|インパクト|冲击
+Impacto de trailer|Trailer hit|Impacto de tráiler|Impact de bande-annonce|Trailer-Schlag|予告編の衝撃音|预告片重击
+Grave profundo|Deep bass|Grave profundo|Basse profonde|Tiefer Bass|重低音|深沉低音
+Pancada de cinema|Cinema boom|Golpe de cine|Boum de cinéma|Kino-Donnerschlag|映画の轟音|电影轰鸣
+Soco|Punch|Puñetazo|Coup de poing|Faustschlag|パンチ|拳击声
+Porta batendo|Door slamming|Puerta golpeando|Porte qui claque|Zuschlagende Tür|ドアが閉まる音|关门声
+Metal batendo|Metal clanging|Metal golpeando|Métal qui cogne|Schlagendes Metall|金属音|金属撞击
+Estalo|Pop sound|Chasquido|Claquement|Knacken|弾ける音|爆裂声
+Interface|Interface|Interfaz|Interface|Bedienung|インターフェース|界面
+Toque de botão|Button tap|Toque de botón|Appui sur bouton|Knopfdruck|ボタンのタップ|按钮点击
+Tecla de teclado|Key press|Tecla de teclado|Touche de clavier|Tastendruck|キーを押す音|按键声
+Aviso|Alert|Aviso|Alerte|Hinweiston|通知音|提示音
+Dado digital|Digital data|Dato digital|Donnée numérique|Digitale Daten|デジタルデータ|数字数据
+Processando dados|Processing data|Procesando datos|Traitement de données|Datenverarbeitung|データ処理中|数据处理
+Clique de mouse|Mouse click|Clic de ratón|Clic de souris|Mausklick|マウスクリック|鼠标点击
+Teclado|Keyboard|Teclado|Clavier|Tastatur|キーボード|键盘
+Notificação|Notification|Notificación|Notification|Benachrichtigung|お知らせ|通知
+Digital|Digital|Digital|Numérique|Digital|デジタル|数字
+Natureza|Nature|Naturaleza|Nature|Natur|自然|自然
+Trovão|Thunder|Trueno|Tonnerre|Donner|雷鳴|雷声
+Ondas do mar|Sea waves|Olas del mar|Vagues|Meereswellen|波の音|海浪
+Pássaros|Birds|Pájaros|Oiseaux|Vögel|鳥|鸟鸣
+Riacho|Stream|Arroyo|Ruisseau|Bach|小川|溪流
+Grilos|Crickets|Grillos|Grillons|Grillen|コオロギ|蟋蟀
+Cachorro|Dog|Perro|Chien|Hund|犬|狗
+Animais|Animals|Animales|Animaux|Tiere|動物|动物
+Gato|Cat|Gato|Chat|Katze|猫|猫
+Cavalo|Horse|Caballo|Cheval|Pferd|馬|马
+Galo|Rooster|Gallo|Coq|Hahn|ニワトリ|公鸡
+Leão e monstros|Lion and monsters|León y monstruos|Lion et monstres|Löwe und Monster|ライオンとモンスター|狮子与怪物
+Aplausos|Applause|Aplausos|Applaudissements|Applaus|拍手|掌声
+Grito|Scream|Grito|Cri|Schrei|叫び声|尖叫
+Suspiro|Sigh|Suspiro|Soupir|Seufzer|ため息|叹息
+Passos|Footsteps|Pasos|Pas|Schritte|足音|脚步声
+Batida de coração|Heartbeat sound|Latido del corazón|Battement de cœur|Herzklopfen|鼓動の音|心跳声
+Conversa ao fundo|Background chatter|Conversación de fondo|Conversation en fond|Stimmen im Hintergrund|ざわめき|背景交谈
+Crianças brincando|Children playing|Niños jugando|Enfants qui jouent|Spielende Kinder|遊ぶ子ども|孩子玩耍
+Trânsito|Traffic|Tráfico|Circulation|Verkehr|交通|车流
+Buzina|Horn|Bocina|Klaxon|Hupe|クラクション|喇叭
+Motor de carro|Car engine|Motor de auto|Moteur de voiture|Automotor|車のエンジン|汽车引擎
+Freada|Braking|Frenada|Freinage|Bremsen|ブレーキ|刹车
+Sirene|Siren|Sirena|Sirène|Sirene|サイレン|警笛
+Trem|Train|Tren|Train|Zug|電車|火车
+Avião|Airplane|Avión|Avion|Flugzeug|飛行機|飞机
+Helicóptero|Helicopter|Helicóptero|Hélicoptère|Hubschrauber|ヘリコプター|直升机
+Moto|Motorcycle|Moto|Moto|Motorrad|バイク|摩托车
+Celular|Phone|Celular|Téléphone|Handy|スマホ|手机
+Casa|Home|Casa|Maison|Zuhause|家|家居
+Objeto do dia a dia|Everyday object|Objeto cotidiano|Objet du quotidien|Alltagsgegenstand|日用品|日常物品
+Tempo passando|Time passing|Tiempo pasando|Temps qui passe|Vergehende Zeit|時の経過|时间流逝
+Telefone tocando|Phone ringing|Teléfono sonando|Téléphone qui sonne|Klingelndes Telefon|電話の着信|电话铃声
+Despertador|Alarm clock|Despertador|Réveil|Wecker|目覚まし時計|闹钟
+Líquido no copo|Pouring a drink|Líquido en el vaso|Verser un verre|Einschenken|飲み物を注ぐ|倒饮料
+Chaves|Keys|Llaves|Clés|Schlüssel|鍵|钥匙
+Fósforo e isqueiro|Match and lighter|Fósforo y encendedor|Allumette et briquet|Streichholz und Feuerzeug|マッチとライター|火柴与打火机
+Escrita e desenho|Writing and drawing|Escritura y dibujo|Écriture et dessin|Schreiben und Zeichnen|書く・描く音|书写与绘画
+Objetos|Objects|Objetos|Objets|Gegenstände|物|物品
+Mecanismo|Mechanism|Mecanismo|Mécanisme|Mechanik|機械の動き|机械
+Movimento e tecido|Movement and fabric|Movimiento y tela|Mouvement et tissu|Bewegung und Stoff|動きと布|动作与布料
+Dinheiro|Money|Dinero|Argent|Geld|お金|金钱
+Câmera fotográfica|Photo camera|Cámara de fotos|Appareil photo|Fotokamera|カメラ|相机
+Moedas|Coins|Monedas|Pièces|Münzen|硬貨|硬币
+Caixa registradora|Cash register|Caja registradora|Caisse enregistreuse|Registrierkasse|レジ|收银机
+Zíper|Zipper|Cremallera|Fermeture éclair|Reißverschluss|ファスナー|拉链
+Bola e apito|Ball and whistle|Pelota y silbato|Ballon et sifflet|Ball und Pfeife|ボールと笛|球与哨声
+Bola quicando|Ball bouncing|Pelota rebotando|Ballon qui rebondit|Springender Ball|弾むボール|弹跳的球
+Tom contínuo|Continuous tone|Tono continuo|Ton continu|Dauerton|持続音|持续音
+Sussurro|Whisper|Susurro|Chuchotement|Flüstern|ささやき|低语
+Nota tensa|Tense note|Nota tensa|Note tendue|Spannungston|緊張の音|紧张音
+Aparecer e sumir|Appear and vanish|Aparecer y desaparecer|Apparaître et disparaître|Erscheinen und Verschwinden|出現と消滅|出现与消失
+Ficção|Sci-fi|Ficción|Science-fiction|Science-Fiction|SF|科幻
+Laser|Laser|Láser|Laser|Laser|レーザー|激光
+Nave|Spaceship|Nave|Vaisseau|Raumschiff|宇宙船|飞船
+Energia|Energy|Energía|Énergie|Energie|エネルギー|能量
+Quicar e girar|Bounce and spin|Rebotar y girar|Rebond et rotation|Hüpfen und Drehen|弾んで回る|弹跳与旋转
+Humor|Humor|Humor|Humour|Humor|ユーモア|幽默
+Forma mudando|Shape changing|Forma cambiando|Forme qui change|Formwandel|形が変わる|变形
+Trombone triste|Sad trombone|Trombón triste|Trombone triste|Traurige Posaune|残念なトロンボーン|悲伤长号
+Tambores|Drums|Tambores|Tambours|Trommeln|ドラム|鼓声
+Buzina de festa|Party horn|Corneta de fiesta|Trompette de fête|Partytröte|パーティーホーン|派对喇叭
+Pum|Fart|Pedo|Pet|Furz|おなら|放屁声
+Bateria de piada|Joke drum roll|Batería de chiste|Batterie de blague|Tusch|オチのドラム|笑点鼓
+Moeda de jogo|Game coin|Moneda de juego|Pièce de jeu|Spielmünze|ゲームのコイン|游戏金币
+Jogos|Games|Juegos|Jeux|Spiele|ゲーム音|游戏
+Pulo|Jump sound|Salto|Saut|Sprung|ジャンプ音|跳跃声
+Subiu de nível|Level up|Subió de nivel|Niveau supérieur|Level aufgestiegen|レベルアップ|升级
+Fim de jogo|Game over|Fin del juego|Fin de partie|Spiel vorbei|ゲームオーバー|游戏结束
+Espada|Sword|Espada|Épée|Schwert|剣|剑
+Batalha|Battle|Batalla|Bataille|Kampf|戦い|战斗
+Tiro|Gunshot|Disparo|Tir|Schuss|銃声|枪声
+Flecha|Arrow shot|Flecha|Flèche|Pfeil|矢|箭
+Comemoração|Celebration|Celebración|Célébration|Jubel|お祝い|庆祝
+Festa|Party|Fiesta|Fête|Party|パーティー|派对
+Fogos de artifício|Fireworks|Fuegos artificiales|Feux d’artifice|Feuerwerk|花火|烟花
+Rolha de garrafa|Bottle cork|Corcho de botella|Bouchon de bouteille|Flaschenkorken|コルクの音|瓶塞声
+Sinos|Bells|Campanas|Cloches|Glocken|鐘|钟声
+Guizos|Jingle bells|Cascabeles|Grelots|Schellen|鈴|铃铛
+Viagem|Travel|Viaje|Voyage|Reise|旅行|旅行
+# Temas e estilos de música
+Fotos de exemplo|Sample photos|Fotos de ejemplo|Photos d’exemple|Beispielfotos|サンプル写真|示例照片
+Praia|Beach|Playa|Plage|Strand|ビーチ|海滩
+Receita|Recipe|Receta|Recette|Rezept|レシピ|食谱
+Cafeteria|Coffee shop|Cafetería|Café|Café|カフェ|咖啡馆
+Futebol|Soccer|Fútbol|Football|Fußball|サッカー|足球
+Treino|Workout|Entrenamiento|Entraînement|Training|トレーニング|健身
+Carros|Cars|Autos|Voitures|Autos|車|汽车
+Motos|Motorcycles|Motos|Motos|Motorräder|バイク|摩托
+Look do dia|Outfit of the day|Look del día|Tenue du jour|Outfit des Tages|今日のコーデ|今日穿搭
+Beleza|Beauty|Belleza|Beauté|Beauty|美容|美妆
+Bebê|Baby|Bebé|Bébé|Baby|赤ちゃん|宝宝
+Família|Family|Familia|Famille|Familie|家族|家庭
+Amigos|Friends|Amigos|Amis|Freunde|友だち|朋友
+Show ao vivo|Live show|Show en vivo|Concert|Live-Konzert|ライブ|现场演出
+Balada|Nightclub|Discoteca|Boîte de nuit|Clubnacht|クラブ|夜店
+Tecnologia|Technology|Tecnología|Technologie|Technik|テクノロジー|科技
+Produto novo|New product|Producto nuevo|Nouveau produit|Neues Produkt|新商品|新品
+Imóvel|Real estate|Inmueble|Immobilier|Immobilie|不動産|房产
+Empresa|Company|Empresa|Entreprise|Firma|会社|公司
+Estudos|Study|Estudios|Études|Lernen|勉強|学习
+Dia de chuva|Rainy day|Día de lluvia|Jour de pluie|Regentag|雨の日|雨天
+Motivação|Motivation|Motivación|Motivation|Motivation|モチベーション|励志
+Natal|Christmas|Navidad|Noël|Weihnachten|クリスマス|圣诞
+Ano-novo|New Year|Año Nuevo|Nouvel An|Neujahr|新年|新年
+Carnaval|Carnival|Carnaval|Carnaval|Karneval|カーニバル|狂欢节
+Feito à mão|Handmade|Hecho a mano|Fait main|Handgemacht|ハンドメイド|手工
+Notícias|News|Noticias|Actualités|Nachrichten|ニュース|新闻
+Fé e gratidão|Faith and gratitude|Fe y gratitud|Foi et gratitude|Glaube und Dankbarkeit|信仰と感謝|信仰与感恩
+Esporte radical|Extreme sports|Deporte extremo|Sport extrême|Extremsport|エクストリームスポーツ|极限运动
+Arte|Art|Arte|Art|Kunst|アート|艺术
+Clássica|Classical|Clásica|Classique|Klassik|クラシック|古典
+Dançante|Dance|Bailable|Dansant|Tanzbar|ダンス|舞曲
+Eletrônica|Electronic|Electrónica|Électronique|Elektronisch|エレクトロ|电子
+Folk e acústica|Folk and acoustic|Folk y acústica|Folk et acoustique|Folk und Akustik|フォーク・アコースティック|民谣与原声
+Hip-hop|Hip-hop|Hip-hop|Hip-hop|Hip-Hop|ヒップホップ|嘻哈
+Jazz e blues|Jazz and blues|Jazz y blues|Jazz et blues|Jazz und Blues|ジャズ・ブルース|爵士与蓝调
+Mundo|World|Mundo|Monde|Welt|ワールド|世界音乐
+Pop|Pop|Pop|Pop|Pop|ポップ|流行
+8 bits|8-bit|8 bits|8 bits|8-Bit|8ビット|8位
+Instrumental|Instrumental|Instrumental|Instrumental|Instrumental|インスト|纯音乐
+# Equipe de cinema
+Antes de filmar|Before filming|Antes de filmar|Avant le tournage|Vor dem Dreh|撮影前|拍摄前
+Direção e produção|Directing and production|Dirección y producción|Réalisation et production|Regie und Produktion|監督と制作|导演与制片
+Decide a história, o prazo e o que cada plano precisa.|Decides the story, the deadline and what each shot needs.|Decide la historia, el plazo y lo que cada plano necesita.|Décide de l’histoire, du délai et des besoins de chaque plan.|Legt Geschichte, Termin und Bedarf jeder Einstellung fest.|物語と期限、各ショットに必要なものを決めます。|决定故事、期限和每个镜头所需。
+Planos com enquadramento, duração e etapas; andamento do filme.|Shots with framing, length and stages; progress of the film.|Planos con encuadre, duración y etapas; avance de la película.|Plans avec cadrage, durée et étapes ; avancement du film.|Einstellungen mit Bildgröße, Länge und Schritten; Stand des Films.|構図・長さ・工程つきのショットと、映画の進み具合。|带构图、时长和阶段的镜头；影片进度。
+Escreve cenas, ações e falas.|Writes scenes, actions and lines.|Escribe escenas, acciones y diálogos.|Écrit les scènes, les actions et les répliques.|Schreibt Szenen, Handlungen und Dialoge.|シーン、動き、セリフを書きます。|撰写场景、动作和台词。
+Roteiro que vira lista de planos e de personagens.|A script that turns into a list of shots and characters.|Guion que se convierte en lista de planos y de personajes.|Un scénario qui devient une liste de plans et de personnages.|Ein Drehbuch, das zur Liste von Einstellungen und Figuren wird.|脚本がショットと登場人物の一覧になります。|剧本可变成镜头表和角色表。
+Storyboard|Storyboard|Storyboard|Storyboard|Storyboard|絵コンテ|故事板
+Desenha cada plano antes de gastar com filmagem.|Draws each shot before spending on filming.|Dibuja cada plano antes de gastar en filmación.|Dessine chaque plan avant d’engager le tournage.|Zeichnet jede Einstellung, bevor der Dreh Geld kostet.|撮影費をかける前に各ショットを描きます。|在花钱拍摄前画出每个镜头。
+Desenho direto no cartão do plano, ou uma imagem sua.|Draw right on the shot card, or use your own image.|Dibujo directo en la tarjeta del plano, o una imagen tuya.|Dessin directement sur la fiche du plan, ou votre image.|Direkt auf der Karte zeichnen oder ein eigenes Bild nutzen.|ショットのカードに直接描くか、自分の画像を使えます。|直接在镜头卡上绘制，或使用自己的图片。
+Pré-visualização|Previsualization|Previsualización|Prévisualisation|Vorvisualisierung|プリビズ|预演
+Monta o filme com rascunhos para acertar o ritmo.|Assembles the film with drafts to get the rhythm right.|Monta la película con borradores para ajustar el ritmo.|Monte le film avec des ébauches pour trouver le rythme.|Montiert den Film mit Entwürfen, um den Rhythmus zu finden.|下書きで映画を組み、テンポを整えます。|用草稿拼出影片，确定节奏。
+Um clique põe todos os planos na linha do tempo.|One click puts every shot on the timeline.|Un clic pone todos los planos en la línea de tiempo.|Un clic place tous les plans sur la timeline.|Ein Klick legt alle Einstellungen in die Zeitleiste.|1クリックで全ショットがタイムラインに並びます。|一键将所有镜头放到时间线。
+Arte e figurino|Art and costumes|Arte y vestuario|Décors et costumes|Szenenbild und Kostüm|美術と衣装|美术与服装
+Cria a aparência de lugares, objetos e roupas.|Creates the look of places, objects and clothes.|Crea la apariencia de lugares, objetos y ropa.|Crée l’apparence des lieux, objets et vêtements.|Gestaltet Orte, Gegenstände und Kleidung.|場所、物、服の見た目を作ります。|设计场所、物品和服装的外观。
+Imagens de referência presas a cada plano.|Reference images attached to each shot.|Imágenes de referencia unidas a cada plano.|Images de référence attachées à chaque plan.|Referenzbilder an jeder Einstellung.|各ショットに参考画像を付けられます。|每个镜头可附参考图。
+Filmagem|Filming|Filmación|Tournage|Dreh|撮影|拍摄
+Direção de fotografia|Cinematography|Dirección de fotografía|Direction de la photographie|Kamera|撮影監督|摄影指导
+Escolhe câmera, lente e luz.|Chooses camera, lens and light.|Elige cámara, lente y luz.|Choisit caméra, optique et lumière.|Wählt Kamera, Objektiv und Licht.|カメラ、レンズ、照明を選びます。|选择摄影机、镜头和灯光。
+Arquivos de câmeras de cinema, LUTs e cópias leves para editar.|Cinema camera files, LUTs and light copies for editing.|Archivos de cámaras de cine, LUTs y copias ligeras para editar.|Fichiers de caméras de cinéma, LUTs et copies légères pour le montage.|Dateien von Filmkameras, LUTs und leichte Kopien für den Schnitt.|シネマカメラのファイル、LUT、編集用の軽いコピー。|电影摄影机文件、LUT和用于剪辑的轻量副本。
+Captura de movimento|Motion capture|Captura de movimiento|Capture de mouvement|Bewegungserfassung|モーションキャプチャ|动作捕捉
+Grava o corpo do ator para mover um personagem 3D.|Records the actor’s body to move a 3D character.|Graba el cuerpo del actor para mover un personaje 3D.|Enregistre le corps de l’acteur pour animer un personnage 3D.|Zeichnet den Körper auf, um eine 3D-Figur zu bewegen.|俳優の動きを記録して3Dキャラを動かします。|记录演员的身体动作来驱动3D角色。
+Personagens animados em GLB e FBX, e captura BVH num boneco.|Animated characters in GLB and FBX, and BVH capture on a mannequin.|Personajes animados en GLB y FBX, y captura BVH en un maniquí.|Personnages animés en GLB et FBX, et capture BVH sur un mannequin.|Animierte Figuren in GLB und FBX, BVH-Aufnahmen auf einer Gliederpuppe.|GLB・FBXの動くキャラと、マネキンで再生するBVH。|GLB和FBX动画角色，BVH捕捉数据显示在人偶上。
+Assistência de câmera e dados|Camera assistance and data|Asistencia de cámara y datos|Assistance caméra et données|Kameraassistenz und Daten|撮影助手とデータ管理|摄影助理与数据
+Copia, confere e organiza o material do dia.|Copies, checks and organizes the day’s material.|Copia, revisa y organiza el material del día.|Copie, vérifie et classe les rushes du jour.|Kopiert, prüft und ordnet das Tagesmaterial.|その日の素材をコピーし、確認、整理します。|拷贝、检查并整理当天素材。
+Biblioteca do projeto, com reconexão de arquivos movidos.|Project library, with relinking of moved files.|Biblioteca del proyecto, con reconexión de archivos movidos.|Bibliothèque du projet, avec reconnexion des fichiers déplacés.|Projektbibliothek, die verschobene Dateien wieder verknüpft.|プロジェクトのライブラリ。移動したファイルも再リンクできます。|项目素材库，可重新链接移动过的文件。
+Efeitos visuais|Visual effects|Efectos visuales|Effets visuels|Visuelle Effekte|視覚効果|视觉特效
+Supervisão de efeitos|Effects supervision|Supervisión de efectos|Supervision des effets|Effektleitung|VFX監督|特效总监
+Acompanha cada plano até a aprovação.|Follows each shot until approval.|Acompaña cada plano hasta la aprobación.|Suit chaque plan jusqu’à sa validation.|Begleitet jede Einstellung bis zur Freigabe.|各ショットを承認まで見届けます。|跟进每个镜头直至通过。
+Quadro de planos por etapa, com exportação para planilha.|Shot board by stage, with export to a spreadsheet.|Tablero de planos por etapa, con exportación a planilla.|Tableau des plans par étape, avec export en tableur.|Übersicht der Einstellungen je Schritt, mit Tabellenexport.|工程別のショット表。表計算に書き出せます。|按阶段显示的镜头板，可导出表格。
+Rastreio de movimento|Motion tracking|Rastreo de movimiento|Suivi de mouvement|Bewegungsverfolgung|モーショントラッキング|运动跟踪
+Descobre como a câmera andou para prender o 3D à imagem.|Finds out how the camera moved to attach 3D to the picture.|Descubre cómo se movió la cámara para fijar el 3D a la imagen.|Retrouve le mouvement de la caméra pour fixer la 3D à l’image.|Ermittelt die Kamerabewegung, um 3D ans Bild zu heften.|カメラの動きを割り出し、3Dを映像に固定します。|推算摄影机运动，将3D固定到画面。
+Texto e camadas presos a um ponto do vídeo; imagem sem tremor.|Text and layers attached to a point in the video; picture without shake.|Texto y capas fijos a un punto del video; imagen sin temblor.|Texte et calques fixés à un point de la vidéo ; image sans tremblement.|Text und Ebenen an einem Punkt im Video; Bild ohne Verwackeln.|動画の点に固定する文字とレイヤー、手ぶれのない映像。|文字和图层固定到视频中的点；画面无抖动。
+Recorte e limpeza|Cutout and cleanup|Recorte y limpieza|Détourage et nettoyage|Freistellen und Säubern|切り抜きとクリーンアップ|抠像与清理
+Separa atores do fundo e apaga cabos.|Separates actors from the background and erases wires.|Separa a los actores del fondo y borra cables.|Sépare les acteurs du fond et efface les câbles.|Trennt Darsteller vom Hintergrund und entfernt Drähte.|俳優を背景から分け、ワイヤーを消します。|将演员与背景分离并擦除威亚。
+Fundo verde, máscaras e sombras, clipe a clipe.|Green screen, masks and shadows, clip by clip.|Fondo verde, máscaras y sombras, clip a clip.|Fond vert, masques et ombres, clip par clip.|Greenscreen, Masken und Schatten, Clip für Clip.|グリーンバック、マスク、影をクリップごとに。|绿幕、遮罩和阴影，逐个片段处理。
+Modelagem e textura|Modeling and texture|Modelado y textura|Modélisation et textures|Modellierung und Textur|モデリングと質感|建模与贴图
+Constrói personagens, naves e cidades.|Builds characters, ships and cities.|Construye personajes, naves y ciudades.|Construit personnages, vaisseaux et villes.|Baut Figuren, Schiffe und Städte.|キャラ、宇宙船、街を作ります。|制作角色、飞船和城市。
+Formas, letras e cenários prontos; modelos GLB, FBX, OBJ, STL e PLY.|Ready-made shapes, letters and sets; GLB, FBX, OBJ, STL and PLY models.|Formas, letras y escenarios listos; modelos GLB, FBX, OBJ, STL y PLY.|Formes, lettres et décors prêts ; modèles GLB, FBX, OBJ, STL et PLY.|Fertige Formen, Buchstaben und Kulissen; Modelle in GLB, FBX, OBJ, STL und PLY.|用意された形・文字・舞台と、GLB・FBX・OBJ・STL・PLYのモデル。|现成的形状、字母和场景；支持GLB、FBX、OBJ、STL、PLY模型。
+Dá movimento e emoção.|Gives movement and emotion.|Da movimiento y emoción.|Donne mouvement et émotion.|Gibt Bewegung und Gefühl.|動きと感情を与えます。|赋予动作与情感。
+Movimentos prontos, animação do próprio modelo e quadros-chave.|Ready-made movements, the model’s own animation and keyframes.|Movimientos listos, animación del propio modelo y fotogramas clave.|Mouvements prêts, animation du modèle et images clés.|Fertige Bewegungen, Animation des Modells und Keyframes.|用意された動き、モデル自身のアニメ、キーフレーム。|现成动作、模型自带动画和关键帧。
+Simulação|Simulation|Simulación|Simulation|Simulation|シミュレーション|模拟
+Fogo, fumaça, explosões, chuva e destroços.|Fire, smoke, explosions, rain and debris.|Fuego, humo, explosiones, lluvia y escombros.|Feu, fumée, explosions, pluie et débris.|Feuer, Rauch, Explosionen, Regen und Trümmer.|炎、煙、爆発、雨、がれき。|火、烟、爆炸、雨和碎片。
+Elementos 3D que obedecem ao tempo e saem iguais na exportação.|3D elements that obey time and export exactly the same.|Elementos 3D que obedecen al tiempo y salen iguales al exportar.|Éléments 3D fidèles au temps, identiques à l’exportation.|3D-Elemente, die der Zeit folgen und im Export gleich aussehen.|時間どおりに動き、書き出しでも同じになる3D要素。|遵循时间的3D元素，导出结果完全一致。
+Luz e render|Lighting and rendering|Luz y render|Lumière et rendu|Licht und Rendering|照明とレンダリング|灯光与渲染
+Ilumina o 3D para parecer real.|Lights the 3D so it looks real.|Ilumina el 3D para que parezca real.|Éclaire la 3D pour qu’elle paraisse réelle.|Beleuchtet das 3D, damit es echt wirkt.|3Dに光を当てて本物らしく見せます。|为3D打光，使其逼真。
+Estúdios de luz, reflexos, sombra e brilho na placa de vídeo.|Light studios, reflections, shadow and glow on the graphics card.|Estudios de luz, reflejos, sombra y brillo en la placa de video.|Studios de lumière, reflets, ombres et éclat sur la carte graphique.|Lichtstudios, Reflexionen, Schatten und Glanz auf der Grafikkarte.|GPUで動く照明、反射、影、輝き。|灯光棚、反射、阴影和光晕，由显卡处理。
+Junta tudo numa imagem só.|Puts everything together into one picture.|Junta todo en una sola imagen.|Réunit tout en une seule image.|Fügt alles zu einem Bild zusammen.|すべてを1つの映像にまとめます。|将一切合成为一个画面。
+Camadas, mesclagem, fundo verde e centenas de efeitos.|Layers, blending, green screen and hundreds of effects.|Capas, mezcla, fondo verde y cientos de efectos.|Calques, fusion, fond vert et des centaines d’effets.|Ebenen, Mischmodi, Greenscreen und Hunderte Effekte.|レイヤー、合成、グリーンバック、数百のエフェクト。|图层、混合、绿幕和数百种效果。
+Finalização|Finishing|Finalización|Finition|Fertigstellung|仕上げ|后期完成
+Montagem|Editing|Montaje|Montage|Schnitt|編集|剪辑
+Escolhe o que fica e em que ritmo.|Chooses what stays and at what pace.|Elige qué queda y con qué ritmo.|Choisit ce qui reste et à quel rythme.|Entscheidet, was bleibt und in welchem Tempo.|何を残し、どんなテンポにするかを決めます。|决定保留什么、以何种节奏。
+Linha do tempo, transições, agentes de corte e legendas.|Timeline, transitions, editing agents and captions.|Línea de tiempo, transiciones, agentes de corte y subtítulos.|Timeline, transitions, agents de montage et sous-titres.|Zeitleiste, Übergänge, Schnitt-Agenten und Untertitel.|タイムライン、切り替え、編集エージェント、字幕。|时间线、转场、剪辑助手和字幕。
+Som e mixagem|Sound and mixing|Sonido y mezcla|Son et mixage|Ton und Mischung|音響とミックス|声音与混音
+Efeitos, ambientes, diálogos e mistura final.|Effects, ambience, dialogue and final mix.|Efectos, ambientes, diálogos y mezcla final.|Effets, ambiances, dialogues et mixage final.|Effekte, Atmosphäre, Dialoge und Endmischung.|効果音、環境音、セリフ、最終ミックス。|音效、环境声、对白和终混。
+Mesa de som, efeitos por trilha e banco de sons.|Mixing desk, effects per track and sound library.|Mesa de sonido, efectos por pista y banco de sonidos.|Table de mixage, effets par piste et banque de sons.|Mischpult, Effekte je Spur und Klangbibliothek.|ミキサー、トラック別エフェクト、効果音集。|调音台、分轨效果和音效库。
+Trilha musical|Musical score|Banda sonora|Bande originale|Filmmusik|劇伴|配乐
+Compõe ou escolhe a música.|Composes or chooses the music.|Compone o elige la música.|Compose ou choisit la musique.|Komponiert oder wählt die Musik.|音楽を作るか選びます。|创作或挑选音乐。
+Acervo de músicas livres com crédito automático.|Collection of free songs with automatic credit.|Acervo de canciones libres con crédito automático.|Collection de musiques libres avec crédit automatique.|Sammlung freier Songs mit automatischer Nennung.|クレジットを自動で作るフリー音楽集。|免费音乐库，自动生成署名。
+Correção de cor|Color grading|Corrección de color|Étalonnage|Farbkorrektur|カラーグレーディング|调色
+Iguala os planos e cria o visual do filme.|Matches the shots and creates the look of the film.|Iguala los planos y crea el visual de la película.|Harmonise les plans et crée le look du film.|Gleicht Einstellungen an und schafft den Look des Films.|ショットの色を揃え、映画の見た目を作ります。|统一镜头色彩，打造影片风格。
+Rodas, curvas, nós, qualificadores e medidores.|Wheels, curves, nodes, qualifiers and scopes.|Ruedas, curvas, nodos, calificadores y medidores.|Roues, courbes, nœuds, sélecteurs et instruments.|Räder, Kurven, Nodes, Farbauswahl und Messgeräte.|ホイール、カーブ、ノード、色選択、スコープ。|色轮、曲线、节点、限定器和示波器。
+Entrega|Delivery|Entrega|Livraison|Auslieferung|納品|交付
+Prepara cópias para cinema, TV e internet.|Prepares copies for cinema, TV and internet.|Prepara copias para cine, TV e internet.|Prépare les copies pour cinéma, télé et internet.|Erstellt Fassungen für Kino, TV und Internet.|映画館、テレビ、ネット向けの版を用意します。|制作影院、电视和网络版本。
+Vídeo até 8K, legendas e lista de cortes para outros programas.|Video up to 8K, captions and cut list for other programs.|Video hasta 8K, subtítulos y lista de cortes para otros programas.|Vidéo jusqu’en 8K, sous-titres et liste de coupes pour d’autres programmes.|Video bis 8K, Untertitel und Schnittliste für andere Programme.|最大8Kの動画、字幕、他ソフト向けのカットリスト。|最高8K视频、字幕及供其他软件使用的剪辑列表。
+# Modelos: temas e frases
+Em alta|Trending|En tendencia|Tendances|Im Trend|トレンド|热门
+Velocity na batida|Velocity on the beat|Velocity al ritmo|Velocity sur le rythme|Velocity im Takt|ビートに合わせた速度変化|卡点变速
+BORA VIAJAR|LET’S TRAVEL|A VIAJAR|ON PART EN VOYAGE|AB AUF REISEN|旅に出よう|出发旅行
+Comida de rua|Street food|Comida callejera|Cuisine de rue|Streetfood|屋台ごはん|街头小吃
+Dia de mar|Beach day|Día de mar|Journée à la mer|Ein Tag am Meer|海の日|海边一日
+CIDADE ACESA|CITY LIGHTS ON|CIUDAD ENCENDIDA|VILLE ALLUMÉE|STADT IN LICHTERN|光る街|城市亮起
+Café 24 horas|24-hour café|Café 24 horas|Café 24 h|24-Stunden-Café|24時間カフェ|24小时咖啡馆
+DIA DE JOGO|MATCH DAY|DÍA DE PARTIDO|JOUR DE MATCH|SPIELTAG|試合の日|比赛日
+GOL!|GOAL!|¡GOL!|BUT !|TOR!|ゴール！|进球！
+SEM DESCULPA|NO EXCUSES|SIN EXCUSAS|SANS EXCUSE|KEINE AUSREDEN|言い訳なし|没有借口
+Descansa e repete|Rest and repeat|Descansa y repite|Repos et on recommence|Pause und noch mal|休んでもう一度|休息再来
+ACELERA|FULL THROTTLE|ACELERA|ACCÉLÈRE|GIB GAS|アクセル全開|加速
+Detalhe do painel|Dashboard detail|Detalle del tablero|Détail du tableau de bord|Armaturenbrett im Detail|メーターのアップ|仪表盘细节
+NA ESTRADA|ON THE ROAD|EN LA RUTA|SUR LA ROUTE|AUF DER STRASSE|道の上で|在路上
+Poeira na bota|Dust on the boots|Polvo en las botas|Poussière sur les bottes|Staub an den Stiefeln|ブーツの土ぼこり|靴上的尘土
+LOOK DO DIA|OUTFIT OF THE DAY|LOOK DEL DÍA|TENUE DU JOUR|OUTFIT DES TAGES|今日のコーデ|今日穿搭
+Para o frio|For the cold|Para el frío|Pour le froid|Für die Kälte|寒い日に|适合寒冷天
+PARABÉNS!|HAPPY BIRTHDAY!|¡FELICIDADES!|JOYEUX ANNIVERSAIRE !|ALLES GUTE!|おめでとう！|生日快乐！
+Todo mundo dançando|Everyone dancing|Todos bailando|Tout le monde danse|Alle tanzen|みんなで踊る|大家一起跳
+OS DE SEMPRE|THE USUAL CREW|LOS DE SIEMPRE|LES MÊMES QUE TOUJOURS|DIE ALTE TRUPPE|いつもの仲間|老朋友们
+Ninguém quer ir embora|Nobody wants to leave|Nadie quiere irse|Personne ne veut partir|Keiner will gehen|誰も帰りたくない|谁都不想走
+BOM GAROTO|GOOD BOY|BUEN CHICO|BON CHIEN|BRAVER JUNGE|いい子|好孩子
+Cara de quem aprontou|The guilty face|Cara de travesura|La tête du coupable|Das schuldige Gesicht|やらかした顔|闯祸的表情
+AO VIVO|LIVE|EN VIVO|EN DIRECT|LIVE|ライブ中|现场
+Mãos para cima|Hands up|Manos arriba|Les mains en l’air|Hände hoch|手を上げて|举起双手
+HOJE TEM|TONIGHT|ES HOY|C’EST CE SOIR|HEUTE GEHT’S LOS|今夜だ|就在今晚
+Até amanhecer|Until sunrise|Hasta el amanecer|Jusqu’à l’aube|Bis zum Morgengrauen|夜明けまで|直到天亮
+FASE|LEVEL|NIVEL|NIVEAU|LEVEL|ステージ|关卡
+VITÓRIA|VICTORY|VICTORIA|VICTOIRE|SIEG|勝利|胜利
+CHEGOU|IT’S HERE|LLEGÓ|C’EST ARRIVÉ|ES IST DA|ついに登場|来了
+Entrega rápida|Fast delivery|Entrega rápida|Livraison rapide|Schnelle Lieferung|すぐ届く|快速送达
+NÃO PARE|DON’T STOP|NO PARES|N’ARRÊTE PAS|HÖR NICHT AUF|止まるな|不要停
+Você conseguiu|You made it|Lo lograste|Tu as réussi|Du hast es geschafft|やり遂げた|你做到了
+NÃO ACREDITO|I CAN’T BELIEVE IT|NO LO CREO|J’Y CROIS PAS|ICH GLAUB’S NICHT|信じられない|不敢相信
+Muito ruim|So bad|Muy malo|Trop nul|Echt schlecht|ひどすぎる|太离谱
+Feliz Natal|Merry Christmas|Feliz Navidad|Joyeux Noël|Frohe Weihnachten|メリークリスマス|圣诞快乐
+Presentes|Gifts|Regalos|Cadeaux|Geschenke|プレゼント|礼物
+QUE ANO!|WHAT A YEAR!|¡QUÉ AÑO!|QUELLE ANNÉE !|WAS FÜR EIN JAHR!|すごい一年！|精彩的一年！
+O que vem aí|What comes next|Lo que viene|Ce qui arrive|Was jetzt kommt|これから|接下来
+É CARNAVAL|IT’S CARNIVAL|ES CARNAVAL|C’EST CARNAVAL|ES IST KARNEVAL|カーニバルだ|狂欢节到了
+Bateria chegou|The drums are here|Llegó la batucada|Les tambours arrivent|Die Trommeln sind da|太鼓隊が来た|鼓队来了
+SEM MEDO|NO FEAR|SIN MIEDO|SANS PEUR|OHNE ANGST|恐れない|无所畏惧
+Pousou|Landed|Aterrizó|Atterri|Gelandet|着地|落地
+Cortes em cada batida|Cuts on every beat|Cortes en cada golpe|Coupes à chaque temps|Schnitte auf jeden Beat|ビートごとのカット|逐拍剪切
+Mala pronta|Bags packed|Maleta lista|Valise prête|Koffer gepackt|荷造り完了|行李收好
+Primeira parada|First stop|Primera parada|Première étape|Erster Halt|最初の目的地|第一站
+A vista que valeu tudo|The view that made it worth it|La vista que valió todo|La vue qui valait tout|Die Aussicht, die alles wert war|すべてが報われた景色|值得一切的风景
+Pé na areia|Feet in the sand|Pies en la arena|Les pieds dans le sable|Füße im Sand|砂に足を|脚踩沙滩
+Mergulho gelado|Ice-cold dip|Chapuzón helado|Plongeon glacé|Eiskalter Sprung|冷たい海へ|冰凉一跳
+Água de coco|Coconut water|Agua de coco|Eau de coco|Kokoswasser|ココナッツウォーター|椰子水
+Última estação|Last station|Última estación|Dernière station|Letzte Station|終着駅|末班站
+Luz de letreiro|Neon light|Luz de letrero|Lumière d’enseigne|Licht der Reklame|看板の灯り|招牌灯光
+Rua vazia|Empty street|Calle vacía|Rue vide|Leere Straße|誰もいない通り|空荡的街
+Aquecimento|Warm-up|Calentamiento|Échauffement|Aufwärmen|ウォームアップ|热身
+Passe perfeito|Perfect pass|Pase perfecto|Passe parfaite|Perfekter Pass|完璧なパス|完美传球
+Drible|Dribble|Regate|Dribble|Dribbling|ドリブル|盘带
+Aquece|Warm up|Calienta|Échauffe-toi|Wärm dich auf|温める|先热身
+Primeira série|First set|Primera serie|Première série|Erster Satz|1セット目|第一组
+Última repetição|Last rep|Última repetición|Dernière répétition|Letzte Wiederholung|最後の1回|最后一次
+Partida fria|Cold start|Arranque en frío|Démarrage à froid|Kaltstart|始動|冷启动
+Curva fechada|Tight corner|Curva cerrada|Virage serré|Enge Kurve|急カーブ|急弯
+Reta final|Final stretch|Recta final|Dernière ligne droite|Zielgerade|最後の直線|最后直道
+Capacete e jaqueta|Helmet and jacket|Casco y chaqueta|Casque et blouson|Helm und Jacke|ヘルメットとジャケット|头盔与夹克
+Serra acima|Up the mountain|Sierra arriba|En haut du col|Den Berg hinauf|山道を上る|上山
+Parada no mirante|Stop at the lookout|Parada en el mirador|Pause au belvédère|Halt am Aussichtspunkt|展望台で休憩|观景台停留
+Para o trabalho|For work|Para el trabajo|Pour le travail|Für die Arbeit|仕事に|上班穿
+Para o almoço|For lunch|Para el almuerzo|Pour le déjeuner|Fürs Mittagessen|ランチに|午餐穿
+Para a noite|For the night|Para la noche|Pour le soir|Für den Abend|夜に|晚上穿
+Hidratar|Hydrate|Hidratar|Hydrater|Feuchtigkeit geben|保湿|保湿
+Proteger|Protect|Proteger|Protéger|Schützen|守る|防护
+Resultado em 30 dias|Results in 30 days|Resultado en 30 días|Résultat en 30 jours|Ergebnis in 30 Tagen|30日で実感|30天见效
+Os preparativos|Getting ready|Los preparativos|Les préparatifs|Die Vorbereitungen|準備|筹备
+A entrada|The entrance|La entrada|L’entrée|Der Einzug|入場|入场
+As alianças|The rings|Los anillos|Les alliances|Die Ringe|指輪|戒指
+A primeira dança|The first dance|El primer baile|La première danse|Der erste Tanz|最初のダンス|第一支舞
+Balões no teto|Balloons on the ceiling|Globos en el techo|Ballons au plafond|Ballons an der Decke|天井の風船|天花板上的气球
+Apaga a vela|Blow out the candle|Apaga la vela|Souffle la bougie|Kerze auspusten|ろうそくを消して|吹蜡烛
+Primeiro pedaço|First slice|Primer pedazo|Première part|Erstes Stück|最初のひと切れ|第一块蛋糕
+Primeiro sorriso|First smile|Primera sonrisa|Premier sourire|Erstes Lächeln|初めての笑顔|第一次微笑
+Mãozinha pequena|Tiny hand|Manito pequeña|Petite main|Kleine Hand|ちいさな手|小小的手
+Soninho bom|Sweet sleep|Sueñito rico|Bon petit dodo|Süßer Schlaf|すやすや|甜甜睡觉
+Primeiros passos|First steps|Primeros pasos|Premiers pas|Erste Schritte|初めての一歩|第一步
+Domingo em casa|Sunday at home|Domingo en casa|Dimanche à la maison|Sonntag zu Hause|家で過ごす日曜|周日在家
+Mesa cheia|Full table|Mesa llena|Table pleine|Voller Tisch|にぎやかな食卓|满满一桌
+Risada de sempre|The same old laugh|La risa de siempre|Le rire de toujours|Das alte Lachen|いつもの笑い声|熟悉的笑声
+Foto de todo mundo|Photo of everyone|Foto de todos|Photo de tout le monde|Foto mit allen|みんなで写真|全员合影
+Chegou atrasado|Showed up late|Llegó tarde|Arrivé en retard|Zu spät gekommen|遅刻してきた|迟到了
+Piada interna|Inside joke|Chiste interno|Blague entre nous|Insiderwitz|内輪ネタ|内部笑话
+Foto tremida|Shaky photo|Foto movida|Photo floue|Verwackeltes Foto|ブレた写真|拍糊的照片
+Orelha em pé|Ears up|Orejas paradas|Oreilles dressées|Ohren gespitzt|耳がピン|竖起耳朵
+Bolinha!|Ball!|¡Pelotita!|La balle !|Bällchen!|ボール！|小球！
+Soneca no sofá|Nap on the couch|Siesta en el sofá|Sieste sur le canapé|Nickerchen auf dem Sofa|ソファで昼寝|沙发小憩
+Derrubou o copo|Knocked over the glass|Tiró el vaso|A renversé le verre|Glas umgeworfen|コップを倒した|打翻了杯子
+Sol da janela|Sun by the window|Sol de la ventana|Soleil à la fenêtre|Sonne am Fenster|窓辺の日だまり|窗边阳光
+Três da manhã|Three in the morning|Tres de la mañana|Trois heures du matin|Drei Uhr nachts|午前3時|凌晨三点
+Caixa nova|New box|Caja nueva|Nouvelle boîte|Neuer Karton|新しい箱|新纸箱
+Luz apagou|Lights went out|Se apagó la luz|Les lumières s’éteignent|Licht aus|照明が消えた|灯光熄灭
+Primeiro acorde|First chord|Primer acorde|Premier accord|Erster Akkord|最初のコード|第一个和弦
+Refrão|Chorus|Estribillo|Refrain|Refrain|サビ|副歌
+Portas às 22h|Doors at 10 PM|Puertas a las 22 h|Ouverture à 22 h|Einlass 22 Uhr|開場22時|22点入场
+Pista cheia|Packed dance floor|Pista llena|Piste pleine|Volle Tanzfläche|満員のフロア|舞池爆满
+Mais uma música|One more song|Una canción más|Encore une chanson|Noch ein Lied|もう一曲|再来一首
+Pegou o item|Got the item|Tomó el objeto|Objet récupéré|Gegenstand geholt|アイテム入手|拿到道具
+Chefe final|Final boss|Jefe final|Boss final|Endgegner|ラスボス|最终首领
+Meia barra de vida|Half a health bar|Media barra de vida|La moitié de la barre de vie|Halbe Lebensleiste|体力は残り半分|血条剩一半
+Resistente|Tough|Resistente|Résistant|Robust|丈夫|耐用
+Garantia de um ano|One-year warranty|Garantía de un año|Garantie d’un an|Ein Jahr Garantie|1年保証|一年保修
+Nossa equipe|Our team|Nuestro equipo|Notre équipe|Unser Team|私たちのチーム|我们的团队
+Nosso processo|Our process|Nuestro proceso|Notre méthode|Unser Ablauf|私たちの進め方|我们的流程
+Nossos clientes|Our clients|Nuestros clientes|Nos clients|Unsere Kunden|お客様|我们的客户
+Nossos números|Our numbers|Nuestros números|Nos chiffres|Unsere Zahlen|数字で見る私たち|我们的数据
+Leia uma vez|Read it once|Lee una vez|Lisez une fois|Einmal lesen|一度読む|先读一遍
+Explique em voz alta|Explain it out loud|Explica en voz alta|Expliquez à voix haute|Laut erklären|声に出して説明|大声讲解
+Faça um resumo|Write a summary|Haz un resumen|Faites un résumé|Fasse es zusammen|要約する|做个总结
+Revise amanhã|Review tomorrow|Repasa mañana|Révisez demain|Morgen wiederholen|明日復習|明天复习
+Você caiu|You fell|Te caíste|Tu es tombé|Du bist gefallen|転んだ|你跌倒过
+Você levantou|You got up|Te levantaste|Tu t’es relevé|Du bist aufgestanden|立ち上がった|你站了起来
+Você insistiu|You kept going|Insististe|Tu as insisté|Du bist drangeblieben|あきらめなかった|你坚持了
+Tudo sob controle|Everything under control|Todo bajo control|Tout est sous contrôle|Alles unter Kontrolle|すべて順調|一切尽在掌控
+Quase tudo|Almost everything|Casi todo|Presque tout|Fast alles|ほぼ順調|几乎一切
+Deu ruim|It went wrong|Salió mal|Ça a mal tourné|Schiefgegangen|失敗した|搞砸了
+Árvore montada|Tree is up|Árbol armado|Sapin décoré|Der Baum steht|ツリー完成|圣诞树装好了
+Ceia na mesa|Dinner on the table|Cena en la mesa|Le réveillon est servi|Festessen auf dem Tisch|食卓にごちそう|晚餐上桌
+Meia-noite|Midnight|Medianoche|Minuit|Mitternacht|午前0時|午夜
+O que aprendi|What I learned|Lo que aprendí|Ce que j’ai appris|Was ich gelernt habe|学んだこと|我学到的
+Quem esteve comigo|Who was with me|Quién estuvo conmigo|Ceux qui étaient là|Wer bei mir war|そばにいた人|陪伴我的人
+O que deixei ir|What I let go|Lo que solté|Ce que j’ai laissé partir|Was ich losgelassen habe|手放したもの|我放下的
+Fantasia pronta|Costume ready|Disfraz listo|Costume prêt|Kostüm fertig|衣装の準備完了|服装就绪
+Bloco na rua|Parade on the street|Comparsa en la calle|Défilé dans la rue|Umzug auf der Straße|通りのパレード|街头游行
+Glitter até a alma|Glitter down to the soul|Brillo hasta el alma|Des paillettes jusqu’à l’âme|Glitzer bis in die Seele|心までラメ|亮片直到灵魂
+Pelo hoje|For today|Por hoy|Pour aujourd’hui|Für heute|今日に|为今天
+Pela família|For the family|Por la familia|Pour la famille|Für die Familie|家族に|为家人
+Pela cura|For healing|Por la sanación|Pour la guérison|Für die Heilung|癒やしに|为康复
+Pela esperança|For hope|Por la esperanza|Pour l’espoir|Für die Hoffnung|希望に|为希望
+Preparou|Ready|Preparado|Prêt|Bereit|構えて|准备
+Pulou|Jumped|Saltó|Saut réussi|Gesprungen|跳んだ|起跳
+Girou|Spun|Giró|Tourné|Gedreht|回った|转体
+Impacto em câmera lenta|Slow-motion impact|Impacto en cámara lenta|Impact au ralenti|Aufprall in Zeitlupe|スローの衝撃|慢动作冲击
+Esse lugar existe de verdade|This place really exists|Este lugar existe de verdad|Ce lieu existe vraiment|Diesen Ort gibt es wirklich|本当にある場所|这个地方真实存在
+Qual é o próximo destino?|What’s the next destination?|¿Cuál es el próximo destino?|Quelle est la prochaine destination ?|Wohin geht’s als Nächstes?|次の行き先は？|下一站去哪？
+A cidade muda depois da meia-noite|The city changes after midnight|La ciudad cambia después de medianoche|La ville change après minuit|Nach Mitternacht ist die Stadt anders|真夜中、街は変わる|午夜后城市变了样
+Até a próxima madrugada|Until the next late night|Hasta la próxima madrugada|À la prochaine nuit blanche|Bis zur nächsten langen Nacht|また次の夜更けに|下个深夜见
+Olha esse lance|Look at this play|Mira esta jugada|Regarde cette action|Schau dir diesen Spielzug an|このプレーを見て|看这一球
+Quem é o craque?|Who’s the star?|¿Quién es el crack?|Qui est le meilleur ?|Wer ist der Beste?|エースは誰？|谁是最佳？
+Faz isso todo dia por um mês|Do this every day for a month|Haz esto todos los días por un mes|Fais ça chaque jour pendant un mois|Mach das einen Monat lang täglich|1か月毎日やってみて|坚持每天做一个月
+Amanhã tem mais|More tomorrow|Mañana hay más|La suite demain|Morgen geht’s weiter|続きは明日|明天继续
+Escuta esse motor|Listen to this engine|Escucha este motor|Écoute ce moteur|Hör dir diesen Motor an|このエンジン音を聴いて|听听这引擎
+Qual você levaria?|Which one would you take?|¿Cuál te llevarías?|Lequel prendrais-tu ?|Welchen würdest du nehmen?|どれを選ぶ？|你会选哪一个？
+Domingo é dia de rodar|Sunday is for riding|El domingo es para rodar|Le dimanche, on roule|Sonntag wird gefahren|日曜は走る日|周日就该骑行
+Bora no próximo rolê|Join the next ride|Vente a la próxima rodada|Viens à la prochaine balade|Komm zur nächsten Ausfahrt|次のツーリングも一緒に|下次一起骑
+Uma peça, quatro jeitos|One piece, four ways|Una prenda, cuatro maneras|Une pièce, quatre façons|Ein Teil, vier Looks|1着で4通り|一件单品，四种穿法
+Qual você usaria?|Which one would you wear?|¿Cuál usarías?|Lequel porterais-tu ?|Welches würdest du tragen?|どれを着る？|你会穿哪一套？
+O dia mais esperado|The long-awaited day|El día más esperado|Le jour tant attendu|Der ersehnte Tag|待ちに待った日|最期待的一天
+Hoje é dia de festa|Today we celebrate|Hoy es día de fiesta|Aujourd’hui, c’est la fête|Heute wird gefeiert|今日はお祝い|今天是庆祝日
+Que venha mais um ano|Here’s to another year|Que venga otro año|Vivement une année de plus|Auf ein weiteres Jahr|また一年よろしく|再迎一年
+Nosso amor tem nome|Our love has a name|Nuestro amor tiene nombre|Notre amour a un nom|Unsere Liebe hat einen Namen|愛に名前がつきました|我们的爱有了名字
+Bem-vindo à família|Welcome to the family|Te damos la bienvenida a la familia|Bienvenue dans la famille|Willkommen in der Familie|家族へようこそ|欢迎来到这个家
+O que fica são os momentos|What stays is the moments|Lo que queda son los momentos|Ce qui reste, ce sont les moments|Was bleibt, sind die Momente|残るのは思い出|留下的是那些瞬间
+Guardar para sempre|Keep forever|Guardar para siempre|À garder pour toujours|Für immer aufheben|ずっと大切に|永远珍藏
+Marca quem estava aí|Tag who was there|Etiqueta a quien estaba ahí|Identifie ceux qui étaient là|Markiere, wer dabei war|一緒にいた人をタグ付け|标记在场的人
+Quando é o próximo?|When’s the next one?|¿Cuándo es el próximo?|C’est quand le prochain ?|Wann ist das nächste?|次はいつ？|下次什么时候？
+Ele ouviu a palavra passeio|He heard the word walk|Escuchó la palabra paseo|Il a entendu le mot promenade|Er hat das Wort Gassi gehört|「散歩」が聞こえた|它听到了“散步”
+Dá um carinho no seu|Give yours a cuddle|Acaricia al tuyo|Fais un câlin au tien|Knuddel deinen|あなたの子もなでて|抱抱你家的
+Canta comigo|Sing with me|Canta conmigo|Chante avec moi|Sing mit mir|一緒に歌って|和我一起唱
+Bis!|Encore!|¡Otra!|Bis !|Zugabe!|アンコール！|再来一首！
+Ninguém passa dessa parte|Nobody gets past this part|Nadie pasa de esta parte|Personne ne passe ce niveau|Hier kommt keiner weiter|ここは誰も越えられない|没人能过这关
+Bora outra partida?|Another match?|¿Otra partida?|Encore une partie ?|Noch eine Runde?|もう1戦する？|再来一局？
+Feito para durar|Made to last|Hecho para durar|Conçu pour durer|Gemacht, um zu halten|長く使える作り|经久耐用
+Peça o seu|Order yours|Pide el tuyo|Commandez le vôtre|Bestell deins|ご注文はこちら|立即订购
+Tudo começou numa garagem|It all started in a garage|Todo empezó en un garaje|Tout a commencé dans un garage|Alles begann in einer Garage|始まりはガレージ|一切始于车库
+Fale com a gente|Talk to us|Habla con nosotros|Parlez-nous|Sprich mit uns|お問い合わせください|联系我们
+Escute o silêncio|Listen to the silence|Escucha el silencio|Écoute le silence|Hör die Stille|静けさに耳を澄ます|聆听寂静
+Vida selvagem|Wildlife|Vida silvestre|Vie sauvage|Wildes Leben|野生の命|野生世界
+Cuide do que é nosso|Take care of what’s ours|Cuida lo que es nuestro|Prends soin de ce qui est à nous|Schütze, was uns gehört|みんなのものを守ろう|守护我们共有的
+Tem dias que são assim|Some days are like this|Hay días así|Il y a des jours comme ça|Manche Tage sind so|そんな日もある|有些日子就是这样
+Passa|It passes|Pasa|Ça passe|Es geht vorbei|過ぎていく|会过去的
+Vai ficar tudo bem|Everything will be fine|Todo va a estar bien|Tout ira bien|Alles wird gut|きっと大丈夫|一切都会好的
+Ninguém viu o começo|Nobody saw the beginning|Nadie vio el comienzo|Personne n’a vu le début|Niemand hat den Anfang gesehen|始まりは誰も見ていない|没人看到开始
+Comece hoje|Start today|Empieza hoy|Commence aujourd’hui|Fang heute an|今日始めよう|今天就开始
+Eu tentando ser normal|Me trying to be normal|Yo intentando ser normal|Moi qui essaie d’être normal|Ich beim Versuch, normal zu sein|普通でいようとする私|努力装正常的我
+Marca aquele amigo|Tag that friend|Etiqueta a ese amigo|Identifie cet ami|Markiere diesen Freund|あの友だちをタグ付け|标记那个朋友
+Assista com a luz acesa|Watch with the lights on|Míralo con la luz encendida|À regarder lumière allumée|Nur mit Licht ansehen|明かりをつけて見て|请开灯观看
+Corra|Run|Corre|Cours|Lauf|逃げろ|快跑
+Parte 2 em breve|Part 2 soon|Parte 2 pronto|Partie 2 bientôt|Teil 2 kommt bald|パート2は近日|第二部即将到来
+Já é tempo de luz|Time for lights|Ya es tiempo de luces|Le temps des lumières|Zeit der Lichter|光の季節|灯火时节
+Boas festas|Happy holidays|Felices fiestas|Bonnes fêtes|Schöne Feiertage|楽しい休日を|节日快乐
+Doze meses em um minuto|Twelve months in one minute|Doce meses en un minuto|Douze mois en une minute|Zwölf Monate in einer Minute|12か月を1分で|一分钟回顾十二个月
+Feliz ano-novo|Happy New Year|Feliz Año Nuevo|Bonne année|Frohes neues Jahr|明けましておめでとう|新年快乐
+Pula que passa|Jump and it’s gone|Salta y se pasa|Saute, ça passera|Spring, dann geht’s weg|踊れば忘れる|跳起来就好了
+Até a quarta-feira|Until Ash Wednesday|Hasta el miércoles|Jusqu’au mercredi|Bis Aschermittwoch|水曜日まで|直到周三
+O que aconteceu até agora|What has happened so far|Qué pasó hasta ahora|Ce qui s’est passé jusqu’ici|Was bisher geschah|これまでの経緯|目前进展
+Por quê|Why|Por qué|Pourquoi|Warum|なぜ|为什么
+Voltamos com mais informações|We’ll be back with more|Volvemos con más información|Nous revenons avec plus d’informations|Gleich mehr dazu|続報をお伝えします|稍后带来更多消息
+Respira um pouco|Breathe for a while|Respira un poco|Respire un peu|Atme kurz durch|ひと息ついて|喘口气
+Compartilhe com quem precisa|Share it with someone who needs it|Compártelo con quien lo necesite|Partage avec qui en a besoin|Teile es mit jemandem, der es braucht|必要な人に届けて|分享给需要的人
+Segura a respiração|Hold your breath|Aguanta la respiración|Retiens ton souffle|Halt den Atem an|息を止めて|屏住呼吸
+De novo!|Again!|¡Otra vez!|Encore !|Noch mal!|もう一回！|再来！
+Você é menor do que imagina|You are smaller than you think|Eres más pequeño de lo que imaginas|Tu es plus petit que tu ne crois|Du bist kleiner, als du denkst|あなたは思うより小さい|你比想象中更渺小
+O retorno|The return|El regreso|Le retour|Die Rückkehr|帰還|返回
+Olhe para cima hoje|Look up today|Mira hacia arriba hoy|Lève les yeux aujourd’hui|Schau heute nach oben|今日は空を見上げて|今天抬头看看
+Do rascunho à parede|From sketch to wall|Del boceto a la pared|Du croquis au mur|Von der Skizze an die Wand|下絵から壁へ|从草图到墙面
+O erro que ficou|The mistake that stayed|El error que se quedó|L’erreur restée là|Der Fehler, der blieb|残した失敗|留下的错误
+O que você vê aqui?|What do you see here?|¿Qué ves aquí?|Que vois-tu ici ?|Was siehst du hier?|何に見える？|你看到了什么？
+Transformação com virada|Transformation with a twist|Transformación con giro|Transformation avec bascule|Verwandlung mit Wende|どんでん返しの変身|反转变身
+RECEITA DE HOJE|TODAY’S RECIPE|RECETA DE HOY|RECETTE DU JOUR|REZEPT VON HEUTE|今日のレシピ|今日食谱
+Café fresco|Fresh coffee|Café recién hecho|Café tout frais|Frischer Kaffee|いれたてコーヒー|现煮咖啡
+Rotina da pele|Skin routine|Rutina de la piel|Routine de la peau|Hautpflege-Routine|スキンケア習慣|护肤日常
+Dissemos sim|We said yes|Dijimos que sí|Nous avons dit oui|Wir haben Ja gesagt|誓いました|我们说了愿意
+Oi, mundo|Hello, world|Hola, mundo|Bonjour, le monde|Hallo, Welt|はじめまして、世界|你好，世界
+Nós|Us|Nosotros|Nous|Wir|わたしたち|我们
+DONO DA CASA|BOSS OF THE HOUSE|DUEÑO DE LA CASA|LE MAÎTRE DES LIEUX|HERR DES HAUSES|この家の主|一家之主
+NOVIDADE|JUST IN|NOVEDAD|NOUVEAUTÉ|NEUHEIT|新登場|新品上市
+Sua casa nova|Your new home|Tu nueva casa|Votre nouvelle maison|Dein neues Zuhause|新しいわが家|你的新家
+Quem somos|Who we are|Quiénes somos|Qui sommes-nous|Wer wir sind|私たちについて|我们是谁
+Bora estudar|Let’s study|A estudiar|Au travail|Jetzt wird gelernt|さあ勉強|开始学习
+Terra viva|Living earth|Tierra viva|Terre vivante|Lebendige Erde|生きる大地|生机大地
+ÚLTIMA HORA|BREAKING NEWS|ÚLTIMA HORA|DERNIÈRE MINUTE|EILMELDUNG|速報|突发新闻
+Gratidão|Gratitude|Gratitud|Gratitude|Dankbarkeit|感謝|感恩
+Obra em aberto|Open work|Obra abierta|Œuvre ouverte|Offenes Werk|開かれた作品|未完之作
+Troca no estalo|Switch at the snap|Cambio al chasquido|Changement au claquement|Wechsel beim Schnipsen|指パッチンで変身|响指切换
+Separe os ingredientes|Set out the ingredients|Separa los ingredientes|Préparez les ingrédients|Zutaten bereitlegen|材料をそろえる|备好食材
+Fogo baixo|Low heat|Fuego bajo|Feu doux|Niedrige Hitze|弱火で|小火
+Mexa sem parar|Keep stirring|Revuelve sin parar|Remuez sans arrêt|Ständig rühren|混ぜ続ける|不停搅拌
+Finalize com ervas|Finish with herbs|Termina con hierbas|Terminez avec des herbes|Mit Kräutern abschließen|仕上げにハーブ|最后撒香草
+Salva para fazer depois|Save it for later|Guárdalo para hacerlo después|Enregistre pour plus tard|Für später speichern|保存してあとで作る|收藏以后做
+Grão moído na hora|Freshly ground beans|Grano recién molido|Grains fraîchement moulus|Frisch gemahlene Bohnen|ひきたての豆|现磨咖啡豆
+Leite no ponto|Milk just right|Leche en su punto|Lait juste comme il faut|Milch auf den Punkt|ちょうどいいミルク|奶泡恰到好处
+Mesa da janela|Table by the window|Mesa junto a la ventana|Table près de la fenêtre|Tisch am Fenster|窓際の席|靠窗的座位
+Bolo do dia|Cake of the day|Pastel del día|Gâteau du jour|Kuchen des Tages|本日のケーキ|今日蛋糕
+Te esperamos aqui|We’ll be waiting for you|Te esperamos aquí|On vous attend ici|Wir warten auf dich|お待ちしています|等你来
+Salva esta rotina|Save this routine|Guarda esta rutina|Enregistre cette routine|Speichere diese Routine|この習慣を保存|收藏这套流程
+Miau|Meow|Miau|Miaou|Miau|ニャー|喵
+Garanta seu nome na lista|Get your name on the list|Asegura tu nombre en la lista|Réserve ta place sur la liste|Sichere dir einen Platz auf der Liste|リストに名前を|快来登记名单
+O que é|What it is|Qué es|Ce que c’est|Was es ist|これは何？|这是什么
+Como funciona|How it works|Cómo funciona|Comment ça marche|So funktioniert’s|使い方|如何使用
+Quanto custa|What it costs|Cuánto cuesta|Combien ça coûte|Was es kostet|値段は|多少钱
+Vale a pena?|Is it worth it?|¿Vale la pena?|Ça vaut le coup ?|Lohnt es sich?|買う価値は？|值得吗？
+Segue para mais dicas|Follow for more tips|Sígueme para más consejos|Abonne-toi pour plus d’astuces|Folge für mehr Tipps|フォローして続きを|关注获取更多技巧
+Sala ampla|Spacious living room|Sala amplia|Grand salon|Großes Wohnzimmer|広いリビング|宽敞客厅
+Cozinha integrada|Open kitchen|Cocina integrada|Cuisine ouverte|Offene Küche|オープンキッチン|开放式厨房
+Suíte com varanda|Bedroom with balcony|Suite con balcón|Suite avec balcon|Schlafzimmer mit Balkon|バルコニー付き寝室|带阳台套房
+Área de lazer|Leisure area|Área de recreo|Espace de loisirs|Freizeitbereich|くつろぎスペース|休闲区
+Agende uma visita|Book a visit|Agenda una visita|Réservez une visite|Besichtigung vereinbaren|内見のご予約|预约看房
+Manda para quem tem prova|Send it to someone with a test|Mándalo a quien tiene examen|Envoie à qui a un examen|Schick es jemandem mit Prüfung|試験がある人に送って|发给要考试的人
+O material|The material|El material|La matière|Das Material|素材|材料
+O molde|The pattern|El molde|Le patron|Das Schnittmuster|型|模板
+O detalhe|The detail|El detalle|Le détail|Das Detail|細部|细节
+O acabamento|The finish|El acabado|La finition|Der letzte Schliff|仕上がり|收尾
+Encomendas abertas|Orders open|Encargos abiertos|Commandes ouvertes|Bestellungen möglich|受注受付中|接受订制
+A ideia|The idea|La idea|L’idée|Die Idee|アイデア|构思
+O primeiro traço|The first stroke|El primer trazo|Le premier trait|Der erste Strich|最初の一筆|第一笔
+A cor|The color|El color|La couleur|Die Farbe|色|色彩
+Desliga o celular e vem|Turn off your phone and come|Apaga el celular y ven|Éteins ton téléphone et viens|Handy aus und los|スマホを切っておいで|关掉手机，来吧
+O cheiro chega antes|The smell gets there first|El olor llega antes|L’odeur arrive avant|Der Duft kommt zuerst|先に香りが届く|香味先到
+Três passos e só|Three steps, that’s it|Tres pasos y ya|Trois étapes, c’est tout|Drei Schritte, fertig|たった3ステップ|三步搞定
+Ninguém manda nele|Nobody bosses him around|Nadie le da órdenes|Personne ne lui donne d’ordres|Dem sagt keiner was|誰の指図も受けない|谁也管不了它
+Chega mais|Come closer|Acércate|Approche|Komm näher|こっちへおいで|靠近点
+Isso muda o seu dia|This changes your day|Esto te cambia el día|Ça change ta journée|Das verändert deinen Tag|一日が変わる|它会改变你的一天
+Entra que eu te mostro|Come in, I’ll show you|Entra y te muestro|Entre, je te montre|Komm rein, ich zeig’s dir|入って、案内するよ|进来，我带你看
+Decore isso em 1 minuto|Memorize this in 1 minute|Memoriza esto en 1 minuto|Retiens ça en 1 minute|Merk dir das in 1 Minute|これを1分で覚える|一分钟记住这个
+Vento nas folhas|Wind in the leaves|Viento en las hojas|Le vent dans les feuilles|Wind in den Blättern|葉を揺らす風|风过树叶
+Uma mensagem não enviada|An unsent message|Un mensaje no enviado|Un message jamais envoyé|Eine nie gesendete Nachricht|送らなかったメッセージ|一条未发送的消息
+Tem alguém aí|Is anyone there|Hay alguien ahí|Il y a quelqu’un|Ist da jemand|誰かいる|有人在吗
+Quem|Who|Quién|Qui|Wer|誰が|谁
+O silêncio|The silence|El silencio|Le silence|Die Stille|沈黙|寂静
+Carregando|Loading|Cargando|Chargement|Lädt|読み込み中|加载中
+Quando|When|Cuándo|Quand|Wann|いつ|何时
+A decolagem|The launch|El despegue|Le décollage|Der Start|打ち上げ|升空
+A órbita|The orbit|La órbita|L’orbite|Die Umlaufbahn|軌道|轨道飞行
+ALÉM DO CÉU|BEYOND THE SKY|MÁS ALLÁ DEL CIELO|AU-DELÀ DU CIEL|JENSEITS DES HIMMELS|空の向こう|天空之外
+Contagem regressiva|Countdown|Cuenta regresiva|Compte à rebours|Countdown|カウントダウン|倒计时
+Volto semana que vem|I’m coming back next week|Vuelvo la semana que viene|J’y retourne la semaine prochaine|Nächste Woche wieder|来週また来る|下周再来
+Lá fora chove|It’s raining outside|Afuera llueve|Dehors, il pleut|Draußen regnet es|外は雨|外面下着雨
+Zoom que atravessa tudo|Zoom that goes through everything|Zoom que atraviesa todo|Zoom qui traverse tout|Zoom durch alles hindurch|すべてを突き抜けるズーム|穿越一切的变焦
+# Modelos: técnicas
+Deslize o dedo|Swipe your finger|Desliza el dedo|Faites glisser le doigt|Mit dem Finger wischen|指でスワイプ|滑动手指
+Deslize|Swipe|Desliza|Glissez|Wischen|スワイプ|滑动
+Amanhecer|Dawn|Amanecer|Aube|Morgendämmerung|夜明け|黎明
+Água corrente|Running water|Agua corriente|Eau qui coule|Fließendes Wasser|流れる水|流水
+Janela embaçada|Foggy window|Ventana empañada|Vitre embuée|Beschlagenes Fenster|くもった窓|起雾的窗
+Aquela música|That song|Aquella canción|Cette chanson-là|Dieses eine Lied|あの曲|那首歌
+Ouviu isso?|Did you hear that?|¿Oíste eso?|Tu as entendu ?|Hast du das gehört?|今の聞こえた？|你听到了吗？
+A porta estava fechada|The door was closed|La puerta estaba cerrada|La porte était fermée|Die Tür war zu|ドアは閉まっていた|门明明关着
+Edit sombrio com grave|Dark edit with bass|Edit oscuro con graves|Edit sombre avec basses|Düsterer Edit mit Bass|重低音のダークエディット|暗黑重低音剪辑
+Duas telas empilhadas|Two stacked screens|Dos pantallas apiladas|Deux écrans superposés|Zwei Bilder übereinander|上下2画面|上下双屏
+Pronto em 15 minutos|Ready in 15 minutes|Listo en 15 minutos|Prêt en 15 minutes|Fertig in 15 Minuten|15分で完成|15分钟搞定
+Do zero até ficar pronto|From zero to finished|De cero hasta terminado|De zéro au résultat final|Von null bis fertig|ゼロから完成まで|从零到完成
+Comentando na frente da imagem|Commenting in front of the picture|Comentando delante de la imagen|Commenter devant l’image|Kommentieren vor dem Bild|映像の前でコメント|在画面前点评
+Congela e apresenta|Freeze and introduce|Congela y presenta|Arrêt sur image et présentation|Einfrieren und vorstellen|止めて紹介|定格介绍
+Mundo espelhado|Mirrored world|Mundo espejado|Monde en miroir|Gespiegelte Welt|鏡の世界|镜像世界
+Isto ou aquilo|This or that|Esto o aquello|Ceci ou cela|Dies oder das|これかあれか|二选一
+OU|OR|O|OU|ODER|それとも|或
+Fala e legenda|Speech and captions|Voz y subtítulos|Parole et sous-titres|Sprache und Untertitel|話と字幕|口播与字幕
+Palavras gigantes que seguram a atenção|Giant words that hold attention|Palabras gigantes que retienen la atención|Mots géants qui captent l’attention|Riesige Wörter, die fesseln|目を離せない巨大文字|抓住注意力的巨字
+Conversa calma com legenda limpa|Calm talk with clean captions|Charla tranquila con subtítulos limpios|Discussion calme, sous-titres sobres|Ruhiges Gespräch, klare Untertitel|落ち着いた話とすっきり字幕|平静谈话配简洁字幕
+Legenda com volume|Captions with volume|Subtítulos con volumen|Sous-titres en relief|Untertitel mit Tiefe|立体的な字幕|立体字幕
+Corte de podcast|Podcast cut|Corte de podcast|Extrait de podcast|Podcast-Ausschnitt|ポッドキャスト切り抜き|播客切片
+Entrevista com nome na tela|Interview with name on screen|Entrevista con nombre en pantalla|Interview avec nom à l’écran|Interview mit Namenseinblendung|名前入りインタビュー|带姓名条的采访
+Conversa no celular|Chat on the phone|Conversación en el celular|Conversation sur téléphone|Chat auf dem Handy|スマホの会話|手机聊天
+Hoje|Today|Hoy|Aujourd’hui|Heute|今日|今天
+História digitada|Typed story|Historia escrita a máquina|Histoire tapée|Getippte Geschichte|打ち込まれる物語|打字故事
+Frase para guardar|Quote to keep|Frase para guardar|Phrase à garder|Satz zum Aufheben|とっておきの言葉|值得收藏的句子
+Ensinar e comparar|Teach and compare|Enseñar y comparar|Enseigner et comparer|Erklären und vergleichen|教える・比べる|教学与对比
+Passo a passo numerado|Numbered step by step|Paso a paso numerado|Étapes numérotées|Nummerierte Anleitung|番号つき手順|编号步骤
+Os cinco melhores|The top five|Los cinco mejores|Les cinq meilleurs|Die besten fünf|ベスト5|前五名
+Mito ou verdade|Myth or truth|Mito o verdad|Mythe ou vérité|Mythos oder Wahrheit|うそか本当か|真假辨别
+VERDADE|TRUTH|VERDAD|VÉRITÉ|WAHRHEIT|本当|真相
+MITO|MYTH|MITO|MYTHE|MYTHOS|うそ|谣言
+Três erros comuns|Three common mistakes|Tres errores comunes|Trois erreurs courantes|Drei häufige Fehler|よくある3つの失敗|三个常见错误
+Lado a lado|Side by side|Lado a lado|Côte à côte|Seite an Seite|並べて比較|并排对比
+Opção A|Option A|Opción A|Option A|Option A|A案|选项A
+Opção B|Option B|Opción B|Option B|Option B|B案|选项B
+Vídeo-ensaio com destaque|Video essay with highlights|Videoensayo con destacados|Essai vidéo avec mises en avant|Video-Essay mit Hervorhebungen|強調入りビデオエッセイ|重点标注视频随笔
+Cartões de revisão|Flash cards|Tarjetas de repaso|Fiches de révision|Lernkarten|暗記カード|复习卡片
+Lupa no detalhe|Magnifier on the detail|Lupa en el detalle|Loupe sur le détail|Lupe aufs Detail|細部を拡大|放大细节
+Vender|Sell|Vender|Vendre|Verkaufen|売る|销售
+Avaliação sincera|Honest review|Reseña sincera|Avis sincère|Ehrliche Bewertung|正直レビュー|真实测评
+Preço caindo|Price dropping|Precio bajando|Prix en chute|Preis im Fall|値下がり|价格跳水
+R$|$|$|€|€|¥|¥
+Três motivos para levar|Three reasons to buy|Tres motivos para llevarlo|Trois raisons d’acheter|Drei Gründe zu kaufen|買うべき3つの理由|三个购买理由
+Cardápio em movimento|Moving menu|Menú en movimiento|Menu en mouvement|Speisekarte in Bewegung|動くメニュー|动态菜单
+Passeio com aceleração|Tour with speed ramp|Recorrido con aceleración|Visite avec accélération|Rundgang mit Tempowechsel|加速つきツアー|变速漫游
+Produto girando em 3D|Product spinning in 3D|Producto girando en 3D|Produit qui tourne en 3D|Produkt dreht sich in 3D|3Dで回る商品|3D旋转产品
+Convite animado|Animated invitation|Invitación animada|Invitation animée|Animierte Einladung|動く招待状|动态邀请函
+Você está convidado|You’re invited|Estás invitado|Vous êtes invité|Du bist eingeladen|ご招待します|诚邀您参加
+Sábado, 20h|Saturday, 8 PM|Sábado, 20 h|Samedi, 20 h|Samstag, 20 Uhr|土曜日 20時|周六 20点
+Confirme sua presença|Please confirm|Confirma tu asistencia|Confirmez votre présence|Bitte zusagen|出欠をお知らせください|请确认出席
+História|Story|Historia|Histoire|Geschichte|ストーリー|故事
+Documentário sóbrio|Sober documentary|Documental sobrio|Documentaire sobre|Nüchterne Doku|落ち着いたドキュメンタリー|冷静纪录片
+Imagens de arquivo|Archive footage|Imágenes de archivo|Images d’archives|Archivaufnahmen|資料映像|档案影像
+Prévia misteriosa|Mysterious teaser|Avance misterioso|Teaser mystérieux|Geheimnisvoller Teaser|謎めいた予告|神秘预告
+Noir com persiana|Noir with blinds|Noir con persianas|Film noir aux stores|Noir mit Jalousie|ブラインドのノワール|百叶窗黑色电影
+Abertura com dupla exposição|Double exposure opening|Apertura con doble exposición|Ouverture en double exposition|Vorspann mit Doppelbelichtung|二重露光のオープニング|双重曝光片头
+Dividido em capítulos|Split into chapters|Dividido en capítulos|Divisé en chapitres|In Kapitel geteilt|章立て|分章节
+Lugar e hora na tela|Place and time on screen|Lugar y hora en pantalla|Lieu et heure à l’écran|Ort und Uhrzeit im Bild|場所と時刻の表示|地点与时间字幕
+Um dia comigo|A day with me|Un día conmigo|Une journée avec moi|Ein Tag mit mir|私の一日|和我过一天
+Retrospectiva mês a mês|Month-by-month recap|Retrospectiva mes a mes|Rétrospective mois par mois|Rückblick Monat für Monat|月ごとの振り返り|逐月回顾
+JAN|JAN|ENE|JANV|JAN|1月|1月
+FEV|FEB|FEB|FÉVR|FEB|2月|2月
+MAR|MAR|MAR|MARS|MÄR|3月|3月
+ABR|APR|ABR|AVR|APR|4月|4月
+MAI|MAY|MAY|MAI|MAI|5月|5月
+JUN|JUN|JUN|JUIN|JUN|6月|6月
+JUL|JUL|JUL|JUIL|JUL|7月|7月
+AGO|AUG|AGO|AOÛT|AUG|8月|8月
+SET|SEP|SEP|SEPT|SEP|9月|9月
+OUT|OCT|OCT|OCT|OKT|10月|10月
+NOV|NOV|NOV|NOV|NOV|11月|11月
+DEZ|DEC|DIC|DÉC|DEZ|12月|12月
+Só as mãos, só o som|Only the hands, only the sound|Solo las manos, solo el sonido|Juste les mains, juste le son|Nur die Hände, nur der Klang|手元と音だけ|只有双手与声音
+Fotos|Photos|Fotos|Photos|Fotos|写真|照片
+Despejo de fotos|Photo dump|Volcado de fotos|Photos en vrac|Foto-Dump|写真まとめ|照片合集
+Colagem de papel quadro a quadro|Stop-motion paper collage|Collage de papel cuadro a cuadro|Collage papier image par image|Papiercollage in Stop-Motion|コマ撮りの紙コラージュ|定格纸拼贴
+Caderno de lembranças|Memory notebook|Cuaderno de recuerdos|Carnet de souvenirs|Erinnerungsheft|思い出ノート|回忆手账
+Fotos com profundidade|Photos with depth|Fotos con profundidad|Photos en profondeur|Fotos mit Tiefe|奥行きのある写真|立体景深照片
+Quatro janelas|Four windows|Cuatro ventanas|Quatre fenêtres|Vier Fenster|4つの窓|四格窗口
+Três faixas que chegam|Three strips sliding in|Tres franjas que llegan|Trois bandes qui arrivent|Drei Streifen kommen herein|滑り込む3本の帯|三条滑入
+Revelação em círculo|Circle reveal|Revelación en círculo|Révélation en cercle|Enthüllung im Kreis|円で見せる|圆形揭示
+Capa de revista|Magazine cover|Portada de revista|Couverture de magazine|Magazincover|雑誌の表紙|杂志封面
+Edição especial|Special edition|Edición especial|Édition spéciale|Sonderausgabe|特別号|特刊
+Manchete de jornal|Newspaper headline|Titular de periódico|Une de journal|Zeitungsschlagzeile|新聞の見出し|报纸头条
+Filmadora de família|Family camcorder|Videocámara familiar|Caméscope de famille|Familien-Camcorder|家族のビデオカメラ|家庭摄像机
+24 DEZ|DEC 24|24 DIC|24 DÉC|24. DEZ|12月24日|12月24日
+Rolo de filme queimando|Burning film roll|Rollo de película quemándose|Pellicule qui brûle|Brennende Filmrolle|燃えるフィルム|燃烧的胶片
+Fase de videogame|Video game level|Nivel de videojuego|Niveau de jeu vidéo|Videospiel-Level|ゲームのステージ|电子游戏关卡
+APERTE START|PRESS START|PRESIONA START|APPUYEZ SUR START|START DRÜCKEN|PRESS START|按下开始
+Estrada dos anos|Road of the years|Camino de los años|La route des années|Straße der Jahre|年月の道|岁月之路
+Flagrado pela câmera|Caught on camera|Captado por la cámara|Pris par la caméra|Von der Kamera erwischt|カメラがとらえた|被镜头抓拍
+CAM|CAM|CÁM|CAM|KAM|CAM|CAM
+Página de quadrinhos|Comic book page|Página de cómic|Page de BD|Comicseite|マンガのページ|漫画页
+BUM!|BOOM!|¡BUM!|BOUM !|BUMM!|ドーン！|砰！
+UAU!|WOW!|¡GUAU!|WAOUH !|WOW!|ワオ！|哇！
+Letra da música|Song lyrics|Letra de la canción|Paroles de chanson|Songtext|歌詞|歌词
+Letreiro que acende|Sign that lights up|Letrero que se enciende|Enseigne qui s’allume|Schild, das aufleuchtet|灯る看板|亮起的招牌
+Golpe de desenho japonês|Anime strike|Golpe de anime|Coup de manga animé|Anime-Schlag|アニメの一撃|动漫打击
+Interface do futuro|Interface from the future|Interfaz del futuro|Interface du futur|Oberfläche der Zukunft|未来の画面|未来界面
+▸ ANÁLISE 98%|▸ ANALYSIS 98%|▸ ANÁLISIS 98%|▸ ANALYSE 98 %|▸ ANALYSE 98%|▸ 解析 98%|▸ 分析 98%
+Telão de show em 3D|3D concert screen|Pantalla de concierto en 3D|Écran de concert en 3D|Konzertleinwand in 3D|3Dのライブスクリーン|3D演唱会大屏
+Globo e espiral de fotos|Photo globe and spiral|Globo y espiral de fotos|Globe et spirale de photos|Fotokugel und Spirale|写真の球とらせん|照片球与螺旋
+Passeio pela galeria|Walk through the gallery|Paseo por la galería|Promenade dans la galerie|Gang durch die Galerie|ギャラリー散歩|画廊漫步
+Título 3D e cortes|3D title and cuts|Título 3D y cortes|Titre 3D et coupes|3D-Titel und Schnitte|3Dタイトルとカット|3D标题与剪切

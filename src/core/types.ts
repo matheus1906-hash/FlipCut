@@ -1,3 +1,4 @@
+import type { Film } from './film';
 import type { Scene3D } from './scene';
 
 export type MediaKind = 'video' | 'image' | 'audio' | 'lut' | 'model';
@@ -11,6 +12,8 @@ export interface Media {
   /** Segundos; 0 para imagens e LUTs. */
   duration: number;
   width: number; height: number; hasAudio: boolean; thumb: string;
+  /** Crédito que a licença pede, em músicas do acervo. */
+  credit?: string;
 }
 
 /** Posição na roda de cor (x, y entre -1 e 1) e nível geral. */
@@ -121,4 +124,6 @@ export interface Project {
   media: Media[]; markers: number[]; master: Channel;
   /** Na ordem da tela: vídeo de cima para baixo, principal, áudio. */
   tracks: Track[];
+  /** Roteiro, planos e equipe, quando o projeto é um filme. */
+  film?: Film;
 }

@@ -1,11 +1,13 @@
 import { familyOf } from './fonts';
 import * as T from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { clone as cloneModel } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { screenKey, type Layer } from '../core/plan';
 import { HAS_SCREEN, mediaOfScene, type Finish, type Light, type Scene3D, type Solid } from '../core/scene';
 import type { Frame, FrameProvider, SceneSource } from './renderer';
+import { readModel, type Model } from './models';
+import { SIMULATIONS } from './simulations';
 import { shapesOf, simplify, trace } from './outline';
 
 const TAU = Math.PI * 2;
@@ -46,7 +48,7 @@ export class Stage3D implements SceneSource {
   private glyphs = new Map<string, T.BufferGeometry>();
   private turn = 0;
 
-  private constructor(private models: Map<string, T.Group>) {
+  private constructor(private models: Map<string, Model>) {
     this.gl = new T.WebGLRenderer({ canvas: this.canvas as unknown as HTMLCanvasElement, alpha: true, antialias: true, powerPreference: 'high-performance' });
     this.gl.toneMapping = T.NeutralToneMapping;
     this.gl.shadowMap.enabled = true;
@@ -71,6 +73,9 @@ export class Stage3D implements SceneSource {
       if (file) this.models.set(id, await readModel(file));
     }
   }
+
+  /** Animações gravadas dentro de um modelo importado. */
+  actionsOf(id: string) { return this.models.get(id)?.clips.map(c => c.name) ?? []; }
 
   dispose() {
     for (const b of this.built.values()) b.dispose();
@@ -183,7 +188,7 @@ export class Stage3D implements SceneSource {
     root.position.set(s.x, s.y, s.z);
     if (TURNS_TOGETHER.has(s.layout)) root.rotation.set(...turnOf(s));
     world.add(root);
-    const special = SPECIAL[s.kind]?.(s, trash);
+    const special = (SPECIAL[s.kind] ?? SIMULATIONS[s.kind])?.(s, trash);
     if (special) { special.object.scale.setScalar(s.size); root.add(special.object); return { solid: s, items: [], instanced: null, animate: special.animate }; }
     if (s.kind === 'text') return this.text(root, s, trash);
 
@@ -206,13 +211,17 @@ export class Stage3D implements SceneSource {
       root.add(object);
       return { object, ...h, size: s.size, index, total };
     });
-    return { solid: s, items, instanced: null };
+    const model = s.kind === 'model' ? this.models.get(s.media[0]) : null, clip = model?.clips.find(c => c.name === s.action) ?? model?.clips[0];
+    if (!clip) return { solid: s, items, instanced: null };
+    const mixers = items.map(({ object }) => { const mixer = new T.AnimationMixer(object); mixer.clipAction(clip).play(); return mixer; });
+    // Cópias começam em momentos diferentes, para uma multidão não marchar igual.
+    return { solid: s, items, instanced: null, animate: t => mixers.forEach((m, i) => m.setTime(Math.max(0, t) + chance(i, 12) * (i ? clip.duration : 0))) };
   }
 
   private solid(s: Solid, index: number, picture: { texture: T.Texture; fit: ((ratio: number) => void)[] } | undefined, trash: { dispose(): void }[]): T.Object3D {
     if (s.kind === 'model') {
       const model = this.models.get(s.media[0]);
-      return model ? model.clone(true) : shaded(new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ wireframe: true, color: s.color })), trash);
+      return model ? cloneModel(model.object) : shaded(new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ wireframe: true, color: s.color })), trash);
     }
     const color = index % 2 ? s.accent : s.color;
     const screen = picture && screenMaterial(picture.texture);
@@ -295,6 +304,11 @@ export class Stage3D implements SceneSource {
     let [x, y, z] = [0, c.height, c.distance];
     const target = new T.Vector3();
     const around = (angle: number, r = c.distance) => { x = Math.sin(angle) * r; z = Math.cos(angle) * r; };
+    /** Tremor suave: soma de ondas que nunca se repetem do mesmo jeito. */
+    const shake = (power: number, rate: number) => {
+      const wave = (i: number) => Math.sin(s * rate * (1.7 + i * 0.31) + i * 2.4) * 0.6 + Math.sin(s * rate * (3.1 + i * 0.23) + i * 5.1) * 0.4;
+      x += wave(1) * power * 1.6; y += wave(2) * power * 1.6; target.set(wave(3) * power, wave(4) * power, 0);
+    };
     switch (c.move) {
       case 'orbit': around(s * 0.5); break;
       case 'sway': around(Math.sin(s * 0.7) * 0.32); y += Math.sin(s * 0.45) * 0.25; break;
@@ -305,6 +319,10 @@ export class Stage3D implements SceneSource {
       case 'fly': z = c.distance - s * 2.2; target.z = z - 5; target.y = c.height * 0.6; break;
       case 'side': x = (k * c.speed - 0.5) * c.distance * 1.1; target.x = x * 0.55; break;
       case 'reveal': around((1 - ease(k * 1.6 * c.speed)) * 2.4, c.distance * (1.35 - 0.35 * ease(k * 1.6 * c.speed))); break;
+      case 'handheld': shake(0.05, 0.9); break;
+      case 'impact': z = c.distance * (1 + 0.06 * Math.exp(-s * 3)); shake(0.34 * Math.exp(-s * 1.9) + 0.012, 11); break;
+      case 'bullet': around(-0.9 + ease(k * c.speed) * 2.4, c.distance * (1 - 0.18 * Math.sin(Math.min(1, k * c.speed) * Math.PI))); break;
+      case 'whip': around((1 - ease(k * 4 * c.speed)) * -2.6 + s * 0.05); break;
       default: break;
     }
     camera.position.set(x, y, z);
@@ -595,18 +613,3 @@ function backdrop(top: string, bottom: string, stars: boolean) {
   texture.colorSpace = T.SRGBColorSpace;
   return texture;
 }
-
-/** Lê um modelo .glb. Só vale o que está dentro do próprio arquivo: endereços de fora são recusados. */
-async function readModel(file: Blob): Promise<T.Group> {
-  const manager = new T.LoadingManager();
-  manager.setURLModifier(url => { if (/^(blob|data):/.test(url)) return url; throw new Error('o modelo usa arquivos de fora; exporte como .glb'); });
-  const { scene } = await new GLTFLoader(manager).parseAsync(await file.arrayBuffer(), '');
-  const box = new T.Box3().setFromObject(scene), size = box.getSize(new T.Vector3()), k = 2 / (Math.max(size.x, size.y, size.z) || 1);
-  scene.position.copy(box.getCenter(new T.Vector3())).multiplyScalar(-k);
-  scene.scale.setScalar(k);
-  scene.traverse(o => { if (o instanceof T.Mesh) o.castShadow = o.receiveShadow = true; });
-  const holder = new T.Group();
-  holder.add(scene);
-  return holder;
-}
-export const checkModel = async (file: Blob) => { await readModel(file); };

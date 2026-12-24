@@ -5,6 +5,9 @@ import { LOOKS } from '../src/core/catalog/looks';
 import { AUDIO_EFFECTS } from '../src/core/catalog/audio';
 import { AUDIO_PRESETS } from '../src/core/catalog/audio-presets';
 import { SAMPLES } from '../src/core/catalog/samples';
+import { CREW } from '../src/core/catalog/crew';
+import { SONG_STYLES } from '../src/core/catalog/songs';
+import { THEMES } from '../src/core/catalog/themes';
 import { SCENES } from '../src/core/catalog/scenes';
 import { TEMPLATES, buildTemplate } from '../src/core/catalog/templates';
 import { TITLES } from '../src/core/catalog/titles';
@@ -30,15 +33,16 @@ function textsInCode(): string[] {
     }
   }
   for (const [, label, text] of page.matchAll(/data-t-label aria-label="([^"]+)"|data-t>([^<]+)</g)) found.push(label ?? text);
-  return found.filter(t => !UNTRANSLATED.has(t));
+  return found.map(t => t.replaceAll('\\n', '\n')).filter(t => !UNTRANSLATED.has(t));
 }
 
 const catalog = [
   ...EFFECTS.flatMap(e => [e.label, e.category, ...e.params.map(p => p.label)]), ...TRANSITIONS.flatMap(t => [t.label, t.category]),
   ...LOOKS.flatMap(l => [l.label, l.category]), ...AUDIO_EFFECTS.flatMap(e => [e.label, e.category, ...e.params.flatMap(p => [p.label, ...p.steps ?? []])]), ...AUDIO_PRESETS.flatMap(x => [x.label, x.category]),
-  ...SCENES.flatMap(s => [s.label, s.category]), ...TITLES.flatMap(t => [t.label, t.category, t.text]), ...SAMPLES.flatMap(s => [s.label, s.category]), ...Object.values(AGENTS).flatMap(a => [a.name, a.does]), ...templateTexts(),
+  ...SCENES.flatMap(s => [s.label, s.category]), ...TITLES.flatMap(t => [t.label, t.category, t.text]), ...SAMPLES.flatMap(s => [s.label, s.category, s.group ?? s.category]), ...THEMES.map(t => t.label), ...SONG_STYLES, ...CREW.flatMap(c => [c.phase, c.label, c.does, c.here]), ...Object.values(AGENTS).flatMap(a => [a.name, a.does]), ...templateTexts(),
   ...FORMATS.map(f => f.hint), ...['r3d', 'braw', 'ari', 'crm', 'nev'].map(x => closedFormat(`a.${x}`)!),
-].filter(t => !/^[\d.]+( k?Hz)?$/.test(t));
+// Números, símbolos e siglas são iguais em qualquer idioma.
+].filter(t => !/^[\d.]+( k?Hz| XP)?$/.test(t) && /\p{L}/u.test(t) && !/^([IV]+|POV:?|R\$|REC ●|CAM|POW!|ZAP!)$/.test(t));
 
 /** Nome, categoria e tudo que o modelo escreve na tela. */
 function templateTexts() {
@@ -60,7 +64,7 @@ describe.each(Object.keys(LOCALES) as Locale[])('idioma %s', id => {
     expect(Object.entries(dictionary).filter(([key, text]) => String(slots(key)) !== String(slots(text)))).toEqual([]);
   });
   it('não repete nomes dentro do catálogo', () => {
-    for (const items of [EFFECTS, LOOKS, AUDIO_EFFECTS, AUDIO_PRESETS, SCENES, TITLES, TEMPLATES]) expect(new Set(items.map(e => { const [base, ending] = keyOf(e.label); return dictionary[e.label] ?? dictionary[base] + ending; })).size).toBe(items.length);
+    for (const items of [EFFECTS, LOOKS, AUDIO_EFFECTS, AUDIO_PRESETS, SCENES, TITLES, TEMPLATES]) expect(new Set(items.map(e => { const theme = 'theme' in e ? e.theme : ''; const [base, ending] = keyOf(e.label); return (dictionary[e.label] ?? dictionary[base] + ending) + theme; })).size).toBe(items.length);
   });
 });
 

@@ -1,0 +1,34 @@
+# Publica uma versão para o programa se atualizar sozinho. Só roda quando alguém com acesso ao repositório manda, em Actions → Publicar versão → Run workflow.
+name: Publicar versão
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+
+jobs:
+  # Nada é publicado sem passar por todos os testes, nos três sistemas.
+  montar:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          set -euo pipefail
+          for n in windows mac linux; do gh run download ${{ github.run_id }} -n "FlipCut-$n" -D arquivos; done
+          versao=$(basename arquivos/FlipCut-*-win-x64.exe | sed -E 's/^FlipCut-([0-9]+\.[0-9]+\.[0-9]+)-win-x64\.exe$/\1/')
+          [[ "$versao" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          find arquivos -type f -exec sha256sum {} +
+          gh release create "v$versao" $(find arquivos -type f) --target ${{ github.sha }} --title "FlipCut $versao" --generate-notes

@@ -1,4 +1,4 @@
-import { templateById, type Template } from '../core/catalog/templates';
+import { stillOf, templateById, type Template } from '../core/catalog/templates';
 import type { Project } from '../core/types';
 import { tr } from '../i18n';
 import { $, h } from './dom';
@@ -12,7 +12,7 @@ export function openTemplateDialog(id: string, project: Project, build: (t: Temp
     note.textContent = tr('Montando…');
     try { await build(t, mine); } finally { dialog.close(); }
   };
-  const dialog = h('dialog', { className: 'template' }, h('img', { src: `stills/${t.id}.webp`, alt: '', width: 384, height: 216 }), h('h2', {}, tr(t.label)),
+  const dialog = h('dialog', { className: 'template' }, h('img', { src: stillOf(t), alt: '', width: 384, height: 216 }), h('h2', {}, t.theme ? `${tr(t.label)} · ${tr(t.theme)}` : tr(t.label)),
     h('p', {}, tr('Um projeto completo, com cortes, textos, transições e som. Tudo fica editável.')), note,
     h('div', { className: 'buttons' }, h('button', { onclick: () => dialog.close() }, tr('Cancelar')), h('button', { className: own ? '' : 'primary', onclick: () => start(false) }, tr('Usar vídeos de exemplo')),
       ...(own ? [h('button', { className: 'primary', onclick: () => start(true) }, tr('Usar as minhas mídias'))] : [])));

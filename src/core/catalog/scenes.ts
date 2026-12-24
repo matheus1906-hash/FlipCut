@@ -2,7 +2,7 @@
 import { makeScene, makeSolid, type Scene3D, type Solid } from '../scene';
 
 export const SLOT = 'slot';
-export interface SceneTemplate { id: string; label: string; category: 'Títulos 3D' | 'Produto' | 'Fotos e vídeos' | 'Fundos' | 'Cenários' | 'Formas'; make: () => Scene3D }
+export interface SceneTemplate { id: string; label: string; category: 'Títulos 3D' | 'Produto' | 'Fotos e vídeos' | 'Fundos' | 'Cenários' | 'Formas' | 'Cinema'; make: () => Scene3D }
 
 const s = makeSolid;
 type Over = NonNullable<Parameters<typeof makeScene>[1]>;
@@ -76,6 +76,33 @@ export const SCENES: SceneTemplate[] = [
   scene('Formas', 'shape-arrows', 'Setas subindo', () => [s('arrow', { layout: 'row', count: 5, spread: 0.9, rz: 90, size: 0.9, color: '#5fd38a', accent: '#1f8a4c', motion: 'wave' })], { color: '#103d26', accent: '#040d08' }),
   scene('Formas', 'shape-springs', 'Molas', () => [s('spring', { layout: 'row', count: 4, spread: 1, color: '#4fc9de', accent: '#ff5d8f', motion: 'bounce', amount: 0.7 })], { floor: true, light: 'soft', color: '#e6f7fb', accent: '#9fcbd6' }),
   scene('Formas', 'shape-toys', 'Peças coloridas', () => [s('capsule', { layout: 'row', count: 3, y: 0.9, color: '#ff5d8f', accent: '#ffb224', motion: 'float' }), s('cone', { layout: 'row', count: 3, y: -0.6, color: '#4fc9de', accent: '#7b5cff', motion: 'spin' })], { light: 'soft', color: '#fff0d6', accent: '#e8c48f' }),
+
+  // Elementos sem fundo ficam por cima da filmagem, em uma camada.
+  scene('Cinema', 'film-explosion', 'Explosão', () => [s('explosion', { y: -0.3 })], { backdrop: 'none', camera: { move: 'impact', distance: 7 } }),
+  scene('Cinema', 'film-explosion-blue', 'Explosão de energia', () => [s('explosion', { color: '#7fd4ff', accent: '#2a2bd6', y: -0.2 }), s('lightning', { size: 0.9, amount: 0.7 })], { backdrop: 'none', camera: { move: 'impact', distance: 7 } }),
+  scene('Cinema', 'film-fire', 'Fogueira', () => [s('fire', { y: -0.3 }), s('smoke', { y: 0.9, amount: 0.8, size: 0.8, count: 20 })], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-firewall', 'Parede de fogo', () => [s('fire', { spread: 4, count: 110, size: 1.3, y: -0.6 }), s('fire', { spread: 4, count: 60, size: 1.6, y: -0.7, z: -2 })], { backdrop: 'none', camera: { move: 'handheld' } }),
+  scene('Cinema', 'film-smoke', 'Coluna de fumaça', () => [s('smoke', { y: -0.6 })], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-black-smoke', 'Fumaça preta de incêndio', () => [s('smoke', { color: '#4a4744', accent: '#0b0a0a', count: 80, spread: 1.6, y: -0.8 }), s('fire', { y: -0.9, spread: 1.8, size: 0.8 })], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-debris', 'Destroços voando', () => [s('debris', { y: -0.6 }), s('smoke', { y: -1, amount: 0.35, spread: 3, color: '#a79c8d', accent: '#4f463b' })], { backdrop: 'none', camera: { move: 'impact', distance: 7 } }),
+  scene('Cinema', 'film-rain', 'Chuva forte', () => [s('rain', { count: 60 })], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-storm', 'Tempestade com raios', () => [s('rain', { count: 70, amount: 2 }), s('lightning', { z: -6, y: 1, size: 2.4 }), s('smoke', { spread: 4, count: 90, size: 2.4, y: 2.4, z: -8, color: '#5a6272', accent: '#0c0f16', amount: 0.3 })],
+    { light: 'night', color: '#151b28', accent: '#04060a', camera: { move: 'handheld' } }),
+  scene('Cinema', 'film-lightning', 'Raio', () => [s('lightning')], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-shield', 'Campo de força', () => [s('shield')], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-shield-red', 'Escudo sob ataque', () => [s('shield', { color: '#ff7a5c', accent: '#c21f3a', amount: 1.5, speed: 2 }), s('beam', { color: '#ffd0a0', accent: '#ff4a1f', x: -7.3, size: 1, thick: 0.05 })], { backdrop: 'none', camera: { move: 'handheld' } }),
+  scene('Cinema', 'film-portal', 'Portal de faíscas', () => [s('portal', { size: 1.2 })], { backdrop: 'none', camera: { move: 'still' } }),
+  scene('Cinema', 'film-portal-blue', 'Portal para outro mundo', () => [s('portal', { size: 1.15, y: 0.55, color: '#7cc8ff', accent: '#5a1fd6' }), dust('#a9c7ff')], { color: '#101631', accent: '#030409', floor: true, light: 'night', camera: { move: 'push' } }),
+  scene('Cinema', 'film-beam', 'Raio de energia', () => [s('beam')], { backdrop: 'none', camera: { move: 'handheld' } }),
+  scene('Cinema', 'film-duel', 'Duelo de feixes', () => [s('beam', { x: -6, color: '#8fe3ff', accent: '#1f6bff' }), s('beam', { x: 6, rz: 180, color: '#ffb199', accent: '#e01f3d' }), s('explosion', { size: 0.35, amount: 0.7 }), s('shield', { size: 0.45, color: '#ffffff', accent: '#b06bff', amount: 2 })],
+    { color: '#1a1030', accent: '#030208', light: 'drama', camera: { move: 'impact' } }),
+  scene('Cinema', 'film-battle', 'Cidade em guerra', () => [s('building', { layout: 'grid', count: 70, spread: 1.25, y: -1.2, z: -8, color: '#4a4f5c', accent: '#22252d', finish: 'matte' }), s('fire', { x: -2.6, y: -0.8, z: -3 }), s('fire', { x: 3, y: -0.9, z: -5, size: 1.4 }),
+    s('smoke', { x: 3, z: -5, y: 0, color: '#5a544e', accent: '#0d0c0c', size: 1.7, count: 70 }), s('explosion', { x: 0.4, y: -0.4, z: -3.4, size: 1.1 })], { floor: true, light: 'sunset', color: '#5b3a35', accent: '#120d10', fog: 0.25, camera: { move: 'handheld', height: 1.2, distance: 7 } }),
+  scene('Cinema', 'film-space-battle', 'Batalha no espaço', () => [s('sphere', { x: 5, y: -2.6, z: -14, size: 7, color: '#3a6ea8', accent: '#1d3d66', finish: 'matte', motion: 'spin', speed: 0.1 }), s('explosion', { x: -1.6, y: 0.6, size: 0.8, motion: 'float' }), s('beam', { x: 1, y: 1, z: -4, rz: 24, thick: 0.03, color: '#ff8f7a', accent: '#ff2a2a' }), s('debris', { x: -1.6, y: 0.6, size: 0.7, color: '#6b7280', finish: 'metal', motion: 'float' })],
+    { backdrop: 'stars', color: '#0a0d1c', accent: '#010103', camera: { move: 'bullet' } }),
+  scene('Cinema', 'film-title-fire', 'Título em chamas', () => [s('text', { finish: 'metal', color: '#ffd9a0', accent: '#5b1d08', thick: 0.35, motion: 'grow' }), s('fire', { spread: 4, count: 90, size: 1.1, y: -0.9, z: -0.7 })], { light: 'sunset', color: '#1d0a05', accent: '#030101', camera: { move: 'push' } }),
+  scene('Cinema', 'film-title-storm', 'Título na tempestade', () => [s('text', { finish: 'chrome', color: '#dfe9ff', accent: '#2b3a5c', thick: 0.35, motion: 'drop' }), s('lightning', { z: -2.4, size: 1.5, y: 0.4 }), s('rain', { count: 50 })], { light: 'night', color: '#131a2b', accent: '#030408', camera: { move: 'impact' } }),
+  scene('Cinema', 'film-title-blast', 'Título depois da explosão', () => [s('text', { finish: 'metal', color: '#e8e3da', accent: '#3b2a1e', thick: 0.4, motion: 'gather', z: 0.4 }), s('explosion', { z: -1, size: 1.4 })], { light: 'drama', color: '#241712', accent: '#050303', camera: { move: 'impact' } }),
 ];
 
 /** Troca `SLOT` pelas mídias dadas e o texto de exemplo pelo escolhido. */

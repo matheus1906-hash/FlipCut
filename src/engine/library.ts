@@ -8,6 +8,7 @@ import { openInput } from './input';
 import { Proxies } from './proxies';
 import * as storage from './storage';
 
+export const MODEL_FILES = /\.(glb|fbx|obj|stl|ply|bvh)$/i;
 const MODEL_LIMIT = 300 * 1024 * 1024;
 const CAMERA_FILES = /\.(mxf|mov|mp4|m4v|mts|m2ts|ts|avi|mkv|dv|mpg|mpeg|gxf)$/i;
 const LUT_LIMIT = 20 * 1024 * 1024;
@@ -85,7 +86,7 @@ export class Library {
 
   private async open(m: Media, file: Blob) {
     if (m.kind === 'lut') this.luts.set(m.id, parseCube(await file.text()));
-    if (m.kind === 'model') await (await import('./stage3d')).checkModel(file);
+    if (m.kind === 'model') await (await import('./models')).checkModel(file);
     if (m.kind === 'image') this.images.set(m.id, await createImageBitmap(file));
     this.files.set(m.id, file);
     this.urls.set(m.id, URL.createObjectURL(file));
@@ -107,7 +108,7 @@ export class Library {
 
 export function probe(file: File): Promise<Media> {
   if (/\.cube$/i.test(file.name)) return probeLut(file);
-  if (/\.glb$/i.test(file.name)) return probeModel(file);
+  if (MODEL_FILES.test(file.name)) return probeModel(file);
   return file.type.startsWith('image/') ? probeImage(file) : probeTimed(file);
 }
 

@@ -18,7 +18,9 @@ import { MASTER, channelOf } from './mixer';
 import { ScenePage } from './scene-page';
 import { SoundRack } from './sound-rack';
 import { trackName } from './timeline';
+import type { Library } from '../engine/library';
 import type { Player } from '../engine/player';
+import { openTrackDialog } from './track-dialog';
 import type { Scopes } from './scopes';
 
 type Tab = 'scene' | 'image' | 'color' | 'effects' | 'sound';
@@ -50,10 +52,10 @@ export class Inspector {
   /** Canal da mesa em edição; null mostra o clipe selecionado. */
   channel: string | null = null;
 
-  constructor(private store: Store, private scopes: Scopes, renderer: Renderer, private player: Player, private selected: () => string | null,
+  constructor(private store: Store, private scopes: Scopes, renderer: Renderer, private player: Player, private lib: Library, private selected: () => string | null,
     private time: () => number, private flip: () => void, private refreshView: () => void) {
     this.fields = new Fields(store, selected);
-    this.scenePage = new ScenePage(this.fields, () => this.render());
+    this.scenePage = new ScenePage(this.fields, () => this.render(), id => renderer.scenes?.actionsOf(id) ?? []);
     this.rack = new SoundRack(store, this.fields);
     this.colorPage = new ColorPage(this.fields, scopes, renderer, () => { this.render(); this.refreshView(); });
   }
@@ -144,6 +146,7 @@ export class Inspector {
     return [
       ...(side.adjust ? [this.adjustHint(), this.durationField(clip, side)] : side.scene ? [this.durationField(clip, side)] : media ? this.mediaFields(sel) : this.textFields(side)),
       this.fields.title('Enquadramento'),
+      ...(media?.kind === 'video' ? [this.fields.button('Seguir e estabilizar', () => openTrackDialog(this.store, this.lib, clip.id, this.time()))] : []),
       this.animated('scale', { label: 'Tamanho', min: 0.1, max: 4, reset: 1, show: percent }),
       this.animated('x', { label: 'Horizontal', min: -1, max: 1, reset: 0, show: signed }),
       this.animated('y', { label: 'Vertical', min: -1, max: 1, reset: 0, show: signed }),

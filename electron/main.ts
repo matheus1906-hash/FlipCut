@@ -1,8 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { totalmem } from 'node:os';
 import { join } from 'node:path';
-import { BrowserWindow, Menu, app, protocol, session } from 'electron';
+import { BrowserWindow, Menu, app, dialog, protocol, session, shell } from 'electron';
+import { Clouds } from './clouds';
 import { CONTENT_SECURITY_POLICY, ISOLATION, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
+import { serve, type Services } from './services';
+import { Updater } from './update';
 
 const ROOT = join(__dirname, '..', 'dist');
 
@@ -16,8 +19,27 @@ app.commandLine.appendSwitch('proxy-server', 'http://127.0.0.1:9');
 app.commandLine.appendSwitch('proxy-bypass-list', '<-loopback>');
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
+/** Tudo que a página pode pedir além dos arquivos do app. A internet só é alcançada daqui, em endereços fixos (ver services.ts). */
+function makeServices(): Services {
+  let songs: Promise<Map<number, string>> | undefined;
+  return {
+    updater: new Updater({ version: app.getVersion(), arch: process.arch, platform: process.platform, exe: app.getPath('exe'), appImage: process.env.APPIMAGE,
+      folder: join(app.getPath('userData'), 'atualizacao'), quit: () => app.quit(), openFile: path => void shell.openPath(path) }),
+    clouds: new Clouds({ platform: process.platform, home: app.getPath('home'), env: process.env,
+      choose: async (defaultPath, title) => {
+        const options: Electron.OpenDialogOptions = { title, defaultPath, properties: ['openFile', 'multiSelections'] }, window = BrowserWindow.getFocusedWindow();
+        return (window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)).filePaths;
+      },
+      browse: url => void shell.openExternal(url) }),
+    songPath: async id => (await (songs ??= readFile(join(ROOT, 'musicas.json'), 'utf8').then(text => new Map((JSON.parse(text) as { id: number; f: string }[]).map(x => [x.id, x.f]))))).get(id) ?? null,
+  };
+}
+
 function serveApp() {
+  const services = makeServices();
   protocol.handle(SCHEME, async request => {
+    const answer = await serve(request, services);
+    if (answer) return answer;
     const file = resolveAsset(ROOT, request.url);
     if (!file) return new Response(null, { status: 404 });
     try {
