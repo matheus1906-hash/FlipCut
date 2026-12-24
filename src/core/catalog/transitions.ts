@@ -82,4 +82,7 @@ export const TRANSITIONS: TransitionType[] = [
 ];
 
 const BY_ID = new Map(TRANSITIONS.map(t => [t.id, t]));
+export const allTransitions = () => [...BY_ID.values()];
+export const addTransitions = (types: TransitionType[]) => { for (const t of types) if (!TRANSITIONS.some(x => x.id === t.id)) BY_ID.set(t.id, t); };
+export const removeTransition = (id: string) => { if (!TRANSITIONS.some(x => x.id === id)) BY_ID.delete(id); };
 export const transitionById = (id: string) => BY_ID.get(id) ?? null;

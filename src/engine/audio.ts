@@ -1,15 +1,16 @@
 import { AudioBufferSink, type InputAudioTrack } from 'mediabunny';
 import { gainAt, spansOf, type Span } from '../core/plan';
-import { isTimed } from '../core/project';
-import type { Project, Side, Track } from '../core/types';
+import { isHeard, isTimed } from '../core/project';
+import type { Channel, Project, Side, Track } from '../core/types';
+import { Chain, needsWorklet, prepareSound, tailOfAll } from './sound';
 
 export const SAMPLE_RATE = 48_000;
 /** Aquecimento do compressor antes de cada bloco, descartado na saída. */
 const PREROLL = 0.5;
+const MAX_PREROLL = 12;
 const CURVE_RATE = 100;
 
 export type SoundSettings = Pick<Side, 'voice' | 'pan' | 'eq'>;
-export const isPlainSound = ({ voice, pan, eq }: SoundSettings) => !voice && !pan && !eq.low && !eq.mid && !eq.high;
 
 /** Liga `input` à saída passando por equalizador, melhoria de voz e posição no estéreo. */
 export function connectSound(ctx: BaseAudioContext, input: AudioNode, output: AudioNode, { voice, pan, eq }: SoundSettings) {
@@ -26,23 +27,42 @@ export function connectSound(ctx: BaseAudioContext, input: AudioNode, output: Au
   [...chain, output].reduce((from, to) => from.connect(to), input);
 }
 
+/** Efeitos, volume e posição de um canal. Devolve a entrada dele. */
+function connectChannel(ctx: BaseAudioContext, c: Channel, output: AudioNode, at: number) {
+  const chain = new Chain(ctx, c.audio, at);
+  chain.output.connect(new GainNode(ctx, { gain: c.volume })).connect(new StereoPannerNode(ctx, { pan: c.pan })).connect(output);
+  return chain.input;
+}
+
 /** Mistura o som em blocos, para a memória não crescer com a duração do vídeo. */
 export class AudioMixer {
   private sinks = new Map<string, AudioBufferSink>();
   private spans: [Track, Span][];
+  private preroll: number;
+  private worklet: boolean;
 
-  constructor(p: Project, private trackOf: (mediaId: string) => Promise<InputAudioTrack | null>) {
-    this.spans = p.tracks.filter(t => !t.muted).flatMap(t => spansOf(p, t)
+  constructor(private p: Project, private trackOf: (mediaId: string) => Promise<InputAudioTrack | null>) {
+    this.spans = p.tracks.filter(t => isHeard(p, t)).flatMap(t => spansOf(p, t)
       .filter(s => s.media?.hasAudio && isTimed(s.media)).map(s => [t, s] as [Track, Span]));
+    const channels = p.tracks.map(t => t.audio), clips = this.spans.map(([, s]) => s.side.audio);
+    this.worklet = [p.master.audio, ...channels, ...clips].some(needsWorklet);
+    // Ecos e reverberações de antes do bloco ainda soam dentro dele: é preciso começar a calcular mais cedo.
+    const longest = (chains: typeof clips) => Math.max(0, ...chains.map(tailOfAll));
+    this.preroll = Math.min(MAX_PREROLL, Math.max(PREROLL, longest(clips) + longest(channels) + tailOfAll(p.master.audio)));
   }
 
   async render(from: number, to: number): Promise<AudioBuffer> {
-    const start = Math.max(0, from - PREROLL);
+    const start = Math.max(0, from - this.preroll);
     const skip = Math.round((from - start) * SAMPLE_RATE);
     const length = Math.max(1, Math.round((to - from) * SAMPLE_RATE));
     const ctx = new OfflineAudioContext(2, skip + length, SAMPLE_RATE);
+    if (this.worklet) await prepareSound(ctx);
+    const master = connectChannel(ctx, this.p.master, ctx.destination, start);
+    const buses = new Map<Track, AudioNode>();
     for (const [track, span] of this.spans) {
-      if (span.clip.start < to && span.end + span.tail > start) await this.schedule(ctx, track, span, start, to);
+      if (span.clip.start >= to || span.end + span.tail <= start) continue;
+      if (!buses.has(track)) buses.set(track, connectChannel(ctx, track, master, start));
+      await this.schedule(ctx, track, span, start, to, buses.get(track)!);
     }
     const mixed = await ctx.startRendering();
     const out = new AudioBuffer({ length, numberOfChannels: 2, sampleRate: SAMPLE_RATE });
@@ -50,7 +70,7 @@ export class AudioMixer {
     return out;
   }
 
-  private async schedule(ctx: OfflineAudioContext, track: Track, s: Span, blockStart: number, blockEnd: number) {
+  private async schedule(ctx: OfflineAudioContext, track: Track, s: Span, blockStart: number, blockEnd: number, bus: AudioNode) {
     const begin = Math.max(blockStart, s.clip.start);
     const end = Math.min(blockEnd, s.end + s.tail);
     if (end - begin < 1 / CURVE_RATE) return;
@@ -59,7 +79,9 @@ export class AudioMixer {
     const curve = Float32Array.from({ length: points }, (_, i) => gainAt(track, s, Math.min(end - 1e-4, begin + (end - begin) * i / (points - 1))));
     if (curve.every(v => v === 0)) return;
     gain.gain.setValueCurveAtTime(curve, begin - blockStart, end - begin);
-    connectSound(ctx, gain, ctx.destination, s.side);
+    const chain = new Chain(ctx, s.side.audio, blockStart);
+    connectSound(ctx, gain, chain.input, s.side);
+    chain.output.connect(bus);
 
     const sink = await this.sinkOf(s.media!.id);
     if (!sink) return;

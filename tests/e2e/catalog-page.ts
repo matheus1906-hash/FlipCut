@@ -1,6 +1,7 @@
-import { EFFECTS, defaultValues } from '../../src/core/catalog/effects';
+import { addEffects, allEffects, defaultValues } from '../../src/core/catalog/effects';
+import { parsePlugin } from '../../src/core/plugins';
 import { LOOKS, nodeFromLook } from '../../src/core/catalog/looks';
-import { TRANSITIONS } from '../../src/core/catalog/transitions';
+import { addTransitions, allTransitions } from '../../src/core/catalog/transitions';
 import { makeClip, makeNode, makeSide, newProject } from '../../src/core/project';
 import { BLENDS, type Media, type Side } from '../../src/core/types';
 import { Renderer } from '../../src/engine/renderer';
@@ -54,18 +55,32 @@ function each<T>(items: readonly T[], name: (x: T) => string, test: (x: T) => st
   return { total: items.length, problems };
 }
 
+/** Em partes, para nenhuma chamada demorar demais. */
+const PART = 60;
+const part = <T>(items: T[], from: number) => items.slice(from, from + PART);
 const plain = draw(() => {});
 const second = draw(() => {}, 3.5);
 
 Object.assign(window, { bench: {
+  /** Lê plugins e devolve os tipos e os que foram recusados. */
+  load: (files: { name: string; text: string }[]) => {
+    const refused: string[] = [], effects = [], transitions = [];
+    for (const { name, text } of files) {
+      try { const x = parsePlugin(name, text); if (x.kind === 'effect') effects.push(x.type); else transitions.push(x.type); } catch (e) { refused.push(`${name}: ${(e as Error).message}`); }
+    }
+    addEffects(effects); addTransitions(transitions);
+    return { effects, transitions, refused };
+  },
+  count: () => ({ effects: allEffects().length, transitions: allTransitions().length }),
   // Níveis e o recorte por matiz começam neutros de propósito: aqui recebem valores que agem.
-  effects: () => each(EFFECTS, e => e.id, e => {
-    const values = e.id === 'levels' ? [0.2, 0.8, 1.4] : defaultValues(e);
+  effects: (from = 0) => each(part(allEffects(), from), e => e.id, e => {
+    // Plugins de ajuste nascem neutros: para eles vale também o efeito com os controles fora do centro.
+    const tries = [e.id === 'levels' ? [0.2, 0.8, 1.4] : defaultValues(e), ...(e.module ? [0.7, 0.3].map(k => e.params.map(q => q.min + (q.max - q.min) * k)) : [])];
     // Alguns efeitos piscam: basta agir em algum dos instantes.
-    const change = Math.max(...[0.35, 0.62, 1.1, 1.7].map(t => difference(plain, draw(([s]) => { s.effects = [{ type: e.id, on: true, values }]; }, t))));
-    return change < 0.1 ? 'não muda a imagem' : null;
+    const moves = (values: number[]) => [0.35, 0.62, 1.1, 1.7].some(t => difference(plain, draw(([s]) => { s.effects = [{ type: e.id, on: true, values }]; }, t)) >= 0.1);
+    return tries.some(moves) ? null : 'não muda a imagem';
   }),
-  transitions: () => each(TRANSITIONS, x => x.id, x => {
+  transitions: (from = 0) => each(part(allTransitions(), from), x => x.id, x => {
     const start = difference(plain, draw(() => {}, 2, x.id)), end = difference(second, draw(() => {}, 2.9999, x.id));
     const middle = draw(() => {}, 2.5, x.id);
     if (start > 3) return `não começa no clipe que sai (${start.toFixed(1)})`;

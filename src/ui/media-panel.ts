@@ -5,7 +5,7 @@ import { tr } from '../i18n';
 import { $, h } from './dom';
 import { MEDIA_DRAG } from './timeline';
 
-const KINDS: Record<Media['kind'], string> = { video: 'Vídeo', image: 'Foto', audio: 'Áudio', lut: 'LUT' };
+const KINDS: Record<Media['kind'], string> = { video: 'Vídeo', image: 'Foto', audio: 'Áudio', lut: 'LUT', model: 'Modelo 3D' };
 const showDuration = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function proxyLabel(state: ProxyState | undefined) {

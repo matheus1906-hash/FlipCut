@@ -16,7 +16,9 @@ export interface Frame { image: TexImageSource; width: number; height: number }
 export type FrameProvider = (layer: Layer) => Frame | null;
 export type LutProvider = (id: string) => Lut | null;
 type Picture = Pick<Target, 'texture' | 'width' | 'height'>;
-type Place = { width: number; height: number; x: number; y: number; rotation: number };
+type Place = { width: number; height: number; x: number; y: number; rotation: number; tilt?: [number, number, number] };
+/** Desenha as cenas 3D; carregado só quando um projeto usa alguma. */
+export interface SceneSource { draw(l: Layer, width: number, height: number, frameOf: FrameProvider): Frame | null; dispose(): void }
 
 const FILL_BLUR = 0.9;
 /** A partir desta redução, a imagem precisa de versões menores para não serrilhar. */
@@ -37,6 +39,7 @@ export class Renderer {
   private programs = new Map<string, Program>();
   private titles = new Titles();
   private fence: WebGLSync | null = null;
+  scenes: SceneSource | null = null;
 
   constructor(readonly canvas: HTMLCanvasElement | OffscreenCanvas, private lutOf: LutProvider, private deep = true) {
     const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' }) as WebGL2RenderingContext | null;
@@ -51,7 +54,7 @@ export class Renderer {
   /** Cor em 16 bits por canal: degradês mais suaves, mais memória de vídeo. */
   setDeep(deep: boolean) { this.deep = deep; this.targets.setDeep(deep); }
 
-  dispose() { this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  dispose() { this.scenes?.dispose(); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 
   /** A placa de vídeo ainda está no quadro anterior? */
   get busy() {
@@ -145,9 +148,10 @@ export class Renderer {
     if (transition.from) this.paint(transition.from, from, 'normal', frameOf);
     this.paint(layer, to, 'normal', frameOf);
     const program = this.program(`t:${type.id}`, () => transitionFragment(type));
-    program.bind({ from: from.texture, to: to.texture });
-    program.float('aspect', width / height);
-    program.float('k', transition.k);
+    const plugin = !!type.module;
+    program.bind(plugin ? { flipFrom: from.texture, flipTo: to.texture } : { from: from.texture, to: to.texture });
+    program.float(plugin ? 'ratio' : 'aspect', width / height);
+    program.float(plugin ? 'progress' : 'k', transition.k);
     this.drawTo(out);
     this.place(out, { width, height, x: 0, y: 0, rotation: 0 }, null, 1, layer.side.blend, base);
     for (const t of [from, to, out]) this.targets.give(t);
@@ -162,7 +166,7 @@ export class Renderer {
       if (adjusted) this.targets.give(adjusted);
       return;
     }
-    const frame = l.media ? frameOf(l) : { image: this.titles.get(l.side, l.progress, w, h), width: w, height: h };
+    const frame = l.side.scene ? this.scenes?.draw(l, w, h, frameOf) : l.media ? frameOf(l) : { image: this.titles.get(l.side, l.progress, w, h), width: w, height: h };
     if (!frame?.width || !frame.height) return;
     const contain = Math.min(w / frame.width, h / frame.height), cover = Math.max(w / frame.width, h / frame.height);
     const source = this.upload(frame, contain * l.scale);
@@ -176,7 +180,7 @@ export class Renderer {
       this.targets.give(soft);
     }
     const scale = contain * l.scale;
-    this.place(picture, { width: frame.width * scale, height: frame.height * scale, x: l.x, y: l.y, rotation: l.rotation }, l.side, l.opacity, mode, onto);
+    this.place(picture, { width: frame.width * scale, height: frame.height * scale, x: l.x, y: l.y, rotation: l.rotation, tilt: [l.tiltX, l.tiltY, l.depth] }, l.side, l.opacity, mode, onto);
     if (developed) this.targets.give(developed);
   }
 
@@ -233,10 +237,11 @@ export class Renderer {
 
   private useEffect(type: EffectType, values: number[], image: WebGLTexture, aspect: number, time: number) {
     const program = this.program(`e:${type.id}`, () => effectFragment(type));
-    program.bind({ image });
-    program.float('aspect', aspect);
-    program.float('time', time);
-    type.params.forEach((q, i) => program.float(`p${i}`, values[i] ?? q.initial));
+    const plugin = !!type.module;
+    program.bind({ [plugin ? 'flipImage' : 'image']: image });
+    program.float(plugin ? 'flipAspect' : 'aspect', aspect);
+    program.float(plugin ? 'flipTime' : 'time', time);
+    type.params.forEach((q, i) => program.float(`${plugin ? 'flipP' : 'p'}${i}`, values[i] ?? q.initial));
   }
 
   private place(picture: Picture, at: Place, side: Side | null, opacity: number, mode: Blend, onto: Target, mirrored = side?.mirror ?? false) {
@@ -253,6 +258,8 @@ export class Renderer {
     gl.uniform2f(program.at('size'), at.width, at.height);
     gl.uniform2f(program.at('offset'), at.x, at.y);
     program.float('rotation', at.rotation * Math.PI / 180);
+    const [tiltX, tiltY, depth] = at.tilt ?? [0, 0, 0];
+    gl.uniform3f(program.at('tilt'), tiltX * Math.PI / 180, tiltY * Math.PI / 180, depth);
     if (native) { gl.enable(gl.BLEND); gl.blendFunc(...native); } else gl.disable(gl.BLEND);
     this.drawTo(onto);
     gl.disable(gl.BLEND);

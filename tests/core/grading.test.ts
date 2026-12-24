@@ -57,12 +57,15 @@ describe('projetos', () => {
     const [node] = activeSide(validateProject(p).tracks[1].clips[0]).nodes;
     expect(node).toMatchObject({ exposure: 0.4, on: true, mix: 1 });
   });
-  it('recusa efeito desconhecido e limita os valores', () => {
+  it('guarda efeito desconhecido, recusa nome inválido e limita os valores', () => {
     const p = sample();
     const side = activeSide(add(p, 'main', 'a'));
     side.effects = [{ type: 'pixelate', on: true, values: [99] }];
     expect(activeSide(validateProject(structuredClone(p)).tracks[1].clips[0]).effects[0].values).toEqual([1]);
-    side.effects = [{ type: 'constructor', on: true, values: [] }];
+    // Um plugin que falta não pode impedir o projeto de abrir, mas o nome dele precisa ser simples.
+    side.effects = [{ type: 'plugin-ausente', on: true, values: [2] }];
+    expect(activeSide(validateProject(structuredClone(p)).tracks[1].clips[0]).effects[0]).toEqual(side.effects[0]);
+    side.effects = [{ type: '../fora', on: true, values: [] }];
     expect(() => validateProject(p)).toThrow();
   });
 });

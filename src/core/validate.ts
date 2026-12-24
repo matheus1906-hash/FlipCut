@@ -1,12 +1,14 @@
 // Arquivos de projeto podem vir de qualquer lugar. Nada deles é usado sem passar por aqui:
 // só campos conhecidos são copiados, com tipo, tamanho e faixa conferidos.
 import { settle } from './edit';
+import { audioById } from './catalog/audio';
+import type { EffectParam } from './catalog/define';
 import { effectById } from './catalog/effects';
-import { TRANSITIONS } from './catalog/transitions';
-import { clamp, fullWindow, makeNode, makeSide, mediaById, neutralCurves } from './project';
+import { clamp, fullWindow, makeChannel, makeNode, makeSide, mediaById, neutralCurves } from './project';
+import { BACKDROPS, CAMERAS, FINISHES, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeScene, makeSolid, mediaOfScene, type Scene3D, type Solid } from './scene';
 import {
   ANIMATED, BLENDS, EASES, HUE_CURVES, TEXT_ANIMATIONS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
-  type Clip, type ColorNode, type Curves, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Side,
+  type Channel, type Clip, type ColorNode, type Curves, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Side,
   type Track, type Wheel, type Window,
 } from './types';
 
@@ -23,6 +25,7 @@ const num = (min: number, max: number): Check<number> => (v, w) => {
   if (typeof v !== 'number' || !Number.isFinite(v)) throw new InvalidProject(w);
   return clamp(v, min, max);
 };
+const whole = (min: number, max: number): Check<number> => (v, w) => Math.round(num(min, max)(v, w));
 const text = (max: number): Check<string> => (v, w) => {
   if (typeof v !== 'string' || v.length > max) throw new InvalidProject(w);
   return v;
@@ -84,12 +87,16 @@ const node = record<ColorNode>({
 }, makeNode);
 
 /** Cada valor fica na faixa do seu parâmetro; os que faltam usam o padrão. */
-const effect: Check<Effect> = (v, w) => {
-  const raw = record<Effect>({ type: text(64), on: bool, values: list(num(-1e6, 1e6), 16) })(v, w);
-  const type = effectById(raw.type);
-  if (!type) throw new InvalidProject(`${w}.type`);
+const effectOf = (find: (id: string) => { params: EffectParam[] } | null | undefined): Check<Effect> => (v, w) => {
+  const raw = record<Effect>({ type: text(64), on: bool, values: list(num(-1e6, 1e6), 32) })(v, w);
+  const type = find(raw.type);
+  // Plugin que não está neste computador: fica guardado, sem agir, até ser instalado.
+  if (!type) return { ...raw, type: id(raw.type, `${w}.type`) };
   return { ...raw, values: type.params.map((q, i) => clamp(raw.values[i] ?? q.initial, q.min, q.max)) };
 };
+
+const effect = effectOf(effectById);
+const sounds = list(effectOf(audioById), 32);
 
 /** Projetos da versão 0.2 tinham uma única correção de cor, em `color`. */
 const upgradeSide = (v: unknown): unknown =>
@@ -108,12 +115,24 @@ const keyframes: Check<Side['keys']> = (v, w) => {
   return out;
 };
 
+const keysOf = <T extends object>(o: T) => Object.keys(o) as (keyof T & string)[];
+const place = num(-1000, 1000), angle = num(-3600, 3600);
+const solid = record<Solid>({
+  kind: oneOf(keysOf(SOLIDS)), text: text(500), media: list(id, 64), x: place, y: place, z: place, rx: angle, ry: angle, rz: angle, size: num(0.01, 100), thick: num(0, 2),
+  color: hex, accent: hex, finish: oneOf(keysOf(FINISHES)), layout: oneOf(keysOf(LAYOUTS)), count: whole(1, 400), spread: num(0.05, 20),
+  motion: oneOf(keysOf(MOTIONS)), speed: num(-20, 20), amount: num(0, 10),
+}, () => makeSolid('box'));
+const scene = record<Scene3D>({
+  solids: list(solid, 40), camera: record({ move: oneOf(keysOf(CAMERAS)), distance: num(0.5, 100), height: num(-50, 50), zoom: num(0.2, 5), speed: num(-10, 10) }, () => makeScene([]).camera),
+  light: oneOf(keysOf(LIGHTS)), brightness: num(0, 4), backdrop: oneOf(keysOf(BACKDROPS)), color: hex, accent: hex, fog: fraction, floor: bool,
+}, () => makeScene([]));
+
 const currentSide = record<Side>({
   mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), textColor: hex, textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
-  in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), voice: bool, pan: unit, eq: equalizer,
-  volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600),
+  in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), voice: bool, pan: unit, eq: equalizer, audio: sounds,
+  volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600), tiltX: num(-3600, 3600), tiltY: num(-3600, 3600), depth: num(-4, 0.9),
   mirror: bool, blend: oneOf(BLENDS), blur: fraction, fillBlur: bool,
-  nodes: list(node, 32), effects: list(effect, 64), mask: window_, adjust: bool,
+  nodes: list(node, 32), effects: list(effect, 64), mask: window_, adjust: bool, scene: nullable(scene),
   chroma: record({ on: bool, color: hex, similarity: fraction, softness: fraction }), keys: keyframes,
 }, () => makeSide(null));
 const side: Check<Side> = (v, w) => currentSide(upgradeSide(v), w);
@@ -124,21 +143,22 @@ const sides: Check<Clip['sides']> = (v, w) => {
 };
 const clip = record<Clip>({
   id, start: num(0, DAY), sides, active: oneOf([0, 1] as const), linked: bool,
-  transition: nullable(record({ type: oneOf(TRANSITIONS.map(t => t.id)), duration: num(0.05, 10) })),
+  transition: nullable(record({ type: id, duration: num(0.05, 10) })),
 }, () => ({ transition: null, linked: true }));
 
 const media = record<Media>({
-  id, name: text(500), kind: oneOf(['video', 'image', 'audio', 'lut'] as const), size: num(0, 2 ** 50),
+  id, name: text(500), kind: oneOf(['video', 'image', 'audio', 'lut', 'model'] as const), size: num(0, 2 ** 50),
   duration: num(0, DAY), width: num(0, 32_768), height: num(0, 32_768), hasAudio: bool,
   thumb: matching(/^(data:image\/jpeg;base64,[A-Za-z0-9+/=]*)?$/, 200_000),
 });
+const channel = { volume: num(0, 4), pan: unit, audio: sounds };
 const track = record<Track>({
-  id, kind: oneOf(['video', 'main', 'audio'] as const), name: text(100), muted: bool, hidden: bool, clips: list(clip, 50_000),
-});
+  id, kind: oneOf(['video', 'main', 'audio'] as const), name: text(100), muted: bool, hidden: bool, solo: bool, ...channel, clips: list(clip, 50_000),
+}, () => ({ solo: false, ...makeChannel() }));
 const project = record<Project>({
   name: text(200), width: num(16, 8192), height: num(16, 8192), fps: num(1, 240),
-  media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200),
-}, () => ({ markers: [] }));
+  media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel),
+}, () => ({ markers: [], master: makeChannel() }));
 
 function checkReferences(p: Project) {
   if (p.tracks.filter(t => t.kind === 'main').length !== 1) throw new InvalidProject('trilha principal');
@@ -149,7 +169,9 @@ function checkReferences(p: Project) {
     if (!c.sides[c.active]) c.active = 0;
     for (const s of c.sides) {
       if (!s) continue;
-      if (s.mediaId && (mediaById(p, s.mediaId)?.kind ?? 'lut') === 'lut') throw new InvalidProject('mídia do clipe');
+      const kind = s.mediaId && (mediaById(p, s.mediaId)?.kind ?? 'lut');
+      if (kind === 'lut' || kind === 'model') throw new InvalidProject('mídia do clipe');
+      if (s.scene && mediaOfScene(s.scene).some(m => !mediaById(p, m))) throw new InvalidProject('mídia da cena');
       if (s.nodes.some(n => n.lutId && mediaById(p, n.lutId)?.kind !== 'lut')) throw new InvalidProject('LUT do clipe');
     }
   }

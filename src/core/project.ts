@@ -1,4 +1,4 @@
-import type { Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
+import type { Channel, Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
 
 export const MIN_DURATION = 0.1;
 export const STILL_DURATION = 4;
@@ -22,11 +22,14 @@ export const makeNode = (name = 'Nó 1'): ColorNode => ({
   qualifier: { on: false, hue: 0.33, hueWidth: 0.12, satMin: 0.15, satMax: 1, lumMin: 0, lumMax: 1, softness: 0.1 },
 });
 
+export const makeChannel = (): Channel => ({ volume: 1, pan: 0, audio: [] });
 export const makeTrack = (kind: TrackKind, name: string): Track =>
-  ({ id: uid(), kind, name, muted: false, hidden: false, clips: [] });
+  ({ id: uid(), kind, name, muted: false, hidden: false, solo: false, ...makeChannel(), clips: [] });
+/** Leva em conta o silêncio e o solo de todas as trilhas. */
+export const isHeard = (p: Project, t: Track) => !t.muted && (t.solo || !p.tracks.some(x => x.solo));
 
 export const newProject = (): Project => ({
-  name: 'Projeto sem título', width: 1920, height: 1080, fps: 30, media: [], markers: [],
+  name: 'Projeto sem título', width: 1920, height: 1080, fps: 30, media: [], markers: [], master: makeChannel(),
   tracks: [makeTrack('video', 'Vídeo 2'), makeTrack('main', 'Principal'), makeTrack('audio', 'Áudio 1')],
 });
 
@@ -36,9 +39,9 @@ export function makeSide(media: Media | null, over: Partial<Side> = {}): Side {
   return {
     mediaId: media?.id ?? null, text: '', timing: [], textColor: '#ffffff', textStyle: 'title', textAnimation: 'none',
     in: 0, duration: media && isTimed(media) ? Math.max(MIN_DURATION, media.duration) : STILL_DURATION, speed: 1,
-    volume: 1, fadeIn: 0, fadeOut: 0, voice: false, pan: 0, eq: { low: 0, mid: 0, high: 0 },
-    opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, mirror: false, blend: 'normal', blur: 0, fillBlur: false,
-    nodes: [makeNode()], effects: [], mask: fullWindow(), adjust: false,
+    volume: 1, fadeIn: 0, fadeOut: 0, voice: false, pan: 0, eq: { low: 0, mid: 0, high: 0 }, audio: [],
+    opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, tiltX: 0, tiltY: 0, depth: 0, mirror: false, blend: 'normal', blur: 0, fillBlur: false,
+    nodes: [makeNode()], effects: [], mask: fullWindow(), adjust: false, scene: null,
     chroma: { on: false, color: '#00b140', similarity: 0.3, softness: 0.15 }, keys: {}, ...over,
   };
 }
@@ -81,7 +84,7 @@ export function maxDuration(p: Project, s: Side): number {
 
 export function canPlace(p: Project, side: Side, track: Track): boolean {
   const kind = mediaOf(p, side)?.kind;
-  if (kind === 'lut') return false;
+  if (kind === 'lut' || kind === 'model') return false;
   // Um vídeo pode ir para a trilha de áudio: só o som dele é usado.
   return track.kind === 'audio' ? kind === 'audio' || kind === 'video' : kind !== 'audio';
 }

@@ -158,5 +158,9 @@ export const EFFECTS: EffectType[] = [
 ];
 
 const BY_ID = new Map(EFFECTS.map(e => [e.id, e]));
+/** Efeitos de fábrica e plugins. */
+export const allEffects = () => [...BY_ID.values()];
+export const addEffects = (types: EffectType[]) => { for (const e of types) if (!EFFECTS.some(x => x.id === e.id)) BY_ID.set(e.id, e); };
+export const removeEffect = (id: string) => { if (!EFFECTS.some(x => x.id === id)) BY_ID.delete(id); };
 export const effectById = (id: string) => BY_ID.get(id) ?? null;
 export const defaultValues = (e: EffectType) => e.params.map(x => x.initial);

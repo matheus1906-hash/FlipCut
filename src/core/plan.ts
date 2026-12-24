@@ -1,7 +1,8 @@
 // Decide o que aparece e o que soa em cada instante. O preview e a exportação seguem o mesmo plano.
 import { valueAt } from './animate';
-import { EPS, activeSide, clamp, clipEnd, isTimed, mediaOf } from './project';
-import type { Clip, Media, Project, Side, Track } from './types';
+import { EPS, activeSide, clamp, clipEnd, isTimed, mediaById, mediaOf } from './project';
+import { mediaOfScene } from './scene';
+import type { AnimatedProp, Clip, Media, Project, Side, Track } from './types';
 
 const POP_TIME = 0.18;
 
@@ -16,6 +17,8 @@ export interface Layer {
   /** Andamento do clipe, de 0 a 1; anima legendas. */
   progress: number;
   opacity: number; scale: number; x: number; y: number; rotation: number;
+  /** Inclinação em graus e distância até a câmera. */
+  tiltX: number; tiltY: number; depth: number;
 }
 
 /** O que uma trilha mostra: uma camada, ou duas durante uma transição. */
@@ -64,12 +67,12 @@ const smooth = (k: number) => k * k * (3 - 2 * k);
 
 function layerOf(s: Span, t: number): Layer {
   const local = Math.max(0, t - s.clip.start);
-  const at = (prop: 'opacity' | 'scale' | 'x' | 'y' | 'rotation') => valueAt(s.side, prop, local);
+  const at = (prop: Exclude<AnimatedProp, 'volume'>) => valueAt(s.side, prop, local);
   const popping = !s.media && s.side.textAnimation === 'pop' && local < POP_TIME;
   return {
     clip: s.clip, side: s.side, media: s.media, source: spanSource(s, t), local, progress: clamp(local / s.side.duration, 0, 1),
     opacity: at('opacity'), scale: at('scale') * (popping ? 0.6 + 0.4 * smooth(local / POP_TIME) : 1),
-    x: at('x'), y: at('y'), rotation: at('rotation'),
+    x: at('x'), y: at('y'), rotation: at('rotation'), tiltX: at('tiltX'), tiltY: at('tiltY'), depth: at('depth'),
   };
 }
 
@@ -92,9 +95,20 @@ export function visualsAt(p: Project, t: number): Visual[] {
   return visuals;
 }
 
-/** Todas as camadas necessárias em `t`, inclusive as que estão saindo. */
+/** Fotos e vídeos mostrados dentro de uma cena 3D. Cada um se comporta como uma camada própria. */
+export function sceneLayers(p: Project, l: Layer): Layer[] {
+  if (!l.side.scene) return [];
+  return mediaOfScene(l.side.scene).flatMap(id => {
+    const media = mediaById(p, id);
+    return media?.kind === 'image' || media?.kind === 'video' ? [{ ...l, clip: { ...l.clip, id: screenKey(l.clip.id, id) }, media,
+      source: clamp(l.local, 0, Math.max(0, media.duration - 0.02)) }] : [];
+  });
+}
+export const screenKey = (clipId: string, mediaId: string) => `${clipId}~${mediaId}`;
+
+/** Todas as camadas necessárias em `t`, inclusive as que estão saindo e as de dentro das cenas 3D. */
 export const layersAt = (p: Project, t: number): Layer[] =>
-  visualsAt(p, t).flatMap(v => v.transition?.from ? [v.transition.from, v.layer] : [v.layer]);
+  visualsAt(p, t).flatMap(v => v.transition?.from ? [v.transition.from, v.layer] : [v.layer]).flatMap(l => [l, ...sceneLayers(p, l)]);
 
 /** Volume final do clipe em `t`, com keyframes, fades e a passagem de som das transições. */
 export function gainAt(track: Track, s: Span, t: number): number {

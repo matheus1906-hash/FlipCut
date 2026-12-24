@@ -1,4 +1,6 @@
-export type MediaKind = 'video' | 'image' | 'audio' | 'lut';
+import type { Scene3D } from './scene';
+
+export type MediaKind = 'video' | 'image' | 'audio' | 'lut' | 'model';
 export type TrackKind = 'video' | 'main' | 'audio';
 export type SideIndex = 0 | 1;
 
@@ -55,7 +57,7 @@ export interface Effect { type: string; on: boolean; values: number[] }
 
 export interface ChromaKey { on: boolean; color: string; similarity: number; softness: number }
 
-export const ANIMATED = ['scale', 'x', 'y', 'rotation', 'opacity', 'volume'] as const;
+export const ANIMATED = ['scale', 'x', 'y', 'rotation', 'tiltX', 'tiltY', 'depth', 'opacity', 'volume'] as const;
 export type AnimatedProp = (typeof ANIMATED)[number];
 export const EASES = ['linear', 'smooth', 'hold'] as const;
 export type Ease = (typeof EASES)[number];
@@ -81,10 +83,14 @@ export interface Side extends Record<AnimatedProp, number> {
   in: number;
   duration: number; speed: number;
   fadeIn: number; fadeOut: number; voice: boolean; pan: number; eq: Equalizer;
+  /** Efeitos de som, na ordem em que são aplicados. */
+  audio: Effect[];
   mirror: boolean; blend: Blend; blur: number; fillBlur: boolean;
   nodes: ColorNode[]; effects: Effect[]; mask: Window; chroma: ChromaKey;
   /** Camada de ajuste: não tem imagem própria, só altera o que está embaixo. */
   adjust: boolean;
+  /** Cena 3D: a imagem do clipe é desenhada a partir dela. */
+  scene: Scene3D | null;
   keys: Partial<Record<AnimatedProp, Keyframe[]>>;
 }
 
@@ -97,11 +103,14 @@ export interface Clip {
   linked: boolean;
 }
 
-export interface Track { id: string; kind: TrackKind; name: string; muted: boolean; hidden: boolean; clips: Clip[] }
+/** Canal da mesa de som: o de uma trilha ou o geral. */
+export interface Channel { volume: number; pan: number; audio: Effect[] }
+/** `solo`: enquanto alguma trilha estiver em solo, só as marcadas são ouvidas. */
+export interface Track extends Channel { id: string; kind: TrackKind; name: string; muted: boolean; hidden: boolean; solo: boolean; clips: Clip[] }
 
 export interface Project {
   name: string; width: number; height: number; fps: number;
-  media: Media[]; markers: number[];
+  media: Media[]; markers: number[]; master: Channel;
   /** Na ordem da tela: vídeo de cima para baixo, principal, áudio. */
   tracks: Track[];
 }

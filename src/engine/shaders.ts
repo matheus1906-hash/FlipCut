@@ -39,14 +39,18 @@ void main() { uv = pos; gl_Position = vec4(pos * 2. - 1., 0, 1); }`;
 /** Posiciona o clipe no quadro. */
 export const PLACE_VERTEX = `#version 300 es
 in vec2 pos; out vec2 uv, place;
-uniform vec2 frame, size, offset; uniform float rotation; uniform bool mirror;
+uniform vec2 frame, size, offset; uniform vec3 tilt; uniform float rotation; uniform bool mirror;
 void main() {
   place = pos;
   uv = vec2(mirror ? 1. - pos.x : pos.x, pos.y);
   vec2 p = (pos - .5) * size;
   float s = sin(rotation), c = cos(rotation);
-  p = vec2(p.x * c - p.y * s, p.x * s + p.y * c) + offset * frame;
-  gl_Position = vec4(p / frame * 2., 0, 1);
+  p = vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+  // Inclinação com perspectiva: dividir por w afasta o que está longe e mantém a imagem reta sobre o plano.
+  vec3 q = vec3(p.x * cos(tilt.y), p.y, -p.x * sin(tilt.y));
+  q = vec3(q.x, q.y * cos(tilt.x) - q.z * sin(tilt.x), q.y * sin(tilt.x) + q.z * cos(tilt.x));
+  float w = 1. - q.z / (1.8 * max(frame.x, frame.y)) - tilt.z;
+  gl_Position = vec4(q.xy / frame * 2. + offset * 2. * w, 0, w);
 }`;
 
 const HSL = `
@@ -174,8 +178,8 @@ void main() {
 }`;
 
 /** Efeitos medem detalhes numa tela de referência de 1080 linhas: o preview leve e a exportação em 4K saem iguais. */
-export const effectFragment = (e: EffectType) => `${HEAD}${RANDOM}
-uniform sampler2D image; uniform float aspect, time, p0, p1, p2, p3;
+export const effectFragment = (e: EffectType) => e.module ? pluginEffect(e) : `${HEAD}${RANDOM}
+uniform sampler2D image; uniform float aspect, time${e.params.map((_, i) => `, p${i}`).join('')};
 vec4 src(vec2 p) { return texture(image, p); }
 void main() {
   vec2 size = vec2(aspect, 1) * 1080.; vec4 c;
@@ -183,7 +187,7 @@ void main() {
   c.a = clamp(c.a, 0., 1.); result = vec4(clamp(c.rgb, 0., c.a), c.a);
 }`;
 
-export const transitionFragment = (t: TransitionType) => `${HEAD}${RANDOM}
+export const transitionFragment = (t: TransitionType) => t.module ? pluginTransition(t) : `${HEAD}${RANDOM}
 uniform sampler2D from, to; uniform float aspect, k;
 vec4 A(vec2 p) { return texture(from, p); }
 vec4 B(vec2 p) { return texture(to, p); }
@@ -191,6 +195,50 @@ void main() {
   vec4 c;
   ${t.code}
   c.a = clamp(c.a, 0., 1.); result = vec4(clamp(c.rgb, 0., c.a), c.a);
+}`;
+
+// Plugins usam a convenção deles: origem embaixo à esquerda e cor sem multiplicar pela transparência.
+const PLUGIN_HEAD = `#version 300 es
+precision highp float; precision highp int;
+in vec2 uv; out vec4 flipOut;
+#define flipUv uv
+`;
+const pluginEffect = (e: EffectType) => `${PLUGIN_HEAD}
+uniform sampler2D flipImage; uniform float flipAspect, flipTime${e.params.map((_, i) => `, flipP${i}`).join('')};
+vec4 isfColor;
+#define isf_FragNormCoord vec2(uv.x, 1. - uv.y)
+#define vv_FragNormCoord isf_FragNormCoord
+#define RENDERSIZE vec2(flipAspect * 1080., 1080.)
+#define gl_FragCoord vec4(isf_FragNormCoord * RENDERSIZE, 0., 1.)
+#define gl_FragColor isfColor
+#define TIME flipTime
+#define TIMEDELTA .0166667
+#define FRAMEINDEX int(flipTime * 60.)
+#define DATE vec4(2026., 1., 1., flipTime)
+#define PASSINDEX 0
+vec4 isfAt(vec2 q) { vec4 t = texture(flipImage, vec2(q.x, 1. - q.y)); return vec4(t.rgb / max(t.a, 1e-5), t.a); }
+#define IMG_NORM_PIXEL(i, q) isfAt(q)
+#define IMG_PIXEL(i, q) isfAt((q) / RENDERSIZE)
+#define IMG_THIS_PIXEL(i) isfAt(isf_FragNormCoord)
+#define IMG_THIS_NORM_PIXEL(i) isfAt(isf_FragNormCoord)
+#define IMG_SIZE(i) RENDERSIZE
+${e.module}
+#undef gl_FragColor
+void main() {
+  isfColor = vec4(0);
+  isfMain();
+  vec4 c = clamp(isfColor, 0., 1.);
+  flipOut = mix(texture(flipImage, uv), vec4(c.rgb * c.a, c.a), ${e.code});
+}`;
+const pluginTransition = (t: TransitionType) => `${PLUGIN_HEAD}
+uniform sampler2D flipFrom, flipTo; uniform float ratio, progress;
+vec4 getFromColor(vec2 q) { return texture(flipFrom, vec2(q.x, 1. - q.y)); }
+vec4 getToColor(vec2 q) { return texture(flipTo, vec2(q.x, 1. - q.y)); }
+${t.module}
+void main() {
+  vec4 c = transition(vec2(uv.x, 1. - uv.y));
+  float a = clamp(c.a, 0., 1.);
+  flipOut = vec4(clamp(c.rgb, 0., a), a);
 }`;
 
 /** Média gaussiana sobre um nível já reduzido da imagem: desfoque amplo com poucas leituras. */

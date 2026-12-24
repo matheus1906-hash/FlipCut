@@ -1,13 +1,18 @@
-export type EffectCategory = 'Desfoque' | 'Luz' | 'Partículas' | 'Cor' | 'Estilo' | 'Retrô' | 'Distorção' | 'Movimento' | 'Detalhe' | 'Quadro';
-export interface EffectParam { label: string; min: number; max: number; initial: number }
-export interface EffectType { id: string; label: string; category: EffectCategory; params: EffectParam[]; code: string }
+export type EffectCategory = 'Desfoque' | 'Luz' | 'Partículas' | 'Cor' | 'Estilo' | 'Retrô' | 'Distorção' | 'Movimento' | 'Detalhe' | 'Quadro' | 'Plugins';
+export type Unit = 'Hz' | 'dB' | 'ms' | 's' | '%' | ':1' | 'st' | '°' | '';
+/** `unit` diz como mostrar o valor; `steps` lista opções quando o parâmetro não é contínuo. */
+export interface EffectParam { label: string; min: number; max: number; initial: number; unit?: Unit; steps?: string[] }
+export interface EffectType { id: string; label: string; category: EffectCategory; params: EffectParam[]; code: string;
+  /** Código completo de um plugin; nesse caso `code` é a mistura com a imagem original. */
+  module?: string; credit?: string }
 
 export const p = (label: string, initial: number, min = 0, max = 1): EffectParam => ({ label, initial, min, max });
+export const u = (unit: Unit, label: string, initial: number, min: number, max: number): EffectParam => ({ label, initial, min, max, unit });
 export const fx = (category: EffectCategory, id: string, label: string, params: EffectParam[], code: string): EffectType =>
   ({ id, label, category, params, code });
 
-export type TransitionCategory = 'Fusão' | 'Cortina' | 'Movimento' | 'Forma' | 'Zoom' | 'Efeito' | 'Luz' | '3D';
-export interface TransitionType { id: string; label: string; category: TransitionCategory; code: string }
+export type TransitionCategory = 'Fusão' | 'Cortina' | 'Movimento' | 'Forma' | 'Zoom' | 'Efeito' | 'Luz' | '3D' | 'Plugins';
+export interface TransitionType { id: string; label: string; category: TransitionCategory; code: string; module?: string; credit?: string }
 
 export const tr = (category: TransitionCategory, id: string, label: string, code: string): TransitionType => ({ id, label, category, code });
 

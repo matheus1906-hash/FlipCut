@@ -1,20 +1,29 @@
 import { gainAt, isActive, spanSource, spansBetween, type Layer, type Span } from '../core/plan';
-import { FRAME_NUDGE, clamp, isTimed, projectDuration } from '../core/project';
+import { FRAME_NUDGE, clamp, isHeard, isTimed, projectDuration } from '../core/project';
 import { QualityGovernor } from '../core/resources';
-import type { Project, Track } from '../core/types';
-import { connectSound, isPlainSound, type SoundSettings } from './audio';
+import type { Channel, Effect, Project, Side, Track } from '../core/types';
+import { connectSound } from './audio';
 import type { Library } from './library';
 import type { Frame, Renderer } from './renderer';
+import { Chain, needsWorklet, prepareSound, tailOfAll } from './sound';
 
-/** `sound` identifica o tratamento de som atual. */
-interface Voice { sound: string; el: HTMLVideoElement; source: MediaElementAudioSourceNode; gain: GainNode; output: GainNode; target: number }
+interface Voice {
+  el: HTMLVideoElement; source: MediaElementAudioSourceNode; gain: GainNode; chain: Chain; bus: Bus; target: number;
+  /** Tratamento de som atual e versão do projeto em que foi conferido. */
+  sound: string; version: number;
+  /** Até quando fica aberta depois de sair de cena, para os ecos terminarem. */
+  tail: number; until: number;
+}
+/** Canal da mesa: efeitos, volume, posição e medidor. */
+interface Bus { chain: Chain; gain: GainNode; pan: StereoPannerNode; meter: AnalyserNode; version: number }
 
 const PRELOAD = 2; // segundos de antecedência para preparar o próximo clipe
 const MAX_DRIFT = 0.2;
 const MAX_RATE = 8;
 
 const keyOf = ({ clip, media }: Pick<Span, 'clip' | 'media'>) => `${clip.id}:${clip.active}:${media!.id}`;
-const soundOf = (s: SoundSettings) => isPlainSound(s) ? '' : JSON.stringify([s.voice, s.pan, s.eq]);
+const soundOf = (s: Side) => JSON.stringify([s.voice, s.pan, s.eq]);
+const MASTER = 'master';
 
 /** Reprodução em tempo real para o preview. */
 export class Player {
@@ -31,8 +40,32 @@ export class Player {
   private governor = new QualityGovernor(1);
   private fixedQuality: number | null = null;
   private lastFrame = -1;
+  private buses = new Map<string, Bus>();
+  private version = 0;
+  private worklet: Promise<void> | null = null;
+  private workletReady = false;
 
   constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {}
+
+  /** Avisa que o projeto mudou: volumes, efeitos e canais são conferidos no próximo quadro. */
+  changed() { this.version++; this.refresh(); }
+
+  /** Volume de um canal agora, de 0 a 1 por lado; sem `id`, o do som final. */
+  meter(id = MASTER): number {
+    const bus = this.buses.get(id);
+    if (!bus) return 0;
+    const samples = new Float32Array(bus.meter.fftSize);
+    bus.meter.getFloatTimeDomainData(samples);
+    return samples.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  }
+  /** Espectro do som final, em decibéis. */
+  spectrum(id = MASTER): { bins: Float32Array; rate: number } | null {
+    const bus = this.buses.get(id);
+    if (!bus) return null;
+    const bins = new Float32Array(bus.meter.frequencyBinCount);
+    bus.meter.getFloatFrequencyData(bins);
+    return { bins, rate: this.audio.sampleRate };
+  }
 
   /** `quality` fixa a nitidez; null deixa o app ajustar, até `limit`. */
   setQuality(quality: number | null, limit: number) {
@@ -126,8 +159,11 @@ export class Player {
   }
 
   private sync(p: Project, t: number) {
-    const used = new Set<string>();
-    for (const track of p.tracks) for (const span of spansBetween(p, track, t, t + PRELOAD)) {
+    const used = new Set<string>(), now = performance.now();
+    const master = this.bus(MASTER, p.master, null, true);
+    for (const track of p.tracks) {
+      const bus = this.bus(track.id, track, master, isHeard(p, track));
+      for (const span of spansBetween(p, track, t, t + PRELOAD)) {
       if (!span.media || !isTimed(span.media)) continue;
       const url = (this.useProxies && this.lib.proxies.urls.get(span.media.id)) || this.lib.urls.get(span.media.id);
       if (!url) continue;
@@ -136,11 +172,16 @@ export class Player {
       let voice = this.voices.get(key);
       // A cópia leve ficou pronta: troca assim que a reprodução parar.
       if (voice && voice.el.src !== url && !this.playing) { this.close(key, voice); voice = undefined; }
-      voice ??= this.open(key, url);
-      this.shape(voice, span.side);
+      voice ??= this.open(key, url, bus);
+      if (voice.version !== this.version || voice.bus !== bus) this.shape(voice, span.side, bus);
+      voice.until = this.playing ? now + voice.tail * 1000 : 0;
       this.drive(voice, track, span, t);
+      }
     }
-    for (const [key, voice] of this.voices) if (!used.has(key)) this.close(key, voice);
+    for (const [key, voice] of this.voices) if (!used.has(key)) {
+      if (this.playing && now < voice.until) { voice.gain.gain.value = 0; if (!voice.el.paused) voice.el.pause(); } else this.close(key, voice);
+    }
+    for (const [id, bus] of this.buses) if (id !== MASTER && !p.tracks.some(x => x.id === id)) { bus.chain.close(); bus.meter.disconnect(); this.buses.delete(id); }
   }
 
   /** Leva o elemento de mídia ao ponto certo, tocando ou parado. */
@@ -160,26 +201,61 @@ export class Player {
     if (!v.el.seeking && v.target !== wanted) { v.target = wanted; v.el.currentTime = wanted + FRAME_NUDGE; }
   }
 
-  private open(key: string, url: string): Voice {
+  private bus(id: string, channel: Channel, to: Bus | null, heard: boolean): Bus {
+    let bus = this.buses.get(id);
+    if (!bus) {
+      const chain = new Chain(this.audio), gain = new GainNode(this.audio), pan = new StereoPannerNode(this.audio), meter = new AnalyserNode(this.audio, { fftSize: 2048, smoothingTimeConstant: 0.75 });
+      chain.output.connect(gain).connect(pan).connect(meter).connect(to ? to.chain.input : this.audio.destination);
+      bus = { chain, gain, pan, meter, version: -1 };
+      this.buses.set(id, bus);
+    }
+    if (bus.version !== this.version) {
+      bus.version = this.version;
+      bus.gain.gain.setTargetAtTime(heard ? channel.volume : 0, this.audio.currentTime, 0.015);
+      bus.pan.pan.setTargetAtTime(channel.pan, this.audio.currentTime, 0.015);
+      this.setEffects(bus.chain, channel.audio);
+    }
+    return bus;
+  }
+
+  private setEffects(chain: Chain, effects: Effect[]) {
+    if (needsWorklet(effects) && !this.workletReady) {
+      // Só na primeira vez que um efeito precisa: até lá toca sem ele.
+      this.worklet ??= prepareSound(this.audio).then(() => { this.workletReady = true; this.changed(); });
+      return;
+    }
+    chain.set(effects);
+  }
+
+  private open(key: string, url: string, bus: Bus): Voice {
     const el = document.createElement('video');
     el.preload = 'auto'; el.playsInline = true; el.preservesPitch = false;
     el.onseeked = el.onloadeddata = () => this.refresh();
     el.src = url;
     const source = this.audio.createMediaElementSource(el);
-    const gain = this.audio.createGain(), output = this.audio.createGain();
-    source.connect(gain).connect(output).connect(this.audio.destination);
-    const voice = { sound: '', el, source, gain, output, target: NaN };
+    const gain = new GainNode(this.audio, { gain: 0 }), chain = new Chain(this.audio);
+    source.connect(gain).connect(chain.input);
+    chain.output.connect(bus.chain.input);
+    const voice: Voice = { sound: '', version: -1, el, source, gain, chain, bus, target: NaN, tail: 0, until: 0 };
     this.voices.set(key, voice);
     return voice;
   }
 
-  /** Refaz o caminho do som quando equalizador, voz ou posição mudam. */
-  private shape(v: Voice, side: SoundSettings) {
+  /** Refaz o caminho do som só no que mudou. */
+  private shape(v: Voice, side: Side, bus: Bus) {
+    v.version = this.version;
+    v.tail = tailOfAll(side.audio);
+    this.setEffects(v.chain, side.audio);
+    if (v.bus !== bus) {
+      v.bus = bus;
+      v.chain.output.disconnect();
+      v.chain.output.connect(bus.chain.input);
+    }
     const sound = soundOf(side);
     if (v.sound === sound) return;
     v.sound = sound;
     v.gain.disconnect();
-    connectSound(this.audio, v.gain, v.output, side);
+    connectSound(this.audio, v.gain, v.chain.input, side);
   }
 
   private close(key: string, v: Voice) {
@@ -187,7 +263,8 @@ export class Player {
     v.el.pause();
     v.el.removeAttribute('src');
     v.el.load();
-    for (const node of [v.source, v.gain, v.output]) node.disconnect();
+    v.source.disconnect(); v.gain.disconnect();
+    v.chain.close();
     this.voices.delete(key);
   }
 }
