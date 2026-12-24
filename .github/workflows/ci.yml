@@ -13,6 +13,10 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # A versão de servidor da biblioteca de fala baixaria centenas de MB para placas NVIDIA, que o FlipCut não usa.
+  ONNXRUNTIME_NODE_INSTALL: skip
+
 jobs:
   testes:
     strategy:
@@ -83,4 +87,4 @@ jobs:
         timeout-minutes: 8
         run: npm run test:packaged
       - if: matrix.nome == 'windows'
-        run: choco install ffmpeg -y --no-progress && npm run test:packaged
+        run: choco install ffmpeg -y --no-progress && npm run test:packaged && npm run test:update

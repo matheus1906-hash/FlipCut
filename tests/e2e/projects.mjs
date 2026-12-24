@@ -110,6 +110,23 @@ try {
     assert.equal((await ed.clips('main')).length, 1);
     await nearSoon(() => ed.pixel(0.5, 0.5), [0, 0, 255], 6, 'imagem do XML');
   });
+  await step('vídeo já exportado é separado em cenas, texto e som', async () => {
+    await goHome();
+    await page.click('[data-start=import]');
+    await pickFile(() => page.click('[data-way=video]'), fixture('pronto.webm'));
+    await page.locator('[data-option=speech]').uncheck();
+    await page.click('[data-go]');
+    await page.waitForSelector('[data-open]', { timeout: 60_000 });
+    await shot('video-pronto');
+    await page.click('[data-open]');
+    await page.waitForSelector('dialog.importing', { state: 'detached' });
+    assert.equal((await ed.clips('main')).length, 2, 'uma parte para cada cena');
+    assert.equal(await page.locator('.clip[title*="FESTA NA PRAIA"]').count(), 1, 'texto editável');
+    assert.ok((await ed.clips('audio')).length >= 1, 'som separado');
+    await ed.seek(3.5);
+    await page.waitForTimeout(500);
+    await shot('video-aberto');
+  });
   await step('modelo com fotos de exemplo monta um projeto inteiro', async () => {
     await page.click('[data-shelf=templates]');
     assert.ok(Number(/\((\d+)\)/.exec(await page.getAttribute('#shelf [type=search]', 'placeholder'))[1]) >= 2000);

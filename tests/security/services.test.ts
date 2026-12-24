@@ -54,7 +54,7 @@ describe('atualização', () => {
     await expect(u.install()).rejects.toThrow('nenhuma atualização pronta');
     expect(p.quit).not.toHaveBeenCalled();
   });
-  it('troca o AppImage de uma vez e reinicia', async () => {
+  it.skipIf(process.platform === 'win32')('troca o AppImage de uma vez e reinicia', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'app-')), appImage = join(dir, 'FlipCut.AppImage'), script = Buffer.from(`#!/bin/sh\necho ok > "${join(dir, 'abriu')}"\n`), linux = 'FlipCut-9.0.0-linux-x86_64.AppImage';
     writeFileSync(appImage, 'velho');
     const feed = release({}, { name: linux, browser_download_url: url.replace(name, linux), size: script.length, digest: `sha256:${createHash('sha256').update(script).digest('hex')}` });
