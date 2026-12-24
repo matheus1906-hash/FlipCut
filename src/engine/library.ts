@@ -3,10 +3,13 @@ import { parseCube, type Lut } from '../core/lut';
 import { uid } from '../core/project';
 import { LEVELS_PER_SECOND } from '../core/silence';
 import type { Media, Project } from '../core/types';
+import { closedFormat, convertCamera } from './camera';
 import { openInput } from './input';
 import { Proxies } from './proxies';
 import * as storage from './storage';
 
+const MODEL_LIMIT = 300 * 1024 * 1024;
+const CAMERA_FILES = /\.(mxf|mov|mp4|m4v|mts|m2ts|ts|avi|mkv|dv|mpg|mpeg|gxf)$/i;
 const LUT_LIMIT = 20 * 1024 * 1024;
 
 /** Arquivos das mídias abertas e o que foi calculado a partir deles. */
@@ -19,6 +22,10 @@ export class Library {
   readonly levels = new Map<string, Float32Array>();
   readonly proxies = new Proxies();
   onLevels = () => {};
+  /** Arquivo de câmera em conversão agora. */
+  converting: { name: string; progress: number } | null = null;
+  onConvert = () => {};
+  threads = 4;
   /** Um vídeo ficou disponível e ainda não tem cópia leve. */
   onVideo = (_media: Media, _file: Blob) => {};
 
@@ -41,9 +48,29 @@ export class Library {
   }
 
   async import(file: File): Promise<Media> {
-    const media = await probe(file);
-    await this.adopt(media, file);
+    const { media, playable } = await this.prepare(file);
+    await this.adopt(media, playable);
     return media;
+  }
+
+  /** Religa uma mídia perdida ao arquivo original. */
+  async relink(media: Media, file: File) { await this.adopt(media, (await this.prepare(file)).playable); }
+
+  /** Descobre o que é o arquivo; o que o navegador não toca vira uma cópia de edição. */
+  private async prepare(file: File): Promise<{ media: Media; playable: Blob }> {
+    const closed = closedFormat(file.name);
+    if (closed) throw new Error(closed);
+    try { return { media: await probe(file), playable: file }; } catch (e) {
+      if (!CAMERA_FILES.test(file.name) && !file.type.startsWith('video/')) throw e;
+      this.converting = { name: file.name, progress: 0 };
+      this.onConvert();
+      try {
+        const { file: copy } = await convertCamera(file, this.threads, progress => { this.converting = { name: file.name, progress }; this.onConvert(); });
+        // Nome e tamanho continuam os do original, para religar depois.
+        const media = await probe(new File([copy], file.name, { type: copy.type }));
+        return { media: { ...media, size: file.size }, playable: copy };
+      } finally { this.converting = null; this.onConvert(); }
+    }
   }
 
   /** Associa um arquivo a uma mídia que já existe no projeto. */
@@ -54,6 +81,7 @@ export class Library {
 
   private async open(m: Media, file: Blob) {
     if (m.kind === 'lut') this.luts.set(m.id, parseCube(await file.text()));
+    if (m.kind === 'model') await (await import('./stage3d')).checkModel(file);
     if (m.kind === 'image') this.images.set(m.id, await createImageBitmap(file));
     this.files.set(m.id, file);
     this.urls.set(m.id, URL.createObjectURL(file));
@@ -75,6 +103,7 @@ export class Library {
 
 function probe(file: File): Promise<Media> {
   if (/\.cube$/i.test(file.name)) return probeLut(file);
+  if (/\.glb$/i.test(file.name)) return probeModel(file);
   return file.type.startsWith('image/') ? probeImage(file) : probeTimed(file);
 }
 
@@ -86,6 +115,11 @@ async function probeLut(file: File) {
   if (file.size > LUT_LIMIT) throw new Error('LUT grande demais');
   parseCube(await file.text());
   return describe(file, { kind: 'lut' });
+}
+
+async function probeModel(file: File) {
+  if (file.size > MODEL_LIMIT) throw new Error('modelo 3D grande demais');
+  return describe(file, { kind: 'model' });
 }
 
 async function probeImage(file: File) {

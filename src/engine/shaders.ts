@@ -1,6 +1,7 @@
 // Convenção: em toda imagem de trabalho, v = 0 é o topo. Só a passagem final, para a tela, inverte.
 import type { EffectType } from '../core/catalog/effects';
 import type { TransitionType } from '../core/catalog/transitions';
+import { profileCode, type CameraProfile } from '../core/catalog/cameras';
 import { BLENDS } from '../core/types';
 
 const HEAD = `#version 300 es
@@ -98,16 +99,52 @@ void main() {
   result = vec4(s.rgb * (1. - b.a) + b.rgb * (1. - s.a) + mixed * s.a * b.a, s.a + b.a - s.a * b.a);
 }`;
 
+/** Converte o sinal logarítmico de uma câmera para as cores da tela. */
+export const profileFragment = (p: CameraProfile) => `${HEAD}
+uniform sampler2D image;
+void main() {
+  vec4 t = texture(image, uv);
+  vec3 x = clamp(t.rgb / max(t.a, 1e-5), 0., 1.);
+  ${profileCode(p)}
+  light = max(light, 0.);
+  // Curva de tela com ombro suave: o cinza médio fica no lugar e os brilhos muito fortes não estouram de uma vez.
+  float peak = max(light.r, max(light.g, light.b)), soft = peak > .6 ? .6 + .4 * (1. - exp(-(peak - .6) / .9)) : peak;
+  light *= peak > 0. ? soft / peak : 1.;
+  result = vec4(clamp(pow(light, vec3(1. / 2.2)), 0., 1.) * t.a, t.a);
+}`;
+
 /** Recorta pela cor do fundo. */
 export const KEY_FRAGMENT = `${HEAD}
-uniform sampler2D image; uniform vec3 keyColor; uniform float similarity, softness;
+uniform sampler2D image; uniform vec3 keyColor; uniform float similarity, softness, spill, shrink, smoothness, aspect; uniform int mode;
 vec2 chroma(vec3 c) { return vec2(dot(c, vec3(-.1146, -.3854, .5)), dot(c, vec3(.5, -.4542, -.0458))); }
+float matte(vec2 p) {
+  vec4 t = texture(image, p);
+  vec3 c = t.rgb / max(t.a, 1e-5);
+  // Por cor, pelas partes claras ou pelas escuras.
+  float away = mode == 0 ? distance(chroma(c), chroma(keyColor)) : mode == 1 ? 1. - luma(c) : luma(c);
+  return t.a * smoothstep(similarity * .5, similarity * .5 + softness * .5 + .001, away);
+}
 void main() {
   vec4 t = texture(image, uv);
   vec3 c = t.rgb / max(t.a, 1e-5);
-  float a = t.a * smoothstep(similarity * .5, similarity * .5 + softness * .5 + .001, distance(chroma(c), chroma(keyColor)));
-  // Tira o reflexo verde ou azul que sobra nas bordas.
-  if (keyColor.g > keyColor.b) c.g = min(c.g, max(c.r, c.b)); else c.b = min(c.b, max(c.r, c.g));
+  float a = matte(uv);
+  if (shrink + smoothness > 0.) {
+    // Encolhe o recorte para dentro e suaviza o contorno.
+    float least = a, sum = a, r = (shrink + smoothness) * .006;
+    for (int i = 0; i < 16; i++) {
+      float f = float(i) * 2.39996, m = matte(uv + vec2(cos(f), sin(f) * aspect) * r * sqrt((float(i) + 1.) / 16.));
+      least = min(least, m); sum += m;
+    }
+    a = mix(mix(a, least, min(1., shrink * 4.)), min(a, sum / 17.), smoothness * .8);
+  }
+  // Tira o reflexo da cor do fundo que sobra na pessoa.
+  if (mode == 0) {
+    vec3 clean = c;
+    if (keyColor.g > max(keyColor.r, keyColor.b)) clean.g = min(c.g, max(c.r, c.b));
+    else if (keyColor.b > keyColor.r) clean.b = min(c.b, max(c.r, c.g));
+    else clean.r = min(c.r, max(c.g, c.b));
+    c = mix(c, clean + (luma(c) - luma(clean)) * .5, spill);
+  }
   result = vec4(c * a, a);
 }`;
 

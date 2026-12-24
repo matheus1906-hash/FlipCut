@@ -104,6 +104,14 @@ export function sceneLayers(p: Project, l: Layer): Layer[] {
       source: clamp(l.local, 0, Math.max(0, media.duration - 0.02)) }] : [];
   });
 }
+/** Vídeos dentro de uma cena 3D, como trechos mudos que tocam junto com ela. */
+export function screensOf(p: Project, s: Span): Span[] {
+  if (!s.side.scene) return [];
+  return mediaOfScene(s.side.scene).flatMap(id => {
+    const media = mediaById(p, id);
+    return media?.kind === 'video' ? [{ ...s, clip: { ...s.clip, id: screenKey(s.clip.id, id) }, side: { ...s.side, in: 0, speed: 1, audio: [] }, media: { ...media, hasAudio: false } }] : [];
+  });
+}
 export const screenKey = (clipId: string, mediaId: string) => `${clipId}~${mediaId}`;
 
 /** Todas as camadas necessárias em `t`, inclusive as que estão saindo e as de dentro das cenas 3D. */

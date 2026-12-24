@@ -1,4 +1,4 @@
-import { gainAt, isActive, spanSource, spansBetween, type Layer, type Span } from '../core/plan';
+import { gainAt, isActive, screensOf, spanSource, spansBetween, type Layer, type Span } from '../core/plan';
 import { FRAME_NUDGE, clamp, isHeard, isTimed, projectDuration } from '../core/project';
 import { QualityGovernor } from '../core/resources';
 import type { Channel, Effect, Project, Side, Track } from '../core/types';
@@ -163,19 +163,20 @@ export class Player {
     const master = this.bus(MASTER, p.master, null, true);
     for (const track of p.tracks) {
       const bus = this.bus(track.id, track, master, isHeard(p, track));
-      for (const span of spansBetween(p, track, t, t + PRELOAD)) {
-      if (!span.media || !isTimed(span.media)) continue;
-      const url = (this.useProxies && this.lib.proxies.urls.get(span.media.id)) || this.lib.urls.get(span.media.id);
-      if (!url) continue;
-      const key = keyOf(span);
-      used.add(key);
-      let voice = this.voices.get(key);
-      // A cópia leve ficou pronta: troca assim que a reprodução parar.
-      if (voice && voice.el.src !== url && !this.playing) { this.close(key, voice); voice = undefined; }
-      voice ??= this.open(key, url, bus);
-      if (voice.version !== this.version || voice.bus !== bus) this.shape(voice, span.side, bus);
-      voice.until = this.playing ? now + voice.tail * 1000 : 0;
-      this.drive(voice, track, span, t);
+      const spans = spansBetween(p, track, t, t + PRELOAD);
+      for (const span of [...spans, ...spans.flatMap(x => screensOf(p, x))]) {
+        if (!span.media || !isTimed(span.media)) continue;
+        const url = (this.useProxies && this.lib.proxies.urls.get(span.media.id)) || this.lib.urls.get(span.media.id);
+        if (!url) continue;
+        const key = keyOf(span);
+        used.add(key);
+        let voice = this.voices.get(key);
+        // A cópia leve ficou pronta: troca assim que a reprodução parar.
+        if (voice && voice.el.src !== url && !this.playing) { this.close(key, voice); voice = undefined; }
+        voice ??= this.open(key, url, bus);
+        if (voice.version !== this.version || voice.bus !== bus) this.shape(voice, span.side, bus);
+        voice.until = this.playing ? now + voice.tail * 1000 : 0;
+        this.drive(voice, track, span, t);
       }
     }
     for (const [key, voice] of this.voices) if (!used.has(key)) {

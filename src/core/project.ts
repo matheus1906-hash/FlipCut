@@ -1,4 +1,4 @@
-import type { Channel, Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
+import type { Channel, ChromaKey, Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
 
 export const MIN_DURATION = 0.1;
 export const STILL_DURATION = 4;
@@ -22,6 +22,7 @@ export const makeNode = (name = 'Nó 1'): ColorNode => ({
   qualifier: { on: false, hue: 0.33, hueWidth: 0.12, satMin: 0.15, satMax: 1, lumMin: 0, lumMax: 1, softness: 0.1 },
 });
 
+export const neutralKey = (): ChromaKey => ({ on: false, mode: 'color', color: '#00b140', similarity: 0.3, softness: 0.15, spill: 1, shrink: 0, smooth: 0 });
 export const makeChannel = (): Channel => ({ volume: 1, pan: 0, audio: [] });
 export const makeTrack = (kind: TrackKind, name: string): Track =>
   ({ id: uid(), kind, name, muted: false, hidden: false, solo: false, ...makeChannel(), clips: [] });
@@ -41,8 +42,8 @@ export function makeSide(media: Media | null, over: Partial<Side> = {}): Side {
     in: 0, duration: media && isTimed(media) ? Math.max(MIN_DURATION, media.duration) : STILL_DURATION, speed: 1,
     volume: 1, fadeIn: 0, fadeOut: 0, voice: false, pan: 0, eq: { low: 0, mid: 0, high: 0 }, audio: [],
     opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, tiltX: 0, tiltY: 0, depth: 0, mirror: false, blend: 'normal', blur: 0, fillBlur: false,
-    nodes: [makeNode()], effects: [], mask: fullWindow(), adjust: false, scene: null,
-    chroma: { on: false, color: '#00b140', similarity: 0.3, softness: 0.15 }, keys: {}, ...over,
+    nodes: [makeNode()], effects: [], mask: fullWindow(), adjust: false, profile: '', scene: null,
+    chroma: neutralKey(), keys: {}, ...over,
   };
 }
 

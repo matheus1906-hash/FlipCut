@@ -1,14 +1,15 @@
 import { effectById, type EffectType } from '../core/catalog/effects';
 import { transitionById } from '../core/catalog/transitions';
+import { profileById } from '../core/catalog/cameras';
 import { hexToRgb } from '../core/color';
 import type { Lut } from '../core/lut';
 import { visualsAt, type Layer, type Visual } from '../core/plan';
 import { fullWindow } from '../core/project';
-import { BLENDS, type Blend, type Project, type Side } from '../core/types';
+import { BLENDS, KEY_MODES, type Blend, type Project, type Side } from '../core/types';
 import { blur } from './blur';
 import { Program, makeTexture } from './gl';
 import { Grading, setWindow } from './grading';
-import { BLUR_FRAGMENT, FULL_VERTEX, KEY_FRAGMENT, PLACE_FRAGMENT, PLACE_VERTEX, PRESENT_FRAGMENT, effectFragment, transitionFragment } from './shaders';
+import { BLUR_FRAGMENT, FULL_VERTEX, KEY_FRAGMENT, PLACE_FRAGMENT, PLACE_VERTEX, PRESENT_FRAGMENT, effectFragment, profileFragment, transitionFragment } from './shaders';
 import { Targets, type Target } from './targets';
 import { Titles } from './titles';
 
@@ -208,7 +209,9 @@ export class Renderer {
       if (current) this.targets.give(current);
       current = out;
     };
-    if (side.chroma.on) pass(input => this.useKey(side, input));
+    if (side.chroma.on) pass(input => this.useKey(side, input, aspect));
+    const profile = side.profile ? profileById(side.profile) : null;
+    if (profile) pass(input => this.program(`c:${profile.id}`, () => profileFragment(profile)).bind({ image: input }));
     if (this.bare) return current;
     for (const node of Grading.active(side.nodes, this.highlighted)) {
       pass(input => this.grading.use(node, input, aspect, node.lutId ? this.lutOf(node.lutId) : null, node.id === this.highlighted));
@@ -227,12 +230,17 @@ export class Renderer {
     return current;
   }
 
-  private useKey({ chroma }: Side, image: WebGLTexture) {
+  private useKey({ chroma }: Side, image: WebGLTexture, aspect: number) {
     const program = this.program('key', () => KEY_FRAGMENT);
     program.bind({ image });
     this.gl.uniform3f(program.at('keyColor'), ...hexToRgb(chroma.color));
     program.float('similarity', chroma.similarity);
     program.float('softness', chroma.softness);
+    program.float('spill', chroma.spill);
+    program.float('shrink', chroma.shrink);
+    program.float('smoothness', chroma.smooth);
+    program.float('aspect', aspect);
+    program.int('mode', KEY_MODES.indexOf(chroma.mode));
   }
 
   private useEffect(type: EffectType, values: number[], image: WebGLTexture, aspect: number, time: number) {

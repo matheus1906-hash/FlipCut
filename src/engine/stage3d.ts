@@ -19,13 +19,13 @@ const ease = (k: number) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
 const overshoot = (k: number) => { const x = Math.min(1, Math.max(0, k)) - 1; return 1 + 2.7 * x ** 3 + 1.7 * x ** 2; };
 
 const LIGHTING: Record<Light, { key: string; keyPower: number; from: [number, number, number]; rim: string; rimPower: number; room: number }> = {
-  studio: { key: '#ffffff', keyPower: 2.4, from: [3, 5, 5], rim: '#bcd4ff', rimPower: 1.6, room: 0.75 },
+  studio: { key: '#ffffff', keyPower: 2.4, from: [3, 5, 5], rim: '#bcd4ff', rimPower: 1.6, room: 0.55 },
   sun: { key: '#fff1d6', keyPower: 3.6, from: [5, 6, 3], rim: '#8fc4ff', rimPower: 0.8, room: 0.6 },
-  sunset: { key: '#ff9a55', keyPower: 3.4, from: [6, 1.6, 2], rim: '#7a5cff', rimPower: 2, room: 0.4 },
+  sunset: { key: '#ff9a55', keyPower: 3.4, from: [6, 1.6, 2], rim: '#7a5cff', rimPower: 2, room: 0.35 },
   neon: { key: '#ff3ea5', keyPower: 3.2, from: [-5, 2, 4], rim: '#21d4fd', rimPower: 4.2, room: 0.25 },
-  drama: { key: '#ffffff', keyPower: 4.6, from: [-4, 6, 1], rim: '#ffb224', rimPower: 1.4, room: 0.12 },
-  soft: { key: '#ffffff', keyPower: 1.2, from: [1, 6, 4], rim: '#ffffff', rimPower: 0.6, room: 1.1 },
-  night: { key: '#6f8dff', keyPower: 1.8, from: [-3, 5, 2], rim: '#c3d0ff', rimPower: 1.4, room: 0.18 },
+  drama: { key: '#ffffff', keyPower: 4.6, from: [-4, 6, 1], rim: '#ffb224', rimPower: 1.4, room: 0.35 },
+  soft: { key: '#ffffff', keyPower: 1.3, from: [1, 6, 4], rim: '#ffffff', rimPower: 0.5, room: 0.6 },
+  night: { key: '#6f8dff', keyPower: 1.8, from: [-3, 5, 2], rim: '#c3d0ff', rimPower: 1.4, room: 0.3 },
   stage: { key: '#fff4e0', keyPower: 4, from: [0, 7, 3], rim: '#a23bff', rimPower: 3.6, room: 0.2 },
 };
 
@@ -45,7 +45,7 @@ export class Stage3D implements SceneSource {
 
   private constructor(private models: Map<string, T.Group>) {
     this.gl = new T.WebGLRenderer({ canvas: this.canvas as unknown as HTMLCanvasElement, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    this.gl.toneMapping = T.ACESFilmicToneMapping;
+    this.gl.toneMapping = T.NeutralToneMapping;
     this.gl.shadowMap.enabled = true;
     this.gl.shadowMap.type = T.PCFSoftShadowMap;
     this.gl.setPixelRatio(1);
@@ -163,20 +163,20 @@ export class Stage3D implements SceneSource {
       trash.push(texture);
     }
     if (scene.floor) {
-      const geometry = new T.CircleGeometry(60, 64), material = scene.backdrop === 'none' ? new T.ShadowMaterial({ opacity: 0.4 })
-        : new T.MeshStandardMaterial({ color: scene.accent, roughness: 0.32, metalness: 0.35 });
+      // A borda some aos poucos: o chão se junta ao fundo sem uma linha no horizonte.
+      const geometry = new T.CircleGeometry(16, 64), fade = spot(), material = scene.backdrop === 'none' ? new T.ShadowMaterial({ opacity: 0.4 })
+        : new T.MeshStandardMaterial({ color: scene.accent, roughness: 0.45, metalness: 0.2, map: fade, transparent: true });
       const floor = new T.Mesh(geometry, material);
       floor.rotation.x = -Math.PI / 2; floor.position.y = -1.2; floor.receiveShadow = true;
-      if (!world.fog && scene.backdrop !== 'none') world.fog = new T.Fog(scene.accent, 14, 48);
       world.add(floor);
-      trash.push(geometry, material);
+      trash.push(geometry, material, fade);
     }
   }
 
   private group(world: T.Scene, s: Solid, screens: Built['screens'], trash: { dispose(): void }[]): Group {
     const root = new T.Group();
     root.position.set(s.x, s.y, s.z);
-    root.rotation.set(s.rx * Math.PI / 180, s.ry * Math.PI / 180, s.rz * Math.PI / 180);
+    if (TURNS_TOGETHER.has(s.layout)) root.rotation.set(...turnOf(s));
     world.add(root);
     const special = SPECIAL[s.kind]?.(s, trash);
     if (special) { special.object.scale.setScalar(s.size); root.add(special.object); return { solid: s, items: [], instanced: null, animate: special.animate }; }
@@ -311,6 +311,10 @@ export class Stage3D implements SceneSource {
 const INSTANCED = new Set<Solid['kind']>(['box', 'round', 'sphere', 'cylinder', 'cone', 'torus', 'knot', 'gem', 'capsule', 'star', 'heart', 'arrow', 'coin', 'spring', 'building']);
 const DEVICES = new Set<Solid['kind']>(['phone', 'laptop', 'tv', 'frame', 'podium']);
 
+/** Nestes arranjos a rotação gira o conjunto; nos outros, cada peça. */
+const TURNS_TOGETHER = new Set<Solid['layout']>(['single', 'grid', 'ring', 'globe', 'helix']);
+const turnOf = (s: Solid): [number, number, number] => [s.rx * Math.PI / 180, s.ry * Math.PI / 180, s.rz * Math.PI / 180];
+
 function shaded<M extends T.Mesh>(mesh: M, trash: { dispose(): void }[]) {
   mesh.castShadow = mesh.receiveShadow = true;
   trash.push(mesh.geometry, ...[mesh.material].flat());
@@ -319,7 +323,7 @@ function shaded<M extends T.Mesh>(mesh: M, trash: { dispose(): void }[]) {
 
 /** Lugar de cada peça quando há várias. */
 function home(s: Solid, i: number, n: number): { home: T.Vector3; turn: T.Euler } {
-  const gap = 1.35 * s.spread * Math.max(0.2, s.size), at = new T.Vector3(), turn = new T.Euler(), angle = i / n * TAU;
+  const gap = 1.35 * s.spread * Math.max(0.2, s.size), at = new T.Vector3(), turn = new T.Euler(...(TURNS_TOGETHER.has(s.layout) ? [0, 0, 0] as const : turnOf(s))), angle = i / n * TAU;
   switch (s.layout) {
     case 'row': at.x = (i - (n - 1) / 2) * gap; break;
     case 'stack': at.y = (i - (n - 1) / 2) * gap * 0.8; break;
@@ -327,6 +331,7 @@ function home(s: Solid, i: number, n: number): { home: T.Vector3; turn: T.Euler 
     case 'grid': {
       const columns = Math.ceil(Math.sqrt(n * 1.6)), rows = Math.ceil(n / columns);
       at.set((i % columns - (columns - 1) / 2) * gap, ((rows - 1) / 2 - Math.floor(i / columns)) * gap * 0.78, 0);
+      if (s.kind === 'building') at.set(at.x, 0, at.y);
       break;
     }
     case 'ring': { const r = Math.max(gap, gap * n / TAU); at.set(Math.sin(angle) * r, 0, Math.cos(angle) * r); turn.y = angle; break; }
@@ -378,6 +383,7 @@ function pose(s: Solid, { object: o, home: h, turn, size, index: i, total }: Ite
   o.position.set(x, y, z);
   o.rotation.set(rx, ry, rz, turn.order);
   o.scale.setScalar(Math.max(1e-4, scale));
+  if (s.kind === 'building') o.scale.y *= (0.5 + chance(i, 3) ** 2 * 3.5) * s.thick * 4;
 }
 
 function materialOf(finish: Finish, color: string, accent: string): T.Material {
@@ -386,10 +392,10 @@ function materialOf(finish: Finish, color: string, accent: string): T.Material {
     case 'metal': return new T.MeshStandardMaterial({ color, roughness: 0.28, metalness: 1 });
     case 'chrome': return new T.MeshStandardMaterial({ color: new T.Color(color).lerp(new T.Color('#ffffff'), 0.6), roughness: 0.05, metalness: 1, envMapIntensity: 1.6 });
     case 'glass': return new T.MeshPhysicalMaterial({ color, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.42, clearcoat: 1, envMapIntensity: 1.8, side: T.DoubleSide, depthWrite: false });
-    case 'glow': return new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.7, roughness: 0.5 });
+    case 'glow': return new T.MeshStandardMaterial({ color: '#000000', emissive: color, emissiveIntensity: 1, roughness: 0.5 });
     case 'toon': return new T.MeshToonMaterial({ color });
     case 'wire': return new T.MeshBasicMaterial({ color, wireframe: true });
-    default: return new T.MeshPhysicalMaterial({ color, roughness: 0.3, metalness: 0.05, clearcoat: 0.8, clearcoatRoughness: 0.15, sheenColor: new T.Color(accent) });
+    default: return new T.MeshPhysicalMaterial({ color, roughness: 0.38, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.2, sheenColor: new T.Color(accent) });
   }
 }
 const screenMaterial = (map: T.Texture) => new T.MeshBasicMaterial({ map, toneMapped: false, side: T.DoubleSide });
@@ -421,14 +427,14 @@ function geometryOf(s: Solid): T.BufferGeometry {
     case 'sphere': return new T.SphereGeometry(0.65, 48, 32);
     case 'cylinder': return new T.CylinderGeometry(0.55, 0.55, Math.max(0.1, s.thick * 4.4), 56);
     case 'cone': return new T.ConeGeometry(0.6, 1.2, 48);
-    case 'torus': return new T.TorusGeometry(0.55, 0.1 + s.thick * 0.5, 28, 72);
+    case 'torus': return new T.TorusGeometry(0.55, 0.03 + s.thick * 0.6, 28, 72);
     case 'knot': return new T.TorusKnotGeometry(0.5, 0.08 + s.thick * 0.35, 160, 20);
     case 'gem': return new T.OctahedronGeometry(0.75, 0);
     case 'capsule': return new T.CapsuleGeometry(0.35, 0.7, 10, 28);
     case 'star': return flat(star, s.thick);
     case 'heart': return flat(heart, s.thick);
     case 'arrow': return flat(arrow, s.thick);
-    case 'coin': return new T.CylinderGeometry(0.65, 0.65, 0.05 + s.thick * 0.3, 64).rotateX(Math.PI / 2);
+    case 'coin': return new T.CylinderGeometry(0.65, 0.65, 0.05 + s.thick * 0.3, 64).rotateX(Math.PI / 2).rotateZ(-Math.PI / 2);
     case 'spring': return new T.TubeGeometry(new Coil(), 180, 0.05 + s.thick * 0.2, 12);
     case 'building': return new T.BoxGeometry(0.8, 1, 0.8).translate(0, 0.5, 0);
     case 'screen': return new T.PlaneGeometry(1.6, 1);

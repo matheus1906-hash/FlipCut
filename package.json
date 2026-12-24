@@ -25,7 +25,6 @@
     "@huggingface/transformers": "4.3.2",
     "@mediabunny/aac-encoder": "^1.66.8",
     "@mediabunny/mp3-encoder": "^1.66.8",
-    "@mediabunny/prores": "^1.66.8",
     "mediabunny": "^1.66.8",
     "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "three": "^0.188.0"

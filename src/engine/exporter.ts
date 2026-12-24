@@ -1,5 +1,7 @@
 import { AudioBufferSource, BufferTarget, EncodedPacket, EncodedVideoPacketSource, Output, QUALITY_HIGH, StreamTarget, type Input } from 'mediabunny';
 import { activeSide, projectDuration } from '../core/project';
+import { mediaOfScene } from '../core/scene';
+import { pluginsOf } from './plugin-store';
 import { workersFor, type Budget } from '../core/resources';
 import type { Project } from '../core/types';
 import { AudioMixer } from './audio';
@@ -31,7 +33,7 @@ class Sources {
 
 /** Arquivos que o vídeo realmente usa. A exportação lê sempre os originais, nunca as cópias leves. */
 function filesOf(p: Project, lib: Library): Map<string, Blob> {
-  const used = new Set(p.tracks.flatMap(t => t.clips).map(activeSide).flatMap(s => [s.mediaId, ...s.nodes.map(n => n.lutId)]));
+  const used = new Set(p.tracks.flatMap(t => t.clips).map(activeSide).flatMap(s => [s.mediaId, ...s.nodes.map(n => n.lutId), ...(s.scene ? mediaOfScene(s.scene) : [])]));
   const files = new Map<string, Blob>();
   for (const m of p.media) if (used.has(m.id)) {
     const file = lib.files.get(m.id);
@@ -76,7 +78,7 @@ async function run(project: Project, lib: Library, o: ExportOptions, workers: nu
 
   const video = o.format.video ? new EncodedVideoPacketSource(o.format.video) : null;
   if (video) output.addVideoTrack(video, { frameRate: p.fps });
-  const pool = video && new SegmentPool({ project: p, files, formatId: o.format.id, shortSide: o.shortSide, quality: o.quality }, splitFrames(frames, p.fps, workers), workers);
+  const pool = video && new SegmentPool({ project: p, files, formatId: o.format.id, shortSide: o.shortSide, quality: o.quality, plugins: pluginsOf(p) }, splitFrames(frames, p.fps, workers), workers);
   const pieces = pool?.pieces(signal);
   const audio = new AudioBufferSource({ codec: o.format.audio, ...(o.format.audio.startsWith('pcm') ? {} : { quality: QUALITY_HIGH }) });
   output.addAudioTrack(audio);

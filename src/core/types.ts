@@ -55,7 +55,9 @@ export interface Equalizer { low: number; mid: number; high: number }
 /** Um efeito aplicado; `values` segue a ordem dos parâmetros no catálogo. */
 export interface Effect { type: string; on: boolean; values: number[] }
 
-export interface ChromaKey { on: boolean; color: string; similarity: number; softness: number }
+export const KEY_MODES = ['color', 'light', 'dark'] as const;
+/** `mode`: recorta por cor, pelas partes claras ou pelas escuras. */
+export interface ChromaKey { on: boolean; mode: (typeof KEY_MODES)[number]; color: string; similarity: number; softness: number; spill: number; shrink: number; smooth: number }
 
 export const ANIMATED = ['scale', 'x', 'y', 'rotation', 'tiltX', 'tiltY', 'depth', 'opacity', 'volume'] as const;
 export type AnimatedProp = (typeof ANIMATED)[number];
@@ -89,6 +91,8 @@ export interface Side extends Record<AnimatedProp, number> {
   nodes: ColorNode[]; effects: Effect[]; mask: Window; chroma: ChromaKey;
   /** Camada de ajuste: não tem imagem própria, só altera o que está embaixo. */
   adjust: boolean;
+  /** Perfil de cor da câmera, convertido antes de qualquer ajuste; vazio quando o vídeo já vem pronto para a tela. */
+  profile: string;
   /** Cena 3D: a imagem do clipe é desenhada a partir dela. */
   scene: Scene3D | null;
   keys: Partial<Record<AnimatedProp, Keyframe[]>>;

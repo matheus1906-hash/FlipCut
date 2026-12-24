@@ -1,5 +1,9 @@
 // Desenha e grava trechos do vídeo fora da tela principal. Vários destes trabalham ao mesmo tempo.
 import { CanvasSource, NullTarget, Output, type Input } from 'mediabunny';
+import { addEffects } from '../core/catalog/effects';
+import { addTransitions } from '../core/catalog/transitions';
+import type { PluginSet } from '../core/plugins';
+import { attachScenes } from './scenes';
 import { parseCube, type Lut } from '../core/lut';
 import { layersAt } from '../core/plan';
 import type { Project } from '../core/types';
@@ -8,7 +12,7 @@ import { FrameReader } from './frames';
 import { openInput } from './input';
 import { Renderer } from './renderer';
 
-export interface Job { project: Project; files: Map<string, Blob>; formatId: string; shortSide: number; quality: Quality }
+export interface Job { project: Project; files: Map<string, Blob>; formatId: string; shortSide: number; quality: Quality; plugins: PluginSet }
 export interface Segment { index: number; from: number; to: number }
 export interface Packet { data: Uint8Array; type: 'key' | 'delta'; timestamp: number; duration: number }
 export type ToWorker = { job: Job } | { segment: Segment };
@@ -33,13 +37,17 @@ class SegmentWriter {
   }
 
   static async create(job: Job) {
+    addEffects(job.plugins.effects);
+    addTransitions(job.plugins.transitions);
     const images = new Map<string, ImageBitmap>(), luts = new Map<string, Lut>();
     for (const m of job.project.media) {
       const file = job.files.get(m.id);
       if (file && m.kind === 'image') images.set(m.id, await createImageBitmap(file));
       if (file && m.kind === 'lut') luts.set(m.id, parseCube(await file.text()));
     }
-    return new SegmentWriter(job, images, luts);
+    const writer = new SegmentWriter(job, images, luts);
+    await attachScenes(writer.renderer, job.project, id => job.files.get(id) ?? null);
+    return writer;
   }
 
   async write({ index, from, to }: Segment) {

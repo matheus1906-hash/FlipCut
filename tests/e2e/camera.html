@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">
+import { convertCamera } from '/src/engine/camera.ts';
+import { openInput } from '/src/engine/input.ts';
+import { CanvasSink, AudioBufferSink } from 'mediabunny';
+window.bench = { async convert() {
+  const file = document.querySelector('#file').files[0], started = performance.now();
+  let steps = 0;
+  const { file: out, info } = await convertCamera(file, 4, () => steps++);
+  const input = openInput(out), video = await input.getPrimaryVideoTrack(), audio = await input.getPrimaryAudioTrack();
+  const shot = await new CanvasSink(video).getCanvas(1), g = shot.canvas.getContext('2d');
+  const at = (x, y) => [...g.getImageData(shot.canvas.width * x, shot.canvas.height * y, 1, 1).data].slice(0, 3);
+  let peak = 0;
+  for await (const { buffer } of new AudioBufferSink(audio).buffers(0.5, 1)) for (const v of buffer.getChannelData(0)) peak = Math.max(peak, Math.abs(v));
+  return { info, codec: await video.getCodec(), size: [shot.canvas.width, shot.canvas.height], duration: await input.computeDuration(), peak, colors: [at(.05, .3), at(.5, .95), at(.95, .3)], steps, ms: Math.round(performance.now() - started) };
+} };
+</script>
