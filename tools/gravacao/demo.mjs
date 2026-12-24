@@ -182,7 +182,7 @@ await step('Cor: visuais prontos, rodas, curvas e medidores', async () => {
   await click(); await wait(900);
   await drag('.disc >> nth=0', [0.5, 0.5], [0.44, 0.6]); await drag('.disc >> nth=2', [0.5, 0.5], [0.57, 0.42]);
   await slide('Saturação', 0.6); await slide('Contraste', 0.56);
-  await drag('.curve', [0.5, 0.5], [0.46, 0.42], 900); await wait(500);
+  await drag('.curve', [0.5, 0.5], [0.53, 0.58], 900); await wait(500);
   for (const kind of ['waveform', 'vector', 'histogram']) await pick('.scope-kind select', kind);
   await key('c', 2500); await key('c', 400);
 });
@@ -236,11 +236,14 @@ await step('Cada palavra acende na hora em que é dita', async () => {
   await go(b.x + 1.2 * scale, r.y + 10); await click(); await play(7500);
 });
 await step('Música que abaixa sozinha durante a fala', async () => {
-  await key('Home'); await tap(card('musica')); await wait(700);
+  await seek(9.5); await tap(card('musica')); await wait(700);
   await command('durante a fala'); await wait(1500);
 });
 await step('Sete idiomas, com troca na hora', async () => {
-  for (const id of ['en', 'es', 'fr', 'de', 'ja', 'zh', 'pt']) { await pick('#language', id); await wait(500); }
+  for (const id of ['en', 'es', 'fr', 'de', 'ja', 'zh', 'pt']) {
+    await pick('#language', id); await wait(700);
+    if ((await page.textContent('body')).includes('undefined')) throw new Error(`texto faltando em ${id}`);
+  }
 });
 await step('Desempenho: quanto do computador usar', async () => {
   await tap('#cmd-performance'); await wait(1000);
@@ -274,7 +277,7 @@ await step('Arquivo pronto', async entry => {
   if (!WIN) return;
   if (!existsSync(target)) throw new Error('arquivo exportado não apareceu');
   console.log('arquivo', statSync(target).size);
-  spawn('explorer.exe', [`/select,${target}`], { windowsVerbatimArguments: false, stdio: 'ignore' }); await wait(5000);
+  spawn('explorer.exe', [`/select,${target}`], { windowsVerbatimArguments: false, stdio: 'ignore' }); await wait(9000);
 });
 await stopRecording(); save();
 app.kill(); console.log('problemas:', problems.length, problems.slice(0, 5)); process.exit();

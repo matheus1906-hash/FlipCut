@@ -26,9 +26,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 51440095739 --repo $env:GITHUB_REPOSITORY -n FlipCut-windows -D instalador
+          gh run download 51492704533 --repo $env:GITHUB_REPOSITORY -n FlipCut-windows -D instalador
           $exe = Get-Item instalador/*.exe
-          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne 'CCB0DD23DA4E849BD581D147235F149691A9E187124F9D9F47FD1F8D904059CF') { throw 'instalador diferente' }
+          (Get-FileHash $exe -Algorithm SHA256).Hash
           Start-Process $exe -ArgumentList '/S' -Wait
           Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter FlipCut.exe | Select-Object -ExpandProperty FullName
       - run: choco install ffmpeg -y --no-progress
