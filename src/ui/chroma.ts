@@ -5,7 +5,7 @@ import { $, h, toast } from './dom';
 import { percent, type Fields } from './fields';
 
 type Preset = Partial<Omit<ChromaKey, 'on'>>;
-const PRESETS: Record<string, Preset> = {
+export const PRESETS: Record<string, Preset> = {
   'Estúdio verde': { mode: 'color', color: '#00b140', similarity: 0.36, softness: 0.14, spill: 1, shrink: 0.05, smooth: 0.1 },
   'Estúdio azul': { mode: 'color', color: '#0047bb', similarity: 0.36, softness: 0.14, spill: 1, shrink: 0.05, smooth: 0.1 },
   'Fundo mal iluminado': { mode: 'color', similarity: 0.5, softness: 0.24, spill: 1, shrink: 0.2, smooth: 0.25 },

@@ -76,6 +76,15 @@ export class Applier {
     this.ctx.select(clip.id);
   }
 
+  /** Efeito que vale só em volta de um corte, numa camada de ajuste curta. */
+  addFlash(id: string, time: number, duration: number) {
+    const side = makeSide(null, { adjust: true, duration, effects: [{ type: id, on: true, values: defaultValues(effectById(id)!) }] });
+    this.put(makeClip(side), { time: Math.max(0, time - duration / 2) });
+  }
+
+  /** Camada por cima da edição, a partir do cursor. */
+  addLayer(side: Side) { this.put(makeClip(side), {}); }
+
   addTitle(id: string, target: Target = {}, text?: string) {
     const title = TITLES.find(t => t.id === id)!;
     const side = sideOfTitle(title, text ?? tr(title.text));

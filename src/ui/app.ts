@@ -1,27 +1,33 @@
 import { addCaptions, captionsOf, removeCaptions, parseCaptions, toSrt } from '../core/captions';
 import * as edit from '../core/edit';
-import { activeSide, clipAt, findClip, isPicture, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
+import { activeSide, clipAt, clipEnd, findClip, isPicture, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
 import { balancedTones, matchNode, tonesOf, type Tones } from '../core/match';
 import { duckClip, levelClips } from '../core/mix';
 import { findSilences } from '../core/silence';
 import { makeScene, makeSolid } from '../core/scene';
 import { Store } from '../core/store';
 import type { Clip, ColorNode, Media, Project } from '../core/types';
-import { parseProject, validateProject } from '../core/validate';
+import { parseProject } from '../core/validate';
 import { sampleById, sampleUrl } from '../core/catalog/samples';
 import { buildTemplate, type Template } from '../core/catalog/templates';
+import { PACK_FILE, WrongPassword, asNew, isLocked, readPack, unlock } from '../core/pack';
 import { Library } from '../engine/library';
 import { loadPlugins } from '../engine/plugin-store';
 import { Tuning } from '../engine/machine';
 import { Player } from '../engine/player';
 import { isHeavy } from '../engine/proxies';
 import { Renderer } from '../engine/renderer';
-import * as storage from '../engine/storage';
+import * as projects from '../engine/projects';
 import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
 import { Commands, openPalette, type Command } from './commands';
-import { $, download, formatTime, h, messageOf, safeFileName, toast, trackPointer } from './dom';
+import { $, download, formatTime, h, messageOf, safeFileName, toast } from './dom';
+import { backdropOf } from './chroma';
+import { openCutDialog } from './cut-dialog';
+import { openLayerDialog } from './layer-dialog';
+import { Workspace } from './layout';
 import { openCaptionDialog } from './caption-dialog';
 import { openExportDialog } from './export-dialog';
+import { Home, skipsHome } from './home';
 import { icon } from './icons';
 import { Inspector } from './inspector';
 import { AgentsPanel } from './agents-panel';
@@ -31,6 +37,7 @@ import { Mixer } from './mixer';
 import { PLUGIN_FILES, installFile, openPluginDialog } from './plugin-dialog';
 import { SPACES, renderSpaces, savedSpace, type Space } from './spaces';
 import { openTemplateDialog } from './template-dialog';
+import { askPassword, openShareDialog } from './share-dialog';
 import { openPerformanceDialog } from './performance-dialog';
 import { Scopes } from './scopes';
 import { Timeline } from './timeline';
@@ -48,6 +55,8 @@ class App {
   private scopes = new Scopes(this.view);
   private selected: string | null = null;
   private saving = 0;
+  /** Projeto aberto. Fica vazio na tela inicial. */
+  private current: string | null = null;
   private grade: ColorNode[] | null = null;
   private reference: Tones | null = null;
   private space: Space = savedSpace();
@@ -64,9 +73,21 @@ class App {
     seek: t => this.player.seek(Math.round(t * this.fps) / this.fps),
     select: id => this.select(id),
     selected: () => this.selected,
+    cut: (before, after) => this.editCut(before, after),
     drop: (item, target) => { const [kind, id] = item.split(':'); if (isItemKind(kind)) this.applier.apply(kind, id, target); },
   });
   private inspector = new Inspector(this.store, this.scopes, this.renderer, this.player, () => this.selected, () => this.player.time, () => this.flip(), () => this.player.refresh());
+  private home = new Home({
+    create: (w, height) => void this.createProject(w, height),
+    open: id => void this.openSaved(id).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }),
+    openFile: () => $('#file').click(),
+    importEdit: () => {},
+    templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
+    share: id => this.share(id),
+    language: l => this.changeLanguage(l),
+    removed: id => { if (this.current === id) { this.current = null; this.lib.close(); this.store.replace(newProject()); } },
+  });
+  private workspace = new Workspace(() => this.commands?.refresh());
   private commands = new Commands(this.commandList());
 
   async start() {
@@ -87,8 +108,8 @@ class App {
     this.player.onFrame = () => this.onFrame();
     this.lib.onLevels = () => { this.timeline.render(); this.commands.refresh(); };
     await loadPlugins().catch(e => console.error('Plugins não carregados', e));
-    await this.restore();
     this.enter(this.space);
+    if (skipsHome()) await this.openLast(); else { this.store.replace(newProject()); await this.home.show(); }
   }
 
   private get fps() { return this.store.project.fps; }
@@ -109,7 +130,7 @@ class App {
     $<HTMLSelectElement>('#fps').value = String(p.fps);
     this.player.seek(this.player.time);
     clearTimeout(this.saving);
-    this.saving = window.setTimeout(() => this.autosave(), SAVE_DELAY);
+    if (this.current) this.saving = window.setTimeout(() => void this.autosave(), SAVE_DELAY);
   }
 
   /** Troca de área: a mesma edição, com as ferramentas certas à mão. */
@@ -186,24 +207,83 @@ class App {
     this.renderSelection();
   }
 
-  private autosave() {
-    storage.put('state', 'project', this.store.project).catch(e => {
+  private async autosave() {
+    const { current } = this;
+    clearTimeout(this.saving);
+    if (!current) return;
+    try { await projects.save(current, this.store.project, this.snapshot()); } catch (e) {
       console.error(e);
       toast(tr('Não foi possível salvar o projeto. Verifique o espaço em disco.'));
-    });
+    }
   }
 
-  private async restore() {
-    let project = newProject();
+  /** Miniatura do que está na tela, para a lista de projetos. */
+  private snapshot() {
+    if (!this.hasClips || !this.view.width) return '';
+    const canvas = h('canvas', { width: Math.round(180 * this.view.width / this.view.height), height: 180 });
+    canvas.getContext('2d')!.drawImage(this.view, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.8);
+  }
+
+  // Projetos guardados
+
+  private async goHome() {
+    this.player.pause();
+    this.store.commit();
+    await this.autosave();
+    await this.home.show();
+  }
+
+  /** Guarda o que estava aberto e passa para outro projeto. */
+  private async switchTo(id: string, project: Project, files?: Map<string, Blob>) {
+    this.player.pause();
+    this.store.commit();
+    await this.autosave();
+    this.current = null;
+    this.select(null);
+    this.lib.close();
+    if (files) for (const m of project.media) { const file = files.get(m.id); if (file) await this.lib.adopt(m, file); }
+    this.warnMissing(await this.lib.restore(project));
+    this.current = id;
+    this.store.replace(project);
+    this.player.seek(0);
+    this.home.hide();
+    this.enter(this.space);
+    if (this.hasClips) this.timeline.fit();
+  }
+
+  private createProject(width: number, height: number) { return this.switchTo(uid(), { ...newProject(), width, height }); }
+  private async openSaved(id: string) { if (id === this.current) { this.home.hide(); return; } await this.switchTo(id, await projects.load(id)); }
+
+  private async openLast() {
     try {
-      const saved = await storage.get<unknown>('state', 'project');
-      if (saved) project = validateProject(saved);
-      this.warnMissing(await this.lib.restore(project));
+      const [last] = await projects.list();
+      if (last) { await this.openSaved(last.id); return; }
     } catch (e) {
       console.error(e);
       toast(tr('Não foi possível recuperar o último projeto: {reason}', { reason: messageOf(e) }));
     }
-    this.store.replace(project);
+    await this.createProject(1920, 1080);
+  }
+
+  private async share(id: string | null) {
+    await this.autosave();
+    if (!id) return;
+    const project = id === this.current ? this.store.project : await projects.load(id);
+    const files = new Map<string, Blob>();
+    for (const m of project.media) { const file = this.lib.files.get(m.id) ?? await this.lib.stored(m.id); if (file) files.set(m.id, file); }
+    openShareDialog(structuredClone(project), files);
+  }
+
+  private async openPack(file: File) {
+    let pack: Blob | null = file;
+    for (let wrong = false; pack === file && await isLocked(file);) {
+      const password = await askPassword(wrong);
+      if (password === null) return;
+      try { pack = await unlock(file, password); } catch (e) { if (!(e instanceof WrongPassword)) throw e; wrong = true; }
+    }
+    const { project, files } = await readPack(pack);
+    await this.switchTo(uid(), project, files);
   }
 
   private warnMissing(missing: Media[]) {
@@ -272,6 +352,44 @@ class App {
       const track = isAudio ? p.tracks.find(t => t.kind === 'audio') ?? edit.addTrack(p, 'audio') : mainTrack(p);
       edit.insertClip(p, track.id, clip, isAudio ? this.player.time : Number.MAX_SAFE_INTEGER);
       return clip.id;
+    });
+  }
+
+  private editCut(before: string, after: string) {
+    this.player.pause();
+    openCutDialog(this.store, before, after, {
+      effect: (id, place, cut) => { if (place === 'cut') this.applier.addFlash(id, cut.time, cut.duration); else this.applier.apply('effect', id, { clip: cut[place] }); },
+      sound: (id, time) => this.addSound(id, time).catch((e: unknown) => toast(messageOf(e))),
+      watch: time => { this.player.seek(Math.max(0, time - 1)); this.player.toggle(); },
+    });
+  }
+
+  /** Som do banco com o meio dele em `time`, numa trilha de áudio livre naquele trecho. */
+  private async addSound(id: string, time: number) {
+    const media = await this.importSample(id), start = Math.max(0, time - media.duration / 2);
+    this.store.update(p => {
+      if (!p.media.some(m => m.id === media.id)) p.media.push(media);
+      const free = p.tracks.find(t => t.kind === 'audio' && !t.clips.some(c => c.start < start + media.duration && clipEnd(c) > start));
+      edit.insertClip(p, (free ?? edit.addTrack(p, 'audio')).id, makeClip(makeSide(media), { linked: false }), start);
+    });
+    toast(tr('Som adicionado: {name}.', { name: tr(sampleById(id).label) }));
+  }
+
+  private addLayer() {
+    this.player.pause();
+    openLayerDialog({
+      media: this.store.project.media.filter(m => this.lib.files.has(m.id)),
+      backdrop: async m => {
+        const image = new Image(), canvas = h('canvas', { width: 160, height: 90 }), g = canvas.getContext('2d')!;
+        image.src = m.thumb;
+        await image.decode();
+        g.drawImage(image, 0, 0, 160, 90);
+        return backdropOf(g.getImageData(0, 0, 160, 90).data, 160, 90);
+      },
+      add: (m, over) => this.applier.addLayer(makeSide(m, over)),
+      item: (kind, id) => this.applier.apply(kind, id),
+      adjust: () => this.addAdjustment(),
+      importFiles: () => $('#file').click(),
     });
   }
 
@@ -422,6 +540,8 @@ class App {
 
   private async importFile(file: File) {
     if (/\.flipcut$/i.test(file.name)) return this.openProject(file);
+    if (PACK_FILE.test(file.name)) return this.openPack(file);
+    if (!this.current) await this.createProject(1920, 1080);
     if (/\.(srt|vtt)$/i.test(file.name)) {
       const captions = parseCaptions(await file.text());
       this.store.update(p => addCaptions(p, captions));
@@ -441,10 +561,7 @@ class App {
   private async openProject(file: File) {
     if (file.size > PROJECT_LIMIT) throw new Error('arquivo de projeto grande demais');
     const project = parseProject(await file.text());
-    if (this.hasClips && !confirm(tr('Abrir "{name}"? O projeto atual será substituído. Salve-o antes se quiser guardá-lo.', { name: project.name }))) return;
-    this.player.pause();
-    this.warnMissing(await this.lib.restore(project));
-    this.store.replace(project);
+    await this.switchTo(uid(), asNew(project));
   }
 
   private saveProjectFile() {
@@ -455,13 +572,6 @@ class App {
   private exportCaptions() {
     const { project } = this.store;
     download(new Blob([toSrt(captionsOf(project))], { type: 'text/plain' }), `${safeFileName(tr(project.name))}.srt`);
-  }
-
-  private async newProject() {
-    if (!confirm(tr('Começar um projeto novo? O atual e as cópias das mídias serão apagados do FlipCut. Seus arquivos originais não mudam.'))) return;
-    this.player.pause();
-    this.store.replace(newProject());
-    await this.lib.clear();
   }
 
   private export() {
@@ -498,6 +608,12 @@ class App {
       { id: 'captions', label: 'Legendas automáticas', icon: 'captions', enabled: () => this.hasClips, run: () => this.autoCaptions() },
       { id: 'title', label: 'Título', icon: 'text', keys: ['t'], run: () => this.addTitle() },
       { id: 'adjustment', label: 'Camada de ajuste', icon: 'layer', keys: ['shift+t'], run: () => this.addAdjustment() },
+      { id: 'layer', label: 'Camada por cima', icon: 'stack', keys: ['shift+l'], run: () => this.addLayer() },
+      { id: 'layout', label: 'Arrumar a tela', icon: 'layout', run: () => this.workspace.openMenu($('#cmd-layout')) },
+      { id: 'fullscreen', label: 'Visualização em tela cheia', icon: 'full', keys: ['shift+f'], run: () => void this.workspace.fullscreen() },
+      { id: 'hide-library', label: 'Mostrar ou esconder a biblioteca', run: () => this.workspace.toggle('library') },
+      { id: 'hide-inspector', label: 'Mostrar ou esconder os ajustes', run: () => this.workspace.toggle('inspector') },
+      { id: 'hide-timeline', label: 'Mostrar ou esconder a linha do tempo', run: () => this.workspace.toggle('timeline') },
       { id: 'duck', label: 'Baixar o som durante a fala', enabled: () => !!this.selectedLevels(), run: () => this.duck() },
       { id: 'level', label: 'Nivelar o volume de todos os clipes', enabled: () => this.hasClips, run: () => this.levelAll() },
       { id: 'balance', label: 'Equilibrar a cor automaticamente', enabled: selected, run: () => this.correctColor('Equilíbrio automático', balancedTones) },
@@ -517,7 +633,9 @@ class App {
       { id: 'audio-track', label: 'Nova trilha de áudio', icon: 'plus', run: () => this.store.update(p => { edit.addTrack(p, 'audio'); }) },
       { id: 'undo', label: 'Desfazer', icon: 'undo', keys: ['mod+z'], enabled: () => this.store.canUndo, run: () => this.store.undo() },
       { id: 'redo', label: 'Refazer', icon: 'redo', keys: ['mod+shift+z', 'mod+y'], enabled: () => this.store.canRedo, run: () => this.store.redo() },
-      { id: 'new', label: 'Projeto novo', icon: 'file', run: () => this.newProject() },
+      { id: 'home', label: 'Meus projetos', icon: 'home', run: () => this.goHome() },
+      { id: 'new', label: 'Projeto novo', icon: 'file', run: () => this.createProject(this.store.project.width, this.store.project.height) },
+      { id: 'share', label: 'Compartilhar projeto', icon: 'share', run: () => this.share(this.current).catch((e: unknown) => toast(messageOf(e))) },
       { id: 'save', label: 'Salvar arquivo do projeto', icon: 'save', keys: ['mod+s'], run: () => this.saveProjectFile() },
       { id: 'srt', label: 'Exportar legendas (.srt)', enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions() },
       { id: 'export', label: 'Exportar vídeo', keys: ['mod+e'], enabled: hasClips, run: () => this.export() },
@@ -528,33 +646,37 @@ class App {
   private mountControls() {
     const { commands } = this;
     commands.mount($('#history'), ['undo', 'redo']);
-    commands.mount($('#files'), ['new', 'save', 'performance']);
-    commands.mount($('#library-tools'), ['import', 'title', 'captions', 'adjustment'], true);
+    commands.mount($('#files'), ['share', 'save', 'performance', 'layout']);
+    commands.mount($('#library-tools'), ['import', 'layer', 'title', 'captions'], true);
     commands.mount($('#play-tools'), ['start', 'play', 'end', 'compare']);
     commands.mount($('#edit-tools'), ['flip', 'split', 'duplicate', 'delete', 'detach', 'silence', 'marker']);
-    commands.mount($('#track-tools'), ['video-track', 'audio-track'], true);
+    commands.mount($('#view-tools'), ['fullscreen']);
+    commands.mount($('#track-tools'), ['layer', 'video-track', 'audio-track'], true);
     $('#cmd-flip').append(h('b', { 'data-t': '' }, 'Virar'));
     $('#cmd-flip').className = 'flip';
+    $('#go-home').onclick = () => void this.goHome();
     $('#search').onclick = () => commands.get('palette').run();
     $('#export').onclick = () => this.export();
     this.mountFields();
     this.mountFileDrop();
-    this.mountResize();
   }
 
   /** Troca o idioma na hora, sem recarregar nem perder o que está aberto. */
   private mountLanguage() {
     const select = $<HTMLSelectElement>('#language');
     select.replaceChildren(...Object.entries(LOCALES).map(([id, name]) => h('option', { value: id, selected: id === locale() }, name)));
-    select.onchange = () => {
-      setLocale(select.value as Locale);
-      this.commands.translate();
-      this.timeline.forget();
-      this.enter(this.space);
-      this.onChange(false);
-    };
+    select.onchange = () => this.changeLanguage(select.value as Locale);
     this.commands.translate();
     setLocale(locale()); // inclui os botões que acabaram de ser criados
+  }
+
+  private changeLanguage(to: Locale) {
+    setLocale(to);
+    $<HTMLSelectElement>('#language').value = to;
+    this.commands.translate();
+    this.timeline.forget();
+    this.enter(this.space);
+    this.onChange(false);
   }
 
   private mountFields() {
@@ -579,14 +701,6 @@ class App {
       e.preventDefault();
       void this.importFiles([...e.dataTransfer.files]);
     });
-  }
-
-  private mountResize() {
-    const panel = $('#timeline');
-    $('#resize').onpointerdown = e => {
-      const height = panel.offsetHeight;
-      trackPointer(ev => panel.style.setProperty('height', `${Math.min(innerHeight * 0.6, Math.max(170, height + e.clientY - ev.clientY))}px`));
-    };
   }
 }
 

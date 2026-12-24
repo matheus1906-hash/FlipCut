@@ -15,12 +15,16 @@ const DRAG_START_PX = 4;
 const MAX_WAVE_PX = 8000;
 /** Quanto além da área visível fica pronto, em telas. */
 const MARGIN = 1;
+/** Clipes separados por menos que isto estão emendados. */
+const JOINED = 0.05;
+/** Menor largura de clipe, em pixels, para o botão do corte não cobrir os vizinhos. */
+const CUT_ROOM = 26;
 const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
 
 /** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
 export const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
 
-interface Hooks { drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
+interface Hooks { cut(before: string, after: string): void; drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
 
 export class Timeline {
   zoom = 50; // pixels por segundo
@@ -140,7 +144,7 @@ export class Timeline {
 
   private lane(t: Track) {
     const lane = h('div', { className: `lane ${t.kind}${t.muted && t.kind === 'audio' || t.hidden ? ' off' : ''}`, 'data-track': t.id },
-      ...t.clips.filter(c => this.isDrawn(c)).map(c => this.clip(c, t)));
+      ...t.clips.filter(c => this.isDrawn(c)).map(c => this.clip(c, t)), ...this.cuts(t));
     lane.onpointerdown = e => {
       if (e.target !== lane) return;
       this.hooks.select(null);
@@ -172,6 +176,19 @@ export class Timeline {
       this.hooks.select(clip.id);
     };
     return lane;
+  }
+
+  /** Um botão em cada emenda: transição, efeito ou som entre as duas cenas. */
+  private cuts({ kind, clips }: Track) {
+    if (kind === 'audio') return [];
+    return clips.flatMap((next, i) => {
+      const before = clips[i - 1];
+      const joined = before && Math.abs(next.start - clipEnd(before)) < JOINED && this.isDrawn(next);
+      if (!joined || Math.min(activeSide(before).duration, activeSide(next).duration) * this.zoom < CUT_ROOM) return [];
+      const label = tr(next.transition ? 'Mudar a transição deste corte' : 'Adicionar transição ou efeito neste corte');
+      return [h('button', { className: `cut${next.transition ? ' used' : ''}`, 'data-cut': next.id, title: label, 'aria-label': label, style: `left:${next.start * this.zoom - 1}px`,
+        onclick: () => this.hooks.cut(before.id, next.id) }, icon(next.transition ? 'transition' : 'plus'))];
+    });
   }
 
   private isDrawn(c: Clip) {

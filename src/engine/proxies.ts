@@ -42,13 +42,18 @@ export class Proxies {
     this.advance();
   }
 
-  async clear() {
+  /** Solta tudo da memória; as cópias continuam guardadas para quando o projeto reabrir. */
+  close() {
     this.queue = [];
     this.stop();
     for (const id of this.urls.keys()) this.revoke(id);
     this.states.clear();
-    await storage.clear('proxies');
     this.onChange();
+  }
+
+  async clear() {
+    this.close();
+    await storage.clear('proxies');
   }
 
   pause() {

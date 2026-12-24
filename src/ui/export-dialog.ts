@@ -1,3 +1,4 @@
+import { chooseFile, wasCancelled } from './save-file';
 import { activeSide, mediaOf } from '../core/project';
 import type { Project } from '../core/types';
 import { exportProject, type ExportOptions } from '../engine/exporter';
@@ -10,17 +11,7 @@ import { $, download, h, messageOf, safeFileName, toast } from './dom';
 const QUALITIES: [Quality, string][] = [['low', 'Leve, para enviar rápido'], ['medium', 'Boa'], ['high', 'Alta'], ['max', 'Máxima']];
 const HEAVY = 3840 * 2160 * 60; // pixels por segundo a partir dos quais vale avisar da demora
 
-type SavePicker = (o: { suggestedName: string }) => Promise<FileSystemFileHandle>;
-
-/** Grava direto no disco quando possível: vídeos longos não precisam caber na memória. */
-async function chooseFile(name: string): Promise<FileSystemFileHandle | null> {
-  const pick = (window as unknown as { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
-  return pick ? pick.call(window, { suggestedName: name }) : null;
-}
-
 const showTime = (s: number) => s < 60 ? `${Math.ceil(s)} s` : `${Math.ceil(s / 60)} min`;
-
-const wasCancelled = (e: unknown) => e instanceof DOMException && e.name === 'AbortError';
 
 function select(options: [string | number, string][], chosen: string | number) {
   return h('select', {}, ...options.map(([value, label]) => h('option', { value, selected: value === chosen }, tr(label))));

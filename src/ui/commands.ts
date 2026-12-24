@@ -30,7 +30,7 @@ export class Commands {
   mount(parent: HTMLElement, ids: string[], withText = false) {
     for (const id of ids) {
       const c = this.get(id);
-      const button = h('button', { id: `cmd-${id}`, onclick: () => c.run() }, icon(c.icon!));
+      const button = h('button', { id: document.getElementById(`cmd-${id}`) ? '' : `cmd-${id}`, 'data-cmd': id, onclick: () => c.run() }, icon(c.icon!));
       if (withText) button.append(h('span')); else button.className = 'icon';
       parent.append(button);
       this.buttons.push([button, c]);

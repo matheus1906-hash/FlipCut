@@ -41,11 +41,15 @@ export class Library {
     return missing;
   }
 
-  async clear() {
+  /** Fecha as mídias do projeto aberto. Elas continuam guardadas no computador. */
+  close() {
     for (const url of this.urls.values()) URL.revokeObjectURL(url);
     for (const map of [this.files, this.urls, this.images, this.luts, this.levels]) map.clear();
-    await Promise.all([storage.clear('files'), storage.clear('levels'), this.proxies.clear()]);
+    this.proxies.close();
   }
+
+  /** Arquivo de uma mídia que não está no projeto aberto. */
+  stored(id: string) { return storage.get<Blob>('files', id); }
 
   async import(file: File): Promise<Media> {
     const { media, playable } = await this.prepare(file);
