@@ -44,7 +44,7 @@ if (WIN) {
 await wait(WIN ? 1500 : 0);
 
 const app = spawn(exe, ['--remote-debugging-port=9333', '--lang=pt-BR', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'demo-'))}`,
-  '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', ...extra], { stdio: 'ignore' });
+  ...(WIN ? [] : ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader']), ...extra], { stdio: 'ignore' });
 let browser;
 for (let i = 0; !browser; i++) { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9333'); } catch (e) { if (i > 80) throw e; await wait(400); } }
 const [context] = browser.contexts();
