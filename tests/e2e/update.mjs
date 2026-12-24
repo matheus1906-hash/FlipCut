@@ -20,7 +20,7 @@ async function open() {
   await until('abrir o programa', async () => { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`); return true; } catch { return false; } });
   const [context] = browser.contexts(), page = context.pages()[0] ?? await context.waitForEvent('page');
   await page.waitForSelector('#home .starts', { timeout: 60_000 });
-  return { page, quit: async () => { const cdp = await browser.newBrowserCDPSession(); await cdp.send('Browser.close').catch(() => {}); } };
+  return { page, quit: async () => { const cdp = await browser.newBrowserCDPSession(); void cdp.send('Browser.close').catch(() => {}); await wait(1000); } }; // fechado, o programa não responde mais
 }
 
 try {
