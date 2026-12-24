@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read # baixar os instaladores montados acima
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
