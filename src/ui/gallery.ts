@@ -76,7 +76,11 @@ export function gallery(items: readonly GalleryItem[], { onPick, sample, drag, t
     requestAnimationFrame(frame);
   };
   const picture = ({ id, still }: GalleryItem): [HTMLElement | null, object] => {
-    if (still) return [h('img', { src: still, alt: '', loading: 'lazy', width: 192, height: 108, draggable: false }), {}];
+    if (still) {
+      // A versão animada só é baixada e tocada com o mouse em cima.
+      const image = h('img', { src: still, alt: '', loading: 'lazy', width: 192, height: 108, draggable: false }), play = () => { image.src = still.replace('.webp', '-a.webp'); }, stop = () => { image.src = still; };
+      return [image, { onpointerenter: play, onpointerleave: stop, onfocus: play, onblur: stop }];
+    }
     if (!sample) return [null, {}];
     const canvas = h('canvas', { width: 192, height: 108, 'data-id': id });
     const stop = () => { playing++; paint(canvas, id, RESTING); };

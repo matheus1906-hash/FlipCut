@@ -71,7 +71,7 @@ export class Inspector {
     const p = this.store.project, clip = found && mediaOf(p, activeSide(found.clip))?.hasAudio ? found.clip : null;
     if (this.channel && !channelOf(p, this.channel)) this.channel = null;
     const id = this.channel;
-    const pick = this.fields.select(id ?? '', { '': clip ? 'Clipe selecionado' : 'Nenhum clipe com som selecionado', ...Object.fromEntries(p.tracks.map(t => [t.id, trackName(t)])), [MASTER]: 'Geral' }, v => { this.channel = v || null; this.render(); });
+    const pick = this.fields.select(id ?? '', { '': clip ? 'Clipe selecionado' : 'Nenhum clipe', ...Object.fromEntries(p.tracks.map(t => [t.id, trackName(t)])), [MASTER]: 'Geral' }, v => { this.channel = v || null; this.render(); });
     pick.setAttribute('aria-label', tr('Canal'));
     const body = id ? this.rack.render(channelOf(p, id)!.audio, q => channelOf(q, id)?.audio ?? null)
       : found && clip ? this.soundPage({ ...found, side: activeSide(clip), media: mediaOf(p, activeSide(clip)) }) : [h('p', { className: 'empty' }, tr('Clique num clipe com som ou no nome de um canal da mesa.'))];

@@ -34,6 +34,7 @@ export const newProject = (): Project => ({
   tracks: [makeTrack('video', 'Vídeo 2'), makeTrack('main', 'Principal'), makeTrack('audio', 'Áudio 1')],
 });
 
+export const isPicture = (m: Media | null) => m?.kind === 'video' || m?.kind === 'image';
 export const isTimed = (m: Media | null) => m?.kind === 'video' || m?.kind === 'audio';
 
 export function makeSide(media: Media | null, over: Partial<Side> = {}): Side {

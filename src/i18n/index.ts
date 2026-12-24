@@ -10,7 +10,7 @@ const TAGS: Record<Locale, string> = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr'
 
 /** Aceita os dois tipos de fim de linha: o Git do Windows pode trocar um pelo outro ao baixar o código. */
 export function dictionaryOf(to: Locale, text = table): Dictionary {
-  const [header, ...lines] = text.trim().split(/\r?\n/).filter(l => !l.startsWith('#')).map(l => l.split('|'));
+  const [header, ...lines] = text.trim().split(/\r?\n/).filter(l => !l.startsWith('#')).map(l => l.replaceAll('\\n', '\n').split('|'));
   const column = header.indexOf(to);
   return Object.fromEntries(lines.map(cells => [cells[0], cells[column]]));
 }
@@ -22,11 +22,16 @@ const isLocale = (v: string | null | undefined): v is Locale => !!v && Object.ha
 export const locale = () => current;
 export const localeTag = () => TAGS[current];
 
+/** Setas e números finais são iguais em qualquer idioma: "Empurrar →" e "Ganho 2" usam "Empurrar" e "Ganho". */
+export function keyOf(text: string): [base: string, ending: string] {
+  const [, base, ending = ''] = /^(.*?)( (?:[→←↓↑↘↗↙↖]|\d+))?$/s.exec(text)!;
+  return [base, ending];
+}
+
 /** Traduz um texto. `{nome}` é trocado pelo valor correspondente. */
 export function tr(text: string, values: Record<string, string | number> = {}): string {
-  // Direções são iguais em qualquer idioma: "Empurrar →" usa a tradução de "Empurrar".
-  const [, base, arrow] = /^(.*?)( [→←↓↑↘↗↙↖])?$/s.exec(text)!;
-  const found = (Object.hasOwn(dictionary, base) ? dictionary[base] : base) + (arrow ?? '');
+  const [base, ending] = Object.hasOwn(dictionary, text) ? [text, ''] : keyOf(text);
+  const found = (Object.hasOwn(dictionary, base) ? dictionary[base] : base) + ending;
   return found.replace(/\{(\w+)\}/g, (all, name: string) => name in values ? String(values[name]) : all);
 }
 

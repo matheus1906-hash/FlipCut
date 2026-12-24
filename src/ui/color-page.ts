@@ -74,8 +74,8 @@ export class ColorPage {
   desk(side: Side): Node[] {
     const node = this.nodeOf(side);
     if (!node) return [h('p', { className: 'empty' }, tr('Crie um nó de cor para começar.'))];
-    const column = (...nodes: Node[]) => h('div', {}, ...nodes);
-    return [column(this.wheels(node)), column(...this.tones(node)), column(...this.curveFields(node))];
+    const part = (name: string, ...nodes: Node[]) => h('div', { className: `desk-part ${name}-part` }, ...nodes);
+    return [part('wheels', this.wheels(node)), part('tone', ...this.tones(node)), part('curve', ...this.curveFields(node))];
   }
 
   private scope() {

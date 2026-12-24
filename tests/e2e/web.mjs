@@ -75,7 +75,7 @@ try {
     await ed.seek(2.5);
     await nearSoon(() => ed.pixel(0.2, 0.2), [0, 177, 64], 25, 'verde');
     await page.getByRole('tab', { name: 'Imagem' }).click();
-    await page.getByText('Remover fundo colorido').click();
+    await page.getByText('Remover fundo', { exact: true }).click();
     await wait(300);
     await nearSoon(() => ed.pixel(0.2, 0.2), [0, 0, 255], 14, 'fundo');
     await nearSoon(() => ed.pixel(0.5, 0.5), [254, 0, 0], 40, 'objeto');

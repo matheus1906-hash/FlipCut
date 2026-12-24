@@ -2,7 +2,6 @@
 import type { LiveMode } from '../core/catalog/audio';
 
 declare const sampleRate: number;
-declare const currentFrame: number;
 declare function registerProcessor(name: string, type: unknown): void;
 declare class AudioWorkletProcessor { readonly port: MessagePort }
 

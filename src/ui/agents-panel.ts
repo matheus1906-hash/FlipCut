@@ -107,7 +107,7 @@ export class AgentsPanel {
     this.request = '';
     this.store.update(p => carryOut(p, plan)); // tudo num passo só: um Desfazer volta ao que era
     this.render();
-    toast(tr('Pronto: {count} mudanças. Desfazer volta tudo de uma vez.', { count: plan.length }));
+    toast(tr('Plano aplicado. Desfazer volta tudo de uma vez.'));
     if (plan.some(x => x.open === 'captions')) this.hooks.captions();
   }
 }

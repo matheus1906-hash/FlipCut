@@ -34,7 +34,7 @@ export class Player {
   /** Editar com as cópias leves quando existirem. */
   useProxies = true;
   onFrame = () => {};
-  onProblem = (_: unknown) => {};
+  onProblem: (e: unknown) => void = () => {};
   private scenes = '';
   private preparing = Promise.resolve();
   private audio = new AudioContext();
@@ -46,7 +46,6 @@ export class Player {
   private lastFrame = -1;
   private buses = new Map<string, Bus>();
   private version = 0;
-  private worklet: Promise<void> | null = null;
   private workletReady = false;
 
   constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {}
@@ -153,11 +152,8 @@ export class Player {
   }
 
   private frameOf(layer: Layer): Frame | null {
-    const media = layer.media!;
-    if (media.kind === 'image') {
-      const image = this.lib.images.get(media.id);
-      return image ? { image, width: image.width, height: image.height } : null;
-    }
+    const image = this.lib.images.get(layer.media!.id);
+    if (image) return { image, width: image.width, height: image.height };
     const el = this.voices.get(keyOf(layer))?.el;
     return el && el.readyState >= 2 ? { image: el, width: el.videoWidth, height: el.videoHeight } : null;
   }
@@ -243,7 +239,7 @@ export class Player {
   private setEffects(chain: Chain, effects: Effect[]) {
     if (needsWorklet(effects) && !this.workletReady) {
       // Só na primeira vez que um efeito precisa: até lá toca sem ele.
-      this.worklet ??= prepareSound(this.audio).then(() => { this.workletReady = true; this.changed(); });
+      void prepareSound(this.audio).then(() => { if (!this.workletReady) { this.workletReady = true; this.changed(); } }, e => this.onProblem(e));
       return;
     }
     chain.set(effects);

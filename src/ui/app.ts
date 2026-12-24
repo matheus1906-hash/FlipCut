@@ -1,12 +1,12 @@
 import { addCaptions, captionsOf, removeCaptions, parseCaptions, toSrt } from '../core/captions';
 import * as edit from '../core/edit';
-import { activeSide, clipAt, findClip, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
+import { activeSide, clipAt, findClip, isPicture, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
 import { balancedTones, matchNode, tonesOf, type Tones } from '../core/match';
 import { duckClip, levelClips } from '../core/mix';
 import { findSilences } from '../core/silence';
 import { makeScene, makeSolid } from '../core/scene';
 import { Store } from '../core/store';
-import type { ColorNode, Media, Project } from '../core/types';
+import type { Clip, ColorNode, Media, Project } from '../core/types';
 import { parseProject, validateProject } from '../core/validate';
 import { sampleById, sampleUrl } from '../core/catalog/samples';
 import { buildTemplate, type Template } from '../core/catalog/templates';
@@ -51,7 +51,7 @@ class App {
   private grade: ColorNode[] | null = null;
   private reference: Tones | null = null;
   private space: Space = savedSpace();
-  private applier = new Applier(this.store, { selected: () => this.selected, select: id => this.select(id), time: () => this.player.time });
+  private applier = new Applier(this.store, { channel: () => this.space === 'sound' ? this.inspector.channel : null, selected: () => this.selected, select: id => this.select(id), time: () => this.player.time });
   private library = new LibraryPanel(this.lib, {
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.changed(); }),
@@ -120,10 +120,24 @@ class App {
     $('#shelf-area').hidden = $('#rail').hidden = !shelf;
     this.agents.root.remove();
     if (!shelf) { $('#library').append(this.agents.root); this.agents.render(); }
+    if (space === 'color' || space === 'sound' || space === 'scene') this.pickCurrent(space);
     this.inspector.setFocus(space === 'color' ? 'color' : space === 'sound' ? 'sound' : 'clip', space === 'scene' ? 'scene' : undefined);
     this.renderDesk();
     this.timeline.render();
     this.player.refresh();
+  }
+
+  /** Sem nada escolhido, a área já abre tratando o clipe que está na tela. */
+  private pickCurrent(space: 'color' | 'sound' | 'scene') {
+    const p = this.store.project;
+    const fits = (c: Clip | null | undefined) => {
+      if (!c) return false;
+      const side = activeSide(c), media = mediaOf(p, side);
+      return space === 'sound' ? !!media?.hasAudio : space === 'scene' ? !!side.scene : isPicture(media) || !!side.scene;
+    };
+    if (fits(findClip(p, this.selected)?.clip)) return;
+    const clip = [mainTrack(p), ...p.tracks].map(t => clipAt(t.clips, this.player.time)).find(fits);
+    if (clip) this.select(clip.id);
   }
 
   /** Mesa larga embaixo da visualização: cor ou som. */

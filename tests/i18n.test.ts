@@ -1,15 +1,23 @@
+import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EFFECTS } from '../src/core/catalog/effects';
 import { LOOKS } from '../src/core/catalog/looks';
+import { AUDIO_EFFECTS } from '../src/core/catalog/audio';
+import { AUDIO_PRESETS } from '../src/core/catalog/audio-presets';
+import { SAMPLES } from '../src/core/catalog/samples';
+import { SCENES } from '../src/core/catalog/scenes';
+import { TEMPLATES, buildTemplate } from '../src/core/catalog/templates';
+import { TITLES } from '../src/core/catalog/titles';
+import { AGENTS } from '../src/core/agents/team';
 import { TRANSITIONS } from '../src/core/catalog/transitions';
 import { FORMATS } from '../src/engine/formats';
-import { LOCALES, dictionaryOf, type Locale } from '../src/i18n';
+import { LOCALES, dictionaryOf, keyOf, type Locale } from '../src/i18n';
 import page from '../index.html?raw';
 
-const sources = import.meta.glob<string>(['../src/ui/*.ts', '../src/main.ts', '../src/core/*.ts', '../src/engine/*.ts'], { query: '?raw', import: 'default', eager: true });
+const sources = import.meta.glob<string>(['../src/ui/*.ts', '../src/core/agents/*.ts', '../src/main.ts', '../src/core/*.ts', '../src/engine/*.ts'], { query: '?raw', import: 'default', eager: true });
 
 /** Nomes próprios, teclas e textos que só aparecem no registro técnico. */
-const UNTRANSLATED = new Set(['Files', 'Mac', 'Ctrl', 'Shift', 'Del', 'Home', 'End', 'Enter', 'Proxy', 'Preferências não carregadas']);
+const UNTRANSLATED = new Set(['Files', 'Mac', 'Ctrl', 'Shift', 'Del', 'Home', 'End', 'Enter', 'Proxy', 'Plugins não carregados', 'Preferências não carregadas']);
 
 /** Textos de interface escritos no código: começam com maiúscula, são mensagens de erro ou passam por `tr`. */
 function textsInCode(): string[] {
@@ -26,21 +34,32 @@ function textsInCode(): string[] {
 
 const catalog = [
   ...EFFECTS.flatMap(e => [e.label, e.category, ...e.params.map(p => p.label)]), ...TRANSITIONS.flatMap(t => [t.label, t.category]),
-  ...LOOKS.map(l => l.label), ...FORMATS.map(f => f.hint),
-].map(t => t.replace(/ [→←↓↑↘↗↙↖]$/, ''));
+  ...LOOKS.flatMap(l => [l.label, l.category]), ...AUDIO_EFFECTS.flatMap(e => [e.label, e.category, ...e.params.flatMap(p => [p.label, ...p.steps ?? []])]), ...AUDIO_PRESETS.flatMap(x => [x.label, x.category]),
+  ...SCENES.flatMap(s => [s.label, s.category]), ...TITLES.flatMap(t => [t.label, t.category, t.text]), ...SAMPLES.flatMap(s => [s.label, s.category]), ...Object.values(AGENTS).flatMap(a => [a.name, a.does]), ...templateTexts(),
+  ...FORMATS.map(f => f.hint),
+].filter(t => !/^[\d.]+( k?Hz)?$/.test(t));
 
+/** Nome, categoria e tudo que o modelo escreve na tela. */
+function templateTexts() {
+  const media = { id: 'v', name: 'v', kind: 'video' as const, size: 1, duration: 12, width: 1280, height: 720, hasAudio: true, thumb: '' }, found: string[] = [];
+  for (const t of TEMPLATES) { found.push(t.category); buildTemplate(t, [media], new Map(), text => { found.push(text); return text; }); }
+  return found;
+}
+
+const known = (dictionary: Record<string, string>, t: string) => !!(dictionary[t] ?? dictionary[keyOf(t)[0]])?.trim();
 const slots = (t: string) => [...t.matchAll(/\{\w+\}/g)].map(m => m[0]).sort();
 
 describe.each(Object.keys(LOCALES) as Locale[])('idioma %s', id => {
   const dictionary = dictionaryOf(id);
+  if (process.env.MISSING && id === 'en') writeFileSync(process.env.MISSING, [...new Set([...textsInCode(), ...catalog])].filter(t => !known(dictionary, t)).map(t => t.replaceAll('\n', '\\n')).join('\n'));
   it('traduz todos os textos da interface e do catálogo', () => {
-    expect([...new Set([...textsInCode(), ...catalog])].filter(t => !dictionary[t]?.trim())).toEqual([]);
+    expect([...new Set([...textsInCode(), ...catalog])].filter(t => !known(dictionary, t))).toEqual([]);
   });
   it('mantém os espaços para valores', () => {
     expect(Object.entries(dictionary).filter(([key, text]) => String(slots(key)) !== String(slots(text)))).toEqual([]);
   });
   it('não repete nomes dentro do catálogo', () => {
-    for (const items of [EFFECTS, LOOKS]) expect(new Set(items.map(e => dictionary[e.label])).size).toBe(items.length);
+    for (const items of [EFFECTS, LOOKS, AUDIO_EFFECTS, AUDIO_PRESETS, SCENES, TITLES, TEMPLATES]) expect(new Set(items.map(e => { const [base, ending] = keyOf(e.label); return dictionary[e.label] ?? dictionary[base] + ending; })).size).toBe(items.length);
   });
 });
 

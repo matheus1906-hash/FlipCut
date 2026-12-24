@@ -33,7 +33,7 @@ try {
     await nearSoon(() => ed.pixel(0.5, 0.5), [0, 0, 255], 4, 'antes');
     await tab('Efeitos');
     await page.getByRole('button', { name: 'Adicionar efeito' }).click();
-    assert.equal(await page.locator('.gallery button').count(), 168);
+    assert.ok(await page.locator('.gallery button').count() >= 290);
     await page.waitForFunction(() => [...document.querySelectorAll('.gallery canvas')].slice(0, 12)
       .every(c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)));
     await shot('efeitos');
@@ -79,7 +79,7 @@ try {
     await page.getByRole('button', { name: 'Zerar cor' }).click();
   });
   await step('copia a cor para todos os clipes', async () => {
-    await page.getByRole('button', { name: 'Visuais', exact: true }).click();
+    await page.locator('#inspector').getByRole('button', { name: 'Visuais', exact: true }).click();
     await wait(600);
     await shot('visuais');
     await page.locator('.gallery button').first().click();

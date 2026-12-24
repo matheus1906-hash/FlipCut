@@ -195,5 +195,6 @@ export function buildTemplate(x: Template, pictures: Media[], sounds: Map<string
   const kit = new Kit(x, pictures, sounds, say);
   x.build(kit);
   kit.p.tracks = kit.p.tracks.filter(track => track.kind === 'main' || track.clips.length || track.name === 'Áudio 1');
+  for (const track of kit.p.tracks) track.clips.sort((a, b) => a.start - b.start);
   return kit.p;
 }

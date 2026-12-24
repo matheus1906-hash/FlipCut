@@ -4,7 +4,13 @@ import { impulseOf } from './impulses';
 import workletUrl from './sound-worklet.ts?worker&url';
 
 /** Prepara as etapas calculadas amostra a amostra; precisa terminar antes de montar uma cadeia que as use. */
-export const prepareSound = (ctx: BaseAudioContext) => ctx.audioWorklet.addModule(workletUrl);
+const prepared = new WeakMap<BaseAudioContext, Promise<void>>();
+/** Carrega os efeitos que rodam amostra por amostra. Uma vez por contexto. */
+export function prepareSound(ctx: BaseAudioContext): Promise<void> {
+  const ready = prepared.get(ctx) ?? ctx.audioWorklet.addModule(workletUrl);
+  prepared.set(ctx, ready);
+  return ready;
+}
 
 export const stagesOf = (effects: Effect[]): Stage[] =>
   effects.flatMap(e => e.on ? audioById(e.type)?.stages(e.values) ?? [] : []);

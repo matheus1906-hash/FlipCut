@@ -732,3 +732,727 @@ a transcrição parou|the transcription stopped|la transcripción se detuvo|la t
 Onde|Where|Dónde|Où|Wo|対象|范围
 Idioma falado|Spoken language|Idioma hablado|Langue parlée|Gesprochene Sprache|話している言語|口语语言
 Transcrição|Transcription|Transcripción|Transcription|Transkription|文字起こし|转写
+# Áreas de trabalho e biblioteca
+Editar|Edit|Editar|Montage|Bearbeiten|編集|剪辑
+Agentes|Agents|Agentes|Agents|Agenten|エージェント|智能助手
+Áreas de trabalho|Workspaces|Áreas de trabajo|Espaces de travail|Arbeitsbereiche|ワークスペース|工作区
+Biblioteca|Library|Biblioteca|Bibliothèque|Bibliothek|ライブラリ|素材库
+Mesa|Desk|Mesa|Console|Pult|コンソール|控制台
+Títulos|Titles|Títulos|Titres|Titel|タイトル|标题
+Banco|Stock|Banco|Banque|Archiv|素材|素材
+Modelos|Templates|Plantillas|Modèles|Vorlagen|テンプレート|模板
+Predefinições|Presets|Ajustes|Préréglages|Vorgaben|プリセット|预设
+Predefinição|Preset|Ajuste|Préréglage|Vorgabe|プリセット|预设
+Predefinições de som|Sound presets|Ajustes de sonido|Préréglages de son|Klangvorgaben|音のプリセット|声音预设
+Efeitos de som|Sound effects|Efectos de sonido|Effets de son|Klangeffekte|音のエフェクト|声音效果
+Efeito de som|Sound effect|Efecto de sonido|Effet de son|Klangeffekt|音のエフェクト|声音效果
+Ajuste rápido|Quick adjust|Ajuste rápido|Réglage rapide|Schnell anpassen|クイック調整|快速调整
+Preparando {name} para edição…|Preparing {name} for editing…|Preparando {name} para editar…|Préparation de {name} pour le montage…|{name} wird für die Bearbeitung vorbereitet…|{name} を編集用に準備中…|正在为剪辑准备 {name}…
+Também aceita vídeo de câmera (.mxf, ProRes, DNx, CineForm), modelos 3D (.glb), legendas (.srt), LUTs (.cube), plugins (.fs, .glsl) e projetos (.flipcut). Nada sai do seu computador.|Also takes camera video (.mxf, ProRes, DNx, CineForm), 3D models (.glb), subtitles (.srt), LUTs (.cube), plugins (.fs, .glsl) and projects (.flipcut). Nothing leaves your computer.|También acepta vídeo de cámara (.mxf, ProRes, DNx, CineForm), modelos 3D (.glb), subtítulos (.srt), LUTs (.cube), plugins (.fs, .glsl) y proyectos (.flipcut). Nada sale de tu ordenador.|Accepte aussi la vidéo de caméra (.mxf, ProRes, DNx, CineForm), les modèles 3D (.glb), sous-titres (.srt), LUT (.cube), plugins (.fs, .glsl) et projets (.flipcut). Rien ne quitte votre ordinateur.|Nimmt auch Kameravideo (.mxf, ProRes, DNx, CineForm), 3D-Modelle (.glb), Untertitel (.srt), LUTs (.cube), Plugins (.fs, .glsl) und Projekte (.flipcut). Nichts verlässt deinen Computer.|カメラ映像（.mxf、ProRes、DNx、CineForm）、3Dモデル（.glb）、字幕（.srt）、LUT（.cube）、プラグイン（.fs、.glsl）、プロジェクト（.flipcut）にも対応。データが外に出ることはありません。|还支持摄影机视频（.mxf、ProRes、DNx、CineForm）、3D 模型（.glb）、字幕（.srt）、LUT（.cube）、插件（.fs、.glsl）和项目（.flipcut）。任何内容都不会离开你的电脑。
+Modelo 3D|3D model|Modelo 3D|Modèle 3D|3D-Modell|3Dモデル|3D 模型
+Ver o projeto inteiro|See the whole project|Ver todo el proyecto|Voir tout le projet|Ganzes Projekt zeigen|プロジェクト全体を表示|显示整个项目
+Selecione um clipe na linha do tempo primeiro.|Select a clip on the timeline first.|Primero selecciona un clip en la línea de tiempo.|Sélectionnez d'abord un clip sur la timeline.|Wähle zuerst einen Clip in der Timeline.|先にタイムラインでクリップを選んでください。|请先在时间线上选择一个片段。
+Selecione um clipe na linha do tempo para tratar a cor.|Select a clip on the timeline to work on its color.|Selecciona un clip en la línea de tiempo para tratar el color.|Sélectionnez un clip sur la timeline pour travailler sa couleur.|Wähle einen Clip in der Timeline, um seine Farbe zu bearbeiten.|タイムラインでクリップを選ぶと色を調整できます。|在时间线上选择一个片段来调色。
+Crie um nó de cor para começar.|Create a color node to begin.|Crea un nodo de color para empezar.|Créez un nœud de couleur pour commencer.|Erstelle einen Farbknoten, um zu beginnen.|カラーノードを作成して始めましょう。|创建一个色彩节点以开始。
+o exemplo não veio nesta instalação|the sample is not in this installation|el ejemplo no viene en esta instalación|l'exemple n'est pas inclus dans cette installation|das Beispiel fehlt in dieser Installation|このインストールにはサンプルが含まれていません|此安装中不含该示例
+O projeto atual será substituído. Desfazer traz ele de volta.|The current project will be replaced. Undo brings it back.|Se reemplazará el proyecto actual. Deshacer lo recupera.|Le projet actuel sera remplacé. Annuler le fait revenir.|Das aktuelle Projekt wird ersetzt. Rückgängig holt es zurück.|現在のプロジェクトは置き換えられます。「元に戻す」で復元できます。|当前项目将被替换。撤销可恢复。
+Montando…|Building…|Montando…|Assemblage…|Wird aufgebaut…|作成中…|正在搭建…
+Um projeto completo, com cortes, textos, transições e som. Tudo fica editável.|A complete project, with cuts, text, transitions and sound. Everything stays editable.|Un proyecto completo, con cortes, textos, transiciones y sonido. Todo se puede editar.|Un projet complet, avec coupes, textes, transitions et son. Tout reste modifiable.|Ein fertiges Projekt mit Schnitten, Text, Übergängen und Ton. Alles bleibt bearbeitbar.|カット、文字、トランジション、音まで揃ったプロジェクトです。すべて編集できます。|完整的项目，含剪切、文字、转场和声音，全部可编辑。
+Usar vídeos de exemplo|Use sample videos|Usar vídeos de ejemplo|Utiliser les vidéos d'exemple|Beispielvideos verwenden|サンプル動画を使う|使用示例视频
+Usar as minhas mídias|Use my media|Usar mis medios|Utiliser mes médias|Meine Medien verwenden|自分の素材を使う|使用我的素材
+# Agentes
+Ex.: tira os silêncios, deixa com cara de cinema e baixa a música quando eu falo|E.g. cut the silences, make it look like a movie and lower the music when I talk|Ej.: quita los silencios, dale aspecto de cine y baja la música cuando hablo|Ex. : coupe les silences, donne un look cinéma et baisse la musique quand je parle|Z. B.: schneide die Stille raus, gib ihm Kinolook und mach die Musik leiser, wenn ich spreche|例：無音を削除して、映画っぽくして、話すときは音楽を下げて|例如：剪掉静音，调成电影感，我说话时降低音乐
+Seu pedido|Your request|Tu petición|Votre demande|Dein Wunsch|リクエスト|你的要求
+O que você quer fazer com este vídeo?|What do you want to do with this video?|¿Qué quieres hacer con este vídeo?|Que voulez-vous faire de cette vidéo ?|Was möchtest du mit diesem Video machen?|この動画をどうしたいですか？|你想怎样处理这个视频？
+Montar plano|Make a plan|Hacer un plan|Préparer un plan|Plan erstellen|プランを作る|制定方案
+Editar tudo por mim|Edit it all for me|Editar todo por mí|Tout monter pour moi|Alles für mich bearbeiten|すべておまかせ|全部帮我剪
+Ponha pelo menos um clipe na linha do tempo para os agentes trabalharem.|Put at least one clip on the timeline for the agents to work on.|Pon al menos un clip en la línea de tiempo para que trabajen los agentes.|Placez au moins un clip sur la timeline pour que les agents travaillent.|Lege mindestens einen Clip in die Timeline, damit die Agenten arbeiten können.|エージェントを使うには、タイムラインにクリップを1つ以上置いてください。|请在时间线上放至少一个片段，助手才能工作。
+Ou chame um especialista|Or call a specialist|O llama a un especialista|Ou appelez un spécialiste|Oder ruf einen Spezialisten|または専門エージェントを呼ぶ|或者找一位专家
+Os agentes rodam no seu computador, sem internet. Eles medem imagem e som e seguem regras de edição: não são uma IA de conversa, e podem entender errado. Você revisa antes.|The agents run on your computer, offline. They measure picture and sound and follow editing rules: they are not a chat AI and can misunderstand. You review first.|Los agentes funcionan en tu ordenador, sin internet. Miden imagen y sonido y siguen reglas de edición: no son una IA de conversación y pueden equivocarse. Tú revisas antes.|Les agents tournent sur votre ordinateur, hors ligne. Ils mesurent l'image et le son et suivent des règles de montage : ce n'est pas une IA de conversation et ils peuvent se tromper. Vous validez avant.|Die Agenten laufen offline auf deinem Computer. Sie messen Bild und Ton und folgen Schnittregeln: Sie sind keine Chat-KI und können etwas falsch verstehen. Du prüfst vorher.|エージェントはオフラインでこのパソコン上で動きます。映像と音を測定し、編集のルールに従います。会話型AIではなく、誤解することもあります。適用前に確認できます。|助手在你的电脑上离线运行。它们测量画面和声音并遵循剪辑规则：不是聊天式 AI，可能理解有误。应用前由你确认。
+Não entendi bem “{text}”. Era isto?|I am not sure about “{text}”. Was it this?|No entendí bien “{text}”. ¿Era esto?|Je ne suis pas sûr pour « {text} ». Était-ce ceci ?|„{text}“ habe ich nicht genau verstanden. War es das?|「{text}」がよく分かりませんでした。これですか？|没太明白“{text}”。是这个吗？
+Olhei tudo e não achei nada para mudar nesse pedido.|I looked at everything and found nothing to change for this request.|Lo revisé todo y no encontré nada que cambiar.|J'ai tout regardé et n'ai rien trouvé à changer.|Ich habe alles angesehen und nichts zu ändern gefunden.|すべて確認しましたが、変更する点はありませんでした。|我都看过了，没有需要更改的地方。
+Aplicar o que está marcado|Apply what is checked|Aplicar lo marcado|Appliquer la sélection|Markiertes anwenden|チェックした項目を適用|应用已勾选的
+Plano|Plan|Plan|Plan|Plan|プラン|方案
+Descartar|Discard|Descartar|Abandonner|Verwerfen|破棄|放弃
+Mostrar|Show|Mostrar|Montrer|Zeigen|表示|显示
+Não entendi o pedido. Fale do vídeo: cortes, cor, som, legendas, transições…|I did not understand. Talk about the video: cuts, color, sound, captions, transitions…|No entendí la petición. Habla del vídeo: cortes, color, sonido, subtítulos, transiciones…|Je n'ai pas compris. Parlez de la vidéo : coupes, couleur, son, sous-titres, transitions…|Das habe ich nicht verstanden. Sprich über das Video: Schnitte, Farbe, Ton, Untertitel, Übergänge…|分かりませんでした。カット、色、音、字幕、トランジションなど、動画について書いてください。|没有听懂。请说说视频：剪切、颜色、声音、字幕、转场……
+Olhando {name}…|Looking at {name}…|Mirando {name}…|Analyse de {name}…|{name} wird angesehen…|{name} を確認中…|正在查看 {name}…
+Plano aplicado. Desfazer volta tudo de uma vez.|Plan applied. Undo reverts it all at once.|Plan aplicado. Deshacer lo revierte todo de una vez.|Plan appliqué. Annuler revient sur tout d'un coup.|Plan angewendet. Rückgängig nimmt alles auf einmal zurück.|プランを適用しました。「元に戻す」で一度に戻せます。|方案已应用。撤销可一次全部恢复。
+Cortar silêncios|Cut silences|Cortar silencios|Couper les silences|Stille schneiden|無音をカット|剪掉静音
+Encurtar o vídeo|Shorten the video|Acortar el vídeo|Raccourcir la vidéo|Video kürzen|動画を短くする|缩短视频
+Cortar na batida|Cut to the beat|Cortar al ritmo|Couper sur le rythme|Auf den Takt schneiden|ビートに合わせる|按节拍剪切
+Separar por cena|Split by scene|Separar por escena|Séparer par scène|Nach Szenen trennen|シーンごとに分割|按场景分割
+Tirar trechos ruins|Remove bad parts|Quitar partes malas|Retirer les mauvais passages|Schlechte Stellen entfernen|悪い部分を削除|去掉坏片段
+Corrigir a cor|Fix the color|Corregir el color|Corriger la couleur|Farbe korrigieren|色を補正|校正颜色
+Visual de cinema|Movie look|Aspecto de cine|Look cinéma|Kinolook|映画風|电影感
+Visual quente|Warm look|Aspecto cálido|Look chaud|Warmer Look|暖かい雰囲気|暖色风格
+Visual frio|Cold look|Aspecto frío|Look froid|Kalter Look|冷たい雰囲気|冷色风格
+Visual antigo|Vintage look|Aspecto antiguo|Look vintage|Alter Look|レトロ風|复古风格
+Limpar a voz|Clean the voice|Limpiar la voz|Nettoyer la voix|Stimme säubern|声をきれいに|净化人声
+Nivelar o volume|Even out the volume|Igualar el volumen|Égaliser le volume|Lautstärke angleichen|音量を揃える|统一音量
+Baixar a música na fala|Lower music under speech|Bajar la música al hablar|Baisser la musique sous la voix|Musik unter Sprache senken|話すときに音楽を下げる|说话时降低音乐
+Zoom e movimento|Zoom and motion|Zoom y movimiento|Zoom et mouvement|Zoom und Bewegung|ズームと動き|缩放与运动
+Título de abertura|Opening title|Título de apertura|Titre d'ouverture|Eröffnungstitel|オープニングタイトル|开场标题
+Formato vertical|Vertical format|Formato vertical|Format vertical|Hochformat|縦型|竖屏格式
+Revisar o projeto|Review the project|Revisar el proyecto|Relire le projet|Projekt prüfen|プロジェクトを点検|检查项目
+Montador|Editor|Montador|Monteur|Cutter|エディター|剪辑师
+Corta silêncios, falhas e cenas, e encaixa os cortes na música.|Cuts silences, mistakes and scenes, and fits cuts to the music.|Corta silencios, fallos y escenas, y ajusta los cortes a la música.|Coupe silences, défauts et scènes, et cale les coupes sur la musique.|Schneidet Stille, Fehler und Szenen und passt Schnitte an die Musik an.|無音、失敗、シーンをカットし、音楽に合わせます。|剪掉静音、失误和场景，并让剪切点对上音乐。
+Efeitos e movimento|Effects and motion|Efectos y movimiento|Effets et mouvement|Effekte und Bewegung|エフェクトと動き|特效与运动
+Transições, zoom, títulos e movimento nas fotos.|Transitions, zoom, titles and motion on photos.|Transiciones, zoom, títulos y movimiento en las fotos.|Transitions, zoom, titres et mouvement sur les photos.|Übergänge, Zoom, Titel und Bewegung in Fotos.|トランジション、ズーム、タイトル、写真の動き。|转场、缩放、标题和照片动效。
+Colorista|Colorist|Colorista|Étalonneur|Colorist|カラリスト|调色师
+Corrige a luz e a cor e aplica o visual pedido.|Fixes light and color and applies the look you ask for.|Corrige la luz y el color y aplica el aspecto pedido.|Corrige la lumière et la couleur et applique le look demandé.|Korrigiert Licht und Farbe und wendet den gewünschten Look an.|光と色を補正し、希望のルックを適用します。|校正光线和颜色，并应用你要的风格。
+Engenheiro de som|Sound engineer|Ingeniero de sonido|Ingénieur du son|Tontechniker|サウンドエンジニア|音频工程师
+Limpa a voz, nivela o volume e equilibra a música.|Cleans the voice, evens the volume and balances the music.|Limpia la voz, iguala el volumen y equilibra la música.|Nettoie la voix, égalise le volume et équilibre la musique.|Säubert die Stimme, gleicht die Lautstärke an und balanciert die Musik.|声をきれいにし、音量を揃え、音楽とのバランスを取ります。|净化人声、统一音量并平衡音乐。
+Transforma a fala em legenda, no seu computador.|Turns speech into captions, on your computer.|Convierte el habla en subtítulos, en tu ordenador.|Transforme la parole en sous-titres, sur votre ordinateur.|Macht aus Sprache Untertitel, auf deinem Computer.|話した内容をこのパソコン上で字幕にします。|在你的电脑上把语音变成字幕。
+Revisor|Reviewer|Revisor|Relecteur|Prüfer|レビュアー|审片员
+Procura problemas antes de exportar.|Looks for problems before you export.|Busca problemas antes de exportar.|Cherche les problèmes avant l'export.|Sucht vor dem Export nach Problemen.|書き出す前に問題を探します。|导出前查找问题。
+Visual de cinema em azul e laranja|Movie look in teal and orange|Aspecto de cine en azul y naranja|Look cinéma en bleu et orange|Kinolook in Blau und Orange|青とオレンジの映画風|蓝橙电影风格
+Visual quente e dourado|Warm golden look|Aspecto cálido y dorado|Look chaud et doré|Warmer, goldener Look|暖かく金色のルック|温暖金色风格
+Visual frio e azulado|Cold bluish look|Aspecto frío y azulado|Look froid et bleuté|Kalter, bläulicher Look|冷たく青いルック|冷调蓝色风格
+Cores dos anos 70|Colors of the 70s|Colores de los 70|Couleurs des années 70|Farben der 70er|70年代の色|70 年代色彩
+O visual entra num nó separado: dá para mudar a força ou apagar depois.|The look goes in its own node: you can change its strength or delete it later.|El aspecto va en un nodo aparte: puedes cambiar su fuerza o borrarlo después.|Le look est dans un nœud séparé : vous pouvez en changer la force ou le supprimer.|Der Look liegt in einem eigenen Knoten: Stärke ändern oder löschen geht später.|ルックは別のノードに入るので、強さの変更や削除が後からできます。|风格放在单独的节点中：之后可调强度或删除。
+Cortar as pausas da fala ({count})|Cut pauses in speech ({count})|Cortar las pausas del habla ({count})|Couper les pauses de la parole ({count})|Sprechpausen schneiden ({count})|話の間をカット（{count}）|剪掉说话停顿（{count}）
+O vídeo fica {seconds} s mais curto, com um respiro em cada corte.|The video gets {seconds} s shorter, with a breath at each cut.|El vídeo queda {seconds} s más corto, con un respiro en cada corte.|La vidéo raccourcit de {seconds} s, avec une respiration à chaque coupe.|Das Video wird {seconds} s kürzer, mit kurzem Atemraum an jedem Schnitt.|動画は{seconds}秒短くなり、各カットに少し余白を残します。|视频缩短 {seconds} 秒，每个剪切处保留一点间隙。
+Tirar trechos escuros, tremidos ou fora de foco ({count})|Remove dark, shaky or blurry parts ({count})|Quitar partes oscuras, movidas o desenfocadas ({count})|Retirer les passages sombres, tremblés ou flous ({count})|Dunkle, verwackelte oder unscharfe Stellen entfernen ({count})|暗い・ブレ・ピンぼけ部分を削除（{count}）|去掉过暗、抖动或失焦的片段（{count}）
+Comparei a nitidez e o movimento de cada quadro com o resto do mesmo vídeo.|I compared the sharpness and motion of each frame with the rest of the same video.|Comparé la nitidez y el movimiento de cada cuadro con el resto del mismo vídeo.|J'ai comparé la netteté et le mouvement de chaque image au reste de la même vidéo.|Ich habe Schärfe und Bewegung jedes Bildes mit dem Rest desselben Videos verglichen.|各フレームの鮮明さと動きを、同じ動画の他の部分と比べました。|我将每一帧的清晰度和运动与同一视频的其他部分做了比较。
+Separar o vídeo nas mudanças de cena ({count})|Split the video at scene changes ({count})|Separar el vídeo en los cambios de escena ({count})|Séparer la vidéo aux changements de scène ({count})|Video an Szenenwechseln trennen ({count})|シーンの変わり目で分割（{count}）|在场景切换处分割（{count}）
+Cada cena vira um clipe, pronto para cortar, trocar de ordem ou colorir.|Each scene becomes a clip, ready to trim, reorder or color.|Cada escena se vuelve un clip, listo para cortar, reordenar o colorear.|Chaque scène devient un clip, prêt à couper, déplacer ou étalonner.|Jede Szene wird ein Clip, bereit zum Kürzen, Umordnen oder Färben.|各シーンがクリップになり、カット・並べ替え・色付けができます。|每个场景成为一个片段，可剪切、换序或调色。
+Encurtar para {seconds} segundos|Shorten to {seconds} seconds|Acortar a {seconds} segundos|Raccourcir à {seconds} secondes|Auf {seconds} Sekunden kürzen|{seconds}秒に短縮|缩短到 {seconds} 秒
+Fico com os trechos mais nítidos, com mais ação ou fala, e mantenho a ordem.|I keep the sharpest parts, with more action or speech, and keep the order.|Me quedo con las partes más nítidas, con más acción o habla, y mantengo el orden.|Je garde les passages les plus nets, avec plus d'action ou de parole, dans l'ordre.|Ich behalte die schärfsten Stellen mit mehr Aktion oder Sprache, in gleicher Reihenfolge.|鮮明で動きや話が多い部分を残し、順番は保ちます。|保留最清晰、动作或对白更多的部分，并保持顺序。
+Encaixar os cortes na batida ({count})|Fit cuts to the beat ({count})|Ajustar los cortes al ritmo ({count})|Caler les coupes sur le rythme ({count})|Schnitte an den Takt anpassen ({count})|カットをビートに合わせる（{count}）|让剪切对上节拍（{count}）
+A música marca {bpm} batidas por minuto.|The music runs at {bpm} beats per minute.|La música va a {bpm} pulsaciones por minuto.|La musique est à {bpm} battements par minute.|Die Musik hat {bpm} Schläge pro Minute.|音楽は毎分{bpm}拍です。|音乐为每分钟 {bpm} 拍。
+Corrigir a luz e o branco dos clipes ({count})|Fix light and white balance of clips ({count})|Corregir la luz y el blanco de los clips ({count})|Corriger la lumière et le blanc des clips ({count})|Licht und Weißabgleich der Clips korrigieren ({count})|クリップの明るさと白を補正（{count}）|校正片段的亮度和白平衡（{count}）
+Aproximo a luz e o contraste entre as cenas e tiro só o excesso de cor.|I bring light and contrast closer between scenes and remove only excess tint.|Acerco la luz y el contraste entre escenas y quito solo el exceso de color.|Je rapproche lumière et contraste entre les scènes et n'enlève que l'excès de teinte.|Ich gleiche Licht und Kontrast zwischen Szenen an und entferne nur zu starke Farbstiche.|シーン間の明るさとコントラストを近づけ、色かぶりだけを取ります。|让各场景的亮度和对比更接近，只去除过多偏色。
+Correção automática|Automatic correction|Corrección automática|Correction automatique|Automatische Korrektur|自動補正|自动校正
+Barras de cinema e um leve grão|Cinema bars and light grain|Barras de cine y un grano leve|Bandes cinéma et léger grain|Kinobalken und leichtes Korn|シネマバーと軽い粒子|电影黑边和轻微颗粒
+Entram numa camada de ajuste por cima de tudo.|They go in an adjustment layer above everything.|Van en una capa de ajuste por encima de todo.|Ils vont dans un calque de réglage au-dessus de tout.|Sie liegen in einer Anpassungsebene über allem.|すべての上に置く調整レイヤーに入ります。|它们放在最上层的调整图层中。
+Imagem de fita antiga|Old tape picture|Imagen de cinta antigua|Image de vieille cassette|Bild wie altes Band|古いテープの映像|老录像带画面
+Linhas, ruído e cores escorridas, como numa gravação em VHS.|Lines, noise and bleeding colors, like a VHS recording.|Líneas, ruido y colores corridos, como en una grabación VHS.|Lignes, bruit et couleurs qui bavent, comme sur une VHS.|Linien, Rauschen und verlaufene Farben wie bei einer VHS-Aufnahme.|VHS録画のような線、ノイズ、にじんだ色。|线条、噪点和溢色，像 VHS 录像。
+Tratar a voz dos clipes ({count})|Treat the voice in clips ({count})|Tratar la voz de los clips ({count})|Traiter la voix des clips ({count})|Stimme in Clips bearbeiten ({count})|クリップの声を整える（{count}）|处理片段人声（{count}）
+Há ruído de fundo. Reduzo o ruído, corto os graves e nivelo a fala.|There is background noise. I reduce it, cut the low end and level the speech.|Hay ruido de fondo. Reduzco el ruido, corto los graves y nivelo el habla.|Il y a du bruit de fond. Je le réduis, coupe les graves et égalise la parole.|Es gibt Hintergrundrauschen. Ich reduziere es, senke Bässe und gleiche die Sprache an.|背景ノイズがあります。ノイズを減らし、低音を切り、声を均一にします。|有背景噪声。我会降噪、切除低频并均衡人声。
+A gravação está limpa: só corto os graves, dou clareza e nivelo a fala.|The recording is clean: I only cut the low end, add clarity and level the speech.|La grabación está limpia: solo corto los graves, doy claridad y nivelo el habla.|L'enregistrement est propre : je coupe les graves, ajoute de la clarté et égalise la parole.|Die Aufnahme ist sauber: Ich senke nur Bässe, gebe Klarheit und gleiche an.|録音はきれいです。低音を切り、明瞭にし、均一にするだけです。|录音很干净：只切低频、增加清晰度并均衡人声。
+Nivelar o volume dos clipes e proteger contra estouros|Level the clips and protect against clipping|Igualar el volumen de los clips y evitar saturación|Égaliser les clips et protéger de la saturation|Clips angleichen und vor Übersteuern schützen|クリップの音量を揃え、音割れを防ぐ|统一片段音量并防止爆音
+Todos ficam no mesmo volume percebido, com um limitador na saída geral.|They all end up at the same perceived loudness, with a limiter on the master.|Todos quedan con el mismo volumen percibido, con un limitador en la salida general.|Tous ont le même volume perçu, avec un limiteur sur la sortie générale.|Alle haben dieselbe empfundene Lautheit, mit Limiter auf der Summe.|体感音量が揃い、マスターにリミッターが入ります。|所有片段响度一致，并在总输出加限制器。
+Baixar a música durante a fala|Lower the music during speech|Bajar la música durante el habla|Baisser la musique pendant la parole|Musik während der Sprache senken|話している間は音楽を下げる|说话时降低音乐音量
+A música desce quando alguém fala e volta nas pausas.|The music drops when someone speaks and returns in the pauses.|La música baja cuando alguien habla y vuelve en las pausas.|La musique descend quand on parle et revient dans les pauses.|Die Musik wird leiser, wenn jemand spricht, und kommt in Pausen zurück.|誰かが話すと音楽が下がり、間に戻ります。|有人说话时音乐降低，停顿时恢复。
+Criar legendas da fala|Create captions from speech|Crear subtítulos del habla|Créer des sous-titres de la parole|Untertitel aus Sprache erstellen|話した内容から字幕を作成|根据语音生成字幕
+Abre a janela de legendas depois de aplicar o resto, para os tempos saírem certos.|Opens the captions window after applying the rest, so the timing is right.|Abre la ventana de subtítulos después de aplicar lo demás, para que los tiempos sean correctos.|Ouvre la fenêtre des sous-titres après le reste, pour que les temps soient justes.|Öffnet das Untertitelfenster nach dem Rest, damit die Zeiten stimmen.|時間がずれないよう、他を適用してから字幕ウィンドウを開きます。|应用其余部分后再打开字幕窗口，以保证时间准确。
+Transições entre as cenas ({count})|Transitions between scenes ({count})|Transiciones entre escenas ({count})|Transitions entre les scènes ({count})|Übergänge zwischen Szenen ({count})|シーン間のトランジション（{count}）|场景间转场（{count}）
+Só entre cenas diferentes: num corte dentro da mesma fala, a transição atrapalha.|Only between different scenes: inside the same speech, a transition gets in the way.|Solo entre escenas distintas: dentro del mismo discurso, la transición estorba.|Seulement entre scènes différentes : dans une même prise de parole, elle gêne.|Nur zwischen verschiedenen Szenen: Innerhalb derselben Rede stört ein Übergang.|異なるシーンの間だけ。同じ話の途中では邪魔になります。|只加在不同场景之间：同一段讲话内的转场会干扰。
+Zoom lento nos clipes ({count})|Slow zoom on clips ({count})|Zoom lento en los clips ({count})|Zoom lent sur les clips ({count})|Langsamer Zoom auf Clips ({count})|クリップにゆっくりズーム（{count}）|片段缓慢缩放（{count}）
+Aproxima e afasta de forma alternada, sem passar de 12%.|Moves in and out in turn, never more than 12%.|Acerca y aleja de forma alternada, sin pasar del 12 %.|Avance et recule en alternance, sans dépasser 12 %.|Abwechselnd hinein und heraus, nie mehr als 12 %.|寄りと引きを交互に、12%以内で行います。|交替推近拉远，不超过 12%。
+Usa o nome do projeto; troque o texto quando quiser.|Uses the project name; change the text whenever you like.|Usa el nombre del proyecto; cambia el texto cuando quieras.|Utilise le nom du projet ; changez le texte quand vous voulez.|Nutzt den Projektnamen; den Text kannst du jederzeit ändern.|プロジェクト名を使います。文字はいつでも変更できます。|使用项目名称；文字可随时更改。
+Mudar para vertical, 9:16|Change to vertical, 9:16|Cambiar a vertical, 9:16|Passer en vertical, 9:16|Auf Hochformat 9:16 umstellen|縦型 9:16 に変更|改为竖屏 9:16
+A imagem preenche a tela com um corte no centro; textos diminuem para caber.|The picture fills the screen, cropped at the center; text shrinks to fit.|La imagen llena la pantalla con un recorte central; los textos se reducen para caber.|L'image remplit l'écran, recadrée au centre ; les textes rétrécissent.|Das Bild füllt den Bildschirm mit mittigem Zuschnitt; Texte werden kleiner.|映像は中央で切り抜いて画面いっぱいに、文字は収まるよう縮小します。|画面居中裁切填满屏幕；文字缩小以适应。
+Clipes com menos de 5 quadros: {count}|Clips shorter than 5 frames: {count}|Clips de menos de 5 cuadros: {count}|Clips de moins de 5 images : {count}|Clips mit weniger als 5 Bildern: {count}|5フレーム未満のクリップ：{count}|少于 5 帧的片段：{count}
+Viram um piscar na tela. Costumam sobrar de um corte.|They flash on screen. Usually leftovers from a cut.|Se ven como un parpadeo. Suelen sobrar de un corte.|Ils clignotent à l'écran. Souvent des restes de coupe.|Sie blitzen nur kurz auf. Meist Reste eines Schnitts.|一瞬ちらつきます。カットの残りであることが多いです。|在屏幕上一闪而过，通常是剪切残留。
+O som continua {seconds} s depois da imagem|Sound goes on {seconds} s after the picture|El sonido sigue {seconds} s después de la imagen|Le son continue {seconds} s après l'image|Ton läuft {seconds} s nach dem Bild weiter|映像の後も音が{seconds}秒続きます|画面结束后声音还持续 {seconds} 秒
+O vídeo terminaria com a tela preta.|The video would end on a black screen.|El vídeo terminaría con la pantalla en negro.|La vidéo finirait sur un écran noir.|Das Video würde schwarz enden.|動画が黒い画面で終わってしまいます。|视频会以黑屏结束。
+Clipes muito escuros: {count}|Very dark clips: {count}|Clips muy oscuros: {count}|Clips très sombres : {count}|Sehr dunkle Clips: {count}|とても暗いクリップ：{count}|非常暗的片段：{count}
+Em celular ou com sol na tela, quase nada vai aparecer.|On a phone or in sunlight, almost nothing will show.|En el móvil o con sol en la pantalla, casi no se verá nada.|Sur un téléphone ou au soleil, on ne verra presque rien.|Auf dem Handy oder bei Sonne sieht man fast nichts.|スマホや日光の下ではほとんど見えません。|在手机上或阳光下几乎看不见。
+Clipes com menos resolução que o projeto: {count}|Clips with lower resolution than the project: {count}|Clips con menos resolución que el proyecto: {count}|Clips de résolution inférieure au projet : {count}|Clips mit geringerer Auflösung als das Projekt: {count}|プロジェクトより解像度が低いクリップ：{count}|分辨率低于项目的片段：{count}
+Vão parecer borrados na tela cheia.|They will look blurry in full screen.|Se verán borrosos a pantalla completa.|Ils paraîtront flous en plein écran.|Sie wirken im Vollbild unscharf.|全画面ではぼやけて見えます。|全屏时会显得模糊。
+Textos rápidos demais para ler: {count}|Texts too fast to read: {count}|Textos demasiado rápidos para leer: {count}|Textes trop rapides à lire : {count}|Zu schnelle Texte: {count}|速すぎて読めない文字：{count}|停留过短难以阅读的文字：{count}
+Até 20 letras por segundo é confortável.|Up to 20 letters per second is comfortable.|Hasta 20 letras por segundo es cómodo.|Jusqu'à 20 lettres par seconde, c'est confortable.|Bis 20 Buchstaben pro Sekunde sind angenehm.|1秒20文字までが快適です。|每秒不超过 20 个字母比较舒适。
+Textos perto demais da borda: {count}|Texts too close to the edge: {count}|Textos demasiado cerca del borde: {count}|Textes trop près du bord : {count}|Texte zu nah am Rand: {count}|端に近すぎる文字：{count}|离边缘太近的文字：{count}
+Aplicativos cobrem essa área com botões e legendas.|Apps cover that area with buttons and captions.|Las apps cubren esa zona con botones y subtítulos.|Les applis couvrent cette zone de boutons et de sous-titres.|Apps überdecken diesen Bereich mit Knöpfen und Untertiteln.|アプリのボタンや字幕で隠れる場所です。|应用会用按钮和字幕遮住这一区域。
+Clipes que podem estourar o som: {count}|Clips that may clip the sound: {count}|Clips que pueden saturar el sonido: {count}|Clips qui risquent de saturer : {count}|Clips, die übersteuern können: {count}|音割れの恐れがあるクリップ：{count}|可能爆音的片段：{count}
+Um limitador na saída geral resolve.|A limiter on the master fixes it.|Un limitador en la salida general lo resuelve.|Un limiteur sur la sortie générale règle cela.|Ein Limiter auf der Summe löst das.|マスターにリミッターを入れると解決します。|在总输出加限制器即可解决。
+O projeto não tem som|The project has no sound|El proyecto no tiene sonido|Le projet n'a pas de son|Das Projekt hat keinen Ton|プロジェクトに音がありません|项目没有声音
+Se for de propósito, ignore. Há músicas prontas em Banco.|If that is on purpose, ignore this. There is ready music in Stock.|Si es a propósito, ignóralo. Hay música lista en Banco.|Si c'est voulu, ignorez. Il y a des musiques prêtes dans Banque.|Falls gewollt, ignorieren. Fertige Musik gibt es im Archiv.|意図的なら無視してください。「素材」に音楽があります。|如果是有意的请忽略。“素材”里有现成音乐。
+Clipes que parecem gravados em log: {count}|Clips that look shot in log: {count}|Clips que parecen grabados en log: {count}|Clips qui semblent tournés en log : {count}|Clips, die nach Log aussehen: {count}|Log撮影と思われるクリップ：{count}|看起来以 Log 拍摄的片段：{count}
+Escolha a câmera em Cor para a imagem ganhar contraste e cor de verdade.|Choose the camera in Color to give the picture its real contrast and color.|Elige la cámara en Color para que la imagen gane contraste y color reales.|Choisissez la caméra dans Couleur pour retrouver le vrai contraste et les vraies couleurs.|Wähle die Kamera unter Farbe, damit das Bild echten Kontrast und echte Farbe bekommt.|「カラー」でカメラを選ぶと本来のコントラストと色になります。|在“颜色”中选择摄影机，画面会恢复真实的对比和色彩。
+# Recorte de fundo
+Clique na cor do fundo|Click the background color|Haz clic en el color del fondo|Cliquez sur la couleur du fond|Klicke auf die Hintergrundfarbe|背景の色をクリック|点击背景颜色
+Estúdio verde|Green studio|Estudio verde|Studio vert|Grünes Studio|グリーンスタジオ|绿幕影棚
+Estúdio azul|Blue studio|Estudio azul|Studio bleu|Blaues Studio|ブルースタジオ|蓝幕影棚
+Fundo mal iluminado|Badly lit background|Fondo mal iluminado|Fond mal éclairé|Schlecht beleuchteter Hintergrund|照明ムラのある背景|光线不均的背景
+Cabelo e detalhes finos|Hair and fine detail|Pelo y detalles finos|Cheveux et détails fins|Haare und feine Details|髪や細かい部分|头发与细节
+Borda dura|Hard edge|Borde duro|Bord net|Harte Kante|硬い輪郭|硬边缘
+Vidro e transparências|Glass and transparency|Vidrio y transparencias|Verre et transparences|Glas und Transparenz|ガラスと透明|玻璃与透明
+Papel ou parede branca|White paper or wall|Papel o pared blanca|Papier ou mur blanc|Weißes Papier oder Wand|白い紙や壁|白纸或白墙
+Fundo preto|Black background|Fondo negro|Fond noir|Schwarzer Hintergrund|黒い背景|黑色背景
+Fogo, fumaça e luzes|Fire, smoke and lights|Fuego, humo y luces|Feu, fumée et lumières|Feuer, Rauch und Lichter|火・煙・光|火焰、烟雾和光
+Uma cor|One color|Un color|Une couleur|Eine Farbe|1つの色|一种颜色
+As partes claras|The bright parts|Las partes claras|Les parties claires|Die hellen Teile|明るい部分|明亮部分
+As partes escuras|The dark parts|Las partes oscuras|Les parties sombres|Die dunklen Teile|暗い部分|黑暗部分
+Remover fundo|Remove background|Quitar fondo|Retirer le fond|Hintergrund entfernen|背景を消す|去除背景
+Tirar|Remove|Quitar|Retirer|Entfernen|消す対象|去除
+Achar a cor sozinho|Find the color|Encontrar el color|Trouver la couleur|Farbe finden|色を自動検出|自动找颜色
+Escolher na imagem|Pick from the picture|Elegir en la imagen|Choisir dans l'image|Im Bild wählen|映像から選ぶ|从画面选取
+Tirar reflexo|Remove spill|Quitar reflejo|Retirer le reflet|Farbsaum entfernen|色かぶりを取る|去除溢色
+Encolher borda|Shrink edge|Encoger borde|Réduire le bord|Kante verkleinern|輪郭を縮める|收缩边缘
+Alisar borda|Smooth edge|Suavizar borde|Lisser le bord|Kante glätten|輪郭をなめらかに|平滑边缘
+# Câmeras, plugins e som
+Câmera|Camera|Cámara|Caméra|Kamera|カメラ|摄影机
+Vídeo comum|Ordinary video|Vídeo común|Vidéo ordinaire|Normales Video|通常の動画|普通视频
+Plugins|Plugins|Plugins|Plugins|Plugins|プラグイン|插件
+{name} (plugin não instalado)|{name} (plugin not installed)|{name} (plugin no instalado)|{name} (plugin non installé)|{name} (Plugin nicht installiert)|{name}（プラグイン未導入）|{name}（插件未安装）
+Plugin instalado: {name}.|Plugin installed: {name}.|Plugin instalado: {name}.|Plugin installé : {name}.|Plugin installiert: {name}.|プラグインを導入しました：{name}|已安装插件：{name}。
+Já instalados: {effects} efeitos de imagem, {transitions} transições e {sounds} efeitos de som.|Already installed: {effects} picture effects, {transitions} transitions and {sounds} sound effects.|Ya instalados: {effects} efectos de imagen, {transitions} transiciones y {sounds} efectos de sonido.|Déjà installés : {effects} effets d'image, {transitions} transitions et {sounds} effets de son.|Bereits installiert: {effects} Bildeffekte, {transitions} Übergänge und {sounds} Klangeffekte.|導入済み：映像エフェクト{effects}、トランジション{transitions}、音のエフェクト{sounds}|已安装：{effects} 个画面效果、{transitions} 个转场和 {sounds} 个声音效果。
+Aceita dois formatos abertos, com milhares de opções grátis na internet: ISF (.fs), de isf.video, e transições de gl-transitions.com (.glsl).|Takes two open formats, with thousands of free options online: ISF (.fs), from isf.video, and transitions from gl-transitions.com (.glsl).|Acepta dos formatos abiertos, con miles de opciones gratis en internet: ISF (.fs), de isf.video, y transiciones de gl-transitions.com (.glsl).|Accepte deux formats ouverts, avec des milliers d'options gratuites en ligne : ISF (.fs), de isf.video, et les transitions de gl-transitions.com (.glsl).|Nimmt zwei offene Formate mit Tausenden kostenloser Angebote im Netz: ISF (.fs) von isf.video und Übergänge von gl-transitions.com (.glsl).|2つのオープン形式に対応し、無料のものがネット上に数千あります：isf.video の ISF（.fs）と gl-transitions.com のトランジション（.glsl）。|支持两种开放格式，网上有数千个免费选择：isf.video 的 ISF（.fs）和 gl-transitions.com 的转场（.glsl）。
+Plugins VST e OFX são programas completos, com acesso a todo o computador. O FlipCut não os abre, para manter seus arquivos protegidos.|VST and OFX plugins are full programs with access to the whole computer. FlipCut does not open them, to keep your files protected.|Los plugins VST y OFX son programas completos, con acceso a todo el ordenador. FlipCut no los abre, para mantener tus archivos protegidos.|Les plugins VST et OFX sont des programmes complets ayant accès à tout l'ordinateur. FlipCut ne les ouvre pas, pour protéger vos fichiers.|VST- und OFX-Plugins sind vollständige Programme mit Zugriff auf den ganzen Computer. FlipCut öffnet sie nicht, um deine Dateien zu schützen.|VSTとOFXはパソコン全体にアクセスできるプログラムです。ファイルを守るため、FlipCutでは開きません。|VST 和 OFX 插件是可访问整台电脑的完整程序。为保护你的文件，FlipCut 不会打开它们。
+Instalar arquivos|Install files|Instalar archivos|Installer des fichiers|Dateien installieren|ファイルを導入|安装文件
+Remover plugin|Remove plugin|Quitar plugin|Retirer le plugin|Plugin entfernen|プラグインを削除|移除插件
+plugin grande demais|plugin too large|plugin demasiado grande|plugin trop volumineux|Plugin zu groß|プラグインが大きすぎます|插件过大
+este plugin usa imagens externas|this plugin uses external images|este plugin usa imágenes externas|ce plugin utilise des images externes|dieses Plugin nutzt externe Bilder|外部の画像を使うプラグインです|此插件使用外部图片
+plugin com valor inicial desconhecido|plugin with an unknown initial value|plugin con valor inicial desconocido|plugin avec une valeur initiale inconnue|Plugin mit unbekanntem Startwert|初期値が不明なプラグインです|插件初始值未知
+não é um plugin ISF nem gl-transitions|not an ISF or gl-transitions plugin|no es un plugin ISF ni gl-transitions|ce n'est ni un plugin ISF ni gl-transitions|kein ISF- oder gl-transitions-Plugin|ISFでもgl-transitionsでもありません|不是 ISF 或 gl-transitions 插件
+este plugin usa várias passagens, que o FlipCut ainda não aceita|this plugin uses several passes, which FlipCut does not take yet|este plugin usa varias pasadas, que FlipCut aún no acepta|ce plugin utilise plusieurs passes, que FlipCut n'accepte pas encore|dieses Plugin nutzt mehrere Durchläufe, die FlipCut noch nicht kann|複数パスのプラグインにはまだ対応していません|此插件使用多个通道，FlipCut 暂不支持
+plugin com nome de controle inválido|plugin with an invalid control name|plugin con un nombre de control no válido|plugin avec un nom de contrôle invalide|Plugin mit ungültigem Reglernamen|コントロール名が無効なプラグインです|插件控件名称无效
+plugin com lista de opções inválida|plugin with an invalid option list|plugin con una lista de opciones no válida|plugin avec une liste d'options invalide|Plugin mit ungültiger Optionsliste|選択肢が無効なプラグインです|插件选项列表无效
+este plugin usa um tipo de controle não aceito|this plugin uses an unsupported kind of control|este plugin usa un tipo de control no aceptado|ce plugin utilise un type de contrôle non accepté|dieses Plugin nutzt einen nicht unterstützten Regler|未対応のコントロールを使うプラグインです|此插件使用了不支持的控件类型
+plugin com controles demais|plugin with too many controls|plugin con demasiados controles|plugin avec trop de contrôles|Plugin mit zu vielen Reglern|コントロールが多すぎるプラグインです|插件控件过多
+o vídeo está num formato RAW fechado pelo fabricante; converta para ProRes ou DNxHR no programa da câmera|the video is in a RAW format closed by its maker; convert it to ProRes or DNxHR in the camera's software|el vídeo está en un formato RAW cerrado por el fabricante; conviértelo a ProRes o DNxHR en el programa de la cámara|la vidéo est dans un format RAW fermé par le fabricant ; convertissez-la en ProRes ou DNxHR avec le logiciel de la caméra|das Video ist in einem geschlossenen RAW-Format des Herstellers; wandle es mit der Kamerasoftware in ProRes oder DNxHR um|メーカー非公開のRAW形式です。カメラのソフトでProResかDNxHRに変換してください|视频为厂商封闭的 RAW 格式；请用摄影机软件转换为 ProRes 或 DNxHR
+este computador não grava vídeo neste tamanho|this computer cannot record video at this size|este ordenador no graba vídeo en este tamaño|cet ordinateur n'enregistre pas la vidéo à cette taille|dieser Computer kann Video in dieser Größe nicht aufzeichnen|このパソコンはこのサイズで動画を書き込めません|此电脑无法录制该尺寸的视频
+nenhum quadro pôde ser lido|no frame could be read|no se pudo leer ningún cuadro|aucune image n'a pu être lue|kein Bild konnte gelesen werden|フレームを読み取れませんでした|无法读取任何画面
+modelo 3D grande demais|3D model too large|modelo 3D demasiado grande|modèle 3D trop volumineux|3D-Modell zu groß|3Dモデルが大きすぎます|3D 模型过大
+o modelo usa arquivos de fora; exporte como .glb|the model uses outside files; export it as .glb|el modelo usa archivos externos; expórtalo como .glb|le modèle utilise des fichiers externes ; exportez-le en .glb|das Modell nutzt externe Dateien; exportiere es als .glb|外部ファイルを使うモデルです。.glbで書き出してください|模型使用外部文件；请导出为 .glb
+Faixa {n}|Band {n}|Banda {n}|Bande {n}|Band {n}|バンド{n}|频段 {n}
+Arraste os pontos. A roda do mouse muda a largura; clique duplo zera.|Drag the points. The mouse wheel changes the width; double-click resets.|Arrastra los puntos. La rueda del ratón cambia el ancho; doble clic restablece.|Faites glisser les points. La molette change la largeur ; double-clic pour réinitialiser.|Ziehe die Punkte. Das Mausrad ändert die Breite; Doppelklick setzt zurück.|点をドラッグ。ホイールで幅を変更、ダブルクリックでリセット。|拖动圆点。滚轮改变宽度；双击重置。
+Canal|Channel|Canal|Canal|Kanal|チャンネル|通道
+Clique num clipe com som ou no nome de um canal da mesa.|Click a clip with sound or the name of a mixer channel.|Haz clic en un clip con sonido o en el nombre de un canal de la mesa.|Cliquez sur un clip avec du son ou sur le nom d'un canal de la console.|Klicke auf einen Clip mit Ton oder den Namen eines Mischpultkanals.|音のあるクリップか、ミキサーのチャンネル名をクリックしてください。|点击有声音的片段或混音台通道名称。
+Nenhum clipe|No clip|Ningún clip|Aucun clip|Kein Clip|クリップなし|无片段
+Geral|Master|General|Général|Summe|マスター|总输出
+Tratar|Work on|Tratar|Traiter|Bearbeiten|対象|处理对象
+Som alto demais: clique para limpar|Too loud: click to clear|Demasiado alto: haz clic para borrar|Trop fort : cliquez pour effacer|Zu laut: zum Zurücksetzen klicken|音が大きすぎます：クリックで消去|声音过大：点击清除
+Efeitos do canal {name}|Effects of channel {name}|Efectos del canal {name}|Effets du canal {name}|Effekte von Kanal {name}|チャンネル{name}のエフェクト|通道 {name} 的效果
+Destino do vídeo|Where the video goes|Destino del vídeo|Destination de la vidéo|Ziel des Videos|動画の公開先|视频用途
+Silêncio|Silence|Silencio|Silence|Stille|無音|静音
+Volume ajustado para {name}.|Volume adjusted for {name}.|Volumen ajustado para {name}.|Volume réglé pour {name}.|Lautstärke für {name} angepasst.|{name}向けに音量を調整しました。|已按 {name} 调整音量。
+Volume percebido|Loudness|Volumen percibido|Volume perçu|Lautheit|ラウドネス|响度
+Medir|Measure|Medir|Mesurer|Messen|測定|测量
+Ajustar ao destino|Adjust to target|Ajustar al destino|Ajuster à la cible|Ans Ziel anpassen|目標に合わせる|调整到目标
+Internet|Internet|Internet|Internet|Internet|インターネット|互联网
+Podcast|Podcast|Pódcast|Podcast|Podcast|ポッドキャスト|播客
+Cinema|Cinema|Cine|Cinéma|Kino|シネマ|电影
+Ouvir só esta trilha|Hear only this track|Oír solo esta pista|Écouter seulement cette piste|Nur diese Spur hören|このトラックだけ聴く|仅听此轨道
+Escolha uma predefinição pronta ou monte a sua, efeito por efeito.|Choose a ready preset or build your own, effect by effect.|Elige un ajuste listo o crea el tuyo, efecto por efecto.|Choisissez un préréglage ou composez le vôtre, effet par effet.|Wähle eine Vorgabe oder baue deine eigene, Effekt für Effekt.|プリセットを選ぶか、エフェクトを重ねて自分で作りましょう。|选择现成预设，或逐个效果搭建自己的。
+# Cena 3D
+Virar para o lado|Turn sideways|Girar hacia el lado|Tourner sur le côté|Zur Seite drehen|横に傾ける|侧向翻转
+Deitar|Lay back|Recostar|Coucher|Kippen|奥に倒す|向后倾倒
+Profundidade|Depth|Profundidad|Profondeur|Tiefe|奥行き|深度
+Cena 3D|3D scene|Escena 3D|Scène 3D|3D-Szene|3Dシーン|3D 场景
+Importe fotos ou vídeos e escolha-os no painel da cena.|Import photos or videos and pick them in the scene panel.|Importa fotos o vídeos y elígelos en el panel de la escena.|Importez des photos ou vidéos et choisissez-les dans le panneau de la scène.|Importiere Fotos oder Videos und wähle sie im Szenenbereich.|写真や動画を読み込み、シーンのパネルで選んでください。|导入照片或视频，并在场景面板中选择。
+Duplicar objeto|Duplicate object|Duplicar objeto|Dupliquer l'objet|Objekt duplizieren|オブジェクトを複製|复制物体
+Apagar objeto|Delete object|Borrar objeto|Supprimer l'objet|Objekt löschen|オブジェクトを削除|删除物体
+Importe um modelo 3D (.glb) para usá-lo aqui.|Import a 3D model (.glb) to use it here.|Importa un modelo 3D (.glb) para usarlo aquí.|Importez un modèle 3D (.glb) pour l'utiliser ici.|Importiere ein 3D-Modell (.glb), um es hier zu nutzen.|3Dモデル（.glb）を読み込むとここで使えます。|导入 3D 模型（.glb）即可在此使用。
+Importe fotos ou vídeos para colocá-los nesta superfície.|Import photos or videos to put them on this surface.|Importa fotos o vídeos para ponerlos en esta superficie.|Importez des photos ou vidéos pour les placer sur cette surface.|Importiere Fotos oder Videos, um sie auf diese Fläche zu legen.|写真や動画を読み込むと、この面に貼れます。|导入照片或视频以放到此表面。
+Modelo|Model|Modelo|Modèle|Modell|モデル|模型
+Adicionar objeto|Add object|Añadir objeto|Ajouter un objet|Objekt hinzufügen|オブジェクトを追加|添加物体
+Acabamento|Finish|Acabado|Finition|Oberfläche|質感|材质
+Segunda cor|Second color|Segundo color|Deuxième couleur|Zweite Farbe|2つ目の色|第二颜色
+Espessura|Thickness|Grosor|Épaisseur|Dicke|厚み|厚度
+Posição e giro|Position and rotation|Posición y giro|Position et rotation|Position und Drehung|位置と回転|位置与旋转
+Giro para a frente|Tilt forward|Giro hacia delante|Bascule avant|Nach vorn neigen|前に回す|前倾旋转
+Giro para o lado|Turn sideways|Giro lateral|Rotation latérale|Seitlich drehen|横に回す|侧向旋转
+Arrumação|Layout|Disposición|Disposition|Anordnung|並べ方|排列
+Fotos e vídeos|Photos and videos|Fotos y vídeos|Photos et vidéos|Fotos und Videos|写真と動画|照片和视频
+Luz e fundo|Light and background|Luz y fondo|Lumière et fond|Licht und Hintergrund|光と背景|灯光与背景
+Força da luz|Light strength|Fuerza de la luz|Force de la lumière|Lichtstärke|光の強さ|灯光强度
+Cor do alto|Top color|Color de arriba|Couleur du haut|Farbe oben|上の色|上方颜色
+Cor de baixo|Bottom color|Color de abajo|Couleur du bas|Farbe unten|下の色|下方颜色
+Neblina|Fog|Niebla|Brume|Nebel|霧|雾
+Chão com reflexo|Reflective floor|Suelo con reflejo|Sol réfléchissant|Spiegelnder Boden|反射する床|反光地面
+# Visuais
+Lugares|Places|Lugares|Lieux|Orte|場所|场所
+Película|Film|Película|Pellicule|Film|フィルム|胶片
+Criativos|Creative|Creativos|Créatifs|Kreativ|クリエイティブ|创意
+Pessoas|People|Personas|Personnes|Menschen|人物|人物
+Faroeste|Western|Oeste|Western|Western|西部劇|西部片
+Espionagem|Spy|Espionaje|Espionnage|Spionage|スパイ|谍战
+Ficção científica|Science fiction|Ciencia ficción|Science-fiction|Science-Fiction|SF|科幻
+Romance|Romance|Romance|Romance|Romanze|ロマンス|浪漫
+Guerra|War|Guerra|Guerre|Krieg|戦争|战争
+Fantasia|Fantasy|Fantasía|Fantastique|Fantasy|ファンタジー|奇幻
+Noir moderno|Modern noir|Noir moderno|Noir moderne|Moderner Noir|モダンノワール|现代黑色电影
+Documentário|Documentary|Documental|Documentaire|Dokumentarfilm|ドキュメンタリー|纪录片
+Nórdico|Nordic|Nórdico|Nordique|Nordisch|北欧|北欧
+Perseguição|Chase|Persecución|Poursuite|Verfolgung|チェイス|追逐
+Película quente|Warm film|Película cálida|Pellicule chaude|Warmer Film|暖色フィルム|暖调胶片
+Película fria|Cold film|Película fría|Pellicule froide|Kalter Film|寒色フィルム|冷调胶片
+Película sensível|Fast film|Película sensible|Pellicule sensible|Empfindlicher Film|高感度フィルム|高感胶片
+Filme vencido|Expired film|Película caducada|Pellicule périmée|Abgelaufener Film|期限切れフィルム|过期胶片
+Filme caseiro|Home movie|Película casera|Film de famille|Heimvideo|ホームムービー|家庭录影
+Platina|Platinum|Platino|Platine|Platin|プラチナ|铂金
+Preto e branco infravermelho|Infrared black and white|Blanco y negro infrarrojo|Noir et blanc infrarouge|Infrarot-Schwarzweiß|赤外線モノクロ|红外黑白
+Selênio|Selenium|Selenio|Sélénium|Selen|セレン|硒调
+Pele suave|Soft skin|Piel suave|Peau douce|Weiche Haut|やわらかな肌|柔和肤色
+Pele dourada|Golden skin|Piel dorada|Peau dorée|Goldene Haut|小麦色の肌|金色肤色
+Vlog|Vlog|Vlog|Vlog|Vlog|Vlog|Vlog
+Entrevista|Interview|Entrevista|Interview|Interview|インタビュー|采访
+Casamento|Wedding|Boda|Mariage|Hochzeit|結婚式|婚礼
+Moda|Fashion|Moda|Mode|Mode|ファッション|时尚
+Academia|Gym|Gimnasio|Salle de sport|Fitness|ジム|健身
+Tropical|Tropical|Tropical|Tropical|Tropisch|トロピカル|热带
+Outono|Autumn|Otoño|Automne|Herbst|秋|秋天
+Inverno|Winter|Invierno|Hiver|Winter|冬|冬天
+Primavera|Spring|Primavera|Printemps|Frühling|春|春天
+Pôr do sol|Sunset|Atardecer|Coucher de soleil|Sonnenuntergang|夕日|日落
+Cidade à noite|City at night|Ciudad de noche|Ville la nuit|Stadt bei Nacht|夜の街|城市夜景
+Tempestade|Storm|Tormenta|Tempête|Sturm|嵐|暴风雨
+Vista aérea|Aerial view|Vista aérea|Vue aérienne|Luftaufnahme|空撮|航拍
+Céu noturno|Night sky|Cielo nocturno|Ciel nocturne|Nachthimmel|夜空|夜空
+Só o vermelho|Only red|Solo el rojo|Rouge seul|Nur Rot|赤だけ|只留红色
+Só o azul|Only blue|Solo el azul|Bleu seul|Nur Blau|青だけ|只留蓝色
+Doce|Candy|Dulce|Bonbon|Bonbon|キャンディ|糖果
+Vaporwave|Vaporwave|Vaporwave|Vaporwave|Vaporwave|ヴェイパーウェイヴ|蒸汽波
+Tóxico|Toxic|Tóxico|Toxique|Giftig|トキシック|毒液
+Brasa|Ember|Brasa|Braise|Glut|残り火|余烬
+Gelo|Ice|Hielo|Glace|Eis|氷|冰
+Programa de TV|TV show|Programa de TV|Émission TV|TV-Show|テレビ番組|电视节目
+Detalhe em tudo|Detail everywhere|Detalle en todo|Détail partout|Überall Details|全体くっきり|全面细节
+# Efeitos de som
+Equalizador paramétrico|Parametric equalizer|Ecualizador paramétrico|Égaliseur paramétrique|Parametrischer Equalizer|パラメトリックEQ|参数均衡器
+Cortar abaixo de|Cut below|Cortar por debajo de|Couper sous|Abschneiden unter|これより下をカット|切除低于
+Cortar acima de|Cut above|Cortar por encima de|Couper au-dessus de|Abschneiden über|これより上をカット|切除高于
+Equalizador gráfico de 10 faixas|10-band graphic equalizer|Ecualizador gráfico de 10 bandas|Égaliseur graphique 10 bandes|Grafischer 10-Band-Equalizer|10バンドEQ|10 段图形均衡器
+Inclinação de timbre|Tilt equalizer|Inclinación de timbre|Inclinaison du timbre|Klangneigung|チルトEQ|倾斜均衡
+Escuro ou claro|Dark or bright|Oscuro o claro|Sombre ou clair|Dunkel oder hell|暗い・明るい|暗或亮
+Centro|Center|Centro|Centre|Mitte|中心|中心
+Reforço de graves|Bass boost|Refuerzo de graves|Renfort des graves|Bassanhebung|低音強調|低音增强
+Ar e brilho|Air and shine|Aire y brillo|Air et brillance|Luft und Glanz|空気感と輝き|空气感与亮度
+Presença da voz|Voice presence|Presencia de la voz|Présence de la voix|Stimmpräsenz|声の存在感|人声临场感
+Limpar som abafado|Clear muffled sound|Limpiar sonido apagado|Clarifier un son étouffé|Dumpfen Klang klären|こもりを取る|消除沉闷
+Quanto tirar|How much to remove|Cuánto quitar|Quantité à retirer|Wie viel entfernen|取る量|去除量
+Corte de graves|Low cut|Corte de graves|Coupe-bas|Tiefenfilter|ローカット|低切
+Abaixo de|Below|Por debajo de|Sous|Unter|より下|低于
+Corte de agudos|High cut|Corte de agudos|Coupe-haut|Höhenfilter|ハイカット|高切
+Acima de|Above|Por encima de|Au-dessus de|Über|より上|高于
+Só uma faixa|Only one band|Solo una banda|Une seule bande|Nur ein Bereich|一部の帯域だけ|只留一段频率
+Até|To|Hasta|Jusqu'à|Bis|まで|至
+Tirar uma frequência|Remove one frequency|Quitar una frecuencia|Retirer une fréquence|Eine Frequenz entfernen|特定の周波数を取る|去除某一频率
+Precisão|Precision|Precisión|Précision|Genauigkeit|精度|精度
+Filtro ressonante|Resonant filter|Filtro resonante|Filtre résonant|Resonanzfilter|レゾナントフィルター|共振滤波器
+Ressonância|Resonance|Resonancia|Résonance|Resonanz|レゾナンス|共振
+Som cheio em volume baixo|Full sound at low volume|Sonido lleno a bajo volumen|Son plein à bas volume|Voller Klang bei leiser Wiedergabe|小音量でも豊かに|低音量下饱满
+Compressor|Compressor|Compresor|Compresseur|Kompressor|コンプレッサー|压缩器
+Dinâmica|Dynamics|Dinámica|Dynamique|Dynamik|ダイナミクス|动态
+Ataque|Attack|Ataque|Attaque|Attack|アタック|起音
+Soltura|Release|Liberación|Relâchement|Release|リリース|释放
+Compensar|Make-up|Compensar|Compenser|Ausgleich|メイクアップ|补偿
+Limitador|Limiter|Limitador|Limiteur|Limiter|リミッター|限制器
+Teto|Ceiling|Techo|Plafond|Obergrenze|上限|上限
+Volume de entrada|Input volume|Volumen de entrada|Volume d'entrée|Eingangspegel|入力音量|输入音量
+Porta de ruído|Noise gate|Puerta de ruido|Porte de bruit|Noise Gate|ノイズゲート|噪声门
+Quanto baixar|How much to lower|Cuánto bajar|Quantité à baisser|Wie weit absenken|下げる量|降低量
+Volume constante|Steady volume|Volumen constante|Volume constant|Gleichmäßige Lautstärke|一定の音量|恒定音量
+Nível desejado|Target level|Nivel deseado|Niveau voulu|Zielpegel|目標レベル|目标电平
+Correção máxima|Maximum correction|Corrección máxima|Correction maximale|Maximale Korrektur|最大補正|最大校正
+Rapidez|Speed|Rapidez|Rapidité|Tempo|速さ|快慢
+Cola de mixagem|Mix glue|Cohesión de mezcla|Colle de mixage|Mix-Kleber|ミックスのまとまり|混音粘合
+Ataque e sustentação|Attack and sustain|Ataque y sostenido|Attaque et maintien|Attack und Sustain|アタックとサステイン|起音与延音
+Sustentação|Sustain|Sostenido|Maintien|Sustain|サステイン|延音
+Compressão esmagada|Crushed compression|Compresión aplastada|Compression écrasée|Brutale Kompression|強烈な圧縮|重压缩
+Reduzir ruído de fundo|Reduce background noise|Reducir ruido de fondo|Réduire le bruit de fond|Hintergrundrauschen verringern|背景ノイズを減らす|降低背景噪声
+Limpeza|Cleanup|Limpieza|Nettoyage|Säuberung|ノイズ除去|清理
+Sensibilidade|Sensitivity|Sensibilidad|Sensibilité|Empfindlichkeit|感度|灵敏度
+Suavizar o som de S|Soften S sounds|Suavizar el sonido de S|Adoucir les S|S-Laute mildern|サ行を抑える|减弱齿音
+Tirar zumbido elétrico|Remove electrical hum|Quitar zumbido eléctrico|Retirer le ronflement électrique|Netzbrummen entfernen|電源ハムを取る|去除电流声
+Rede elétrica|Power grid|Red eléctrica|Réseau électrique|Stromnetz|電源周波数|电网频率
+Harmônicos|Harmonics|Armónicos|Harmoniques|Obertöne|倍音|谐波
+Diminuir vento e batidas|Reduce wind and thumps|Reducir viento y golpes|Réduire vent et chocs|Wind und Stöße mindern|風切り音と衝撃を減らす|减少风声和碰撞声
+Suavizar P e B|Soften P and B|Suavizar P y B|Adoucir P et B|P und B mildern|パ行・バ行を抑える|减弱喷麦
+Tirar som de caixa|Remove boxiness|Quitar sonido de caja|Retirer l'effet boîte|Kistenklang entfernen|箱鳴りを取る|去除箱体声
+Sala|Room|Sala|Pièce|Raum|ルーム|房间
+Ambiente|Space|Ambiente|Espace|Raumklang|空間|空间
+Duração|Duration|Duración|Durée|Dauer|長さ|时长
+Abafamento|Damping|Amortiguación|Amortissement|Dämpfung|減衰|阻尼
+Espera|Pre-delay|Espera|Pré-délai|Vorverzögerung|プリディレイ|预延迟
+Salão de concerto|Concert hall|Sala de conciertos|Salle de concert|Konzertsaal|コンサートホール|音乐厅
+Placa|Plate|Placa|Plaque|Platte|プレート|板式
+Mola|Spring|Muelle|Ressort|Feder|スプリング|弹簧
+Reverberação cortada|Gated reverb|Reverberación cortada|Réverbération coupée|Gated Reverb|ゲートリバーブ|门限混响
+Reverberação ao contrário|Reverse reverb|Reverberación invertida|Réverbération inversée|Umgekehrter Hall|リバースリバーブ|反向混响
+Reverberação cintilante|Shimmer reverb|Reverberación brillante|Réverbération scintillante|Schimmernder Hall|シマーリバーブ|闪烁混响
+Atrás da parede|Behind the wall|Detrás de la pared|Derrière le mur|Hinter der Wand|壁の向こう|隔墙
+Debaixo d’água|Underwater|Bajo el agua|Sous l'eau|Unter Wasser|水中|水下
+Longe|Far away|Lejos|Au loin|Weit weg|遠く|远处
+Eco|Echo|Eco|Écho|Echo|エコー|回声
+Tempo|Time|Tiempo|Temps|Zeit|時間|时间
+Eco de um lado para o outro|Ping-pong echo|Eco de lado a lado|Écho d'un côté à l'autre|Ping-Pong-Echo|ピンポンエコー|左右回声
+Eco curto dos anos 50|50s slapback|Eco corto de los 50|Écho court années 50|50er-Slapback|50年代の短いエコー|50 年代短回声
+Eco de fita|Tape echo|Eco de cinta|Écho à bande|Bandecho|テープエコー|磁带回声
+Desfiladeiro|Canyon|Desfiladero|Canyon|Schlucht|峡谷|峡谷
+Coro|Chorus|Coro|Chorus|Chorus|コーラス|合唱
+Modulação|Modulation|Modulación|Modulation|Modulation|モジュレーション|调制
+Flanger|Flanger|Flanger|Flanger|Flanger|フランジャー|镶边
+Retorno|Feedback|Retorno|Retour|Rückführung|フィードバック|反馈
+Phaser|Phaser|Phaser|Phaser|Phaser|フェイザー|移相
+Vibrato|Vibrato|Vibrato|Vibrato|Vibrato|ビブラート|颤音
+Tremolo|Tremolo|Trémolo|Trémolo|Tremolo|トレモロ|震音
+Suave|Smooth|Suave|Doux|Weich|なめらか|平滑
+Quadrada|Square|Cuadrada|Carrée|Rechteck|矩形|方波
+Passear entre os lados|Auto pan|Pasear entre los lados|Balayage gauche-droite|Seitenwechsel|オートパン|自动声像
+Wah automático|Auto wah|Wah automático|Wah automatique|Auto-Wah|オートワウ|自动哇音
+Wah pela força do som|Envelope wah|Wah según la fuerza|Wah selon l'intensité|Hüllkurven-Wah|エンベロープワウ|包络哇音
+Alto-falante giratório|Rotary speaker|Altavoz giratorio|Haut-parleur tournant|Rotierender Lautsprecher|ロータリースピーカー|旋转扬声器
+Lenta|Slow|Lenta|Lente|Langsam|遅い|慢
+Rápida|Fast|Rápida|Rapide|Schnell|速い|快
+Picotar no ritmo|Rhythmic chop|Trocear al ritmo|Hacher en rythme|Rhythmisch zerhacken|リズムで刻む|节奏切片
+Batidas por minuto|Beats per minute|Pulsaciones por minuto|Battements par minute|Schläge pro Minute|BPM|每分钟节拍
+Corte|Cut|Corte|Coupe|Schnitt|カット|切割
+Calor de válvula|Tube warmth|Calidez de válvula|Chaleur à lampes|Röhrenwärme|真空管の温かみ|电子管温暖
+Fuzz|Fuzz|Fuzz|Fuzz|Fuzz|ファズ|法兹
+Estouro|Hard clip|Recorte duro|Écrêtage|Übersteuerung|ハードクリップ|硬削波
+Dobra de onda|Wave folder|Pliegue de onda|Repli d'onde|Wellenfalter|ウェーブフォルダー|波形折叠
+Som de 8 bits|8-bit sound|Sonido de 8 bits|Son 8 bits|8-Bit-Klang|8ビット音|8 位音色
+Bits|Bits|Bits|Bits|Bits|ビット|位深
+Redução de amostras|Sample reduction|Reducción de muestras|Réduction d'échantillons|Abtastreduktion|サンプル削減|采样降低
+Alto-falante pequeno|Small speaker|Altavoz pequeño|Petit haut-parleur|Kleiner Lautsprecher|小さなスピーカー|小喇叭
+Mudar o tom|Change pitch|Cambiar el tono|Changer la hauteur|Tonhöhe ändern|ピッチ変更|改变音高
+Tom e voz|Pitch and voice|Tono y voz|Hauteur et voix|Tonhöhe und Stimme|ピッチと声|音高与人声
+Semitons|Semitones|Semitonos|Demi-tons|Halbtöne|半音|半音
+Harmonia|Harmony|Armonía|Harmonie|Harmonie|ハーモニー|和声
+Segunda voz|Second voice|Segunda voz|Deuxième voix|Zweite Stimme|2つ目の声|第二声部
+Terceira voz|Third voice|Tercera voz|Troisième voix|Dritte Stimme|3つ目の声|第三声部
+Voz dobrada|Doubled voice|Voz doblada|Voix doublée|Gedoppelte Stimme|ダブリング|双重人声
+Robô|Robot|Robot|Robot|Roboter|ロボット|机器人
+Timbre|Tone|Timbre|Timbre|Klangfarbe|音色|音色
+Modulação em anel|Ring modulation|Modulación en anillo|Modulation en anneau|Ringmodulation|リングモジュレーション|环形调制
+Tubo de metal|Metal tube|Tubo de metal|Tube métallique|Metallrohr|金属の筒|金属管
+Sussurro próximo|Close whisper|Susurro cercano|Murmure proche|Nahes Flüstern|近くのささやき|近处低语
+Largura do estéreo|Stereo width|Amplitud del estéreo|Largeur stéréo|Stereobreite|ステレオ幅|立体声宽度
+Estéreo|Stereo|Estéreo|Stéréo|Stereo|ステレオ|立体声
+Juntar em mono|Mix to mono|Unir en mono|Réunir en mono|Zu Mono mischen|モノラルにする|合并为单声道
+Trocar os lados|Swap sides|Intercambiar lados|Inverser les côtés|Seiten tauschen|左右を入れ替え|左右互换
+Abrir som mono|Widen mono sound|Abrir sonido mono|Élargir un son mono|Monoklang öffnen|モノラルを広げる|扩展单声道
+Atraso|Delay|Retardo|Retard|Verzögerung|遅延|延迟
+Usar só um canal|Use only one channel|Usar solo un canal|N'utiliser qu'un canal|Nur einen Kanal nutzen|片方のチャンネルだけ|只用一个声道
+Esquerdo|Left|Izquierdo|Gauche|Links|左|左
+Direito|Right|Derecho|Droit|Rechts|右|右
+Diminuir a voz da música|Reduce vocals in music|Bajar la voz de la música|Réduire la voix de la musique|Gesang in Musik mindern|曲のボーカルを下げる|削弱歌曲人声
+Inverter a fase|Invert phase|Invertir la fase|Inverser la phase|Phase umkehren|位相反転|反转相位
+# Predefinições de som
+Voz|Voice|Voz|Voix|Stimme|声|人声
+Locutor de rádio|Radio host|Locutor de radio|Animateur radio|Radiosprecher|ラジオDJ|电台主持
+Vídeo para internet|Internet video|Vídeo para internet|Vidéo pour internet|Internetvideo|ネット動画|网络视频
+Audiolivro|Audiobook|Audiolibro|Livre audio|Hörbuch|オーディオブック|有声书
+Voz quente|Warm voice|Voz cálida|Voix chaude|Warme Stimme|温かい声|温暖人声
+Voz clara|Bright voice|Voz clara|Voix claire|Helle Stimme|明るい声|明亮人声
+Bem perto do ouvido|Close to the ear|Muy cerca del oído|Tout près de l'oreille|Nah am Ohr|耳元の声|贴近耳边
+Voz suave|Soft voice|Voz suave|Voix douce|Sanfte Stimme|やさしい声|柔和人声
+Realce para voz aguda|Enhance a high voice|Realce para voz aguda|Valoriser une voix aiguë|Hohe Stimme betonen|高い声を引き立てる|增强高音人声
+Realce para voz grave|Enhance a deep voice|Realce para voz grave|Valoriser une voix grave|Tiefe Stimme betonen|低い声を引き立てる|增强低音人声
+Canto|Singing|Canto|Chant|Gesang|歌声|歌唱
+Canto com espaço|Singing with space|Canto con espacio|Chant avec de l'espace|Gesang mit Raum|広がりのある歌声|空间感歌唱
+Rap|Rap|Rap|Rap|Rap|ラップ|说唱
+Apresentador de evento|Event host|Presentador de evento|Présentateur d'événement|Moderator|イベント司会|活动主持
+Tirar chiado leve|Remove light hiss|Quitar siseo leve|Retirer un léger souffle|Leichtes Rauschen entfernen|軽いヒスを取る|去除轻微嘶声
+Tirar chiado forte|Remove strong hiss|Quitar siseo fuerte|Retirer un fort souffle|Starkes Rauschen entfernen|強いヒスを取る|去除强嘶声
+Gravação com vento|Windy recording|Grabación con viento|Enregistrement venteux|Aufnahme mit Wind|風のある録音|有风的录音
+Zumbido de 60 Hz|60 Hz hum|Zumbido de 60 Hz|Ronflement 60 Hz|60-Hz-Brummen|60Hzのハム|60 Hz 嗡声
+Zumbido de 50 Hz|50 Hz hum|Zumbido de 50 Hz|Ronflement 50 Hz|50-Hz-Brummen|50Hzのハム|50 Hz 嗡声
+Quarto com eco|Echoey room|Cuarto con eco|Pièce qui résonne|Halliges Zimmer|反響する部屋|有回声的房间
+Ar-condicionado|Air conditioner|Aire acondicionado|Climatisation|Klimaanlage|エアコン|空调
+Áudio de celular|Phone recording|Audio de móvil|Audio de téléphone|Handyaufnahme|スマホ録音|手机录音
+Microfone de lapela|Lapel microphone|Micrófono de solapa|Micro-cravate|Ansteckmikrofon|ピンマイク|领夹麦
+Som estridente|Harsh sound|Sonido estridente|Son strident|Schriller Klang|きつい音|刺耳声音
+Suavizar cliques|Soften clicks|Suavizar clics|Adoucir les clics|Klicks mildern|クリック音を抑える|减弱咔嗒声
+Rua movimentada|Busy street|Calle concurrida|Rue animée|Belebte Straße|にぎやかな通り|繁忙街道
+Monstro|Monster|Monstruo|Monstre|Monster|モンスター|怪物
+Personagens|Characters|Personajes|Personnages|Figuren|キャラクター|角色
+Voz sombria|Dark voice|Voz sombría|Voix sombre|Düstere Stimme|暗い声|阴沉人声
+Gigante|Giant|Gigante|Géant|Riese|巨人|巨人
+Esquilo|Squirrel|Ardilla|Écureuil|Eichhörnchen|リス|松鼠
+Voz de criança|Child voice|Voz de niño|Voix d'enfant|Kinderstimme|子どもの声|童声
+Balão de gás|Helium balloon|Globo de helio|Ballon d'hélium|Heliumballon|ヘリウム|氦气
+Robô clássico|Classic robot|Robot clásico|Robot classique|Klassischer Roboter|定番ロボット|经典机器人
+Androide|Android|Androide|Androïde|Android|アンドロイド|仿生人
+Ciborgue|Cyborg|Cíborg|Cyborg|Cyborg|サイボーグ|赛博格
+Alienígena|Alien|Alienígena|Extraterrestre|Außerirdischer|エイリアン|外星人
+Fantasma|Ghost|Fantasma|Fantôme|Geist|幽霊|幽灵
+Bruxa|Witch|Bruja|Sorcière|Hexe|魔女|女巫
+Voz divina|Divine voice|Voz divina|Voix divine|Göttliche Stimme|神の声|神明之声
+Várias pessoas|Several people|Varias personas|Plusieurs personnes|Mehrere Personen|大勢の声|多人
+Identidade protegida|Protected identity|Identidad protegida|Identité protégée|Geschützte Identität|匿名の声|隐藏身份
+Inseto|Insect|Insecto|Insecte|Insekt|虫|昆虫
+Trailer de cinema|Movie trailer|Tráiler de cine|Bande-annonce de cinéma|Kinotrailer|映画の予告編|电影预告
+Telefone|Telephone|Teléfono|Téléphone|Telefon|電話|电话
+Aparelhos|Devices|Aparatos|Appareils|Geräte|機器|设备
+Telefone antigo|Old telephone|Teléfono antiguo|Vieux téléphone|Altes Telefon|古い電話|老式电话
+Chamada de vídeo|Video call|Videollamada|Appel vidéo|Videoanruf|ビデオ通話|视频通话
+Rádio comunicador|Walkie-talkie|Walkie-talkie|Talkie-walkie|Funkgerät|トランシーバー|对讲机
+Megafone|Megaphone|Megáfono|Mégaphone|Megafon|メガホン|扩音器
+Rádio antigo|Old radio|Radio antigua|Vieille radio|Altes Radio|古いラジオ|老收音机
+Rádio AM|AM radio|Radio AM|Radio AM|Mittelwellenradio|AMラジオ|AM 收音机
+Gramofone|Gramophone|Gramófono|Gramophone|Grammophon|蓄音機|留声机
+Fita cassete|Cassette tape|Casete|Cassette|Kassette|カセットテープ|卡带
+Disco de vinil|Vinyl record|Disco de vinilo|Disque vinyle|Schallplatte|レコード|黑胶唱片
+Televisão no outro cômodo|TV in the next room|Televisión en otra habitación|Télé dans la pièce d'à côté|Fernseher im Nebenzimmer|隣の部屋のテレビ|隔壁房间电视
+Interfone|Intercom|Portero automático|Interphone|Gegensprechanlage|インターホン|门禁对讲
+Alto-falante de lanchonete|Drive-through speaker|Altavoz de cafetería|Haut-parleur de drive|Drive-in-Lautsprecher|ドライブスルー|快餐店喇叭
+Videogame de 8 bits|8-bit game|Videojuego de 8 bits|Jeu 8 bits|8-Bit-Spiel|8ビットゲーム|8 位游戏
+Brinquedo|Toy|Juguete|Jouet|Spielzeug|おもちゃ|玩具
+Vazando do fone|Leaking from headphones|Se oye por los auriculares|Fuite de casque|Aus dem Kopfhörer|ヘッドホンの音漏れ|耳机漏音
+Piloto de avião|Airline pilot|Piloto de avión|Pilote d'avion|Pilot|パイロット|飞行员
+Transmissão espacial|Space transmission|Transmisión espacial|Transmission spatiale|Weltraumfunk|宇宙通信|太空通讯
+Quarto pequeno|Small room|Cuarto pequeño|Petite pièce|Kleines Zimmer|小さな部屋|小房间
+Banheiro|Bathroom|Baño|Salle de bain|Badezimmer|バスルーム|浴室
+Cozinha|Kitchen|Cocina|Cuisine|Küche|キッチン|厨房
+Escadaria|Stairwell|Escalera|Cage d'escalier|Treppenhaus|階段|楼梯间
+Garagem|Garage|Garaje|Garage|Garage|ガレージ|车库
+Igreja|Church|Iglesia|Église|Kirche|教会|教堂
+Catedral|Cathedral|Catedral|Cathédrale|Kathedrale|大聖堂|大教堂
+Caverna|Cave|Cueva|Grotte|Höhle|洞窟|洞穴
+Estádio|Stadium|Estadio|Stade|Stadion|スタジアム|体育场
+Teatro|Theater|Teatro|Théâtre|Theater|劇場|剧院
+Sala de aula|Classroom|Aula|Salle de classe|Klassenzimmer|教室|教室
+Corredor|Corridor|Pasillo|Couloir|Flur|廊下|走廊
+Dentro do carro|Inside a car|Dentro del coche|Dans la voiture|Im Auto|車の中|车内
+Montanhas|Mountains|Montañas|Montagnes|Berge|山|山谷
+Piscina coberta|Indoor pool|Piscina cubierta|Piscine couverte|Hallenbad|室内プール|室内泳池
+Submerso|Submerged|Sumergido|Submergé|Untergetaucht|水の中|沉入水中
+Festa do vizinho|Neighbor's party|Fiesta del vecino|Fête du voisin|Party beim Nachbarn|隣のパーティー|邻居派对
+Bem longe|Far, far away|Muy lejos|Très loin|Sehr weit weg|はるか遠く|很远处
+Nave espacial|Spaceship|Nave espacial|Vaisseau spatial|Raumschiff|宇宙船|飞船
+Galpão|Warehouse|Almacén|Entrepôt|Lagerhalle|倉庫|仓库
+Fundo para narração|Bed for narration|Fondo para narración|Fond pour narration|Unter Erzählung|ナレーションの下敷き|旁白背景
+Música|Music|Música|Musique|Musik|音楽|音乐
+Pista de dança|Dance floor|Pista de baile|Piste de danse|Tanzfläche|ダンスフロア|舞池
+Lo-fi|Lo-fi|Lo-fi|Lo-fi|Lo-Fi|ローファイ|低保真
+Clima lento com eco|Slow and echoey mood|Ambiente lento con eco|Ambiance lente avec écho|Langsam mit Hall|スロー＋リバーブ|慢速混响
+Acelerado e agudo|Sped up and high|Acelerado y agudo|Accéléré et aigu|Schnell und hoch|高速ハイピッチ|加速高音
+Som em volta da cabeça|Sound around the head|Sonido alrededor de la cabeza|Son autour de la tête|Klang um den Kopf|頭の周りを回る音|环绕头部
+Rock|Rock|Rock|Rock|Rock|ロック|摇滚
+Acústico|Acoustic|Acústico|Acoustique|Akustisch|アコースティック|原声
+Orquestra|Orchestra|Orquesta|Orchestre|Orchester|オーケストラ|管弦乐
+Karaokê|Karaoke|Karaoke|Karaoké|Karaoke|カラオケ|卡拉OK
+Filtro em movimento|Moving filter|Filtro en movimiento|Filtre en mouvement|Bewegter Filter|動くフィルター|移动滤波
+Picotado|Chopped|Troceado|Haché|Zerhackt|チョップ|切碎
+Tensão antes da batida|Build-up before the drop|Tensión antes del golpe|Montée avant le drop|Spannung vor dem Drop|ドロップ前の高まり|节拍前蓄势
+Bem aberto|Extra wide|Muy abierto|Très large|Sehr breit|とても広く|超宽
+Cintilante|Shimmering|Brillante|Scintillant|Schimmernd|きらめき|闪烁
+Bumbo com peso|Heavy kick|Bombo con peso|Grosse caisse puissante|Wuchtige Bassdrum|重いキック|厚重底鼓
+Instrumentos|Instruments|Instrumentos|Instruments|Instrumente|楽器|乐器
+Caixa estalada|Snappy snare|Caja con chasquido|Caisse claire claquante|Knackige Snare|鋭いスネア|清脆军鼓
+Bateria comprimida|Compressed drums|Batería comprimida|Batterie compressée|Komprimiertes Schlagzeug|圧縮ドラム|压缩鼓组
+Baixo firme|Tight bass|Bajo firme|Basse ferme|Fester Bass|締まったベース|紧实贝斯
+Guitarra limpa|Clean guitar|Guitarra limpia|Guitare claire|Klare Gitarre|クリーンギター|清音吉他
+Guitarra solo|Lead guitar|Guitarra solista|Guitare solo|Sologitarre|リードギター|主音吉他
+Guitarra suja|Dirty guitar|Guitarra sucia|Guitare sale|Verzerrte Gitarre|歪みギター|失真吉他
+Órgão giratório|Rotary organ|Órgano giratorio|Orgue tournant|Rotierende Orgel|ロータリーオルガン|旋转风琴
+Piano brilhante|Bright piano|Piano brillante|Piano brillant|Heller Flügel|明るいピアノ|明亮钢琴
+Cordas amplas|Wide strings|Cuerdas amplias|Cordes amples|Breite Streicher|広がるストリングス|宽阔弦乐
+Sintetizador largo|Wide synth|Sintetizador amplio|Synthé large|Breiter Synthesizer|広いシンセ|宽广合成器
+Sopro com ar|Airy woodwind|Viento con aire|Vent aéré|Luftige Bläser|息づかいのある管楽器|气感管乐
+Pensamento|Thought|Pensamiento|Pensée|Gedanke|心の声|思绪
+Impacto|Impact|Impacto|Impact|Aufprall|インパクト|冲击
+Ouvido zumbindo|Ringing ears|Oído zumbando|Oreilles qui sifflent|Ohrensausen|耳鳴り|耳鸣
+Suspense|Suspense|Suspense|Suspense|Spannung|サスペンス|悬疑
+Volta no tempo|Flashback|Vuelta al pasado|Retour dans le temps|Rückblende|回想|回到过去
+Aviso no aeroporto|Airport announcement|Aviso en el aeropuerto|Annonce d'aéroport|Flughafendurchsage|空港アナウンス|机场广播
+Voz interior|Inner voice|Voz interior|Voix intérieure|Innere Stimme|内なる声|内心声音
+Câmera lenta|Slow motion|Cámara lenta|Ralenti|Zeitlupe|スローモーション|慢动作
+Explosão distante|Distant explosion|Explosión lejana|Explosion lointaine|Ferne Explosion|遠くの爆発|远处爆炸
+Final|Master|Final|Final|Endmischung|仕上げ|成品
+Final para internet|Master for internet|Final para internet|Final pour internet|Endmischung fürs Internet|ネット向け仕上げ|网络成品
+Final para podcast|Master for podcast|Final para pódcast|Final pour podcast|Endmischung für Podcast|ポッドキャスト向け仕上げ|播客成品
+Final para cinema|Master for cinema|Final para cine|Final pour cinéma|Endmischung fürs Kino|映画向け仕上げ|影院成品
+Final para TV|Master for TV|Final para TV|Final pour la TV|Endmischung fürs TV|テレビ向け仕上げ|电视成品
+Final bem alto|Very loud master|Final muy alto|Final très fort|Sehr laute Endmischung|大音量仕上げ|响亮成品
+Final quente|Warm master|Final cálido|Final chaud|Warme Endmischung|温かい仕上げ|温暖成品
+Final limpo|Clean master|Final limpio|Final propre|Saubere Endmischung|クリーンな仕上げ|干净成品
+Para ouvir no celular|For phone speakers|Para oír en el móvil|Pour écouter au téléphone|Für Handylautsprecher|スマホで聴く用|适合手机播放
+# Cenas 3D
+Ouro de cinema|Movie gold|Oro de cine|Or de cinéma|Kinogold|映画のゴールド|电影金字
+Títulos 3D|3D titles|Títulos 3D|Titres 3D|3D-Titel|3Dタイトル|3D 标题
+Cromado|Chrome|Cromado|Chromé|Chrom|クローム|铬金属
+Letreiro neon|Neon sign|Letrero de neón|Enseigne néon|Neonschild|ネオンサイン|霓虹招牌
+Letras que se juntam|Letters coming together|Letras que se juntan|Lettres qui se rassemblent|Zusammenfliegende Buchstaben|集まる文字|聚合字母
+Letras em onda|Waving letters|Letras en onda|Lettres en vague|Wellende Buchstaben|波打つ文字|波浪字母
+No espaço|In space|En el espacio|Dans l'espace|Im Weltraum|宇宙で|太空中
+Vidro|Glass|Vidrio|Verre|Glas|ガラス|玻璃
+Virada letra por letra|Flip letter by letter|Giro letra por letra|Retournement lettre par lettre|Buchstabe für Buchstabe|1文字ずつ回転|逐字翻转
+Título sem fundo|Title without background|Título sin fondo|Titre sans fond|Titel ohne Hintergrund|背景なしタイトル|无背景标题
+Produto no pódio|Product on a podium|Producto en el podio|Produit sur un podium|Produkt auf dem Podest|台座の商品|展台产品
+Produto|Product|Producto|Produit|Produkt|商品|产品
+Celular girando|Spinning phone|Móvil girando|Téléphone tournant|Drehendes Handy|回転するスマホ|旋转手机
+Três celulares|Three phones|Tres móviles|Trois téléphones|Drei Handys|3台のスマホ|三部手机
+Notebook na mesa|Laptop on a desk|Portátil en la mesa|Ordinateur sur un bureau|Laptop auf dem Tisch|机の上のノートPC|桌上笔记本
+Televisão|Television|Televisión|Télévision|Fernseher|テレビ|电视机
+Caixa do produto|Product box|Caja del producto|Boîte du produit|Produktverpackung|商品の箱|产品盒
+Moeda com logo|Coin with logo|Moneda con logo|Pièce avec logo|Münze mit Logo|ロゴ入りコイン|标志硬币
+Oferta|Offer|Oferta|Offre|Angebot|セール|促销
+Cubo de vídeos|Video cube|Cubo de vídeos|Cube de vidéos|Videowürfel|動画キューブ|视频立方体
+Carrossel|Carousel|Carrusel|Carrousel|Karussell|カルーセル|旋转画廊
+Parede de telas|Wall of screens|Pared de pantallas|Mur d'écrans|Bildschirmwand|画面の壁|屏幕墙
+Globo de fotos|Photo globe|Globo de fotos|Globe de photos|Fotokugel|写真の球|照片球
+Espiral de fotos|Photo spiral|Espiral de fotos|Spirale de photos|Fotospirale|写真のらせん|照片螺旋
+Corredor de quadros|Picture corridor|Pasillo de cuadros|Couloir de tableaux|Bildergang|絵画の回廊|画廊走廊
+Tela flutuante|Floating screen|Pantalla flotante|Écran flottant|Schwebender Bildschirm|浮かぶ画面|悬浮屏幕
+Fotos chegando|Incoming photos|Fotos llegando|Photos qui arrivent|Ankommende Fotos|飛んでくる写真|飞入照片
+Planeta de vídeo|Video planet|Planeta de vídeo|Planète vidéo|Videoplanet|動画の惑星|视频星球
+Telão de palco|Stage screen|Pantalla de escenario|Écran de scène|Bühnenleinwand|ステージスクリーン|舞台大屏
+Túnel de luz|Light tunnel|Túnel de luz|Tunnel de lumière|Lichttunnel|光のトンネル|光之隧道
+Fundos|Backgrounds|Fondos|Fonds|Hintergründe|背景|背景
+Túnel hexagonal|Hexagonal tunnel|Túnel hexagonal|Tunnel hexagonal|Sechseckiger Tunnel|六角トンネル|六边形隧道
+Poeira dourada|Golden dust|Polvo dorado|Poussière dorée|Goldstaub|金の粒子|金色尘埃
+Fitas|Ribbons|Cintas|Rubans|Bänder|リボン|丝带
+Cubos no ar|Floating cubes|Cubos en el aire|Cubes en l'air|Schwebende Würfel|浮かぶキューブ|漂浮方块
+Chuva de corações|Rain of hearts|Lluvia de corazones|Pluie de cœurs|Herzregen|ハートの雨|爱心雨
+Voo entre estrelas|Flight among stars|Vuelo entre estrellas|Vol parmi les étoiles|Flug durch die Sterne|星間飛行|星际飞行
+Esferas em onda|Wave of spheres|Esferas en onda|Vague de sphères|Kugelwelle|球の波|球体波浪
+Estrada retrô|Retro road|Carretera retro|Route rétro|Retro-Straße|レトロな道|复古公路
+Cenários|Landscapes|Escenarios|Décors|Kulissen|風景|场景
+Montanhas ao pôr do sol|Mountains at sunset|Montañas al atardecer|Montagnes au couchant|Berge bei Sonnenuntergang|夕暮れの山々|日落群山
+Mar à noite|Sea at night|Mar de noche|Mer la nuit|Meer bei Nacht|夜の海|夜晚海面
+Cidade|City|Ciudad|Ville|Stadt|都市|城市
+Estúdio vazio|Empty studio|Estudio vacío|Studio vide|Leeres Studio|空のスタジオ|空影棚
+Planeta com anéis|Ringed planet|Planeta con anillos|Planète à anneaux|Ringplanet|環のある惑星|带环行星
+Nó cromado|Chrome knot|Nudo cromado|Nœud chromé|Chromknoten|クロームの結び目|铬结
+Formas|Shapes|Formas|Formes|Formen|図形|形状
+Pedra preciosa|Gemstone|Piedra preciosa|Pierre précieuse|Edelstein|宝石|宝石
+Anéis girando|Spinning rings|Anillos girando|Anneaux tournants|Drehende Ringe|回る輪|旋转圆环
+Coração pulsando|Beating heart|Corazón latiendo|Cœur battant|Pochendes Herz|脈打つハート|跳动的心
+Estrela de prêmio|Award star|Estrella de premio|Étoile de prix|Preisstern|受賞の星|奖项之星
+Setas subindo|Rising arrows|Flechas subiendo|Flèches montantes|Steigende Pfeile|上昇する矢印|上升箭头
+Molas|Springs|Muelles|Ressorts|Federn|バネ|弹簧组
+Peças coloridas|Colorful pieces|Piezas de colores|Pièces colorées|Bunte Teile|カラフルなパーツ|彩色积木
+# Títulos
+Abertura|Opening|Apertura|Ouverture|Vorspann|オープニング|开场
+O INÍCIO|THE BEGINNING|EL COMIENZO|LE COMMENCEMENT|DER ANFANG|はじまり|开始
+Dourado|Golden|Dorado|Doré|Golden|ゴールド|金色
+Noite de gala|Gala night|Noche de gala|Soirée de gala|Galaabend|ガラナイト|盛典之夜
+Chegada rápida|Fast entrance|Entrada rápida|Arrivée rapide|Schneller Auftritt|素早い登場|快速入场
+VAMOS!|LET'S GO!|¡VAMOS!|C'EST PARTI !|LOS GEHT'S!|さあ行こう！|出发！
+Virada em 3D|3D flip|Giro en 3D|Bascule 3D|3D-Drehung|3D回転|3D 翻转
+Novo dia|New day|Nuevo día|Nouveau jour|Neuer Tag|新しい日|新的一天
+Porta girando|Revolving door|Puerta giratoria|Porte tournante|Drehtür|回転ドア|旋转门
+Bem-vindo|Welcome|Bienvenido|Bienvenue|Willkommen|ようこそ|欢迎
+Texto no espaço|Text in space|Texto en el espacio|Texte dans l'espace|Text im Weltraum|宇宙の文字|太空字幕
+Há muito tempo,\nnuma ilha distante,\numa aventura começou.|Long ago,\non a distant island,\nan adventure began.|Hace mucho tiempo,\nen una isla lejana,\ncomenzó una aventura.|Il y a longtemps,\nsur une île lointaine,\nune aventure commença.|Vor langer Zeit,\nauf einer fernen Insel,\nbegann ein Abenteuer.|遠い昔、\nはるかな島で、\n冒険が始まった。|很久以前，\n在遥远的岛上，\n一场冒险开始了。
+Neon|Neon|Neón|Néon|Neon|ネオン|霓虹
+ABERTO|OPEN|ABIERTO|OUVERT|OFFEN|営業中|营业中
+SISTEMA|SYSTEM|SISTEMA|SYSTÈME|SYSTEM|システム|系统
+Máquina de escrever|Typewriter|Máquina de escribir|Machine à écrire|Schreibmaschine|タイプライター|打字机
+Tudo começou aqui.|It all began here.|Todo empezó aquí.|Tout a commencé ici.|Hier begann alles.|すべてはここから始まった。|一切从这里开始。
+Nome embaixo|Lower name|Nombre abajo|Nom en bas|Name unten|下に名前|下方姓名
+Legenda e nome|Caption and name|Subtítulo y nombre|Légende et nom|Bildtext und Name|字幕と名前|字幕与姓名
+Ana Souza\nDiretora|Ana Souza\nDirector|Ana Souza\nDirectora|Ana Souza\nDirectrice|Ana Souza\nDirektorin|アナ・ソウザ\nディレクター|安娜·索萨\n总监
+Nome à direita|Name on the right|Nombre a la derecha|Nom à droite|Name rechts|右に名前|右侧姓名
+São Paulo\n18h30|São Paulo\n6:30 pm|São Paulo\n18:30|São Paulo\n18 h 30|São Paulo\n18:30 Uhr|サンパウロ\n18:30|圣保罗\n18:30
+Lugar e data|Place and date|Lugar y fecha|Lieu et date|Ort und Datum|場所と日付|地点与日期
+Lisboa, 2026|Lisbon, 2026|Lisboa, 2026|Lisbonne, 2026|Lissabon, 2026|リスボン 2026|里斯本，2026
+Citação|Quote|Cita|Citation|Zitat|引用|引言
+“O melhor corte\né o que ninguém vê.”|“The best cut\nis the one nobody sees.”|“El mejor corte\nes el que nadie ve.”|« La meilleure coupe\nest celle que personne ne voit. »|„Der beste Schnitt\nist der, den niemand sieht.“|「最高のカットは\n誰にも気づかれない」|“最好的剪辑，\n是没人察觉的剪辑。”
+Legenda simples|Simple caption|Subtítulo simple|Sous-titre simple|Einfacher Untertitel|シンプルな字幕|简单字幕
+Fala da pessoa|What the person says|Lo que dice la persona|Parole de la personne|Gesprochener Text|話している内容|人物台词
+Capítulo|Chapter|Capítulo|Chapitre|Kapitel|チャプター|章节
+Parte|Part|Parte|Partie|Teil|パート|章节
+Chamada|Hook|Gancho|Accroche|Aufhänger|つかみ|吸引标题
+Redes sociais|Social media|Redes sociales|Réseaux sociaux|Soziale Medien|SNS|社交媒体
+ESPERA ATÉ O FIM|WAIT FOR THE END|ESPERA AL FINAL|ATTENDS LA FIN|BLEIB BIS ZUM ENDE|最後まで見て|看到最后
+cada palavra na hora certa|every word at the right time|cada palabra a su tiempo|chaque mot au bon moment|jedes Wort zur rechten Zeit|言葉をぴったりの瞬間に|每个词恰到好处
+Número grande|Big number|Número grande|Grand chiffre|Große Zahl|大きな数字|大数字
+Siga o canal|Follow the channel|Sigue el canal|Suivez la chaîne|Kanal folgen|チャンネル登録|关注频道
+Siga para mais|Follow for more|Sigue para más|Suivez pour en voir plus|Folge für mehr|フォローしてね|关注看更多
+Tremida|Shake|Temblor|Secousse|Wackeln|シェイク|抖动字
+SÉRIO?!|REALLY?!|¿¡EN SERIO!?|SÉRIEUX ?!|ECHT JETZT?!|マジで？！|真的吗？！
+Preço|Price|Precio|Prix|Preis|価格|价格
+R$ 49|$49|49 €|49 €|49 €|¥4,900|¥49
+Créditos subindo|Rolling credits|Créditos subiendo|Générique déroulant|Laufender Abspann|流れるクレジット|滚动字幕
+Encerramento|Ending|Cierre|Fin de vidéo|Abspann|エンディング|结尾
+Direção\nAna Souza\n\nEdição\nVocê\n\nMúsica\nBanda|Directed by\nAna Souza\n\nEdited by\nYou\n\nMusic\nBand|Dirección\nAna Souza\n\nEdición\nTú\n\nMúsica\nBanda|Réalisation\nAna Souza\n\nMontage\nVous\n\nMusique\nGroupe|Regie\nAna Souza\n\nSchnitt\nDu\n\nMusik\nBand|監督\nアナ・ソウザ\n\n編集\nあなた\n\n音楽\nバンド|导演\n安娜·索萨\n\n剪辑\n你\n\n音乐\n乐队
+Fim|The end|Fin|Fin|Ende|終わり|剧终
+Obrigado|Thank you|Gracias|Merci|Danke|ありがとう|谢谢
+Obrigado por assistir|Thanks for watching|Gracias por ver|Merci d'avoir regardé|Danke fürs Zuschauen|ご視聴ありがとう|感谢观看
+# Banco de exemplos
+Esquilo e borboleta|Squirrel and butterfly|Ardilla y mariposa|Écureuil et papillon|Eichhörnchen und Schmetterling|リスと蝶|松鼠与蝴蝶
+Vídeos de exemplo|Sample videos|Vídeos de ejemplo|Vidéos d'exemple|Beispielvideos|サンプル動画|示例视频
+Coelho no campo|Rabbit in the field|Conejo en el campo|Lapin dans le champ|Hase auf der Wiese|野原のウサギ|田野里的兔子
+Coelho na floresta|Rabbit in the forest|Conejo en el bosque|Lapin dans la forêt|Hase im Wald|森のウサギ|森林里的兔子
+Caminhada no deserto|Walk in the desert|Caminata en el desierto|Marche dans le désert|Wanderung in der Wüste|砂漠の歩み|沙漠行走
+Paisagem com narração|Landscape with narration|Paisaje con narración|Paysage avec narration|Landschaft mit Erzählung|ナレーション付きの風景|带旁白的风景
+Logo em fundo verde|Logo on green screen|Logo en fondo verde|Logo sur fond vert|Logo vor Greenscreen|グリーンバックのロゴ|绿幕标志
+Animada|Upbeat|Animada|Entraînante|Fröhlich|元気な曲|欢快
+Músicas|Music tracks|Músicas|Musiques|Musikstücke|曲|音乐曲目
+Calma|Calm|Tranquila|Calme|Ruhig|穏やかな曲|平静
+Tensa|Tense|Tensa|Tendue|Gespannt|緊張感のある曲|紧张
+Orquestra no campo|Orchestra in the field|Orquesta en el campo|Orchestre dans le champ|Orchester auf der Wiese|野原のオーケストラ|田野管弦乐
+Passagem|Whoosh|Barrido|Passage|Wischer|シュッ|掠过
+Efeitos sonoros|Sound clips|Efectos sonoros|Bruitages|Geräusche|効果音|音效
+Passagem rápida|Fast whoosh|Barrido rápido|Passage rapide|Schneller Wischer|速いシュッ|快速掠过
+Estouro de bolha|Bubble pop|Burbuja|Bulle qui éclate|Blase platzt|泡のポン|气泡破裂
+Clique|Click|Clic|Clic|Klick|クリック|点击声
+Sino|Bell|Campana|Cloche|Glocke|ベル|铃声
+Acerto|Success|Acierto|Réussite|Treffer|正解|正确
+Erro|Error|Error|Erreur|Fehler|不正解|错误
+Subida de suspense|Suspense riser|Subida de suspense|Montée de suspense|Spannungsanstieg|高まる緊張|悬疑上升
+Descida|Downer|Bajada|Descente|Abfall|下降音|下降
+Falha eletrônica|Glitch|Fallo electrónico|Glitch|Störung|グリッチ|电子故障
+Tecla|Key press|Tecla|Touche|Taste|キー音|按键
+Batida do coração|Heartbeat|Latido|Battement de cœur|Herzschlag|心臓の鼓動|心跳
+Magia|Magic|Magia|Magie|Magie|魔法|魔法
+# Modelos
+Cortes rápidos|Quick cuts|Cortes rápidos|Coupes rapides|Schnelle Schnitte|高速カット|快速剪切
+Lista dos três melhores|Top three list|Lista de los tres mejores|Top trois|Top-3-Liste|ベスト3|前三名榜单
+Escreva aqui o motivo|Write the reason here|Escribe aquí el motivo|Écrivez la raison ici|Grund hier eintragen|理由をここに|在此写原因
+OS 3 MELHORES|THE TOP 3|LOS 3 MEJORES|LE TOP 3|DIE TOP 3|ベスト3|前三名
+Antes e depois|Before and after|Antes y después|Avant et après|Vorher und nachher|ビフォーアフター|前后对比
+Antes|Before|Antes|Avant|Vorher|ビフォー|之前
+Depois|After|Después|Après|Nachher|アフター|之后
+Reação em tela dividida|Split-screen reaction|Reacción a pantalla dividida|Réaction en écran partagé|Reaktion im geteilten Bild|分割画面リアクション|分屏反应
+MINHA REAÇÃO|MY REACTION|MI REACCIÓN|MA RÉACTION|MEINE REAKTION|リアクション|我的反应
+Frase com fundo em movimento|Quote on moving background|Frase con fondo en movimiento|Phrase sur fond animé|Spruch vor bewegtem Bild|動く背景と言葉|动态背景语录
+Álbum de fotos animado|Animated photo album|Álbum de fotos animado|Album photo animé|Animiertes Fotoalbum|動くフォトアルバム|动态相册
+Empresa e produto|Business and product|Empresa y producto|Entreprise et produit|Firma und Produkt|企業と商品|企业与产品
+Lançamento de produto|Product launch|Lanzamiento de producto|Lancement de produit|Produkteinführung|新商品発表|产品发布
+DISPONÍVEL HOJE|AVAILABLE TODAY|DISPONIBLE HOY|DISPONIBLE AUJOURD'HUI|AB HEUTE ERHÄLTLICH|本日発売|今日上市
+Seu produto\nEscreva aqui o destaque|Your product\nWrite the highlight here|Tu producto\nEscribe aquí lo destacado|Votre produit\nÉcrivez ici le point fort|Dein Produkt\nHier das Highlight eintragen|あなたの商品\n特長をここに|你的产品\n在此写亮点
+Apresentação de aplicativo|App presentation|Presentación de aplicación|Présentation d'application|App-Vorstellung|アプリ紹介|应用展示
+Tudo num só lugar|Everything in one place|Todo en un solo lugar|Tout au même endroit|Alles an einem Ort|すべてを一か所に|一站搞定
+No computador|On the computer|En el ordenador|Sur l'ordinateur|Am Computer|パソコンで|在电脑上
+Do seu jeito|Your way|A tu manera|À votre façon|Auf deine Art|あなたらしく|按你的方式
+Oferta relâmpago|Flash sale|Oferta relámpago|Vente flash|Blitzangebot|タイムセール|限时抢购
+Só hoje|Today only|Solo hoy|Aujourd'hui seulement|Nur heute|本日限り|仅限今日
+Vídeo institucional|Company video|Vídeo institucional|Vidéo d'entreprise|Firmenvideo|会社紹介|企业宣传片
+Nossa história|Our story|Nuestra historia|Notre histoire|Unsere Geschichte|私たちの物語|我们的故事
+São Paulo\nDesde 2010|São Paulo\nSince 2010|São Paulo\nDesde 2010|São Paulo\nDepuis 2010|São Paulo\nSeit 2010|サンパウロ\n2010年創業|圣保罗\n始于 2010
+Sua marca|Your brand|Tu marca|Votre marque|Deine Marke|あなたのブランド|你的品牌
+Imóvel à venda|Property for sale|Inmueble en venta|Bien à vendre|Immobilie zu verkaufen|物件紹介|房产出售
+Rua das Flores, 120|120 Flower Street|Calle de las Flores, 120|120, rue des Fleurs|Blumenstraße 120|花通り120|花街 120 号
+3 quartos\n120 m²|3 bedrooms\n120 m²|3 habitaciones\n120 m²|3 chambres\n120 m²|3 Zimmer\n120 m²|3LDK\n120 m²|三居室\n120 平米
+R$ 650 mil|$650,000|650.000 €|650 000 €|650.000 €|6,500万円|650 万
+Momentos|Moments|Momentos|Moments|Momente|思い出|时刻
+Diário de viagem|Travel diary|Diario de viaje|Carnet de voyage|Reisetagebuch|旅日記|旅行日记
+A VIAGEM|THE TRIP|EL VIAJE|LE VOYAGE|DIE REISE|旅|旅程
+Dia|Day|Día|Jour|Tag|デイ|日程
+Ana e João|Ana and João|Ana y João|Ana et João|Ana und João|アナ＆ジョアン|安娜与若昂
+Para sempre|Forever|Para siempre|Pour toujours|Für immer|永遠に|直到永远
+Aniversário|Birthday|Cumpleaños|Anniversaire|Geburtstag|誕生日|生日
+PARABÉNS|HAPPY BIRTHDAY|FELICIDADES|JOYEUX ANNIVERSAIRE|ALLES GUTE|おめでとう|生日快乐
+Lembranças em filme antigo|Memories on old film|Recuerdos en película antigua|Souvenirs sur vieille pellicule|Erinnerungen auf altem Film|古いフィルムの思い出|老胶片回忆
+Um dia de verão|A summer day|Un día de verano|Un jour d'été|Ein Sommertag|ある夏の日|夏日一天
+Trailer|Trailer|Tráiler|Bande-annonce|Trailer|予告編|预告片
+EM BREVE|COMING SOON|PRÓXIMAMENTE|BIENTÔT|DEMNÄCHST|近日公開|即将上映
+NESTE VERÃO|THIS SUMMER|ESTE VERANO|CET ÉTÉ|DIESEN SOMMER|この夏|今年夏天
+UMA HISTÓRIA|A STORY|UNA HISTORIA|UNE HISTOIRE|EINE GESCHICHTE|ひとつの物語|一个故事
+NÃO OLHE|DON'T LOOK|NO MIRES|NE REGARDE PAS|SIEH NICHT HIN|見るな|别看
+Texto subindo no espaço|Text crawling in space|Texto subiendo en el espacio|Texte défilant dans l'espace|Aufsteigender Text im Weltraum|宇宙に流れる文字|太空滚动文字
+Créditos finais|End credits|Créditos finales|Générique de fin|Schlusstitel|エンドクレジット|片尾字幕
+Aberturas|Openings|Aperturas|Ouvertures|Vorspänne|オープニング集|片头
+Abertura neon|Neon opening|Apertura neón|Ouverture néon|Neon-Vorspann|ネオンのオープニング|霓虹片头
+SEU CANAL|YOUR CHANNEL|TU CANAL|VOTRE CHAÎNE|DEIN KANAL|あなたのチャンネル|你的频道
+Abertura dourada|Golden opening|Apertura dorada|Ouverture dorée|Goldener Vorspann|金色のオープニング|金色片头
+SEU NOME|YOUR NAME|TU NOMBRE|VOTRE NOM|DEIN NAME|あなたの名前|你的名字
+Abertura anos 80|80s opening|Apertura años 80|Ouverture années 80|80er-Vorspann|80年代オープニング|80 年代片头
+ANOS 80|THE 80s|AÑOS 80|ANNÉES 80|DIE 80ER|80年代|80 年代
+Logo surgindo|Logo reveal|Logo apareciendo|Apparition du logo|Logo-Enthüllung|ロゴ登場|标志亮相
+Galeria em 3D|3D gallery|Galería en 3D|Galerie 3D|3D-Galerie|3Dギャラリー|3D 画廊
+Nossas fotos|Our photos|Nuestras fotos|Nos photos|Unsere Fotos|私たちの写真|我们的照片
+Show de cubos|Cube show|Show de cubos|Spectacle de cubes|Würfelshow|キューブショー|方块秀
+Viagem espacial|Space travel|Viaje espacial|Voyage spatial|Weltraumreise|宇宙旅行|太空旅行
+NOVO MUNDO|NEW WORLD|NUEVO MUNDO|NOUVEAU MONDE|NEUE WELT|新世界|新世界
+Telejornal|News show|Telediario|Journal télévisé|Nachrichten|ニュース番組|新闻节目
+Ao vivo\nAs notícias do dia|Live\nToday's news|En directo\nLas noticias del día|En direct\nLes infos du jour|Live\nNachrichten des Tages|生放送\n今日のニュース|直播\n今日新闻
+Ana Souza\nRepórter|Ana Souza\nReporter|Ana Souza\nReportera|Ana Souza\nReporter|Ana Souza\nReporterin|アナ・ソウザ\nレポーター|安娜·索萨\n记者
+Aprendizado|Learning|Aprendizaje|Apprentissage|Lernen|学習|学习
+Aula com câmera no canto|Lesson with corner camera|Clase con cámara en la esquina|Cours avec caméra dans l'angle|Lektion mit Eckkamera|ワイプ付き講座|画中画课程
+Aula|Lesson|Clase|Leçon|Lektion|レッスン|课程
+Explique o assunto aqui|Explain the topic here|Explica el tema aquí|Expliquez le sujet ici|Erkläre hier das Thema|ここで内容を説明|在此讲解主题
+Aprenda: trocar o fundo|Learn: change the background|Aprende: cambiar el fondo|Apprendre : changer le fond|Lerne: Hintergrund tauschen|学ぶ：背景の差し替え|学习：更换背景
+1. O vídeo tem fundo verde|1. The video has a green screen|1. El vídeo tiene fondo verde|1. La vidéo a un fond vert|1. Das Video hat einen grünen Hintergrund|1. 動画は緑の背景|1. 视频带绿色背景
+2. Imagem → Remover fundo|2. Picture → Remove background|2. Imagen → Quitar fondo|2. Image → Retirer le fond|2. Bild → Hintergrund entfernen|2. 映像 → 背景を消す|2. 画面 → 去除背景
+Aprenda: tratar a cor|Learn: color work|Aprende: tratar el color|Apprendre : travailler la couleur|Lerne: Farbe bearbeiten|学ぶ：カラー調整|学习：调色
+Original|Original|Original|Original|Original|オリジナル|原始

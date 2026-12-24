@@ -1,6 +1,6 @@
 import type { Tones } from '../match';
-import type { Clip, Media, Project } from '../types';
-import { activeSide, mediaOf, sourceTime } from '../project';
+import type { Clip, Project } from '../types';
+import { activeSide, isPicture, mediaOf, sourceTime } from '../project';
 
 /** Medidas de um quadro. `sharp` e `motion` só servem para comparar quadros do mesmo vídeo. */
 export interface Shot { t: number; tones: Tones | null; luma: number; saturation: number; sharp: number; motion: number }
@@ -19,7 +19,6 @@ export function shotsOf(c: Clip, factsOf: FactsOf): Shot[] {
   const middle = sourceTime(c, c.start + s.duration / 2);
   return [shots.reduce((a, b) => Math.abs(b.t - middle) < Math.abs(a.t - middle) ? b : a)];
 }
-export const isPicture = (m: Media | null) => m?.kind === 'video' || m?.kind === 'image';
 export const pictureClips = (p: Project) => p.tracks.filter(t => t.kind !== 'audio').flatMap(t => t.clips).filter(c => isPicture(mediaOf(p, activeSide(c))));
 
 /** Momentos de batida de uma música, em segundos da mídia, a partir do volume medido 50 vezes por segundo. */

@@ -31,6 +31,8 @@ const LIGHTING: Record<Light, { key: string; keyPower: number; from: [number, nu
 
 interface Item { object: T.Object3D; home: T.Vector3; turn: T.Euler; size: number; index: number; total: number }
 interface Group { solid: Solid; items: Item[]; instanced: T.InstancedMesh | null; animate?: (t: number) => void }
+/** Largura máxima de um texto, em unidades da cena. */
+const TEXT_WIDTH = 5.2;
 interface Built { key: string; scene: T.Scene; groups: Group[]; screens: Map<string, { texture: T.Texture; width: number; height: number; fit: ((ratio: number) => void)[] }>; used: number; dispose(): void }
 
 /** Desenha as cenas 3D dos clipes. Tudo depende só da cena e do tempo, nunca do quadro anterior. */
@@ -47,7 +49,7 @@ export class Stage3D implements SceneSource {
     this.gl = new T.WebGLRenderer({ canvas: this.canvas as unknown as HTMLCanvasElement, alpha: true, antialias: true, powerPreference: 'high-performance' });
     this.gl.toneMapping = T.NeutralToneMapping;
     this.gl.shadowMap.enabled = true;
-    this.gl.shadowMap.type = T.PCFSoftShadowMap;
+    this.gl.shadowMap.type = T.PCFShadowMap;
     this.gl.setPixelRatio(1);
     const pmrem = new T.PMREMGenerator(this.gl);
     this.room = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -117,6 +119,8 @@ export class Stage3D implements SceneSource {
       screen.width = frame.width; screen.height = frame.height;
       for (const fit of screen.fit) fit(frame.width / frame.height);
     }
+    // O three lê width/height, que num <video> são o tamanho na página, e não o da imagem.
+    if (typeof HTMLVideoElement !== 'undefined' && frame.image instanceof HTMLVideoElement) { frame.image.width = frame.image.videoWidth; frame.image.height = frame.image.videoHeight; }
     texture.image = frame.image;
     texture.needsUpdate = true;
   }
@@ -233,16 +237,19 @@ export class Stage3D implements SceneSource {
     const measure = new OffscreenCanvas(8, 8).getContext('2d')!;
     measure.font = `800 ${GLYPH}px ${FONT}`;
     const letters = lines.map(line => [...new Intl.Segmenter().segment(line)].map(x => x.segment));
+    const widths = letters.map(l => measure.measureText(l.join('')).width / GLYPH);
+    // Frases longas encolhem para caber na largura da cena.
+    const size = s.size * Math.min(1, TEXT_WIDTH / (Math.max(...widths, 0.1) * s.size));
     const total = letters.flat().filter(c => c.trim()).length;
     letters.forEach((line, row) => {
-      const width = measure.measureText(line.join('')).width / GLYPH;
+      const width = widths[row];
       line.forEach((letter, i) => {
         if (!letter.trim()) return;
         const before = measure.measureText(line.slice(0, i + 1).join('')).width / GLYPH - measure.measureText(letter).width / GLYPH / 2;
         const object = new T.Mesh(this.glyph(letter, s.thick), [material, sideMaterial]);
         object.castShadow = object.receiveShadow = true;
         root.add(object);
-        items.push({ object, home: new T.Vector3((before - width / 2) * s.size, ((lines.length - 1) / 2 - row) * s.size * 1.12, 0), turn: new T.Euler(), size: s.size, index: items.length, total });
+        items.push({ object, home: new T.Vector3((before - width / 2) * size, ((lines.length - 1) / 2 - row) * size * 1.12, 0), turn: new T.Euler(), size, index: items.length, total });
       });
     });
     return { solid: s, items, instanced: null };

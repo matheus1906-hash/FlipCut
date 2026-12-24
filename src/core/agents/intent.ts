@@ -9,6 +9,7 @@ export interface Request { intents: Intent[]; /** Partes que o modelo não enten
 export const MODEL_ACCURACY = model.accuracy;
 
 const SURE = 0.5;
+const SPLIT = 0.7;
 let weights: Int8Array | null = null;
 const load = () => weights ??= Int8Array.from(atob(model.weights), c => c.charCodeAt(0));
 
@@ -20,7 +21,20 @@ export function rank(text: string): { intent: string; p: number }[] {
 }
 
 /** Vários pedidos numa frase só: "tira os silêncios, coloca legenda e deixa com cara de cinema". */
-const clauses = (text: string) => text.split(/[,.;!?\n、。，；！？]+|\s(?:e|and|y|et|und|depois|then|luego|puis|dann)\s|(?:そして|それから|然后|并且)/i).map(s => s.trim()).filter(s => normalize(s).length > 1);
+const MARKS = /[,;!?\n、。，；！？]+|\.(?!\d)|そして|それから|然后|并且/, JOINERS = /(\s(?:e|and|y|et|und|depois|then|luego|puis|dann)\s)/i;
+const PAIRS = /(preto|black|blanco|noir|schwarz)\s(?:e|and|y|et|und)\s(branco|white|negro|blanc|weiß)/gi;
+const tidy = (parts: string[]) => parts.map(s => s.trim()).filter(s => normalize(s).length > 1);
+function clauses(text: string) {
+  return tidy(text.split(MARKS)).flatMap(part => {
+    // "Preto e branco" é uma coisa só, e o que não é um pedido claro sozinho fica junto do vizinho.
+    const pieces = part.replace(PAIRS, '$1 $2').split(JOINERS), out: string[] = [];
+    for (let i = 0; i < pieces.length; i += 2) {
+      const last = out.length - 1, clear = rank(pieces[i])[0].p >= SPLIT;
+      if (last >= 0 && (!clear || rank(out[last])[0].p < SPLIT)) out[last] += pieces[i - 1] + pieces[i]; else out.push(pieces[i]);
+    }
+    return tidy(out);
+  });
+}
 
 const UNITS: [RegExp, number][] = [[/(\d+(?:[.,]\d+)?)\s*(?:min|分)/i, 60], [/(\d+(?:[.,]\d+)?)\s*(?:s\b|seg|sec|sek|秒)/i, 1]];
 export function secondsIn(text: string): number | null {

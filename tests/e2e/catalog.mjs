@@ -1,29 +1,35 @@
-// Compila e confere, na placa de vídeo, cada efeito, transição, mistura e visual de cor do catálogo.
+// Compila e confere, na placa de vídeo, cada efeito, transição, mistura, visual de cor e cena 3D do catálogo. Uso: catalog.mjs [effects|transitions|look|scenes]
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
-import { createServer } from 'vite';
-import { ROOT, step } from './harness.mjs';
+import { step } from './harness.mjs';
+import { checkAll, openCatalog } from './catalog-server.mjs';
 
-const server = await createServer({ root: ROOT, server: { port: Number(process.env.PORT ?? 4190), strictPort: true, hmr: false, watch: null }, logLevel: 'error' });
-await server.listen();
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'] });
+const only = process.argv[2], wants = name => !only || only === name;
+const passes = (page, kind, name) => step(name, async () => {
+  assert.deepEqual(await checkAll(page, kind), []);
+  console.log(`  ${(await page.evaluate(() => window.bench.count()))[kind]} conferidos`);
+});
+const open = [];
+const start = async (...args) => { const c = await openCatalog(...args); open.push(c); return c.page; };
 try {
-  const page = await browser.newPage();
-  page.on('pageerror', e => console.error(e.message));
-  await page.goto(`${server.resolvedUrls.local[0]}tests/e2e/catalog.html`);
-  await page.waitForFunction(() => window.bench, null, { timeout: 20_000 });
-  const check = kind => page.evaluate(k => window.bench[k](), kind);
-  const passes = (kind, name) => step(name, async () => {
-    const { total, problems } = await check(kind);
-    assert.deepEqual(problems, []);
-    console.log(`  ${total} conferidos`);
-  });
-  await passes('effects', 'todo efeito compila, muda a imagem e não gera valores inválidos');
-  await passes('transitions', 'toda transição começa no clipe que sai e termina no que entra');
-  await passes('blends', 'todo modo de mistura funciona');
-  await passes('grading', 'nós, curvas, janelas, qualificador e visuais');
+  if (!only || only !== 'scenes') {
+    const page = await start();
+    if (wants('effects')) await passes(page, 'effects', 'todo efeito compila, muda a imagem e não gera valores inválidos');
+    if (wants('transitions')) await passes(page, 'transitions', 'toda transição começa no clipe que sai e termina no que entra');
+    if (wants('look')) for (const [kind, name] of [['blends', 'todo modo de mistura funciona'], ['grading', 'nós, curvas, janelas, qualificador e visuais']]) await step(name, async () => {
+      assert.deepEqual((await page.evaluate(k => window.bench[k](), kind)).problems, []);
+    });
+  }
+  if (wants('scenes')) {
+    const page = await start(Number(process.env.PORT ?? 4190) + 10, 'tests/e2e/scenes.html');
+    await step('toda cena 3D aparece e sai igual ao redesenhar', async () => {
+      const ids = await page.evaluate(() => window.bench.ids()), problems = [];
+      for (let i = 0; i < ids.length; i += 10) problems.push(...await page.evaluate(x => window.bench.check(x), ids.slice(i, i + 10)));
+      assert.deepEqual(problems, []);
+      console.log(`  ${ids.length} conferidas`);
+    });
+  }
   console.log('Tudo certo.');
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;
-} finally { await browser.close(); await server.close(); }
+} finally { for (const c of open) await c.close(); }

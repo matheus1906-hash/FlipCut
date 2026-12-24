@@ -11,11 +11,12 @@ import type { Store } from '../core/store';
 import type { Clip, Project, Side } from '../core/types';
 import { tr } from '../i18n';
 import { toast } from './dom';
+import { channelOf } from './mixer';
 
 export type ItemKind = 'effect' | 'transition' | 'look' | 'title' | 'scene' | 'sound' | 'sound-preset';
 /** Onde o item foi solto. Sem isto, vale o clipe selecionado ou o que está no cursor. */
 export interface Target { clip?: string | null; time?: number; track?: string }
-interface Context { selected(): string | null; select(id: string | null): void; time(): number }
+interface Context { /** Canal da mesa em edição: recebe os efeitos de som no lugar do clipe. */ channel(): string | null; selected(): string | null; select(id: string | null): void; time(): number }
 
 const TRANSITION = 0.7;
 const SCENE_DURATION = 6;
@@ -27,6 +28,11 @@ export class Applier {
   apply(kind: ItemKind, id: string, target: Target = {}) {
     if (kind === 'title') { this.addTitle(id, target); return; }
     if (kind === 'scene') { this.addScene(id, target); return; }
+    const channel = target.clip ? null : this.ctx.channel();
+    if (channel && (kind === 'sound' || kind === 'sound-preset')) {
+      this.store.update(p => { const c = channelOf(p, channel); if (c) c.audio = kind === 'sound' ? [...c.audio, makeAudioEffect(id)] : effectsOfPreset(AUDIO_PRESETS.find(x => x.id === id)!); });
+      return;
+    }
     const clip = this.clipFor(target, kind);
     if (!clip) { toast(tr('Selecione um clipe na linha do tempo primeiro.')); return; }
     const change = this.changes[kind](id);

@@ -20,6 +20,7 @@ export const ISOLATION = { 'cross-origin-opener-policy': 'same-origin', 'cross-o
 const TYPES: Record<string, string> = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml',
   mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm', json: 'application/json; charset=utf-8', onnx: 'application/octet-stream',
+  mp4: 'video/mp4', mp3: 'audio/mpeg', webp: 'image/webp',
 };
 export const contentType = (file: string) => TYPES[file.split('.').pop() ?? ''] ?? null;
 
