@@ -66,6 +66,30 @@ try {
     if (process.env.E2E_OUT) await page.screenshot({ path: `${process.env.E2E_OUT}/nuvem-app.png` });
     await page.keyboard.press('Escape');
   });
+  await step('avisa da versão nova, baixa sem parar a edição e salva antes de reiniciar', async () => {
+    await page.evaluate(() => {
+      const real = window.fetch, size = 200 * 2 ** 20, base = { version: '9.0.0', notes: '', size };
+      let done = 0;
+      window.asked = [];
+      window.fetch = (url, init) => {
+        const route = /^servicos\/atualizacao(.*)/.exec(String(url))?.[1];
+        if (route === undefined) return real(url, init);
+        window.asked.push(route);
+        if (route === '/procurar') return Promise.resolve(Response.json({ ...base, state: 'available' }));
+        done += size / 4;
+        return Promise.resolve(Response.json(done < size ? { ...base, state: 'downloading', done } : { ...base, state: 'ready' }));
+      };
+    });
+    const command = async text => { await page.keyboard.press('Control+k'); await page.keyboard.type(text); await page.keyboard.press('Enter'); };
+    await command('Procurar atualizações');
+    await page.locator('#update', { hasText: 'FlipCut 9.0.0 chegou' }).waitFor();
+    if (process.env.E2E_OUT) await page.screenshot({ path: `${process.env.E2E_OUT}/atualizar.png` });
+    await page.locator('#update .primary').click();
+    await page.locator('#update progress').waitFor();
+    await page.locator('#update', { hasText: 'FlipCut 9.0.0 está pronto' }).waitFor();
+    await page.locator('#update .primary').click();
+    await page.waitForFunction(() => window.asked.includes('/instalar'));
+  });
   await step('não abre janelas, não navega e não lê arquivos fora do app', async () => {
     assert.equal(await page.evaluate(() => window.open('https://example.com')), null);
     await page.evaluate(() => { location.href = 'https://example.com'; });
