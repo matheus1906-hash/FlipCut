@@ -166,7 +166,7 @@ await step('Cor: visuais prontos, rodas, curvas e medidores', async () => {
   await clipHead('main', 0); await tab('Cor'); await wait(600);
   await tap(page.getByRole('button', { name: 'Visuais', exact: true }));
   await page.waitForSelector('dialog.catalog .gallery button'); await wait(2500);
-  await hover(page.locator('dialog.catalog .gallery button').nth(3), 900); await hover(page.locator('dialog.catalog .gallery button').nth(9), 900);
+  await hover(page.locator('dialog.catalog .gallery button').nth(5), 900); await hover(page.locator('dialog.catalog .gallery button').nth(2), 1200);
   await click(); await wait(900);
   await drag('.disc >> nth=0', [0.5, 0.5], [0.44, 0.6]); await drag('.disc >> nth=2', [0.5, 0.5], [0.57, 0.42]);
   await slide('Saturação', 0.6); await slide('Contraste', 0.56);

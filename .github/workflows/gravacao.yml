@@ -1,0 +1,52 @@
+name: Gravação no Windows
+
+on:
+  push:
+    branches: [claude/gravacao-windows]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  gravar:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Baixa e instala o mesmo instalador entregue
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51440095739 --repo $env:GITHUB_REPOSITORY -n FlipCut-windows -D instalador
+          $exe = Get-Item instalador/*.exe
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne 'CCB0DD23DA4E849BD581D147235F149691A9E187124F9D9F47FD1F8D904059CF') { throw 'instalador diferente' }
+          Start-Process $exe -ArgumentList '/S' -Wait
+          Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter FlipCut.exe | Select-Object -ExpandProperty FullName
+      - run: choco install ffmpeg -y --no-progress
+      - shell: bash
+        run: bash tools/gravacao/media.sh "$(pwd -W)" "$(pwd -W)/../fontes" "$(pwd -W)/../midias"
+      - name: Grava
+        shell: pwsh
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Start-Sleep 2
+          (New-Object -ComObject Shell.Application).MinimizeAll()
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter FlipCut.exe | Select-Object -First 1).FullName
+          New-Item -ItemType Directory -Force saida | Out-Null
+          node tools/gravacao/demo.mjs $exe (Resolve-Path ../midias).Path (Resolve-Path saida).Path (Get-Location).Path
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: gravacao
+          path: saida
+          retention-days: 7
