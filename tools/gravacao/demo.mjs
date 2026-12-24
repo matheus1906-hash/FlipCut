@@ -20,7 +20,10 @@ const now = () => (Date.now() - t0) / 1000;
 async function startRecording() {
   recLog = ''; part++;
   rec = spawn('ffmpeg', ['-y', '-hide_banner', '-thread_queue_size', '512', ...input, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16', '-pix_fmt', 'yuv420p', '-g', '120', join(out, `tela-${part}.mkv`)], { stdio: ['pipe', 'ignore', 'pipe'] });
-  await new Promise(ok => rec.stderr.on('data', d => { recLog += d; if (/frame=\s*[1-9]/.test(recLog)) ok(); }));
+  await new Promise((ok, fail) => {
+    rec.stderr.on('data', d => { recLog += d; if (/frame=\s*[1-9]/.test(recLog)) ok(); });
+    rec.on('close', () => fail(new Error(`o gravador parou: ${recLog.slice(-1500)}`)));
+  });
   t0 = Date.now() - 500;
 }
 async function stopRecording() {
