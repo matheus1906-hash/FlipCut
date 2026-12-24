@@ -15,11 +15,20 @@ let t0 = Date.now();
 
 // ---- gravação
 const input = WIN ? ['-f', 'gdigrab', '-framerate', '60', '-draw_mouse', '1', '-i', 'desktop'] : ['-f', 'x11grab', '-framerate', '30', '-video_size', '1920x1080', '-i', process.env.DISPLAY];
-const rec = spawn('ffmpeg', ['-y', '-hide_banner', '-thread_queue_size', '512', ...input, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16', '-pix_fmt', 'yuv420p', '-g', '120', join(out, 'tela.mkv')], { stdio: ['pipe', 'ignore', 'pipe'] });
-let recLog = '';
-await new Promise(ok => rec.stderr.on('data', d => { recLog += d; if (/frame=\s*[1-9]/.test(recLog)) ok(); }));
-t0 = Date.now() - 500;
+let rec, recLog = '', part = 0;
 const now = () => (Date.now() - t0) / 1000;
+async function startRecording() {
+  recLog = ''; part++;
+  rec = spawn('ffmpeg', ['-y', '-hide_banner', '-thread_queue_size', '512', ...input, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16', '-pix_fmt', 'yuv420p', '-g', '120', join(out, `tela-${part}.mkv`)], { stdio: ['pipe', 'ignore', 'pipe'] });
+  await new Promise(ok => rec.stderr.on('data', d => { recLog += d; if (/frame=\s*[1-9]/.test(recLog)) ok(); }));
+  t0 = Date.now() - 500;
+}
+async function stopRecording() {
+  const closed = new Promise(ok => rec.on('close', ok));
+  rec.stdin.write('q'); await closed;
+  writeFileSync(join(out, `ffmpeg-${part}.log`), recLog.replaceAll('\r', '\n').slice(-3000));
+}
+await startRecording();
 
 // ---- mouse
 let mouse = null;
@@ -115,7 +124,7 @@ const native = async path => { // janela do Windows de abrir ou salvar
 };
 
 async function step(title, fn, speed = 1) {
-  const entry = { title, start: now(), speed };
+  const entry = { title, part, start: now(), speed };
   log.push(entry);
   try { await fn(entry); } catch (e) {
     entry.error = String(e.message).slice(0, 400);
@@ -245,14 +254,24 @@ await step('Exportar em 1080p a 60 quadros', async () => {
   await tap('#exporting .primary');
   if (WIN) await native(target);
 });
-await step('Exportando', async () => {
-  await page.waitForFunction(() => /exportado|falhou/.test(document.querySelector('#toast').textContent), null, { timeout: 600_000 });
-  const text = await page.textContent('#toast'); await wait(1500);
-  if (!/exportado/.test(text)) throw new Error(text);
-  if (WIN) { if (!existsSync(target)) throw new Error('arquivo exportado não apareceu'); console.log('arquivo', statSync(target).size); }
-}, 8);
-
-writeFileSync(join(out, 'passos.json'), JSON.stringify({ info, problems, log }, null, 1));
-rec.stdin.write('q'); await new Promise(ok => rec.on('close', ok));
-writeFileSync(join(out, 'ffmpeg.log'), recLog.replaceAll('\r', '\n').slice(-3000));
+const exported = page.waitForFunction(() => /exportado|falhou/.test(document.querySelector('#toast').textContent), null, { timeout: 2_000_000 });
+exported.catch(() => {});
+await step('Exportando', () => wait(9000));
+await stopRecording(); // a espera longa não é filmada, e a máquina fica livre para exportar
+const save = () => writeFileSync(join(out, 'passos.json'), JSON.stringify({ info, problems, log }, null, 1));
+save();
+const began = Date.now();
+await exported.catch(e => problems.push(`exportação: ${e.message}`));
+const seconds = Math.round((Date.now() - began) / 1000) + 9;
+console.log('exportou em', seconds, 's:', await page.textContent('#toast'));
+await startRecording();
+await step('Arquivo pronto', async entry => {
+  entry.exportSeconds = seconds;
+  await wait(1500);
+  if (!WIN) return;
+  if (!existsSync(target)) throw new Error('arquivo exportado não apareceu');
+  console.log('arquivo', statSync(target).size);
+  spawn('explorer.exe', [`/select,${target}`], { windowsVerbatimArguments: false, stdio: 'ignore' }); await wait(5000);
+});
+await stopRecording(); save();
 app.kill(); console.log('problemas:', problems.length, problems.slice(0, 5)); process.exit();

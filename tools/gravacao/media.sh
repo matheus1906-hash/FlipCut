@@ -3,7 +3,7 @@
 set -euo pipefail
 repo=$1 src=$2 out=$3; mkdir -p "$src" "$out"; cd "$src"
 [ -f sintel_trailer-1080p.mp4 ] || curl -sSfL --retry 4 -O https://download.blender.org/durian/trailer/sintel_trailer-1080p.mp4
-if [ ! -f bbb_sunflower_1080p_60fps_normal.mp4 ]; then curl -sSfL --retry 4 -o b.zip https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_60fps_normal.mp4.zip; unzip -oq b.zip; rm b.zip; fi
+if [ ! -f bbb_sunflower_1080p_60fps_normal.mp4 ]; then curl -sSfL --retry 4 -o b.zip https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_60fps_normal.mp4.zip; if command -v unzip >/dev/null; then unzip -oq b.zip; else 7z x -y b.zip >/dev/null; fi; rm b.zip; fi
 B=bbb_sunflower_1080p_60fps_normal.mp4
 V="-c:v libx264 -preset veryfast -crf 18 -tune fastdecode -g 30 -pix_fmt yuv420p"; A="-c:a aac -b:a 160k -ar 48000 -ac 2"
 cut() { ffmpeg -y -v error -ss "$1" -t "$2" -i $B -map 0:v:0 -map 0:a:0 -vf scale=1280:-2 $V $A "$out/$3.mp4" </dev/null; }
