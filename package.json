@@ -16,6 +16,7 @@
     "test:e2e": "node tests/e2e/web.mjs",
     "test:studio": "node tests/e2e/studio.mjs",
     "test:workspaces": "node tests/e2e/workspaces.mjs",
+    "shots": "node scripts/build-shots.mjs",
     "test:projects": "node tests/e2e/projects.mjs",
     "test:cinema": "node tests/e2e/cinema.mjs",
     "test:audio": "node tests/e2e/audio.mjs",

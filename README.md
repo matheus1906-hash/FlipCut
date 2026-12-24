@@ -1,119 +1,151 @@
-# FlipCut
+<p align="center"><img src="docs/imagens/capa.webp" alt="FlipCut: edição, cor, som, 3D e cinema num programa só" width="100%"></p>
 
-FlipCut: editor de vídeo profissional que une a precisão dos grandes estúdios à rapidez dos apps modernos. 🎬
+<p align="center">
+  <a href="https://github.com/matheus1906-hash/FlipCut/releases/latest"><b>⬇ Baixar para Windows, Mac ou Linux</b></a> ·
+  <a href="#instalar">Como instalar</a> ·
+  <a href="#o-que-ele-tem-de-diferente">Diferenciais</a> ·
+  <a href="#tudo-o-que-ele-faz">Recursos</a>
+</p>
 
-🚧 Em desenvolvimento. Roda em Windows, Mac e Linux, e também no navegador.
+O FlipCut é um editor de vídeo profissional que junta o que normalmente fica em vários programas: a montagem rápida dos apps de vídeo curto, a cor e o som dos estúdios, cenas 3D e o planejamento de um filme. Sem conta, sem marca d'água e em sete idiomas.
 
-## Todo clipe tem dois lados
+## Instalar
 
-Aperte **F** para virar um clipe entre o **lado A** e o **lado B**. Cada lado guarda sua própria mídia, corte, cor, velocidade, som e animação. Compare dois takes ou dois tratamentos de cor no mesmo lugar, sem duplicar a linha do tempo.
+Abra a **[página de downloads](https://github.com/matheus1906-hash/FlipCut/releases/latest)** e pegue o arquivo do seu sistema:
 
-## Seis áreas de trabalho
-
-| Área | Para quê |
+| Sistema | Arquivo que termina em |
 | --- | --- |
-| **Editar** (Shift+1) | Montagem, com efeitos, transições, visuais, títulos, modelos e exemplos sempre à vista |
-| **Cor** (Shift+2) | Rodas, tons, curvas, nós e instrumentos de medição |
-| **Áudio** (Shift+3) | Mesa de som, equalizador, efeitos por clipe ou canal e medição de volume |
-| **3D** (Shift+4) | Cenas prontas, objetos, luz, câmera e modelos importados |
-| **Agentes** (Shift+5) | Você escreve o pedido, vê o plano e decide o que aplicar |
-| **Filme** (Shift+6) | Roteiro, storyboard, lista de planos com etapas e as 21 funções de uma grande produção |
+| **Windows** 10 ou 11 | `win-x64.exe` |
+| **Mac** com chip Apple (M1 ou mais novo) | `mac-arm64.dmg` |
+| **Mac** com processador Intel | `mac-x64.dmg` |
+| **Linux** Ubuntu, Debian, Mint | `linux-amd64.deb` |
+| **Linux** outras distribuições | `linux-x86_64.AppImage` |
 
-As divisórias entre os painéis podem ser arrastadas, e a largura de cada um fica guardada.
+O programa ainda não tem assinatura digital paga, por isso o Windows e o Mac pedem uma confirmação na primeira vez.
 
-## Projetos
+### Windows
 
-O programa abre nos seus projetos, salvos sozinhos enquanto você edita. Dali também dá para:
+1. Abra o arquivo `.exe`.
+2. Se aparecer "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo**.
+3. Pronto: ele se instala e abre sozinho.
 
-- **Compartilhar:** gera um arquivo com o projeto e as mídias, aberto para todos ou protegido por senha. Você envia por onde quiser.
-- **Trazer uma edição pronta:** projeto do CapCut para computador, Final Cut Pro XML (Premiere, DaVinci Resolve, Vegas) ou um vídeo já exportado, que é separado em cenas, textos, fala e som. O programa diz o que veio igual, o que veio parecido e o que precisa ser refeito.
-- **Trazer da nuvem:** abre a pasta que Google Drive, OneDrive, Dropbox, MEGA, iCloud, Box ou pCloud mantém no computador. O FlipCut nunca pede sua senha.
+### Mac
 
-## O que já faz
+1. Abra o arquivo `.dmg` e arraste o FlipCut para **Aplicativos**.
+2. Abra o FlipCut. O Mac vai recusar na primeira vez.
+3. Vá em **Ajustes do Sistema → Privacidade e Segurança**, desça até o aviso sobre o FlipCut e clique em **Abrir Mesmo Assim**.
 
-- **Montagem:** trilha principal magnética com clipes conectados, trilhas ilimitadas, ripple, roll, slip, marcadores e som separado para cortes em J e L
-- **Cor:** nós em sequência, cada um com rodas de sombras, médios e luzes, sete ajustes de tom, curvas de brilho, RGB e por matiz, seleção por cor, janelas e LUT `.cube`; 71 visuais prontos
-- **Cor automática:** equilíbrio, igualar um clipe a um quadro de referência e comparação lado a lado com a imagem sem tratamento
-- **Medição:** parada RGB, forma de onda, vetorscópio e histograma
-- **Efeitos:** 298, ajustáveis e combináveis no mesmo clipe, com busca e prévia animada
-- **Transições:** 685, inclusive 3D
-- **3D:** 74 cenas prontas, texto com volume, formas, aparelhos com o seu vídeo na tela e modelos GLB, FBX, OBJ, STL, PLY e BVH, com as animações que trouxerem
-- **Cinema:** fogo, fumaça, explosões, destroços, chuva, raios, escudos e portais, desenhados na hora e iguais na exportação
-- **Modelos:** 2.290 projetos prontos, de 74 técnicas usadas nas redes em 40 assuntos, que aceitam as suas mídias ou as de exemplo
-- **Banco de sons:** 813 sons sem necessidade de crédito, dentro do programa
-- **Músicas:** 2.742 músicas livres para uso comercial, por estilo e duração; as que pedem crédito são marcadas, e o texto do crédito sai pronto
-- **No corte:** um botão entre duas cenas abre transições, efeitos e sons
-- **Plugins:** instala efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`), os dois formatos abertos
-- **Camadas:** 21 modos de mistura, recorte por forma, camada de ajuste, recorte de fundo por cor ou por brilho e fundo desfocado
-- **Movimento:** keyframes de posição, tamanho, rotação, opacidade e volume
-- **Rastreio:** prende um texto ou uma camada a um ponto do vídeo, tira o tremor da mão ou trava a câmera
-- **Legenda automática:** transcreve a fala no próprio computador, descobre o idioma, acende cada palavra na hora em que ela é dita e pode traduzir para o inglês
-- **Texto:** títulos animados e legendas palavra a palavra, com importação de SRT e VTT e exportação em SRT
-- **Som:** mesa com canais, 73 efeitos e 135 predefinições, equalizador paramétrico, medição de volume em LUFS, remoção de silêncios, música que baixa durante a fala, volume nivelado entre clipes e fades
-- **Idiomas:** português, inglês, espanhol, francês, alemão, japonês e chinês, com troca na hora
+### Linux
 
-A origem de cada escolha está em [docs/PESQUISA.md](docs/PESQUISA.md).
-
-## Agentes
-
-Seis especialistas (montagem, efeitos, cor, som, legendas e revisão) leem o pedido em sete idiomas, medem o vídeo e propõem mudanças. Nada muda antes de você aceitar, e um desfazer volta tudo.
-
-Eles rodam no próprio computador: um classificador pequeno, treinado em [scripts/train-assistant.mjs](scripts/train-assistant.mjs), entende o pedido, e regras de edição decidem o que fazer. Não são um modelo de conversa. Em 147 frases que não entraram no treino, o classificador acertou 81%.
-
-## Câmeras profissionais
-
-| Abre direto | Não abre |
-| --- | --- |
-| ProRes, DNxHD e DNxHR, CineForm, XAVC, XDCAM, AVC-Intra, em MXF e MOV | R3D (RED), BRAW (Blackmagic), ARRIRAW, X-OCN (Sony) e Cinema RAW Light (Canon) |
-
-Os formatos da direita são fechados e só abrem com o programa do fabricante; o app explica como converter. Os da esquerda viram uma cópia de edição em H.264 de 8 bits, que também é usada na exportação. Há perfis de cor para ARRI, RED, Sony, Blackmagic, Canon, Panasonic e outros.
-
-## Exportação
-
-| | Opções |
-| --- | --- |
-| Tamanho | 144p, 240p, 360p, 480p, 720p, 1080p, 1440p, 4K e 8K |
-| Quadros por segundo | 24, 25, 30, 50, 60, 90, 120, 144 e 240 |
-| Vídeo | MP4 (H.264, H.265, AV1), MOV, WebM (VP9, VP8) e MKV |
-| Só o som | MP3, M4A e WAV |
-
-O app mostra o que o seu computador consegue gravar em cada combinação. H.265, 8K e taxas muito altas dependem da máquina. Na dúvida, use **MP4 · H.264**.
-
-## Desempenho
-
-O botão **Desempenho** define quanto do computador usar. Uma parte dos núcleos e pelo menos 2 GB de memória sempre ficam para o sistema.
-
-- **Exportação paralela:** o vídeo é dividido em trechos feitos ao mesmo tempo, conforme os núcleos e a memória. Se a placa de vídeo recusar, o app refaz com um trecho por vez.
-- **Visualização automática:** a nitidez baixa quando a máquina perde o fôlego e volta depois.
-- **Cópias leves (proxies):** versões menores dos vídeos, só para editar. A exportação usa sempre os originais. São criadas sozinhas acima de 1080p ou quando você pedir.
-
-## Legenda automática
-
-O botão **Legendas automáticas** transcreve um clipe, todos os vídeos ou também as trilhas de áudio. O resultado vira uma trilha de legendas comum: dá para corrigir, mudar o estilo e exportar em SRT.
-
-- **Precisa:** acerta mais e é a opção padrão.
-- **Rápida:** leva menos da metade do tempo, com mais erros.
-
-Sempre revise o texto. Nomes próprios, palavras estrangeiras e vozes baixas ou sobrepostas são os erros mais comuns.
-
-## Atualizações
-
-Ao abrir, o programa confere sem alarde se saiu versão nova. Se saiu, você baixa sem parar de editar e ele reinicia atualizado; projetos e preferências ficam onde estão. Só o endereço oficial do FlipCut é aceito, e cada arquivo é conferido por código SHA-256 antes de instalar. A checagem pode ser desligada na tela inicial.
-
-Para publicar uma versão: **Actions → Publicar versão → Run workflow**, na `main`. Os testes rodam antes nos três sistemas.
-
-## Como rodar
-
-Requer Node.js 22 ou mais novo. Na primeira vez, são baixados cerca de 320 MB de modelos de fala, conferidos por código SHA-256.
+**Ubuntu, Debian ou Mint:** clique duas vezes no `.deb` e em **Instalar**. Ou, no terminal, dentro da pasta do download:
 
 ```bash
-npm install
-npm run desktop
+sudo apt install ./FlipCut-*-linux-amd64.deb
 ```
 
-`npm run dev` abre a versão de navegador e `npm run dist` gera o instalador do sistema em uso, na pasta `release/`. O GitHub Actions gera os três instaladores a cada envio. Eles ainda não têm assinatura digital, então o Windows e o Mac mostram um aviso ao abrir.
+**Outras distribuições:** dê permissão ao AppImage e abra:
 
-## Atalhos
+```bash
+chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
+```
+
+**Depois de instalado**, o FlipCut procura versões novas ao abrir. Você baixa sem parar de editar e ele reinicia atualizado, com seus projetos no lugar. No `.deb`, o sistema pede a sua senha para instalar.
+
+## O que ele tem de diferente
+
+- **Todo clipe tem dois lados.** Aperte **F** e o clipe vira entre o lado A e o lado B, cada um com seu corte, cor, velocidade, som e animação. Compare duas versões no mesmo lugar, sem duplicar nada.
+- **Seus vídeos não saem do computador.** Legendas, agentes e análises rodam na sua máquina, sem enviar nada.
+- **Uma edição pronta não recomeça do zero.** Traga projetos do CapCut, Premiere e DaVinci, ou até um vídeo já exportado: ele é separado em cenas, textos, fala e som.
+- **Do roteiro ao filme.** Escreva o roteiro, transforme em planos, desenhe o storyboard e monte tudo na linha do tempo.
+- **Cor, som e 3D de verdade no mesmo programa.** Nada de exportar de um para terminar em outro.
+- **Você escolhe quanto do computador usar.** Uma parte sempre fica livre para o sistema.
+
+## Conheça por dentro
+
+### Editar
+
+Trilhas ilimitadas, linha do tempo magnética e efeitos, transições, títulos e modelos sempre à vista. As divisórias se arrastam: cada um monta a tela do seu jeito.
+
+![Área de edição com efeitos, visualização e linha do tempo](docs/imagens/editar.webp)
+
+### Entre duas cenas
+
+Um botão em cada corte abre 685 transições, os efeitos e os sons, com prévia no seu próprio vídeo.
+
+![Janela de transições entre duas cenas](docs/imagens/corte.webp)
+
+### Cor
+
+Rodas de sombras, médios e luzes, curvas, nós, janelas, LUTs e quatro instrumentos de medição.
+
+![Área de cor com rodas, curvas e parada RGB](docs/imagens/cor.webp)
+
+### Áudio
+
+Mesa com canais, equalizador, 73 efeitos, 135 predefinições e ajuste de volume para internet, TV ou cinema.
+
+![Área de áudio com mesa de som](docs/imagens/audio.webp)
+
+### 3D e cinema
+
+Explosões, fogo, fumaça, escudos, portais, títulos com volume e modelos importados, por cima do seu vídeo.
+
+![Explosão 3D sobre um vídeo de deserto](docs/imagens/cinema.webp)
+
+### Filme
+
+Roteiro, storyboard, planos com etapas e as 21 funções de uma grande produção, cada uma com o lugar onde o trabalho acontece.
+
+| Planos | Equipe |
+| --- | --- |
+| ![Planos com storyboard](docs/imagens/planos.webp) | ![Funções da equipe](docs/imagens/filme.webp) |
+
+### Agentes
+
+Escreva o que quer, veja o plano e decida o que aplicar. Seis especialistas cuidam de montagem, efeitos, cor, som, legendas e revisão.
+
+![Área dos agentes](docs/imagens/agentes.webp)
+
+### Modelos
+
+2.290 edições prontas, de 74 técnicas usadas nas redes em 40 assuntos. É só trocar pelas suas mídias.
+
+![Galeria de modelos](docs/imagens/modelos.webp)
+
+### Projetos
+
+Tudo é salvo sozinho e aparece ao abrir. Compartilhe um projeto num arquivo, aberto ou com senha.
+
+![Tela inicial com os projetos salvos](docs/imagens/inicio.webp)
+
+### Trazer uma edição pronta
+
+O programa mostra o que veio igual, o que veio parecido e o que precisa ser refeito.
+
+<p align="center"><img src="docs/imagens/importar.webp" alt="Relatório de um vídeo já exportado" width="640"></p>
+
+## Tudo o que ele faz
+
+| | |
+| --- | --- |
+| **Montagem** | Trilhas ilimitadas, ripple, roll, slip, marcadores, cortes em J e L, 21 modos de mistura |
+| **Biblioteca** | 298 efeitos, 685 transições, 71 visuais de cor, 74 cenas 3D, 2.290 modelos |
+| **Sons e músicas** | 813 sons sem necessidade de crédito e 2.742 músicas livres para uso comercial; o texto do crédito sai pronto |
+| **Camadas** | Imagem, vídeo ou texto por cima, chroma key, recorte por forma e fundo desfocado |
+| **Movimento** | Keyframes, seguir um ponto, tirar o tremor da mão ou travar a câmera |
+| **Legendas** | Automáticas, com destaque palavra a palavra; importa SRT e VTT, exporta SRT |
+| **3D** | Modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH |
+| **Câmeras** | ProRes, DNxHD, DNxHR, CineForm, XAVC, XDCAM e AVC-Intra |
+| **Plugins** | Efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`) |
+| **Nuvem** | Google Drive, OneDrive, Dropbox, MEGA, iCloud, Box e pCloud, sem pedir sua senha |
+| **Exportação** | De 144p a 8K, de 24 a 240 quadros por segundo, em MP4, MOV, WebM, MKV, MP3, M4A e WAV |
+| **Desempenho** | Cópias leves para editar, visualização automática e exportação em paralelo |
+| **Idiomas** | Português, inglês, espanhol, francês, alemão, japonês e chinês |
+
+O que a exportação alcança depende da máquina: o programa mostra o que o seu computador consegue gravar. Na dúvida, use **MP4 · H.264**.
+
+<details>
+<summary><b>Atalhos do teclado</b></summary>
 
 | Tecla | Ação |
 | --- | --- |
@@ -130,26 +162,10 @@ npm run desktop
 | Shift+1 a 6 | Trocar de área |
 | Ctrl+K | Buscar qualquer comando |
 
-## Segurança
+</details>
 
-- Seus vídeos não saem da máquina, nem para fazer legendas. A tela não acessa a rede.
-- O programa só fala com dois serviços: o GitHub, para procurar atualização, e o Free Music Archive, quando você ouve ou usa uma música. Nenhum dado seu é enviado.
-- A tela roda isolada do sistema, sem acesso a arquivos além dos que você escolhe.
-- Arquivos de projeto são conferidos campo a campo antes de abrir.
-- Os testes cobrem essas regras, e o CI recusa dependências com falhas conhecidas.
-
-## Organização do código
-
-| Pasta | Conteúdo |
-| --- | --- |
-| `src/core` | Regras de edição, sem tela nem navegador |
-| `src/engine` | Imagem, som, reprodução e exportação |
-| `src/ui` | Interface |
-| `src/i18n` | Traduções, uma linha por texto em `strings.txt` |
-| `electron` | App de computador e política de segurança |
-| `tests` | Testes das regras, de segurança e de uso real |
-
-## Limitações atuais
+<details>
+<summary><b>O que ainda não faz</b></summary>
 
 - As mídias importadas são copiadas para dentro do app e ocupam espaço em disco.
 - O arquivo `.flipcut` guarda só a edição. Para levar as mídias junto, use **Compartilhar**.
@@ -164,5 +180,20 @@ npm run desktop
 - A legenda automática usa o processador, não a placa de vídeo. Vídeos longos demoram.
 - As traduções não foram revisadas por falantes nativos.
 - Mudar a velocidade também muda o tom do som.
+- R3D (RED), BRAW (Blackmagic), ARRIRAW, X-OCN (Sony) e Cinema RAW Light (Canon) são formatos fechados; o app explica como converter.
+- Os agentes não são um modelo de conversa: entendem pedidos de edição e às vezes erram. Nada muda antes de você aceitar.
+- Sempre revise as legendas: nomes próprios e vozes baixas são os erros mais comuns.
 
-Os projetos abertos usados estão em [docs/CREDITOS.md](docs/CREDITOS.md).
+</details>
+
+## Privacidade e segurança
+
+O programa só usa a internet para procurar atualizações, no GitHub, e para tocar as músicas do acervo, no Free Music Archive. Nenhum dado seu é enviado. A tela roda isolada do sistema, cada arquivo de projeto é conferido antes de abrir e cada atualização é verificada antes de instalar.
+
+## Mais
+
+- [Desenvolvimento](docs/DESENVOLVIMENTO.md): rodar pelo código, organização e como publicar
+- [Pesquisa](docs/PESQUISA.md): de onde veio cada escolha
+- [Créditos](docs/CREDITOS.md) e [origem de cada som e foto](docs/ORIGENS.tsv)
+
+As imagens desta página usam trechos de [Big Buck Bunny](https://peach.blender.org) e [Sintel](https://durian.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
