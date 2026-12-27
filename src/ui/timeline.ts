@@ -127,6 +127,15 @@ export class Timeline {
     }
     for (const t of this.store.project.markers) marks.push(h('i', { style: `left:${t * this.zoom}px`, title: tr('Marcador') }));
     this.ruler.replaceChildren(...marks);
+    this.renderReady();
+  }
+
+  /** Faixa na régua: trechos que já estão prontos na memória. */
+  showReady(ranges: [number, number][]) { this.ready = ranges; this.renderReady(); }
+  private ready: [number, number][] = [];
+  private renderReady() {
+    this.ruler.querySelectorAll('b').forEach(b => b.remove());
+    this.ruler.append(...this.ready.map(([a, b]) => h('b', { style: `left:${a * this.zoom}px;width:${(b - a) * this.zoom}px` })));
   }
 
   private header(t: Track) {

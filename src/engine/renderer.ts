@@ -13,7 +13,9 @@ import { BLUR_FRAGMENT, FULL_VERTEX, KEY_FRAGMENT, PLACE_FRAGMENT, PLACE_VERTEX,
 import { Targets, type Target } from './targets';
 import { Titles } from './titles';
 
-export interface Frame { image: TexImageSource; width: number; height: number }
+export interface Frame { image: TexImageSource; width: number; height: number; /** A imagem não muda entre quadros: vai para a placa uma vez só. */ still?: boolean }
+export interface RendererOptions { /** Cor em 16 bits por canal. */ deep?: boolean; /** Mantém a imagem na tela entre desenhos; quem captura logo depois de desenhar dispensa. */ keep?: boolean }
+interface Still { texture: WebGLTexture; pixels: number; mipped: boolean; idle: number }
 export type FrameProvider = (layer: Layer) => Frame | null;
 export type LutProvider = (id: string) => Lut | null;
 type Picture = Pick<Target, 'texture' | 'width' | 'height'>;
@@ -25,6 +27,8 @@ const FILL_BLUR = 0.9;
 /** A partir desta redução, a imagem precisa de versões menores para não serrilhar. */
 const MIPMAP_RATIO = 1.6;
 const NO_MASK = fullWindow();
+/** Imagens paradas guardadas na placa: quanto cabe, em pixels, e quantos quadros esperam sem uso. */
+const STILL_PIXELS = 96e6, STILL_IDLE = 120;
 
 /** Compõe um instante do projeto num canvas. O preview e a exportação usam este mesmo código. */
 export class Renderer {
@@ -42,9 +46,13 @@ export class Renderer {
   private parallel: { COMPLETION_STATUS_KHR: number } | null = null;
   private fence: WebGLSync | null = null;
   scenes: SceneSource | null = null;
+  private deep: boolean;
+  private stills = new Map<TexImageSource, Still>();
 
-  constructor(readonly canvas: HTMLCanvasElement | OffscreenCanvas, private lutOf: LutProvider, private deep = true) {
-    const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' }) as WebGL2RenderingContext | null;
+  constructor(readonly canvas: HTMLCanvasElement | OffscreenCanvas, private lutOf: LutProvider, { deep = true, keep = true }: RendererOptions = {}) {
+    this.deep = deep;
+    // Só a imagem pronta chega à tela: suavização de bordas e profundidade nela seriam trabalho jogado fora.
+    const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: keep, alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }) as WebGL2RenderingContext | null;
     if (!gl) throw new Error('Este computador não oferece WebGL 2.');
     this.gl = gl;
     this.setup();
@@ -82,6 +90,24 @@ export class Renderer {
       this.bare = false;
     }
     targets.sweep();
+    this.sweepStills();
+    if (this.fence) gl.deleteSync(this.fence);
+    this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+  }
+
+  /** Põe na tela um quadro já pronto, guardado na memória. */
+  showReady({ data, width, height }: { data: Uint8Array; width: number; height: number }) {
+    const { gl, canvas } = this;
+    if (gl.isContextLost()) return;
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.image);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    this.present({ texture: this.image, width, height });
     if (this.fence) gl.deleteSync(this.fence);
     this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     gl.flush();
@@ -101,6 +127,7 @@ export class Renderer {
     const { gl } = this;
     this.parallel = gl.getExtension('KHR_parallel_shader_compile') as typeof this.parallel;
     this.programs.clear();
+    this.stills.clear();
     this.fence = null;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -182,7 +209,7 @@ export class Renderer {
       if (adjusted) this.targets.give(adjusted);
       return;
     }
-    const frame = l.side.scene ? this.scenes?.draw(l, w, h, frameOf) : l.media ? frameOf(l) : { image: this.titles.get(l.side, l.progress, w, h), width: w, height: h };
+    const frame = l.side.scene ? this.scenes?.draw(l, w, h, frameOf) : l.media ? frameOf(l) : { image: this.titles.get(l.side, l.progress, w, h), width: w, height: h, still: true };
     if (!frame?.width || !frame.height) return;
     const contain = Math.min(w / frame.width, h / frame.height), cover = Math.max(w / frame.width, h / frame.height);
     const source = this.upload(frame, contain * l.scale);
@@ -203,12 +230,28 @@ export class Renderer {
   private upload(f: Frame, scale: number): Picture {
     const { gl } = this;
     const shrinks = scale * MIPMAP_RATIO < 1;
+    let still = f.still ? this.stills.get(f.image) : undefined;
+    const known = !!still;
+    if (f.still && !still) this.stills.set(f.image, still = { texture: makeTexture(gl), pixels: f.width * f.height, mipped: false, idle: 0 });
+    if (still) still.idle = 0;
+    const texture = still?.texture ?? this.image;
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.image);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f.image);
-    if (shrinks) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    if (!known) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f.image);
+    if (shrinks && !still?.mipped) { gl.generateMipmap(gl.TEXTURE_2D); if (still) still.mipped = true; }
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, shrinks ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    return { texture: this.image, width: f.width, height: f.height };
+    return { texture, width: f.width, height: f.height };
+  }
+
+  /** Solta as imagens paradas há muito tempo; se passar do limite, também as que não entraram neste quadro. */
+  private sweepStills() {
+    let pixels = 0;
+    for (const s of this.stills.values()) pixels += s.pixels;
+    for (const [image, s] of this.stills) if (++s.idle > (pixels > STILL_PIXELS ? 1 : STILL_IDLE)) {
+      this.gl.deleteTexture(s.texture);
+      this.stills.delete(image);
+      pixels -= s.pixels;
+    }
   }
 
   /** Recorte por cor, nós, efeitos e desfoque, nesta ordem. Devolve null quando não há nada a fazer. */
@@ -307,7 +350,7 @@ export class Renderer {
     return copy;
   }
 
-  private present(base: Target) {
+  private present(base: Picture) {
     const program = this.program('present', () => PRESENT_FRAGMENT);
     program.bind({ image: base.texture });
     this.drawTo({ buffer: null, width: base.width, height: base.height });

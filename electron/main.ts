@@ -17,6 +17,12 @@ app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND');
 app.commandLine.appendSwitch('proxy-server', 'http://127.0.0.1:9');
 app.commandLine.appendSwitch('proxy-bypass-list', '<-loopback>');
+// Notebooks com duas placas usariam a mais fraca, e placas fora da lista do Chromium nem seriam usadas.
+app.commandLine.appendSwitch('force_high_performance_gpu');
+app.commandLine.appendSwitch('ignore-gpu-blocklist');
+app.commandLine.appendSwitch('enable-gpu-rasterization');
+// Leitura e gravação de vídeo pela placa também no Linux.
+if (process.platform === 'linux') app.commandLine.appendSwitch('enable-features', 'AcceleratedVideoEncoder,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL');
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
 /** Tudo que a página pode pedir além dos arquivos do app. A internet só é alcançada daqui, em endereços fixos (ver services.ts). */

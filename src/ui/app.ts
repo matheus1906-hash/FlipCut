@@ -18,6 +18,7 @@ import { PACK_FILE, WrongPassword, asNew, isLocked, readPack, unlock } from '../
 import { Library } from '../engine/library';
 import { loadPlugins } from '../engine/plugin-store';
 import { Tuning } from '../engine/machine';
+import { backgroundHands, frameCacheBytes } from '../core/resources';
 import { Player } from '../engine/player';
 import { isHeavy } from '../engine/proxies';
 import { Renderer } from '../engine/renderer';
@@ -127,6 +128,8 @@ class App {
       if (proxies === 'auto' && this.tuning.budget.proxies && isHeavy(m)) this.lib.proxies.create(m, file, proxySize);
     };
     this.lib.proxies.onChange = () => { this.library.renderMedia(); this.player.refresh(); };
+    this.lib.proxies.onHold = held => { if (held) this.player.ahead.pause(); else this.player.ahead.resume(); };
+    this.player.ahead.onChange = () => this.timeline.showReady(this.player.ahead.ranges());
     this.lib.onConvert = () => this.library.renderMedia();
     this.player.onProblem = e => toast(messageOf(e));
     await this.tuning.load().catch(e => console.error('Preferências não carregadas', e));
@@ -230,6 +233,8 @@ class App {
     this.renderer.setDeep(deepColor);
     this.player.useProxies = useProxies;
     this.player.setQuality(preview === 'auto' ? null : preview, previewScale);
+    this.player.ahead.configure(this.tuning.settings.cache ? frameCacheBytes(this.tuning.budget) : 0, backgroundHands(this.tuning.budget));
+    this.lib.proxies.hands = backgroundHands(this.tuning.budget);
     $<HTMLSelectElement>('#quality').value = String(preview);
   }
 

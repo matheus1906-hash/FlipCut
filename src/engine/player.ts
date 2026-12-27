@@ -1,5 +1,6 @@
 import { gainAt, isActive, screensOf, spanSource, spansBetween, visualsAt, type Layer, type Span } from '../core/plan';
 import { FRAME_NUDGE, activeSide, clamp, isHeard, isTimed, projectDuration } from '../core/project';
+import { Ahead } from './ahead';
 import { DraftGovernor, QualityGovernor } from '../core/resources';
 import type { Channel, Clip, Effect, Project, Side, Track } from '../core/types';
 import { connectSound } from './audio';
@@ -27,6 +28,8 @@ const soundOf = (s: Side) => JSON.stringify([s.voice, s.pan, s.eq]);
 const MASTER = 'master';
 
 /** Reprodução em tempo real para o preview. */
+const READY_LINES = 720;
+
 export class Player {
   time = 0;
   /** 0 parado; negativo volta; acima de 1 acelera (J, K, L). */
@@ -52,11 +55,15 @@ export class Player {
   private version = 0;
   private workletReady = false;
 
-  constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {}
+  /** Quadros pesados deixados prontos na memória. */
+  readonly ahead: Ahead;
 
-  /** Avisa que o projeto mudou: volumes, efeitos e canais são conferidos no próximo quadro. */
+  constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {
+    this.ahead = new Ahead(lib, project, () => this.time, () => this.playing);
+  }
+
   /** O projeto mudou. `live`: no meio de um arraste, quando responder rápido vale mais que nitidez. */
-  changed(live = false) { this.version++; this.live = live; this.prepareScenes(this.project()); this.request(); }
+  changed(live = false) { this.version++; this.live = live; this.fitAhead(); this.ahead.changed(); this.prepareScenes(this.project()); this.request(); }
 
   /** Volume de um canal agora, de 0 a 1 por lado; sem `id`, o do som final. */
   meter(id = MASTER): number {
@@ -79,7 +86,16 @@ export class Player {
   setQuality(quality: number | null, limit: number) {
     this.fixedQuality = quality;
     this.governor.setLimit(limit);
+    this.limit = quality ?? limit;
+    this.fitAhead();
     this.refresh();
+  }
+  private limit = 1;
+  /** Os quadros adiantados têm até 720 linhas: nítidos na janela e pequenos o bastante para caberem muitos segundos. */
+  private fitAhead() {
+    const { width, height } = this.project(), k = Math.min(this.limit, READY_LINES / Math.min(width, height));
+    const size = (v: number) => Math.max(2, Math.round(v * k / 2) * 2);
+    this.ahead.resize(size(width), size(height));
   }
   get quality() { return this.fixedQuality ?? this.governor.scale; }
 
@@ -99,12 +115,13 @@ export class Player {
     this.play(this.rate * direction > 0 ? this.rate * 2 : direction);
   }
 
-  pause() { this.rate = 0; this.lastFrame = -1; this.refresh(); }
+  pause() { this.rate = 0; this.lastFrame = -1; this.refresh(); this.ahead.moved(); }
   toggle() { if (this.playing) this.pause(); else this.play(); }
 
   seek(t: number) {
     this.time = clamp(t, 0, projectDuration(this.project()));
     this.reanchor();
+    this.ahead.moved();
   }
 
   private reanchor() {
@@ -147,6 +164,8 @@ export class Player {
     if (index === this.lastFrame || this.renderer.busy) return;
     const skipped = this.lastFrame >= 0 && index > this.lastFrame ? index - this.lastFrame : 1;
     const start = performance.now();
+    const ready = this.renderer.comparing ? null : this.ahead.frame(index);
+    if (ready) { this.renderer.showReady(ready); this.shown = ''; this.lastFrame = index; return; }
     this.draw(p, t);
     this.lastFrame = index;
     const budget = 1000 / p.fps;
@@ -173,7 +192,7 @@ export class Player {
 
   private frameOf(layer: Layer): Frame | null {
     const image = this.lib.images.get(layer.media!.id);
-    if (image) return { image, width: image.width, height: image.height };
+    if (image) return { image, width: image.width, height: image.height, still: true };
     const el = this.voices.get(keyOf(layer))?.el;
     return el && el.readyState >= 2 ? { image: el, width: el.videoWidth, height: el.videoHeight } : null;
   }

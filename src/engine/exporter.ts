@@ -5,12 +5,13 @@ import { pluginsOf } from './plugin-store';
 import { workersFor, type Budget } from '../core/resources';
 import type { Project } from '../core/types';
 import { AudioMixer } from './audio';
-import { outputSize, type Format, type Quality } from './formats';
+import { hasHardwareEncoder, outputSize, type Format, type Quality } from './formats';
 import { openInput } from './input';
 import type { Library } from './library';
 import { SegmentPool, splitFrames } from './segments';
 
-export interface ExportOptions { format: Format; shortSide: number; frameRate: number; quality: Quality }
+export interface ExportOptions { format: Format; shortSide: number; frameRate: number; quality: Quality; /** Quem comprime o vídeo: a placa, quando houver, ou o processador. */ encoder: 'auto' | 'cpu' }
+export interface ExportProgress { ratio: number; workers: number; speed: number; hardware: boolean }
 
 const AUDIO_BLOCK = 5; // segundos
 
@@ -43,30 +44,25 @@ function filesOf(p: Project, lib: Library): Map<string, Blob> {
   return files;
 }
 
-const sameConfig = (a: VideoDecoderConfig, b: VideoDecoderConfig) => {
-  const bytes = (c: VideoDecoderConfig) => c.description
-    ? String(ArrayBuffer.isView(c.description) ? new Uint8Array(c.description.buffer, c.description.byteOffset, c.description.byteLength) : new Uint8Array(c.description as ArrayBuffer)) : '';
-  return a.codec === b.codec && bytes(a) === bytes(b);
-};
-
 /**
  * Exporta quadro a quadro, sem depender da velocidade da máquina.
  * `openFile` abre o destino no disco, ou devolve null para receber o arquivo em memória.
  */
 export async function exportProject(project: Project, lib: Library, o: ExportOptions, budget: Budget,
-  openFile: () => Promise<WritableStream | null>, onProgress: (ratio: number) => void, signal: AbortSignal): Promise<Blob | null> {
-  const { width, height } = outputSize(project, o.shortSide);
-  const workers = o.format.video ? workersFor(budget, width, height) : 1;
-  try { return await run(project, lib, o, workers, await openFile(), onProgress, signal); } catch (e) {
-    if (workers === 1 || signal.aborted) throw e;
-    // Placas de vídeo limitam quantas gravações fazem ao mesmo tempo: se faltou recurso, refaz com calma.
-    console.warn('Exportação paralela falhou; repetindo com um processo.', e);
-    return run(project, lib, o, 1, await openFile(), onProgress, signal);
+  openFile: () => Promise<WritableStream | null>, onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<Blob | null> {
+  const size = outputSize(project, o.shortSide);
+  const workers = o.format.video ? workersFor(budget, size.width, size.height) : 1;
+  const hardware = !!o.format.video && o.encoder === 'auto' && await hasHardwareEncoder(o.format.video, size, o.frameRate);
+  try { return await run(project, lib, o, workers, hardware, await openFile(), onProgress, signal); } catch (e) {
+    if (!o.format.video || workers === 1 && !hardware || signal.aborted) throw e;
+    // Último recurso: sem a gravação da placa e com metade dos processos.
+    console.warn('A exportação falhou; repetindo de um jeito mais simples.', e);
+    return run(project, lib, o, Math.ceil(workers / 2), false, await openFile(), onProgress, signal);
   }
 }
 
-async function run(project: Project, lib: Library, o: ExportOptions, workers: number, file: WritableStream | null,
-  onProgress: (ratio: number) => void, signal: AbortSignal): Promise<Blob | null> {
+async function run(project: Project, lib: Library, o: ExportOptions, workers: number, hardware: boolean, file: WritableStream | null,
+  onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<Blob | null> {
   const p = { ...project, fps: o.frameRate };
   const duration = projectDuration(p);
   if (!duration) throw new Error('a linha do tempo está vazia');
@@ -78,34 +74,37 @@ async function run(project: Project, lib: Library, o: ExportOptions, workers: nu
 
   const video = o.format.video ? new EncodedVideoPacketSource(o.format.video) : null;
   if (video) output.addVideoTrack(video, { frameRate: p.fps });
-  const pool = video && new SegmentPool({ project: p, files, formatId: o.format.id, shortSide: o.shortSide, quality: o.quality, plugins: pluginsOf(p) }, splitFrames(frames, p.fps, workers), workers);
+  const encoder = hardware ? 'prefer-hardware' : o.encoder === 'cpu' ? 'prefer-software' : 'no-preference';
+  const pool = video && new SegmentPool({ project: p, files, formatId: o.format.id, shortSide: o.shortSide, quality: o.quality, plugins: pluginsOf(p), encoder },
+    splitFrames(frames, p.fps, workers), workers, s => onProgress({ ratio: s.frames / frames, workers: s.workers, speed: s.speed, hardware }));
   const pieces = pool?.pieces(signal);
   const audio = new AudioBufferSource({ codec: o.format.audio, ...(o.format.audio.startsWith('pcm') ? {} : { quality: QUALITY_HIGH }) });
   output.addAudioTrack(audio);
   const mixer = new AudioMixer(p, id => sources.open(id).getPrimaryAudioTrack());
 
-  let config: VideoDecoderConfig | null = null;
   let written = 0;
   const writeVideo = async (until: number) => {
     while (video && written < frames && written / p.fps < until) {
       const { value, done } = await pieces!.next();
       if (done) throw new Error('faltaram quadros na exportação');
-      const { packet } = value;
-      if (value.config && config && !sameConfig(config, value.config)) throw new Error('os trechos não são compatíveis entre si');
-      config ??= value.config;
-      await video.add(new EncodedPacket(packet.data, packet.type, packet.timestamp, packet.duration), written ? undefined : { decoderConfig: config! });
-      onProgress(++written / frames);
+      const { packet, config } = value;
+      await video.add(new EncodedPacket(packet.data, packet.type, packet.timestamp, packet.duration), written++ ? undefined : { decoderConfig: config! });
     }
   };
+  const mix = (from: number) => { const block = mixer.render(from, Math.min(duration, from + AUDIO_BLOCK)); block.catch(() => {}); return block; };
 
   try {
     await output.start();
+    // O som do bloco seguinte é preparado enquanto o vídeo deste termina.
+    let block = mix(0);
     for (let from = 0; from < duration; from += AUDIO_BLOCK) {
       const until = Math.min(duration, from + AUDIO_BLOCK);
       signal.throwIfAborted();
-      await audio.add(await mixer.render(from, until));
+      const ready = await block;
+      if (until < duration) block = mix(until);
+      await audio.add(ready);
       await writeVideo(until);
-      if (!video) onProgress(until / duration);
+      if (!video) onProgress({ ratio: until / duration, workers: 1, speed: 0, hardware });
     }
     await output.finalize();
     return target instanceof BufferTarget ? new Blob([target.buffer!], { type: o.format.mime }) : null;

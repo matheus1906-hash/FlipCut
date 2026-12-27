@@ -22,7 +22,7 @@ function scene(sky: [string, string, string], sun: string, hill: string) {
 
 /** Desenha amostras de efeitos, visuais e transições com a imagem do próprio projeto. */
 export class Thumbs {
-  private renderer = new Renderer(new OffscreenCanvas(W, H), () => null, false);
+  private renderer = new Renderer(new OffscreenCanvas(W, H), () => null, { deep: false });
   private second = scene(['#13315c', '#8a4f9e', '#f2a65a'], '#ffe9b0', '#123026');
 
   private first: OffscreenCanvas = this.second;

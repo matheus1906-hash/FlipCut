@@ -51,6 +51,10 @@ export function outputSize(p: Pick<Project, 'width' | 'height'>, shortSide: numb
   return { width: even(p.width * k), height: even(p.height * k) };
 }
 
+/** A placa de vídeo comprime este formato neste tamanho? */
+export const hasHardwareEncoder = (codec: VideoCodec, size: { width: number; height: number }, frameRate: number) =>
+  canEncodeVideo(codec, { ...size, frameRate, quality: QUALITY_HIGH, hardwareAcceleration: 'prefer-hardware' }).catch(() => false);
+
 let encoders: Promise<void> | null = null;
 /** Nem todo sistema grava AAC e MP3 (o Linux, por exemplo). Estes gravadores garantem os dois em qualquer lugar. */
 const loadEncoders = () => encoders ??= (async () => {

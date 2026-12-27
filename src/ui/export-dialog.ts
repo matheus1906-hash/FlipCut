@@ -5,7 +5,7 @@ import { exportProject, type ExportOptions } from '../engine/exporter';
 import { FORMATS, FRAME_RATES, SIZES, outputSize, supportedFormats, type Quality } from '../engine/formats';
 import type { Library } from '../engine/library';
 import type { Budget } from '../core/resources';
-import { tr } from '../i18n';
+import { formatNumber, tr } from '../i18n';
 import { copyCredits, creditsOf } from './credits';
 import { $, download, h, messageOf, safeFileName, toast } from './dom';
 
@@ -33,7 +33,9 @@ class ExportDialog {
   private size = select(SIZES, 1080);
   private rate: HTMLSelectElement;
   private quality = select(QUALITIES, 'high');
+  private encoder = select([['auto', 'Automática: placa de vídeo, se houver'], ['cpu', 'Processador: mais lenta, arquivo um pouco melhor']], 'auto');
   private details = h('p', { className: 'hint' });
+  private engine = h('p', { className: 'hint engine' });
   private progress = h('progress', { max: 1, value: 0, hidden: true });
   private start = h('button', { className: 'primary', onclick: () => this.run() }, tr('Exportar'));
   private dialog: HTMLDialogElement;
@@ -44,7 +46,7 @@ class ExportDialog {
     const rates = [...new Set([...FRAME_RATES, p.fps])].sort((a, b) => a - b);
     this.rate = select(rates.map(r => [r, `${r} fps`]), p.fps);
     this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, tr('Exportar')), row('Destino', this.preset), row('Formato', this.format), row('Tamanho', this.size),
-      row('Quadros', this.rate), row('Qualidade', this.quality), this.details, ...(creditsOf(p).length ? [h('p', { className: 'hint' }, tr('Este vídeo usa músicas que pedem crédito.') + ' ', h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []), this.progress,
+      row('Quadros', this.rate), row('Qualidade', this.quality), row('Gravação', this.encoder), this.details, this.engine, ...(creditsOf(p).length ? [h('p', { className: 'hint' }, tr('Este vídeo usa músicas que pedem crédito.') + ' ', h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []), this.progress,
       h('div', { className: 'buttons' }, h('button', { onclick: () => this.dialog.close() }, tr('Cancelar')), this.start));
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); };
     for (const control of this.controls) control.onchange = () => { this.preset.value = ''; void this.refresh(); };
@@ -64,9 +66,9 @@ class ExportDialog {
     void this.refresh();
   }
 
-  private get controls() { return [this.format, this.size, this.rate, this.quality]; }
+  private get controls() { return [this.format, this.size, this.rate, this.quality, this.encoder]; }
   private get options(): ExportOptions {
-    return { format: FORMATS.find(f => f.id === this.format.value)!, shortSide: +this.size.value, frameRate: +this.rate.value, quality: this.quality.value as Quality };
+    return { format: FORMATS.find(f => f.id === this.format.value)!, shortSide: +this.size.value, frameRate: +this.rate.value, quality: this.quality.value as Quality, encoder: this.encoder.value as ExportOptions['encoder'] };
   }
 
   /** Confere o que este computador grava com as opções atuais. */
@@ -83,7 +85,7 @@ class ExportDialog {
     if (turn !== this.check) return;
     for (const option of this.format.options) option.disabled = !supported.has(option.value);
     const { format, frameRate } = this.options;
-    for (const control of [this.size, this.rate, this.quality]) control.disabled = !format.video;
+    for (const control of [this.size, this.rate, this.quality, this.encoder]) control.disabled = !format.video;
     const available = supported.has(format.id);
     this.start.disabled = !available;
     if (available) this.details.textContent = format.video ? `${size.width} × ${size.height}. ${tr(format.hint)}${this.advice(size, frameRate)}` : tr(format.hint);
@@ -117,11 +119,12 @@ class ExportDialog {
     // Se falhar ou for cancelado, o gravador é descartado e o arquivo anterior fica intacto.
     const open = async () => handle ? handle.createWritable() : null;
     const started = performance.now();
-    const blob = await exportProject(this.p, this.lib, o, this.budget, open, r => {
+    const blob = await exportProject(this.p, this.lib, o, this.budget, open, ({ ratio: r, workers, speed, hardware }) => {
       this.progress.hidden = false;
       this.progress.value = r;
       const left = (performance.now() - started) / 1000 * (1 - r) / r;
       this.details.textContent = tr('{percent}% pronto', { percent: Math.floor(r * 100) }) + (r > 0.03 && left > 5 ? ` · ${tr('faltam cerca de {time}', { time: showTime(left) })}` : '');
+      if (o.format.video && speed) this.engine.textContent = tr('{speed} quadros por segundo · {workers} trechos ao mesmo tempo · gravação pela {engine}', { speed: formatNumber(speed, speed < 10 ? 1 : 0), workers, engine: tr(hardware ? 'placa de vídeo' : 'CPU') });
     }, this.ctl.signal);
     if (blob) download(blob, name);
   }

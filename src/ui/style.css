@@ -168,6 +168,7 @@ textarea { width: 100%; resize: vertical; }
 #corner { position: sticky; left: 0; top: 0; z-index: 7; background: var(--panel); }
 #ruler { position: sticky; top: 0; z-index: 5; height: 24px; background: var(--bg); cursor: ew-resize; overflow: hidden; touch-action: none; }
 #ruler span { position: absolute; top: 3px; padding-left: 5px; font-size: 11px; color: var(--dim); border-left: 1px solid var(--line); height: 21px; font-variant-numeric: tabular-nums; }
+#ruler b { position: absolute; bottom: 0; height: 2px; background: #4fc08d; }
 #ruler i { position: absolute; bottom: 0; width: 9px; height: 11px; margin-left: -4px; background: #ff7d6b; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
 .track-head { position: sticky; left: 0; z-index: 6; background: var(--panel); display: flex; align-items: center; padding-left: 6px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
 .track-head span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

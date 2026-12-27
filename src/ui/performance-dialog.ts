@@ -1,4 +1,4 @@
-import { USAGES, budgetFor, workersFor, type Usage } from '../core/resources';
+import { USAGES, budgetFor, frameCacheBytes, workersFor, type Usage } from '../core/resources';
 import type { Project } from '../core/types';
 import type { Library } from '../engine/library';
 import type { Settings, Tuning } from '../engine/machine';
@@ -46,6 +46,8 @@ export function openPerformanceDialog(tuning: Tuning, lib: Library, project: Pro
     h('p', { className: 'hint' }, tr('Seu computador: {cores} núcleos, {memory} GB de memória', { cores: machine.cores, memory: machine.memoryGB }) + (machine.gpu ? `, ${machine.gpu}.` : '.')),
     h('div', { role: 'radiogroup', 'aria-label': tr('Uso do computador') }, ...options), details,
     row('Visualização', pick(PREVIEWS, tuning.settings.preview, preview => void tuning.set({ preview }))),
+    toggle('Deixar os efeitos prontos na memória enquanto o cursor está parado', tuning.settings.cache, cache => void tuning.set({ cache })),
+    h('p', { className: 'hint' }, tr('Até {memory} GB. A faixa verde na régua mostra o que já toca sem engasgos.', { memory: formatNumber(frameCacheBytes(tuning.budget) / 2 ** 30, 1) })),
     h('h3', {}, tr('Cópias leves (proxies)')),
     h('p', { className: 'hint' }, tr('Você edita com uma cópia menor e exporta com o original. Elas ocupam espaço em disco.')),
     toggle('Criar sozinho para vídeos maiores que 1080p', tuning.settings.proxies === 'auto', on => void tuning.set({ proxies: on ? 'auto' : 'manual' })),

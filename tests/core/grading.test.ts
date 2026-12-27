@@ -6,7 +6,7 @@ import { isNeutral, rgbToHsl } from '../../src/core/color';
 import { sampleCurve, sampleHueCurve } from '../../src/core/curves';
 import { spansBetween } from '../../src/core/plan';
 import { activeSide, makeNode } from '../../src/core/project';
-import { DraftGovernor, QualityGovernor, budgetFor, workersFor } from '../../src/core/resources';
+import { DraftGovernor, Pace, QualityGovernor, budgetFor, frameCacheBytes, workersFor } from '../../src/core/resources';
 import { validateProject } from '../../src/core/validate';
 import { add, sample, track } from './helpers';
 
@@ -91,6 +91,26 @@ describe('uso da máquina', () => {
     const count = (cores: number, usage: 'light' | 'max') => workersFor(budgetFor({ cores, memoryGB: 32 }, usage), 1920, 1080);
     expect(count(16, 'max')).toBeGreaterThan(count(16, 'light'));
     expect(count(16, 'max')).toBeGreaterThan(count(4, 'max'));
+  });
+  /** Simula uma máquina cujo ritmo depende de quantos trabalhos correm juntos. */
+  const settle = (speedOf: (workers: number) => number, first: number, most: number) => {
+    const pace = new Pace(first, most);
+    for (let now = 1, i = 0; i < 20000; i++) pace.frame(now += 1000 / speedOf(pace.workers));
+    return pace.workers;
+  };
+  it('a exportação soma trabalhos enquanto o ritmo sobe e para onde a máquina rende mais', () => {
+    expect(settle(n => 10 * n, 2, 12)).toBe(12);
+    expect(settle(n => 10 * Math.min(n, 5), 2, 12)).toBe(5);
+    expect(settle(n => 40 - 5 * n, 3, 12)).toBe(3);
+  });
+  it('depois de uma recusa da placa, não insiste', () => {
+    const pace = new Pace(4, 8);
+    pace.refuse(3);
+    for (let now = 1, i = 0; i < 5000; i++) expect(pace.frame(now += 5)).toBe(0);
+    expect(pace.workers).toBe(3);
+  });
+  it('os quadros guardados nunca passam da memória liberada', () => {
+    for (const memoryGB of [4, 8, 16, 128]) { const b = budgetFor({ cores: 8, memoryGB }, 'max'); expect(frameCacheBytes(b)).toBeLessThanOrEqual(b.memoryGB * 2 ** 29); }
   });
   it('a nitidez cai rápido e volta devagar', () => {
     const g = new QualityGovernor(1);

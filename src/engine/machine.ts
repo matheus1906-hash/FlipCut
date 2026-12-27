@@ -2,6 +2,8 @@ import { USAGES, budgetFor, type Budget, type Machine, type Usage } from '../cor
 import * as storage from './storage';
 
 export interface Settings {
+  /** Versão das preferências: ao mudar os padrões, as antigas não os seguram. */
+  version: number;
   usage: Usage;
   /** 'auto' ajusta a nitidez conforme a máquina dá conta. */
   preview: 'auto' | number;
@@ -10,8 +12,10 @@ export interface Settings {
   proxySize: 360 | 540 | 720 | 1080;
   /** Editar com as cópias leves; a exportação usa sempre os originais. */
   useProxies: boolean;
+  /** Deixar quadros pesados prontos na memória enquanto o app está parado. */
+  cache: boolean;
 }
-export const DEFAULTS: Settings = { usage: 'balanced', preview: 'auto', proxies: 'auto', proxySize: 720, useProxies: true };
+export const DEFAULTS: Settings = { version: 2, usage: 'max', preview: 'auto', proxies: 'auto', proxySize: 720, useProxies: true, cache: true };
 
 export interface MachineInfo extends Machine { gpu: string }
 
@@ -42,7 +46,7 @@ export class Tuning {
 
   async load() {
     const saved = await storage.get<Partial<Settings>>('state', 'settings');
-    if (saved && USAGES.includes(saved.usage as Usage)) this.settings = { ...DEFAULTS, ...saved };
+    if (saved && USAGES.includes(saved.usage as Usage)) this.settings = { ...DEFAULTS, ...saved, ...(saved.version === DEFAULTS.version ? {} : { usage: DEFAULTS.usage, version: DEFAULTS.version }) };
     this.notify();
   }
 
