@@ -148,7 +148,13 @@ export class Timeline {
       buttons.push(h('button', { className: 'icon', title: tr('Apagar trilha'), 'aria-label': `${tr('Apagar trilha')} ${trackName(t)}`,
         onclick: () => this.store.update(p => edit.removeTrack(p, t.id)) }, icon('trash')));
     }
-    return h('div', { className: `track-head ${t.kind}` }, h('span', { title: trackName(t) }, trackName(t)), ...buttons);
+    return h('div', { className: `track-head ${t.kind}` }, h('span', { className: 'badge' }, this.badge(t)), h('span', { title: trackName(t) }, trackName(t)), ...buttons);
+  }
+
+  /** V1, V2… de baixo para cima e A1, A2… de cima para baixo, como em toda ilha de edição. */
+  private badge(t: Track) {
+    const same = this.store.project.tracks.filter(x => (x.kind === 'audio') === (t.kind === 'audio')), at = same.indexOf(t);
+    return t.kind === 'audio' ? `A${at + 1}` : `V${same.length - at}`;
   }
 
   private lane(t: Track) {

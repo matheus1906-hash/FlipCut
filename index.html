@@ -9,15 +9,18 @@
 </head>
 <body>
   <header id="topbar">
-    <h1><button id="go-home"><img src="/icon.svg" alt="" width="22" height="22">FlipCut</button></h1>
-    <nav id="spaces" data-t-label aria-label="Áreas de trabalho"></nav>
-    <input id="name" data-t-label aria-label="Nome do projeto" maxlength="80">
-    <span class="space"></span>
-    <button id="search"><span data-t>Buscar comando</span><kbd>Ctrl K</kbd></button>
-    <span class="group" id="history"></span>
-    <span class="group" id="files"></span>
-    <select id="language" data-t-label aria-label="Idioma"></select>
-    <button id="export" class="primary" data-t>Exportar</button>
+    <span class="group">
+      <button class="show" data-toggle="library"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 2.500h13v11h-13zM6 2.500v11"/></svg><span data-t>Biblioteca</span></button>
+      <button class="show" data-toggle="timeline"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 2.500h13v11h-13zM1.500 9h13"/></svg><span data-t>Linha do tempo</span></button>
+      <span class="group" id="history"></span>
+    </span>
+    <span class="title"><input id="name" data-t-label aria-label="Nome do projeto" maxlength="80"><small id="saved" role="status"></small></span>
+    <span class="group end">
+      <button id="search"><span data-t>Buscar comando</span><kbd>Ctrl K</kbd></button>
+      <span class="group" id="files"></span>
+      <button class="show" data-toggle="inspector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 2.500h13v11h-13zM10 2.500v11"/></svg><span data-t>Ajustes</span></button>
+      <button id="export" class="primary" data-t>Exportar</button>
+    </span>
   </header>
   <main>
     <section id="library" class="panel" data-t-label aria-label="Biblioteca">
@@ -27,11 +30,7 @@
     </section>
     <div class="split x" id="split-library" role="separator" tabindex="0" aria-orientation="vertical" data-t-label aria-label="Largura da biblioteca"></div>
     <section id="stage" class="panel" data-t-label aria-label="Visualização">
-      <div id="screen"><canvas id="view"></canvas></div>
-      <div id="transport">
-        <output id="clock"></output>
-        <span class="group" id="play-tools"></span>
-        <span class="group end">
+      <div class="strip-head"><span class="group">
           <select id="format" data-t-label aria-label="Formato do vídeo">
             <option value="1920x1080">16:9</option><option value="1080x1920">9:16</option>
             <option value="1080x1080">1:1</option><option value="1080x1350">4:5</option><option value="2560x1080">21:9</option>
@@ -44,6 +43,12 @@
           <select id="quality" data-t-label aria-label="Qualidade da visualização">
             <option value="auto" data-t>Automática</option><option value="1" data-t>Nítido</option><option value="0.5" data-t>Equilibrado</option><option value="0.25" data-t>Leve</option>
           </select>
+        </span><output id="clock"></output></div>
+      <div id="screen"><canvas id="view"></canvas></div>
+      <div id="transport">
+        <span></span>
+        <span class="group" id="play-tools"></span>
+        <span class="group end">
           <span class="group" id="view-tools"></span>
         </span>
       </div>
@@ -59,8 +64,14 @@
     <div class="toolbar"><span class="group" id="edit-tools"></span><span class="space"></span><span class="group" id="track-tools"></span>
       <label class="mini"><span data-t>Trilhas</span> <input id="lane-size" type="range" min="0.6" max="3" step="0.05" value="1"></label>
       <label class="mini"><span data-t>Zoom</span> <input id="zoom" type="range" min="0" max="100" value="45"></label></div>
-    <div id="scroll"><div id="content"><div id="corner"></div><div id="ruler"></div><div id="lanes"></div><div id="playhead"></div></div></div>
+    <div class="tracks"><div id="scroll"><div id="content"><output id="corner"></output><div id="ruler"></div><div id="lanes"></div><div id="playhead"></div></div></div>
+      <div id="levels" aria-hidden="true"><span>0</span><span>-12</span><span>-24</span><span>-48</span><i></i></div></div>
   </section>
+  <footer id="pages">
+    <button id="go-home" data-t-label aria-label="Meus projetos"><img src="/icon.svg" alt="" width="24" height="24"><b>FlipCut</b></button>
+    <nav id="spaces" data-t-label aria-label="Áreas de trabalho"></nav>
+    <select id="language" data-t-label aria-label="Idioma"></select>
+  </footer>
   <div id="toast" role="status"></div>
 </body>
 </html>

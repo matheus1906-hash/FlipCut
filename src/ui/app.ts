@@ -1,6 +1,6 @@
 import { addCaptions, captionsOf, removeCaptions, parseCaptions, toSrt } from '../core/captions';
 import * as edit from '../core/edit';
-import { activeSide, clipAt, clipEnd, findClip, isPicture, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
+import { clamp, activeSide, clipAt, clipEnd, findClip, isPicture, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
 import { balancedTones, matchNode, tonesOf, type Tones } from '../core/match';
 import { duckClip, levelClips } from '../core/mix';
 import { findSilences } from '../core/silence';
@@ -97,6 +97,8 @@ class App {
     openFile: () => $('#file').click(),
     importEdit: () => this.importEdit(),
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
+    template: id => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); openTemplateDialog(id, this.store.project, (t, own) => this.useTemplate(t, own).catch((e: unknown) => { console.error(e); toast(messageOf(e)); })); }),
+    machine: () => this.tuning.machine,
     share: id => this.share(id),
     language: l => this.changeLanguage(l),
     renamed: (id, name) => { if (this.current === id) this.store.update(p => { p.name = name; }); },
@@ -161,6 +163,7 @@ class App {
     $<HTMLSelectElement>('#fps').value = String(p.fps);
     this.player.seek(this.player.time);
     clearTimeout(this.saving);
+    $('#saved').textContent = this.current ? tr('Salvando…') : '';
     if (this.current) this.saving = window.setTimeout(() => void this.autosave(), SAVE_DELAY);
   }
 
@@ -248,6 +251,8 @@ class App {
 
   private onFrame() {
     const { project } = this.store;
+    $('#corner').textContent = formatTime(this.player.time, this.fps);
+    this.showLevel();
     $('#clock').textContent = `${formatTime(this.player.time, this.fps)} / ${formatTime(projectDuration(project), this.fps)}`;
     if (this.shownPlaying !== this.player.playing) { this.shownPlaying = this.player.playing; $('#cmd-play').replaceChildren(icon(this.shownPlaying ? 'pause' : 'play')); }
     this.timeline.tick(this.player.playing);
@@ -256,6 +261,14 @@ class App {
     if (this.space === 'sound') { this.mixer.onFrame(); this.inspector.rack.spectrum(this.player.playing ? this.player.spectrum() : null); }
   }
   private shownPlaying = false;
+
+  /** Volume do som final ao lado da linha do tempo, de -60 a 0 dB. */
+  private showLevel() {
+    const peak = this.player.playing ? this.player.meter() : 0, level = clamp(1 + 20 * Math.log10(peak + 1e-9) / 60, 0, 1);
+    this.level = Math.max(level, this.player.playing ? this.level - 0.03 : 0);
+    $('#levels i').style.transform = `scaleY(${1 - this.level})`;
+  }
+  private level = 0;
 
   private select(id: string | null) {
     if (id === this.selected) return;
@@ -268,7 +281,8 @@ class App {
     const { current } = this;
     clearTimeout(this.saving);
     if (!current) return;
-    try { await projects.save(current, this.store.project, this.snapshot()); } catch (e) {
+    try { await projects.save(current, this.store.project, this.snapshot()); $('#saved').textContent = tr('Salvo'); } catch (e) {
+      $('#saved').textContent = tr('Não salvo');
       console.error(e);
       toast(tr('Não foi possível salvar o projeto. Verifique o espaço em disco.'));
     }

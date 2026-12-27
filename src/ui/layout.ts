@@ -45,6 +45,7 @@ export class Workspace {
     this.splitter('#split-inspector', 'inspector', 'x', -1);
     this.splitter('#split-timeline', 'timeline', 'y', -1);
     this.splitter('#split-desk', 'desk', 'y', -1);
+    for (const b of document.querySelectorAll<HTMLElement>('[data-toggle]')) b.onclick = () => this.toggle(b.dataset.toggle as Panel);
     const lane = $<HTMLInputElement>('#lane-size');
     lane.oninput = () => this.set({ lane: +lane.value });
     lane.ondblclick = () => this.set({ lane: 1 });
@@ -87,7 +88,7 @@ export class Workspace {
 
   /** Aplica os tamanhos sem deixar a visualização sumir em janelas pequenas. */
   private apply() {
-    const { layout: l } = this, root = document.documentElement.style, wide = innerWidth - 24, tall = innerHeight - 70;
+    const { layout: l } = this, root = document.documentElement.style, wide = innerWidth - 10, tall = innerHeight - 106;
     const inspector = this.isHidden('inspector') ? 0 : Math.min(l.inspector, Math.max(LIMITS.inspector[0], wide * 0.45));
     const library = Math.min(l.library, Math.max(LIMITS.library[0], wide - inspector - VIEW.width));
     root.setProperty('--library', `${library}px`);
@@ -96,6 +97,7 @@ export class Workspace {
     root.setProperty('--desk', `${Math.min(l.desk, tall * 0.45)}px`);
     root.setProperty('--lane', String(l.lane));
     for (const p of Object.keys(PANELS) as Panel[]) document.body.classList.toggle(`no-${p}`, this.isHidden(p));
+    for (const b of document.querySelectorAll<HTMLElement>('[data-toggle]')) b.setAttribute('aria-pressed', String(!this.isHidden(b.dataset.toggle as Panel)));
     $<HTMLInputElement>('#lane-size').value = String(l.lane);
   }
 

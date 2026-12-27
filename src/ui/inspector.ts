@@ -82,6 +82,12 @@ export class Inspector {
     return [this.fields.row('Tratar', pick), ...body];
   }
 
+  /** Faixa do alto: o que está sendo ajustado. */
+  private head(found: { clip: Clip } | null) {
+    const side = found && activeSide(found.clip), name = side && (mediaOf(this.store.project, side)?.name ?? side.text.replace(/\n/g, ' '));
+    return h('header', { className: 'strip-head' }, h('b', {}, name || tr(side?.adjust ? 'Camada de ajuste' : side?.scene ? 'Cena 3D' : 'Ajustes do clipe')), ...side ? [h('small', {}, `${formatNumber(side.duration, 1)} s`)] : []);
+  }
+
   private place(key: string, ...nodes: Node[]) {
     const old = this.root.querySelector<HTMLElement>('.page'), scroll = old?.dataset.key === key ? old.scrollTop : 0;
     const page = h('div', { className: 'page' }, ...nodes);
@@ -96,13 +102,13 @@ export class Inspector {
     if (this.focus === 'sound') {
       this.colorPage.leave();
       const { page, settle } = this.place(`sound:${this.channel ?? this.selected()}`, ...this.soundFocus(found));
-      this.root.replaceChildren(page);
+      this.root.replaceChildren(this.head(this.channel ? null : found), page);
       settle();
       return;
     }
     if (!found) {
       this.colorPage.leave();
-      this.root.replaceChildren(h('div', { className: 'empty' }, h('p', {}, tr('Selecione um clipe na linha do tempo para ajustar imagem, cor e som.'))));
+      this.root.replaceChildren(this.head(null), h('div', { className: 'empty' }, h('p', {}, tr('Selecione um clipe na linha do tempo para ajustar imagem, cor e som.'))));
       return;
     }
     const side = activeSide(found.clip);
@@ -111,7 +117,7 @@ export class Inspector {
     if (!tabs.some(([id]) => id === this.tab)) this.tab = tabs[0]?.[0] ?? 'image';
     if (this.focus === 'color' && found.track.kind !== 'audio') {
       const { page, settle } = this.place(`color:${found.clip.id}`, ...this.colorPage.side(side));
-      this.root.replaceChildren(this.sides(sel), page);
+      this.root.replaceChildren(this.head(found), this.sides(sel), page);
       settle();
       return;
     }
@@ -123,7 +129,7 @@ export class Inspector {
       scene: () => this.scenePage.render(side), image: () => this.imagePage(sel), color: () => this.colorPage.render(side), effects: () => effectsPage(this.fields, side), sound: () => this.soundPage(sel),
     };
     const { page, settle } = this.place(`${this.tab}:${found.clip.id}`, ...pages[this.tab]());
-    this.root.replaceChildren(this.sides(sel), h('div', { className: 'tabs', role: 'tablist' }, ...tabs.map(([id, label]) =>
+    this.root.replaceChildren(this.head(found), this.sides(sel), h('div', { className: 'tabs', role: 'tablist' }, ...tabs.map(([id, label]) =>
       h('button', { role: 'tab', 'aria-selected': id === this.tab, onclick: () => { this.tab = id; this.render(); this.refreshView(); } }, tr(label)))), page);
     settle();
   }

@@ -1,4 +1,5 @@
 import './ui/style.css';
+import './ui/home.css';
 import { tr } from './i18n';
 import { startApp } from './ui/app';
 import { loadFonts } from './engine/fonts';
