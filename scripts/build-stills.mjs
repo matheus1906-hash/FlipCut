@@ -18,6 +18,7 @@ const pack = (id, files, folder = out) => {
 };
 const { page, close } = await openCatalog(4196 + shard, 'tests/e2e/stills.html');
 try {
+  if (!shard && (!only.size || only.has('capa'))) writeFileSync(join(ROOT, 'public/capa.webp'), Buffer.from((await page.evaluate(() => window.bench.cover())).split(',')[1], 'base64'));
   const ids = await page.evaluate(() => window.bench.ids());
   for (const [id, file] of ids.videos) {
     const source = join(ROOT, 'public/samples', file), dir = join(tmp, id);

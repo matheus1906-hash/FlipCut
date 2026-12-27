@@ -1,5 +1,5 @@
 import { SLOT } from '../core/catalog/scenes';
-import { BACKDROPS, CAMERAS, FINISHES, HAS_SCREEN, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, isSimulation, makeSolid, type Scene3D, type Solid, type SolidKind } from '../core/scene';
+import { BACKDROPS, CAMERAS, FINISHES, HAS_SCREEN, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, isHyper, isSimulation, makeSolid, type Scene3D, type Solid, type SolidKind } from '../core/scene';
 import type { Media, Side } from '../core/types';
 import { tr } from '../i18n';
 import { h } from './dom';
@@ -62,6 +62,13 @@ export class ScenePage {
       color('Cor', 'color'), ...x.kind === 'rain' || x.kind === 'debris' ? [] : [color('Segunda cor', 'accent')],
       num('size', 'Tamanho', 0.1, 6, 1), num('amount', 'Força', 0, 3, 1), num('speed', 'Velocidade', 0.05, 3, 1), num('spread', 'Abertura', 0.2, 4, 1), num('thick', 'Espessura', 0.01, 1.5, 0.25), num('count', 'Quantidade', 1, 150, 40, v => String(Math.round(v)), 1),
       ...x.kind === 'debris' || x.kind === 'explosion' ? [f.check('Sem gravidade', x.motion === 'float', s => { const t = s.scene?.solids[index]; if (t) t.motion = t.motion === 'float' ? 'none' : 'float'; })] : [],
+      f.title('Posição e giro'), num('x', 'Horizontal', -6, 6, 0), num('y', 'Vertical', -4, 4, 0), num('z', 'Profundidade', -20, 4, 0),
+      num('rx', 'Giro para a frente', -180, 180, 0, degrees, 1), num('ry', 'Giro para o lado', -180, 180, 0, degrees, 1), num('rz', 'Inclinação', -180, 180, 0, degrees, 1)];
+    if (isHyper(x.kind)) return [...nodes,
+      h('p', { className: 'hint' }, tr('Forma de quatro dimensões: ela gira também no eixo que não enxergamos, e o que se vê é a sombra dela em 3D.')),
+      pick('Acabamento', x.finish, FINISHES, (s, v) => { s.finish = v; }), color('Cor', 'color'), color('Segunda cor', 'accent'),
+      num('size', 'Tamanho', 0.1, 6, 1), num('thick', 'Espessura', 0.01, 1.5, 0.25), num('speed', 'Velocidade', -3, 3, 1), num('amount', 'Abertura', 0.2, 2, 1),
+      ...x.kind === 'hopf' ? [num('count', 'Quantidade', 6, 60, 24, v => String(Math.round(v)), 1)] : [],
       f.title('Posição e giro'), num('x', 'Horizontal', -6, 6, 0), num('y', 'Vertical', -4, 4, 0), num('z', 'Profundidade', -20, 4, 0),
       num('rx', 'Giro para a frente', -180, 180, 0, degrees, 1), num('ry', 'Giro para o lado', -180, 180, 0, degrees, 1), num('rz', 'Inclinação', -180, 180, 0, degrees, 1)];
     return [...nodes,

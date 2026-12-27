@@ -1,6 +1,7 @@
 import { AUDIO_EFFECTS } from '../core/catalog/audio';
 import { AUDIO_PRESETS } from '../core/catalog/audio-presets';
 import { allEffects, defaultValues, effectById } from '../core/catalog/effects';
+import { GRAPHICS } from '../core/catalog/graphics';
 import { LOOKS, nodeFromLook } from '../core/catalog/looks';
 import { SAMPLES, isPicture, sampleById, sampleUrl } from '../core/catalog/samples';
 import { SCENES } from '../core/catalog/scenes';
@@ -13,15 +14,16 @@ import { tr } from '../i18n';
 import { gallery, type GalleryItem } from './gallery';
 import { $, h, messageOf } from './dom';
 import { icon, type IconName } from './icons';
+import { sampleOfGraphic } from './layer-dialog';
 import { mediaCards } from './media-panel';
 import type { ItemKind } from './apply';
 import { SONG_STYLES, creditOf, isFree, type Song } from '../core/catalog/songs';
 import { fetchSong, isDesktop } from '../engine/services';
 import { soundList, stopPreview, type SoundItem } from './sound-list';
 
-export type Shelf = 'media' | 'effects' | 'transitions' | 'titles' | 'scenes' | 'looks' | 'sound' | 'samples' | 'templates';
+export type Shelf = 'media' | 'effects' | 'transitions' | 'titles' | 'graphics' | 'scenes' | 'looks' | 'sound' | 'samples' | 'templates';
 const SHELVES: [Shelf, IconName, string][] = [
-  ['media', 'folder', 'Mídia'], ['effects', 'sparkle', 'Efeitos'], ['transitions', 'transition', 'Transições'], ['titles', 'text', 'Títulos'], ['scenes', 'cube', '3D'],
+  ['media', 'folder', 'Mídia'], ['effects', 'sparkle', 'Efeitos'], ['transitions', 'transition', 'Transições'], ['titles', 'text', 'Títulos'], ['graphics', 'shapes', 'Gráficos'], ['scenes', 'cube', '3D e 4D'],
   ['looks', 'palette', 'Visuais'], ['sound', 'sound', 'Som'], ['samples', 'note', 'Banco'], ['templates', 'template', 'Modelos'],
 ];
 
@@ -70,6 +72,7 @@ export class LibraryPanel {
       sample: id => ({ effects: [{ type: id, on: true, values: defaultValues(effectById(id)!) }] }) })],
     transitions: () => [gallery(allTransitions(), { drag: 'transition', onPick: id => this.hooks.apply('transition', id), tools: [this.pluginButton()], sample: id => ({ transition: id }) })],
     titles: () => [gallery(TITLES, { drag: 'title', onPick: id => this.hooks.apply('title', id), sample: id => { const t = TITLES.find(x => x.id === id)!; return sideOfTitle(t, tr(t.text)); } })],
+    graphics: () => [gallery(GRAPHICS, { drag: 'graphic', onPick: id => this.hooks.apply('graphic', id), sample: sampleOfGraphic })],
     looks: () => [gallery(LOOKS, { drag: 'look', onPick: id => this.hooks.apply('look', id), sample: id => ({ nodes: [nodeFromLook(LOOKS.find(l => l.id === id)!)] }) })],
     scenes: () => [gallery(SCENES.map(s => ({ ...s, still: `stills/${s.id}.webp` })), { drag: 'scene', onPick: id => this.hooks.apply('scene', id) })],
     templates: () => [gallery(TEMPLATES.map(t => ({ ...t, detail: t.theme, still: stillOf(t), motion: `stills/${t.preview ?? t.id}-a.webp` })), { details: 'Assunto', tall: true, onPick: id => this.hooks.openTemplate(id) })],

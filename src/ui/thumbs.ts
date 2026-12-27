@@ -56,7 +56,7 @@ export class Thumbs {
       time = CLIP + at * TRANSITION * 0.999;
     } else Object.assign(clips[0].sides[0], what);
     // Um título não tem imagem própria: aparece sobre a do projeto.
-    const text = 'text' in what && what.text;
+    const text = 'mediaId' in what && what.mediaId === null;
     p.tracks.find(t => t.kind === 'main')!.clips = clips;
     if (text) {
       const back = makeClip(makeSide(p.media[0], { duration: CLIP }));

@@ -1,8 +1,10 @@
-export type EffectCategory = 'Desfoque' | 'Luz' | 'Partículas' | 'Cor' | 'Estilo' | 'Retrô' | 'Distorção' | 'Movimento' | 'Detalhe' | 'Quadro' | 'Plugins';
+export type EffectCategory = 'Desfoque' | 'Luz' | 'Partículas' | 'Cor' | 'Estilo' | 'Retrô' | 'Distorção' | 'Movimento' | 'Detalhe' | 'Quadro' | 'Gráficos' | 'Plugins';
 export type Unit = 'Hz' | 'dB' | 'ms' | 's' | '%' | ':1' | 'st' | '°' | '';
 /** `unit` diz como mostrar o valor; `steps` lista opções quando o parâmetro não é contínuo. */
 export interface EffectParam { label: string; min: number; max: number; initial: number; unit?: Unit; steps?: string[] }
 export interface EffectType { id: string; label: string; category: EffectCategory; params: EffectParam[]; code: string;
+  /** Funções usadas por `code`. */
+  head?: string;
   /** Código completo de um plugin; nesse caso `code` é a mistura com a imagem original. */
   module?: string; credit?: string }
 

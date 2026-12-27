@@ -5,8 +5,13 @@ export const SOLIDS = {
   star: 'Estrela', heart: 'Coração', arrow: 'Seta', coin: 'Moeda', spring: 'Mola', ribbon: 'Fita', screen: 'Tela', card: 'Cartão', phone: 'Celular', laptop: 'Notebook', tv: 'Televisão', frame: 'Quadro',
   terrain: 'Montanhas', ocean: 'Oceano', grid: 'Grade de luz', tunnel: 'Túnel', dust: 'Partículas', podium: 'Pódio', building: 'Prédio', model: 'Modelo importado',
   fire: 'Fogo', smoke: 'Fumaça', explosion: 'Explosão', debris: 'Destroços', rain: 'Chuva', lightning: 'Raio', shield: 'Campo de força', portal: 'Portal', beam: 'Feixe de energia',
+  tesseract: 'Hipercubo (4D)', simplex: 'Pentácoro (4D)', orthoplex: 'Hexadecácoro (4D)', icositetrachoron: 'Icositetrácoro (4D)', clifford: 'Rosca de Clifford (4D)', klein: 'Garrafa de Klein (4D)', hopf: 'Laços de Hopf (4D)',
 } as const;
 export type SolidKind = keyof typeof SOLIDS;
+/** Formas de quatro dimensões: giram também no eixo que não enxergamos. */
+export const HYPER = ['tesseract', 'simplex', 'orthoplex', 'icositetrachoron', 'clifford', 'klein', 'hopf'] as const satisfies readonly SolidKind[];
+export type HyperKind = (typeof HYPER)[number];
+export const isHyper = (kind: SolidKind): kind is HyperKind => (HYPER as readonly SolidKind[]).includes(kind);
 export const FINISHES = { matte: 'Fosco', gloss: 'Brilhante', metal: 'Metal', chrome: 'Cromado', glass: 'Vidro', glow: 'Neon', toon: 'Desenho', wire: 'Aramado' } as const;
 export type Finish = keyof typeof FINISHES;
 export const LAYOUTS = { single: 'Um só', row: 'Em linha', grid: 'Em grade', ring: 'Em roda', globe: 'Em esfera', helix: 'Em espiral', cloud: 'Espalhados', stack: 'Empilhados', depth: 'Em fila para o fundo' } as const;

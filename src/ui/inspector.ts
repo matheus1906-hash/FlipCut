@@ -9,7 +9,7 @@ import { formatNumber, tr } from '../i18n';
 import { ColorPage, windowFields } from './color-page';
 import { TEXT_ANIMATION_NAMES, TEXT_FONT_NAMES, TEXT_STYLE_NAMES } from './text-names';
 import { $, h } from './dom';
-import { effectsPage } from './effects-page';
+import { effectsPage, graphicFields, isGraphic } from './effects-page';
 import { Fields, decibels, degrees, percent, seconds, signed, type Range } from './fields';
 import { openGallery } from './gallery';
 import { icon } from './icons';
@@ -29,6 +29,7 @@ const BLEND_LABELS: Record<Blend, string> = {
   normal: 'Normal', darken: 'Escurecer', multiply: 'Multiplicar', burn: 'Queimar cores', linearburn: 'Queimar linear', lighten: 'Clarear', screen: 'Tela', dodge: 'Subexpor cores', add: 'Somar luz',
   overlay: 'Sobrepor', softlight: 'Luz suave', hardlight: 'Luz forte', vividlight: 'Luz viva', difference: 'Diferença', exclusion: 'Exclusão', subtract: 'Subtrair', divide: 'Dividir',
   hue: 'Matiz', saturation: 'Saturação', color: 'Cor', luminosity: 'Brilho',
+  linearlight: 'Luz linear', pinlight: 'Luz pontual', hardmix: 'Mistura sólida', darkercolor: 'Cor mais escura', lightercolor: 'Cor mais clara', dissolve: 'Dissolver',
 };
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
 
@@ -151,6 +152,7 @@ export class Inspector {
     const { clip, side, media } = sel;
     return [
       ...(side.adjust ? [this.adjustHint(), this.durationField(clip, side)] : side.scene ? [this.durationField(clip, side)] : media ? this.mediaFields(sel) : this.textFields(side)),
+      ...(isGraphic(side) ? [this.fields.title('Gráfico'), ...graphicFields(this.fields, side)] : []),
       this.fields.title('Enquadramento'),
       ...(media?.kind === 'video' ? [this.fields.button('Seguir e estabilizar', () => openTrackDialog(this.store, this.lib, clip.id, this.time()))] : []),
       this.animated('scale', { label: 'Tamanho', min: 0.1, max: 4, reset: 1, show: percent }),

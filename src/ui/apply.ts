@@ -1,6 +1,7 @@
 // Leva um item do catálogo para o projeto: por clique, no clipe escolhido, ou solto na linha do tempo.
 import { effectsOfPreset, AUDIO_PRESETS, makeAudioEffect } from '../core/catalog/audio-presets';
 import { defaultValues, effectById } from '../core/catalog/effects';
+import { graphicById, sideOfGraphic } from '../core/catalog/graphics';
 import { LOOKS, nodeFromLook } from '../core/catalog/looks';
 import { SLOT, fillScene, sceneById } from '../core/catalog/scenes';
 import { TITLES, sideOfTitle } from '../core/catalog/titles';
@@ -13,7 +14,7 @@ import { tr } from '../i18n';
 import { toast } from './dom';
 import { channelOf } from './mixer';
 
-export type ItemKind = 'effect' | 'transition' | 'look' | 'title' | 'scene' | 'sound' | 'sound-preset';
+export type ItemKind = 'effect' | 'transition' | 'look' | 'title' | 'graphic' | 'scene' | 'sound' | 'sound-preset';
 /** Onde o item foi solto. Sem isto, vale o clipe selecionado ou o que está no cursor. */
 export interface Target { clip?: string | null; time?: number; track?: string }
 interface Context { /** Canal da mesa em edição: recebe os efeitos de som no lugar do clipe. */ channel(): string | null; selected(): string | null; select(id: string | null): void; time(): number }
@@ -27,6 +28,7 @@ export class Applier {
 
   apply(kind: ItemKind, id: string, target: Target = {}) {
     if (kind === 'title') { this.addTitle(id, target); return; }
+    if (kind === 'graphic') { this.addGraphic(id, target); return; }
     if (kind === 'scene') { this.addScene(id, target); return; }
     const channel = target.clip ? null : this.ctx.channel();
     if (channel && (kind === 'sound' || kind === 'sound-preset')) {
@@ -40,7 +42,7 @@ export class Applier {
     this.ctx.select(clip.id);
   }
 
-  private changes: Record<Exclude<ItemKind, 'title' | 'scene'>, (id: string) => (s: Side, c: Clip, p: Project) => void> = {
+  private changes: Record<Exclude<ItemKind, 'title' | 'graphic' | 'scene'>, (id: string) => (s: Side, c: Clip, p: Project) => void> = {
     effect: id => s => { s.effects.push({ type: id, on: true, values: defaultValues(effectById(id)!) }); },
     look: id => s => { s.nodes.push(nodeFromLook(LOOKS.find(l => l.id === id)!)); },
     sound: id => s => { s.audio.push(makeAudioEffect(id)); },
@@ -91,6 +93,11 @@ export class Applier {
     this.put(makeClip({ ...side, duration: title.over.duration ?? TITLE_DURATION }), target);
   }
 
+  addGraphic(id: string, target: Target = {}) {
+    const graphic = graphicById(id)!, side = sideOfGraphic(graphic, tr(graphic.text));
+    this.put(makeClip({ ...side, duration: graphic.over.duration ?? SCENE_DURATION }), target);
+  }
+
   /** Cenas com telas recebem as fotos e os vídeos do projeto; sem nenhum, a tela fica lisa até a pessoa escolher. */
   addScene(id: string, target: Target = {}) {
     const p = this.store.project, base = sceneById(id)!.make();
@@ -103,4 +110,4 @@ export class Applier {
     if (empty) toast(tr('Importe fotos ou vídeos e escolha-os no painel da cena.'));
   }
 }
-export const isItemKind = (v: string): v is ItemKind => ['effect', 'transition', 'look', 'title', 'scene', 'sound', 'sound-preset'].includes(v);
+export const isItemKind = (v: string): v is ItemKind => ['effect', 'transition', 'look', 'title', 'graphic', 'scene', 'sound', 'sound-preset'].includes(v);

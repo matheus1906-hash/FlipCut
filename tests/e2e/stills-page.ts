@@ -3,6 +3,7 @@ import { SAMPLES, isPicture } from '../../src/core/catalog/samples';
 import { SCENES, fillScene } from '../../src/core/catalog/scenes';
 import { TEMPLATES, buildTemplate } from '../../src/core/catalog/templates';
 import { clipEnd, mainTrack, makeClip, makeSide, newProject, projectDuration } from '../../src/core/project';
+import { makeScene, makeSolid } from '../../src/core/scene';
 import type { Media, Project } from '../../src/core/types';
 import { loadFonts } from '../../src/engine/fonts';
 import { Renderer } from '../../src/engine/renderer';
@@ -31,7 +32,20 @@ const g = out.getContext('2d', { willReadFrequently: true })!;
 /** Quanto a imagem varia: tela preta ou lisa não representa o modelo. */
 const detail = () => { const { data } = g.getImageData(0, 0, out.width, out.height); let sum = 0, square = 0, n = 0; for (let i = 0; i < data.length; i += 28, n++) { sum += data[i + 1]; square += data[i + 1] ** 2; } return Math.sqrt(square / n - (sum / n) ** 2); };
 
+/** Capa da tela inicial: uma cena só dela, em alta resolução. */
+const COVER = makeScene([
+  makeSolid('icositetrachoron', { x: 2.1, y: 0.1, size: 1.32, thick: 0.05, finish: 'metal', color: '#ffb224', accent: '#ffe7b3' }), makeSolid('tesseract', { x: 2.1, y: 0.1, size: 0.7, thick: 0.12, finish: 'glow', color: '#4fc9de', accent: '#d9fbff', speed: -1 }),
+  makeSolid('dust', { count: 16, color: '#ffcf70', accent: '#4fc9de', thick: 0.12, motion: 'float' }),
+], { light: 'drama', brightness: 1.3, color: '#101a29', accent: '#050608', camera: { move: 'still', distance: 6.4, height: 0.5 } });
+
 Object.assign(window, { bench: {
+  async cover() {
+    const p = { ...newProject(), width: 1920, height: 1080 };
+    mainTrack(p).clips = [makeClip(makeSide(null, { scene: COVER, duration: 5 }))];
+    await attachScenes(renderer, p, () => null);
+    renderer.render(p, 2.2, () => null);
+    return canvas.toDataURL('image/webp', 0.86);
+  },
   ids: () => ({ scenes: SCENES.map(s => s.id), templates: TEMPLATES.filter(t => !t.theme).map(t => t.id), themed: TEMPLATES.filter(t => t.theme).map(t => [t.id, t.id.split('--')[0]]), videos: videos.map(v => [v.id, v.file]) }),
   async load(id: string, urls: string[], width: number, height: number) {
     const frames = await Promise.all(urls.map(async u => createImageBitmap(await (await fetch(u)).blob())));

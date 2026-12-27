@@ -20,6 +20,16 @@ float noise(vec2 p) {
 }
 `;
 
+// O padrão deixa `smoothstep` indefinido quando o início é maior que o fim, e o catálogo usa isso para rampas que descem.
+const RAMP = `
+float ramp(float a, float b, float x) { float k = clamp((x - a) / (b - a), 0., 1.); return k * k * (3. - 2. * k); }
+vec2 ramp(float a, float b, vec2 x) { return vec2(ramp(a, b, x.x), ramp(a, b, x.y)); }
+vec3 ramp(float a, float b, vec3 x) { return vec3(ramp(a, b, x.x), ramp(a, b, x.y), ramp(a, b, x.z)); }
+vec2 ramp(vec2 a, vec2 b, vec2 x) { return vec2(ramp(a.x, b.x, x.x), ramp(a.y, b.y, x.y)); }
+vec3 ramp(vec3 a, vec3 b, vec3 x) { return vec3(ramp(a.x, b.x, x.x), ramp(a.y, b.y, x.y), ramp(a.z, b.z, x.z)); }
+#define smoothstep ramp
+`;
+
 /** Forma com borda macia, usada para limitar um nó de cor ou recortar um clipe. */
 const WINDOW = `
 uniform int wShape; uniform vec2 wCenter, wSize; uniform float wRotation, wFeather, aspect; uniform bool wInvert;
@@ -77,6 +87,8 @@ const BLEND_CODE: Record<(typeof BLENDS)[number], string> = {
   difference: 'abs(b - s)', exclusion: 'b + s - 2. * b * s', subtract: 'max(b - s, 0.)', divide: 'min(b / max(s, 1e-4), 1.)',
   hue: 'setLum(setSat(s, satOf(b)), lumOf(b))', saturation: 'setLum(setSat(b, satOf(s)), lumOf(b))',
   color: 'setLum(s, lumOf(b))', luminosity: 'setLum(b, lumOf(s))',
+  linearlight: 'clamp(b + 2. * s - 1., 0., 1.)', pinlight: 'mix(min(b, 2. * s), max(b, 2. * s - 1.), step(.5, s))', hardmix: 'step(1., b + s)',
+  darkercolor: 'lumOf(s) < lumOf(b) ? s : b', lightercolor: 'lumOf(s) > lumOf(b) ? s : b', dissolve: 's',
 };
 
 /** Coloca o clipe sobre o que já foi desenhado. Com `mode` negativo, a própria placa faz a mistura. */
@@ -94,6 +106,8 @@ void main() {
   vec2 edge = min(place, 1. - place) / max(fwidth(place), vec2(1e-6));
   vec4 s = texture(image, uv) * opacity * window(place) * clamp(min(edge.x, edge.y) + .5, 0., 1.);
   if (mode < 0) { result = s; return; }
+  // Dissolver: cada ponto aparece inteiro ou some, conforme a transparência.
+  if (mode == ${BLENDS.indexOf('dissolve')}) s = step(fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) + 1e-4, s.a) * s / max(s.a, 1e-5);
   vec4 b = texture(behind, gl_FragCoord.xy / frame);
   vec3 mixed = blend(clamp(b.rgb / max(b.a, 1e-5), 0., 1.), clamp(s.rgb / max(s.a, 1e-5), 0., 1.));
   result = vec4(s.rgb * (1. - b.a) + b.rgb * (1. - s.a) + mixed * s.a * b.a, s.a + b.a - s.a * b.a);
@@ -215,7 +229,7 @@ void main() {
 }`;
 
 /** Efeitos medem detalhes numa tela de referência de 1080 linhas: o preview leve e a exportação em 4K saem iguais. */
-export const effectFragment = (e: EffectType) => e.module ? pluginEffect(e) : `${HEAD}${RANDOM}
+export const effectFragment = (e: EffectType) => e.module ? pluginEffect(e) : `${HEAD}${RANDOM}${RAMP}${e.head ?? ''}
 uniform sampler2D image; uniform float aspect, time${e.params.map((_, i) => `, p${i}`).join('')};
 vec4 src(vec2 p) { return texture(image, p); }
 void main() {
@@ -224,7 +238,7 @@ void main() {
   c.a = clamp(c.a, 0., 1.); result = vec4(clamp(c.rgb, 0., c.a), c.a);
 }`;
 
-export const transitionFragment = (t: TransitionType) => t.module ? pluginTransition(t) : `${HEAD}${RANDOM}
+export const transitionFragment = (t: TransitionType) => t.module ? pluginTransition(t) : `${HEAD}${RANDOM}${RAMP}
 uniform sampler2D from, to; uniform float aspect, k;
 vec4 A(vec2 p) { return texture(from, p); }
 vec4 B(vec2 p) { return texture(to, p); }

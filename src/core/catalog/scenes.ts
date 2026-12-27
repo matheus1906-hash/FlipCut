@@ -2,7 +2,7 @@
 import { makeScene, makeSolid, type Scene3D, type Solid } from '../scene';
 
 export const SLOT = 'slot';
-export interface SceneTemplate { id: string; label: string; category: 'Títulos 3D' | 'Produto' | 'Fotos e vídeos' | 'Fundos' | 'Cenários' | 'Formas' | 'Cinema'; make: () => Scene3D }
+export interface SceneTemplate { id: string; label: string; category: 'Títulos 3D' | 'Produto' | 'Fotos e vídeos' | 'Fundos' | 'Cenários' | 'Formas' | 'Cinema' | '4D'; make: () => Scene3D }
 
 const s = makeSolid;
 type Over = NonNullable<Parameters<typeof makeScene>[1]>;
@@ -103,6 +103,28 @@ export const SCENES: SceneTemplate[] = [
   scene('Cinema', 'film-title-fire', 'Título em chamas', () => [s('text', { finish: 'metal', color: '#ffd9a0', accent: '#5b1d08', thick: 0.35, motion: 'grow' }), s('fire', { spread: 4, count: 90, size: 1.1, y: -0.9, z: -0.7 })], { light: 'sunset', color: '#1d0a05', accent: '#030101', camera: { move: 'push' } }),
   scene('Cinema', 'film-title-storm', 'Título na tempestade', () => [s('text', { finish: 'chrome', color: '#dfe9ff', accent: '#2b3a5c', thick: 0.35, motion: 'drop' }), s('lightning', { z: -2.4, size: 1.5, y: 0.4 }), s('rain', { count: 50 })], { light: 'night', color: '#131a2b', accent: '#030408', camera: { move: 'impact' } }),
   scene('Cinema', 'film-title-blast', 'Título depois da explosão', () => [s('text', { finish: 'metal', color: '#e8e3da', accent: '#3b2a1e', thick: 0.4, motion: 'gather', z: 0.4 }), s('explosion', { z: -1, size: 1.4 })], { light: 'drama', color: '#241712', accent: '#050303', camera: { move: 'impact' } }),
+
+  scene('4D', 'hyper-cube', 'Hipercubo', () => [s('tesseract', { size: 1.5, finish: 'metal', color: '#ffb224', accent: '#ffe7b3' }), dust('#ffcf70')], { light: 'drama', color: '#2a1c08', accent: '#050302' }),
+  scene('4D', 'hyper-neon', 'Hipercubo neon', () => [s('tesseract', { size: 1.6, thick: 0.1, finish: 'glow', color: '#21d4fd', accent: '#ff3ea5' }), s('grid', { color: '#21d4fd', accent: '#134a63', motion: 'slide' })], { light: 'neon', color: '#1b0b30', accent: '#05020c', fog: 0.2 }),
+  scene('4D', 'hyper-glass', 'Cristal de 24 faces', () => [s('icositetrachoron', { size: 1.6, thick: 0.12, finish: 'chrome', color: '#cfe3ff', accent: '#4fc9de' }), s('icositetrachoron', { size: 0.8, thick: 0.1, speed: -1.4, finish: 'glow', color: '#7cf5ff', accent: '#ffffff' })], { light: 'studio', color: '#223a5e', accent: '#070b14' }),
+  scene('4D', 'hyper-simplex', 'Pirâmide impossível', () => [s('simplex', { size: 1.6, thick: 0.5, finish: 'gloss', color: '#ff5c5c', accent: '#ffd23f' })], { light: 'soft', color: '#ffe3d1', accent: '#f0a08a', floor: true }),
+  scene('4D', 'hyper-orthoplex', 'Estrela de dezesseis células', () => [s('orthoplex', { size: 1.5, thick: 0.2, finish: 'glow', color: '#b06bff', accent: '#ffd1ff' }), dust('#d9b3ff')], { backdrop: 'stars', light: 'night', color: '#140a2e', accent: '#010105' }),
+  scene('4D', 'hyper-torus', 'Rosca que vira do avesso', () => [s('clifford', { size: 1.25, finish: 'gloss', color: '#ffb224', accent: '#23262e' })], { light: 'studio', color: '#3b4256', accent: '#0c0e14', camera: { move: 'orbit', distance: 6.5, height: 1.4 } }),
+  scene('4D', 'hyper-torus-wire', 'Malha viva', () => [s('clifford', { size: 1.3, finish: 'wire', color: '#4fc9de', accent: '#ff3ea5' })], { light: 'neon', color: '#071a24', accent: '#010406' }),
+  scene('4D', 'hyper-klein', 'Garrafa de Klein', () => [s('klein', { size: 1.5, rx: 55, finish: 'glass', color: '#35d0a5', accent: '#f4fffb' })], { light: 'soft', color: '#1d5c4d', accent: '#04110d', camera: { move: 'orbit', height: 1 } }),
+  scene('4D', 'hyper-hopf', 'Laços de Hopf', () => [s('hopf', { size: 1.1, count: 30, thick: 0.45, finish: 'metal', color: '#ffb224', accent: '#ff3e6c' })], { light: 'studio', color: '#1c2030', accent: '#050609', camera: { move: 'orbit', distance: 7, height: 1.6 } }),
+  scene('4D', 'hyper-portal', 'Viagem entre dimensões', () => [s('tunnel', { finish: 'glow', color: '#5b3bff', accent: '#ff3ea5', thick: 0.08, count: 4 }), s('tesseract', { size: 1.1, thick: 0.12, finish: 'chrome', color: '#ffffff', accent: '#21d4fd' })], { light: 'neon', color: '#0b0420', accent: '#000000', fog: 0.35, camera: { move: 'still' } }),
+  scene('4D', 'hyper-title', 'Título no hipercubo', () => [s('text', { finish: 'metal', color: '#ffffff', accent: '#ffb224', size: 0.9, z: 1.1 }), s('tesseract', { size: 2.1, z: -1.6, thick: 0.1, finish: 'glow', color: '#ffb224', accent: '#ffe7b3' })], { light: 'drama', color: '#1a1d29', accent: '#040508' }),
+  scene('4D', 'hyper-clear', 'Hipercubo sem fundo', () => [s('tesseract', { size: 1.4, finish: 'chrome', color: '#ffffff', accent: '#ffb224' })], { backdrop: 'none' }),
+
+  scene('Fundos', 'back-cubes-wave', 'Mar de cubos', () => [s('box', { layout: 'grid', count: 140, spread: 0.62, size: 0.55, rx: -58, y: -0.4, z: -2, motion: 'wave', color: '#ffb224', accent: '#7a3d00', finish: 'gloss' })], { light: 'drama', color: '#1d1305', accent: '#050301', fog: 0.2 }),
+  scene('Fundos', 'back-glass-balls', 'Bolhas de vidro', () => [s('sphere', { layout: 'cloud', count: 34, size: 0.9, spread: 1.4, finish: 'glass', color: '#9fdcff', motion: 'float' })], { light: 'soft', color: '#4b7bd6', accent: '#101b3f' }),
+  scene('Fundos', 'back-double-helix', 'Dupla hélice', () => [s('sphere', { layout: 'helix', count: 90, size: 0.28, spread: 1.1, motion: 'spin', color: '#4fc9de', accent: '#ff3ea5', finish: 'gloss', rz: 25 })], { light: 'studio', color: '#0f2a36', accent: '#02080b' }),
+  scene('Fundos', 'back-satin', 'Fitas de cetim', () => [s('ribbon', { size: 2.2, color: '#ff3e6c', accent: '#7a0f2b', finish: 'gloss', motion: 'wave' }), s('ribbon', { size: 2.2, y: 0.9, z: -1.5, color: '#ffb224', accent: '#8a4a00', finish: 'gloss', motion: 'wave', speed: 0.7 })], { light: 'soft', color: '#2a0f1c', accent: '#070205' }),
+  scene('Cenários', 'place-aurora-peaks', 'Picos à noite', () => [s('terrain', { color: '#31456e', finish: 'matte', motion: 'slide', speed: 0.5 }), s('sphere', { size: 1.4, x: -3.4, y: 3.2, z: -22, finish: 'glow', color: '#f1f5ff' })], { backdrop: 'stars', light: 'night', color: '#0c3b46', accent: '#02060d', fog: 0.12 }),
+  scene('Cenários', 'place-skyline-fly', 'Voo entre prédios', () => [s('building', { layout: 'grid', count: 140, spread: 1.05, y: -3.2, z: -14, size: 1.2, color: '#3b4666', accent: '#ffb224', finish: 'metal' })], { light: 'sunset', color: '#f08a4b', accent: '#2b1230', fog: 0.3, camera: { move: 'fly', height: 2.6 } }),
+  scene('Formas', 'shape-spring', 'Mola saltitante', () => [s('spring', { size: 1.7, finish: 'chrome', color: '#e6ecff', motion: 'bounce', amount: 0.6 })], { light: 'studio', color: '#ff7a59', accent: '#5e1a0a', floor: true }),
+  scene('Formas', 'shape-coins', 'Chuva de moedas', () => [s('coin', { layout: 'cloud', count: 70, size: 0.5, spread: 1.4, finish: 'metal', color: '#ffc14d', accent: '#8a5410', motion: 'fall' })], { light: 'drama', color: '#2a1c08', accent: '#050302' }),
 ];
 
 /** Troca `SLOT` pelas mídias dadas e o texto de exemplo pelo escolhido. */

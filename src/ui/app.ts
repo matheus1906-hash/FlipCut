@@ -6,7 +6,7 @@ import { duckClip, levelClips } from '../core/mix';
 import { findSilences } from '../core/silence';
 import { makeScene, makeSolid } from '../core/scene';
 import { Store } from '../core/store';
-import type { Clip, ColorNode, Media, Project } from '../core/types';
+import type { Clip, ColorNode, Media, Project, Side } from '../core/types';
 import { fitMedia } from '../core/imports/edit';
 import { parseProject, validateProject } from '../core/validate';
 import { openImportDialog } from './import-dialog';
@@ -481,7 +481,7 @@ class App {
       },
       add: (m, over) => this.applier.addLayer(makeSide(m, over)),
       item: (kind, id) => this.applier.apply(kind, id),
-      adjust: () => this.addAdjustment(),
+      adjust: over => this.addAdjustment(over),
       importFiles: () => $('#file').click(),
     });
   }
@@ -515,8 +515,8 @@ class App {
   }
 
   /** Camada sem imagem: cor e efeitos dela valem para tudo o que está embaixo. */
-  private addAdjustment() {
-    const clip = makeClip(makeSide(null, { adjust: true, duration: 5 }));
+  private addAdjustment(over: Partial<Side> = {}) {
+    const clip = makeClip(makeSide(null, { adjust: true, duration: 5, ...over }));
     this.editAndSelect(p => {
       const track = p.tracks.find(t => t.kind === 'video') ?? edit.addTrack(p, 'video');
       edit.insertClip(p, track.id, clip, this.player.time);

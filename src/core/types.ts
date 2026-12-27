@@ -70,7 +70,7 @@ export type Ease = (typeof EASES)[number];
 export interface Keyframe { t: number; v: number; ease: Ease }
 
 export const BLENDS = ['normal', 'multiply', 'screen', 'add', 'overlay', 'softlight', 'hardlight', 'darken', 'lighten', 'dodge', 'burn',
-  'linearburn', 'vividlight', 'difference', 'exclusion', 'subtract', 'divide', 'hue', 'saturation', 'color', 'luminosity'] as const;
+  'linearburn', 'vividlight', 'difference', 'exclusion', 'subtract', 'divide', 'hue', 'saturation', 'color', 'luminosity', 'linearlight', 'pinlight', 'hardmix', 'darkercolor', 'lightercolor', 'dissolve'] as const;
 export type Blend = (typeof BLENDS)[number];
 export const TEXT_STYLES = ['title', 'box', 'outline', 'karaoke', 'plain', 'tape', 'neon', 'hollow', 'solid'] as const;
 export type TextStyle = (typeof TEXT_STYLES)[number];

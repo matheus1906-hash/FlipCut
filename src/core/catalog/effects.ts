@@ -5,6 +5,8 @@ import { fx, p, type EffectType } from './define';
 import { COLOR_EFFECTS } from './effects-color';
 import { CREATIVE_EFFECTS } from './effects-creative';
 import { PARTICLE_EFFECTS } from './effects-particles';
+import { GRAPHIC_EFFECTS } from './effects-graphics';
+import { STUDIO_EFFECTS } from './effects-studio';
 
 export type { EffectCategory, EffectParam, EffectType } from './define';
 
@@ -154,7 +156,7 @@ export const EFFECTS: EffectType[] = [
   fx('Quadro', 'split-screen', 'Tela repetida', [p('Colunas', 2, 1, 5), p('Linhas', 1, 1, 5)], `vec2 g = floor(vec2(p0, p1) + .5), f = fract(uv * g) - .5; float r = g.x / g.y; c = src(.5 + (r > 1. ? f * vec2(1. / r, 1) : f * vec2(1, r)));`),
   fx('Quadro', 'viewfinder', 'Visor de câmera', [p('Opacidade', .8)],
     `c = src(uv); vec2 q = abs(uv - .5) * vec2(aspect, 1), e = vec2(aspect, 1) * .5 - .06; vec2 px = vec2(2.5 / size.y); float k = 0.; if (all(lessThan(q, e + px)) && all(greaterThan(q, e - .1))) k = max(step(e.x - px.x, q.x), step(e.y - px.y, q.y)); vec2 r = (uv - vec2(.1 / aspect + .02, .12)) * vec2(aspect, 1); c.rgb = mix(c.rgb, vec3(1), k * p0); c.rgb = mix(c.rgb, vec3(1, .1, .1), smoothstep(.016, .013, length(r)) * step(.5, fract(time)) * p0);`),
-  ...PARTICLE_EFFECTS, ...COLOR_EFFECTS, ...CREATIVE_EFFECTS,
+  ...PARTICLE_EFFECTS, ...COLOR_EFFECTS, ...CREATIVE_EFFECTS, ...STUDIO_EFFECTS, ...GRAPHIC_EFFECTS,
 ];
 
 const BY_ID = new Map(EFFECTS.map(e => [e.id, e]));

@@ -4,9 +4,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { clone as cloneModel } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { screenKey, type Layer } from '../core/plan';
-import { HAS_SCREEN, mediaOfScene, type Finish, type Light, type Scene3D, type Solid } from '../core/scene';
+import { HAS_SCREEN, isHyper, mediaOfScene, type Finish, type Light, type Scene3D, type Solid } from '../core/scene';
 import type { Frame, FrameProvider, SceneSource } from './renderer';
 import { readModel, type Model } from './models';
+import { hyperSolid } from './hyper';
 import { SIMULATIONS } from './simulations';
 import { shapesOf, simplify, trace } from './outline';
 
@@ -188,8 +189,8 @@ export class Stage3D implements SceneSource {
     root.position.set(s.x, s.y, s.z);
     if (TURNS_TOGETHER.has(s.layout)) root.rotation.set(...turnOf(s));
     world.add(root);
-    const special = (SPECIAL[s.kind] ?? SIMULATIONS[s.kind])?.(s, trash);
-    if (special) { special.object.scale.setScalar(s.size); root.add(special.object); return { solid: s, items: [], instanced: null, animate: special.animate }; }
+    const special = isHyper(s.kind) ? hyperSolid({ ...s, kind: s.kind }, (color, accent) => materialOf(s.finish, color, accent), trash) : (SPECIAL[s.kind] ?? SIMULATIONS[s.kind])?.(s, trash);
+    if (special) { if (isHyper(s.kind)) special.object.rotation.set(...turnOf(s)); special.object.scale.setScalar(s.size); root.add(special.object); return { solid: s, items: [], instanced: null, animate: special.animate }; }
     if (s.kind === 'text') return this.text(root, s, trash);
 
     const total = s.layout === 'single' ? 1 : s.count;

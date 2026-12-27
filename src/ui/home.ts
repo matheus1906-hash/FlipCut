@@ -31,7 +31,7 @@ export interface HomeHooks {
   removed(id: string): void;
 }
 
-const WELCOME = 'stills/film-space-battle.webp';
+const WELCOME = 'capa.webp';
 const AS_LIST = 'flipcut-lista', asList = () => localStorage.getItem(AS_LIST) === '1';
 const ORDERS = {
   recent: { label: 'Mais recentes', by: (a: ProjectCard, b: ProjectCard) => b.updated - a.updated },

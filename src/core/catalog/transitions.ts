@@ -3,6 +3,7 @@
 
 import { DIAGONALS, DIRECTIONS, each, reveal, tr, type TransitionType } from './define';
 import { CREATIVE_TRANSITIONS } from './transitions-creative';
+import { STUDIO_TRANSITIONS } from './transitions-studio';
 
 export type { TransitionCategory, TransitionType } from './define';
 
@@ -78,7 +79,7 @@ export const TRANSITIONS: TransitionType[] = [
   tr('Efeito', 'liquid', 'Líquido', 'float s = sin(k * 3.1416); vec2 n = vec2(noise(uv * 5. + k), noise(uv * 5. + 9. - k)) - .5; c = mix(A(uv + n * s * .35), B(uv - n * s * .35), smoothstep(.3, .7, k));'),
   tr('Efeito', 'vhs', 'Rebobinar fita', 'float s = sin(k * 3.1416); float y = fract(uv.y + k * k * 3. * (1. - k) * 4.), j = (noise(vec2(uv.y * 60., k * 40.)) - .5) * s * .12; vec2 q = vec2(uv.x + j, mix(uv.y, y, step(.02, s))); c = k < .5 ? A(q) : B(q); c.rgb += (rnd(uv + k) - .5) * s * .35;'),
   tr('Efeito', 'mosaic', 'Peças viradas', 'vec2 g = vec2(floor(aspect * 5.), 5.), i = floor(uv * g), f = fract(uv * g) - .5; float t = clamp(k * 2. - rnd(i) * 1., 0., 1.), w = abs(cos(t * 3.1416)); vec2 q = (i + .5 + vec2(f.x / max(w, .001), f.y)) / g; c = abs(f.x) > w * .5 ? vec4(0, 0, 0, 1) : t < .5 ? A(q) : B(q);'),
-  ...CREATIVE_TRANSITIONS,
+  ...CREATIVE_TRANSITIONS, ...STUDIO_TRANSITIONS,
 ];
 
 const BY_ID = new Map(TRANSITIONS.map(t => [t.id, t]));

@@ -1,3 +1,5 @@
+import { effectById } from '../core/catalog/effects';
+import { isGraphic } from './effects-page';
 import * as edit from '../core/edit';
 import { activeSide, canPlace, clamp, clipEnd, findClip, isTimed, makeClip, makeSide, mediaOf, projectDuration } from '../core/project';
 import { LEVELS_PER_SECOND } from '../core/silence';
@@ -213,7 +215,7 @@ export class Timeline {
   private clip(c: Clip, track: Track) {
     const side = activeSide(c);
     const media = mediaOf(this.store.project, side);
-    const name = side.adjust ? tr('Camada de ajuste') : side.scene ? side.scene.solids.find(x => x.text)?.text || tr('Cena 3D') : media?.name ?? (side.text.replace(/\n/g, ' ') || tr('Título'));
+    const name = side.adjust ? tr('Camada de ajuste') : side.scene ? side.scene.solids.find(x => x.text)?.text || tr('Cena 3D') : media?.name ?? (side.text.replace(/\n/g, ' ') || (isGraphic(side) ? tr(effectById(side.effects[0].type)!.label) : tr('Título')));
     const kind = side.adjust ? 'adjust' : side.scene ? 'scene' : media?.kind ?? 'text';
     const selected = c.id === this.hooks.selected(), wavy = !!media?.hasAudio && this.lib.levels.has(media.id);
     const key = JSON.stringify([name, kind, c.active, !!c.sides[1], selected, c.start, side.duration, this.zoom, track.kind, wavy, side.in, side.speed, side.mediaId, c.transition?.duration, side.keys, side.effects.length + side.audio.length]);
