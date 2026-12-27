@@ -72,7 +72,7 @@ describe('atualização', () => {
 });
 
 describe('pedidos da página', () => {
-  const services = (over: Partial<Services> = {}): Services => ({ updater: new Updater(place(), server(release())), songPath: async id => id === 7 ? 'music/a b/c#d.mp3' : null,
+  const services = (over: Partial<Services> = {}): Services => ({ updater: new Updater(place(), server(release())), songPath: async id => id === 7 ? 'music/a b/c#d.mp3' : id === 9 ? 'incompetech:A & B.mp3' : null,
     clouds: new Clouds({ platform: 'linux', home: tmpdir(), env: {}, choose: async () => [], browse: vi.fn() }), ...over });
   const ask = (route: string, method = 'GET', s = services()) => serve(new Request(`app://flipcut/servicos/${route}`, { method }), s);
 
@@ -86,6 +86,13 @@ describe('pedidos da página', () => {
     expect(get).not.toHaveBeenCalled();
     expect(await (await ask('musica/7', 'GET', services({ get: get as unknown as Fetch })))!.text()).toBe('mp3');
     expect(get.mock.calls[0][0]).toBe('https://files.freemusicarchive.org/storage-freemusicarchive-org/music/a%20b/c%23d.mp3');
+  });
+  it('cada fonte tem o seu endereço e só o tipo de arquivo que ela manda', async () => {
+    const get = vi.fn(async (_address: string) => new Response('mp3', { headers: { 'content-type': 'application/octet-stream' } })), s = () => services({ get: get as unknown as Fetch });
+    const song = await ask('musica/9', 'GET', s());
+    expect(song!.headers.get('content-type')).toBe('audio/mpeg');
+    expect(get.mock.calls[0][0]).toBe('https://incompetech.com/music/royalty-free/mp3-royaltyfree/A%20%26%20B.mp3');
+    expect((await ask('musica/7', 'GET', s()))!.status).toBe(502);
   });
   it('não entrega como música o que não é música', async () => {
     const get = (async () => new Response('<html>', { headers: { 'content-type': 'text/html' } })) as Fetch;

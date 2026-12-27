@@ -37,12 +37,12 @@ A origem de cada arquivo está em [ORIGENS.tsv](ORIGENS.tsv).
 
 ## Músicas
 
-O acervo lista 2.742 músicas do [Free Music Archive](https://freemusicarchive.org). Elas não vão no instalador: são baixadas quando você ouve ou usa. Todas permitem uso comercial e mudanças, e a licença de cada uma aparece na lista:
+O acervo lista 4.823 músicas: 3.427 do [Free Music Archive](https://freemusicarchive.org) e 1.396 de Kevin MacLeod, do [Incompetech](https://incompetech.com). Elas não vão no instalador: são baixadas quando você ouve ou usa. Todas permitem uso comercial e mudanças, e a licença de cada uma aparece na lista:
 
 | Licença | Músicas | Pede crédito |
 | --- | --- | --- |
-| CC0 1.0 | 139 | Não |
-| CC BY 2.0, 2.5, 3.0 e 4.0 | 2.603 | Sim |
+| CC0 1.0 | 171 | Não |
+| CC BY 2.0, 2.5, 3.0 e 4.0 | 4.652 | Sim |
 
 O comando **Copiar créditos das músicas** monta o texto para a descrição do vídeo.
 

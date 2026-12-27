@@ -5,7 +5,11 @@ import { HOST, SCHEME } from './policy';
 import type { Updater } from './update';
 
 const PREFIX = `${SCHEME}://${HOST}/servicos/`;
-const MUSIC = 'https://files.freemusicarchive.org/storage-freemusicarchive-org/', MUSIC_HOSTS = ['files.freemusicarchive.org'], MAX_SONG = 60 * 1024 * 1024;
+const MAX_SONG = 60 * 1024 * 1024;
+/** De onde vêm as músicas. Na lista, o caminho da segunda fonte começa com o nome dela. */
+const ARCHIVE = { base: 'https://files.freemusicarchive.org/storage-freemusicarchive-org/', host: 'files.freemusicarchive.org', kind: /^audio\// };
+const INCOMPETECH = { mark: 'incompetech:', base: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/', host: 'incompetech.com', kind: /^(audio\/|application\/octet-stream)/ };
+const songSource = (path: string) => path.startsWith(INCOMPETECH.mark) ? { ...INCOMPETECH, path: path.slice(INCOMPETECH.mark.length) } : { ...ARCHIVE, path };
 
 export interface Services {
   updater: Pick<Updater, 'status' | 'check' | 'download' | 'install'>;
@@ -33,8 +37,8 @@ export async function serve(req: Request, s: Services): Promise<Response | null>
     if (song) {
       const path = await s.songPath(Number(song[1]));
       if (!path) return json({ error: 'música desconhecida' }, 404);
-      const response = await request(MUSIC + path.split('/').map(encodeURIComponent).join('/'), MUSIC_HOSTS, s.get), size = response.headers.get('content-length');
-      if (!response.headers.get('content-type')?.startsWith('audio/')) throw new Error('o acervo não enviou uma música');
+      const from = songSource(path), response = await request(from.base + from.path.split('/').map(encodeURIComponent).join('/'), [from.host], s.get), size = response.headers.get('content-length');
+      if (!from.kind.test(response.headers.get('content-type') ?? '')) throw new Error('o acervo não enviou uma música');
       return new Response(limited(response.body!, MAX_SONG), { headers: { ...HEADERS, 'content-type': 'audio/mpeg', ...(size && /^\d+$/.test(size) ? { 'content-length': size } : {}) } });
     }
     const cloud = /^POST nuvens\/([a-z]{2,12})\/(escolher|abrir-site)$/.exec(route);

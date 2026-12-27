@@ -36,7 +36,7 @@ describe('nós e catálogos', () => {
   it('ids únicos e valores iniciais dentro da faixa', () => {
     for (const list of [EFFECTS, TRANSITIONS, LOOKS]) expect(new Set(list.map(x => x.id)).size).toBe(list.length);
     for (const e of EFFECTS) {
-      expect(e.params.length, e.id).toBeLessThanOrEqual(4);
+      expect(e.params.length, e.id).toBeLessThanOrEqual(e.category === 'Gráficos' ? 8 : 4);
       for (const p of e.params) expect(p.initial >= p.min && p.initial <= p.max, `${e.id}: ${p.label}`).toBe(true);
     }
   });

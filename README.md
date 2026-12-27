@@ -70,7 +70,7 @@ Trilhas ilimitadas, linha do tempo magnética e efeitos, transições, títulos 
 
 ### Entre duas cenas
 
-Um botão em cada corte abre 685 transições, os efeitos e os sons, com prévia no seu próprio vídeo.
+Um botão em cada corte abre 781 transições, os efeitos e os sons, com prévia no seu próprio vídeo.
 
 ![Janela de transições entre duas cenas](docs/imagens/corte.webp)
 
@@ -86,9 +86,9 @@ Mesa com canais, equalizador, 73 efeitos, 135 predefinições e ajuste de volume
 
 ![Área de áudio com mesa de som](docs/imagens/audio.webp)
 
-### 3D e cinema
+### 3D, 4D e cinema
 
-Explosões, fogo, fumaça, escudos, portais, títulos com volume e modelos importados, por cima do seu vídeo.
+Formas de quatro dimensões, explosões, fogo, fumaça, escudos, portais, títulos com volume e modelos importados, por cima do seu vídeo.
 
 ![Explosão 3D sobre um vídeo de deserto](docs/imagens/cinema.webp)
 
@@ -128,18 +128,18 @@ O programa mostra o que veio igual, o que veio parecido e o que precisa ser refe
 
 | | |
 | --- | --- |
-| **Montagem** | Trilhas ilimitadas, ripple, roll, slip, marcadores, cortes em J e L, 21 modos de mistura |
-| **Biblioteca** | 298 efeitos, 685 transições, 71 visuais de cor, 74 cenas 3D, 2.290 modelos |
-| **Sons e músicas** | 813 sons sem necessidade de crédito e 2.742 músicas livres para uso comercial; o texto do crédito sai pronto |
-| **Camadas** | Imagem, vídeo ou texto por cima, chroma key, recorte por forma e fundo desfocado |
+| **Montagem** | Trilhas ilimitadas, ripple, roll, slip, marcadores, cortes em J e L, 27 modos de mistura |
+| **Biblioteca** | 442 efeitos, 781 transições, 86 gráficos animados, 71 visuais de cor, 94 cenas em 3D e 4D, 2.290 modelos |
+| **Sons e músicas** | 813 sons sem necessidade de crédito e 4.823 músicas livres para uso comercial; o texto do crédito sai pronto |
+| **Camadas** | Imagem, vídeo, texto, gráfico, 3D ou ajuste pronto por cima, com chroma key, formato, entrada animada e fundo desfocado |
 | **Movimento** | Keyframes, seguir um ponto, tirar o tremor da mão ou travar a câmera |
 | **Legendas** | Automáticas, com destaque palavra a palavra; importa SRT e VTT, exporta SRT |
-| **3D** | Modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH |
+| **3D e 4D** | Hipercubo, garrafa de Klein e outras formas de quatro dimensões; modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH |
 | **Câmeras** | ProRes, DNxHD, DNxHR, CineForm, XAVC, XDCAM e AVC-Intra |
 | **Plugins** | Efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`) |
 | **Nuvem** | Google Drive, OneDrive, Dropbox, MEGA, iCloud, Box e pCloud, sem pedir sua senha |
 | **Exportação** | De 144p a 8K, de 24 a 240 quadros por segundo, em MP4, MOV, WebM, MKV, MP3, M4A e WAV |
-| **Desempenho** | Cópias leves para editar, visualização automática e exportação em paralelo |
+| **Desempenho** | Exportação em paralelo que mede a máquina e se ajusta a ela, efeitos prontos na memória e cópias leves para editar |
 | **Idiomas** | Português, inglês, espanhol, francês, alemão, japonês e chinês |
 
 O que a exportação alcança depende da máquina: o programa mostra o que o seu computador consegue gravar. Na dúvida, use **MP4 · H.264**.

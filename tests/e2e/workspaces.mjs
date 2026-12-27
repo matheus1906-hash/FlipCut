@@ -94,6 +94,22 @@ try {
     assert.ok(shades.size > 12, `cena vazia no arquivo: ${shades.size} cores`);
     await undo(); await undo();
   });
+  await step('gráfico, forma 4D e camada de ajuste pronta', async () => {
+    await space('edit'); const before = (await page.locator('.clip').count());
+    await page.click('[data-shelf=graphics]'); await item('graphic-slant').click();
+    await page.waitForFunction(n => document.querySelectorAll('.clip').length === n + 1, before);
+    assert.match(await page.locator('#inspector').innerText(), /Gráfico/);
+    await page.click('[data-shelf=scenes]'); await item('hyper-title').click();
+    await page.waitForFunction(() => document.querySelectorAll('.clip.scene').length === 1);
+    await page.waitForTimeout(1200);
+    assert.ok(await lit() > 5, 'o hipercubo deveria aparecer');
+    await page.keyboard.press('Shift+L'); await page.click('dialog [data-tab=adjust]');
+    await page.locator('dialog [data-item]').first().click();
+    await page.waitForSelector('dialog', { state: 'detached' });
+    assert.equal(await page.locator('.clip').count(), before + 3);
+    await undo(); await undo(); await undo();
+    assert.equal(await page.locator('.clip').count(), before);
+  });
   await step('agentes: entendem o pedido, mostram o plano e um desfazer volta tudo', async () => {
     await space('agents');
     const before = await ed.clips();

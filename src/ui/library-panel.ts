@@ -96,7 +96,7 @@ export class LibraryPanel {
       .sort((a, b) => SONG_STYLES.indexOf(a.category) - SONG_STYLES.indexOf(b.category));
     return soundList(items, { load: (id, signal) => fetchSong(Number(id), signal), add: (id, blob) => this.hooks.addSong(byId.get(id)!, blob),
       filters: [{ tag: 'instrumental', label: 'Sem voz' }, { tag: 'free', label: 'Sem crédito' }],
-      about: h('p', { className: 'hint' }, tr(isDesktop() ? 'Músicas livres do Free Music Archive. Precisa de internet só para ouvir ou trazer; depois ela fica no projeto.' : 'As músicas do acervo funcionam no programa instalado.')) });
+      about: h('p', { className: 'hint' }, tr(isDesktop() ? 'Músicas livres do Free Music Archive e do Incompetech. Precisa de internet só para ouvir ou trazer; depois ela fica no projeto.' : 'As músicas do acervo funcionam no programa instalado.')) });
   }
 
   private soundBank() {

@@ -93,6 +93,10 @@ Object.assign(window, { bench: {
   blends: () => each(BLENDS, b => b, b => {
     const got = draw(([, s]) => { s.blend = b; }, 0.5, null, true);
     if (b === 'normal') return difference(got, second) > 1 ? 'deveria cobrir o fundo' : null;
+    if (b === 'dissolve') { // só difere do normal quando a camada é meio transparente
+      const half = (blend: 'normal' | 'dissolve') => draw(([, s]) => { s.blend = blend; s.opacity = 0.5; }, 0.5, null, true);
+      return difference(half('normal'), half('dissolve')) < 1 ? 'igual ao normal' : null;
+    }
     return difference(got, second) < 1 ? 'igual ao normal' : null;
   }),
   grading: () => {

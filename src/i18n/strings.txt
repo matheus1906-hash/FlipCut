@@ -1624,7 +1624,6 @@ pede crédito|asks for credit|pide crédito|crédit demandé|Nennung nötig|表�
 Assunto|Topic|Tema|Sujet|Thema|テーマ|主题
 Sem voz|No vocals|Sin voz|Sans voix|Ohne Gesang|ボーカルなし|无人声
 Sem crédito|No credit needed|Sin crédito|Sans crédit|Ohne Nennung|クレジット不要|无需署名
-Músicas livres do Free Music Archive. Precisa de internet só para ouvir ou trazer; depois ela fica no projeto.|Free music from the Free Music Archive. Internet is only needed to listen or bring it in; after that it stays in the project.|Música libre del Free Music Archive. Solo necesita internet para escuchar o traer; después queda en el proyecto.|Musiques libres du Free Music Archive. Internet n’est requis que pour écouter ou importer ; ensuite la musique reste dans le projet.|Freie Musik aus dem Free Music Archive. Internet brauchst du nur zum Anhören oder Holen; danach bleibt sie im Projekt.|Free Music Archiveのフリー音楽です。ネット接続は試聴と取り込みのときだけ必要で、その後はプロジェクトに残ります。|来自Free Music Archive的免费音乐。仅试听或导入时需要网络；之后会保留在项目中。
 As músicas do acervo funcionam no programa instalado.|The music collection works in the installed program.|El acervo de música funciona en el programa instalado.|La collection de musiques fonctionne dans le programme installé.|Die Musiksammlung funktioniert im installierten Programm.|音楽コレクションはインストール版で使えます。|音乐库需使用安装版程序。
 Básicos|Basics|Básicos|Essentiels|Grundlagen|基本|基础
 Escape|Escape|Escape|Échappement|Auspuff|排気音|排气声
@@ -2340,3 +2339,358 @@ Telão de show em 3D|3D concert screen|Pantalla de concierto en 3D|Écran de con
 Globo e espiral de fotos|Photo globe and spiral|Globo y espiral de fotos|Globe et spirale de photos|Fotokugel und Spirale|写真の球とらせん|照片球与螺旋
 Passeio pela galeria|Walk through the gallery|Paseo por la galería|Promenade dans la galerie|Gang durch die Galerie|ギャラリー散歩|画廊漫步
 Título 3D e cortes|3D title and cuts|Título 3D y cortes|Titre 3D et coupes|3D-Titel und Schnitte|3Dタイトルとカット|3D标题与剪切
+# 0.7.0
+Salvando…|Saving…|Guardando…|Enregistrement…|Wird gespeichert…|保存中…|正在保存…
+Salvo|Saved|Guardado|Enregistré|Gespeichert|保存済み|已保存
+Não salvo|Not saved|Sin guardar|Non enregistré|Nicht gespeichert|未保存|未保存
+Rodas de cor|Colour wheels|Ruedas de color|Roues chromatiques|Farbräder|カラーホイール|色轮
+Luz e tom|Light and tone|Luz y tono|Lumière et ton|Licht und Ton|明るさと色調|光线与色调
+Gráficos|Graphics|Gráficos|Graphismes|Grafiken|グラフィック|图形
+Na frente|In front|Delante|Devant|Davor|前面に置く|置于前面
+{speed} quadros por segundo · {workers} trechos ao mesmo tempo · gravação pela {engine}|{speed} frames per second · {workers} parts at the same time · encoded by the {engine}|{speed} fotogramas por segundo · {workers} partes a la vez · grabación con {engine}|{speed} images par seconde · {workers} parties en même temps · encodage par {engine}|{speed} Bilder pro Sekunde · {workers} Abschnitte gleichzeitig · Kodierung: {engine}|毎秒{speed}フレーム・{workers}区間を同時処理・書き出し:{engine}|每秒 {speed} 帧 · 同时处理 {workers} 段 · 编码:{engine}
+placa de vídeo|graphics card|tarjeta gráfica|carte graphique|Grafikkarte|グラフィックボード|显卡
+Automática: placa de vídeo, se houver|Automatic: graphics card, if there is one|Automática: tarjeta gráfica, si la hay|Automatique : carte graphique, s’il y en a une|Automatisch: Grafikkarte, falls vorhanden|自動:あればグラフィックボード|自动:有显卡时用显卡
+Processador: mais lenta, arquivo um pouco melhor|Processor: slower, slightly better file|Procesador: más lenta, archivo algo mejor|Processeur : plus lent, fichier un peu meilleur|Prozessor: langsamer, etwas bessere Datei|プロセッサー:遅いが少し高画質|处理器:较慢,文件质量略好
+Gravação|Encoding|Grabación|Encodage|Kodierung|エンコード|编码方式
+Este computador|This computer|Este ordenador|Cet ordinateur|Dieser Computer|このコンピューター|这台电脑
+{cores} núcleos, {memory} GB|{cores} cores, {memory} GB|{cores} núcleos, {memory} GB|{cores} cœurs, {memory} Go|{cores} Kerne, {memory} GB|{cores}コア、{memory} GB|{cores} 核,{memory} GB
+Espaço usado pelos projetos|Space used by projects|Espacio usado por los proyectos|Espace utilisé par les projets|Von Projekten belegter Speicher|プロジェクトの使用容量|项目占用空间
+Seu primeiro vídeo começa aqui|Your first video starts here|Tu primer vídeo empieza aquí|Votre première vidéo commence ici|Dein erstes Video beginnt hier|最初の動画はここから|你的第一个视频从这里开始
+Tudo o que você editar é salvo sozinho neste computador.|Everything you edit is saved automatically on this computer.|Todo lo que edites se guarda solo en este ordenador.|Tout ce que vous montez est enregistré automatiquement sur cet ordinateur.|Alles, was du bearbeitest, wird automatisch auf diesem Computer gespeichert.|編集内容はこのコンピューターに自動で保存されます。|你编辑的内容会自动保存在这台电脑上。
+Ordenar|Sort|Ordenar|Trier|Sortieren|並べ替え|排序
+Mostrar em lista|Show as list|Mostrar en lista|Afficher en liste|Als Liste anzeigen|リスト表示|以列表显示
+Modelos para começar|Templates to start with|Plantillas para empezar|Modèles pour commencer|Vorlagen für den Anfang|はじめてのテンプレート|入门模板
+Ver todos|See all|Ver todos|Tout voir|Alle ansehen|すべて見る|查看全部
+Mais recentes|Most recent|Más recientes|Plus récents|Neueste|新しい順|最近
+Nome|Name|Nombre|Nom|Name|名前|名称
+Mais longos|Longest|Más largos|Plus longs|Längste|長い順|最长
+Criar projeto|Create project|Crear proyecto|Créer un projet|Projekt erstellen|プロジェクトを作成|创建项目
+Continuar editando|Continue editing|Seguir editando|Continuer le montage|Weiter bearbeiten|編集を続ける|继续编辑
+Luz linear|Linear light|Luz lineal|Lumière linéaire|Lineares Licht|リニアライト|线性光
+Luz pontual|Pin light|Luz focal|Lumière ponctuelle|Lichtpunkt|ピンライト|点光
+Mistura sólida|Hard mix|Mezcla sólida|Mélange maximal|Harte Mischung|ハードミックス|实色混合
+Cor mais escura|Darker colour|Color más oscuro|Couleur plus foncée|Dunklere Farbe|より暗い色|深色
+Cor mais clara|Lighter colour|Color más claro|Couleur plus claire|Hellere Farbe|より明るい色|浅色
+Dissolver|Dissolve|Disolver|Dissoudre|Auflösen|ディザ合成|溶解
+Gráfico|Graphic|Gráfico|Graphisme|Grafik|グラフィック|图形
+Adicionar camada vazia|Add empty layer|Añadir capa vacía|Ajouter un calque vide|Leere Ebene hinzufügen|空のレイヤーを追加|添加空图层
+Ou comece com uma cor ou um efeito:|Or start with a colour or an effect:|O empieza con un color o un efecto:|Ou commencez par une couleur ou un effet :|Oder beginne mit einer Farbe oder einem Effekt:|または色やエフェクトから始める:|或从颜色或效果开始:
+Inteira|Full|Entera|Entière|Ganz|全体|完整
+Círculo|Circle|Círculo|Cercle|Kreis|円|圆形
+Bordas suaves|Soft edges|Bordes suaves|Bords doux|Weiche Kanten|ぼかした縁|柔和边缘
+Oval suave|Soft oval|Óvalo suave|Ovale doux|Weiches Oval|ぼかした楕円|柔和椭圆
+Sem animação|No animation|Sin animación|Sans animation|Keine Animation|アニメーションなし|无动画
+Crescer|Grow|Crecer|Grandir|Wachsen|拡大|放大
+Vir da esquerda|From the left|Desde la izquierda|Depuis la gauche|Von links|左から|从左侧进入
+Vir da direita|From the right|Desde la derecha|Depuis la droite|Von rechts|右から|从右侧进入
+Vir de baixo|From below|Desde abajo|Depuis le bas|Von unten|下から|从下方进入
+Virar em 3D|Flip in 3D|Girar en 3D|Retourner en 3D|In 3D umdrehen|3Dで反転|3D翻转
+Girar e crescer|Spin and grow|Girar y crecer|Tourner et grandir|Drehen und wachsen|回転しながら拡大|旋转放大
+Cor pronta|Ready-made colour|Color listo|Couleur prête|Fertige Farbe|カラープリセット|现成调色
+Músicas livres do Free Music Archive e do Incompetech. Precisa de internet só para ouvir ou trazer; depois ela fica no projeto.|Free music from the Free Music Archive and Incompetech. Internet is only needed to listen or add; after that it stays in the project.|Música libre del Free Music Archive y de Incompetech. Solo hace falta internet para escuchar o traer; después se queda en el proyecto.|Musique libre du Free Music Archive et d’Incompetech. Internet ne sert qu’à écouter ou ajouter ; ensuite elle reste dans le projet.|Freie Musik aus dem Free Music Archive und von Incompetech. Internet ist nur zum Anhören oder Hinzufügen nötig; danach bleibt sie im Projekt.|Free Music ArchiveとIncompetechのフリー音楽です。インターネットは試聴と追加のときだけ必要で、その後はプロジェクトに残ります。|来自 Free Music Archive 和 Incompetech 的免费音乐。只有试听或添加时需要联网;之后保存在项目中。
+Até {memory} GB. A faixa verde na régua mostra o que já toca sem engasgos.|Up to {memory} GB. The green strip on the ruler shows what already plays smoothly.|Hasta {memory} GB. La franja verde de la regla muestra lo que ya se reproduce sin tirones.|Jusqu’à {memory} Go. La bande verte sur la règle montre ce qui se lit déjà sans saccades.|Bis zu {memory} GB. Der grüne Streifen im Lineal zeigt, was schon ruckelfrei läuft.|最大{memory} GB。ルーラーの緑の帯は、なめらかに再生できる部分です。|最多 {memory} GB。标尺上的绿条表示已可流畅播放的部分。
+Deixar os efeitos prontos na memória enquanto o cursor está parado|Prepare effects in memory while the playhead is still|Preparar los efectos en memoria mientras el cursor está quieto|Préparer les effets en mémoire quand la tête de lecture est à l’arrêt|Effekte im Speicher vorbereiten, während der Abspielkopf steht|再生ヘッドの停止中にエフェクトをメモリーに準備する|播放头静止时在内存中预先准备效果
+Forma de quatro dimensões: ela gira também no eixo que não enxergamos, e o que se vê é a sombra dela em 3D.|Four-dimensional shape: it also turns around the axis we cannot see, and what you see is its shadow in 3D.|Forma de cuatro dimensiones: también gira en el eje que no vemos, y lo que se ve es su sombra en 3D.|Forme à quatre dimensions : elle tourne aussi sur l’axe invisible, et l’on voit son ombre en 3D.|Vierdimensionale Form: Sie dreht sich auch um die unsichtbare Achse; zu sehen ist ihr Schatten in 3D.|四次元の図形です。見えない軸でも回転し、見えているのはその3Dの影です。|四维形状:它也绕着我们看不见的轴旋转,看到的是它在三维中的影子。
+Ajustes|Settings|Ajustes|Réglages|Einstellungen|調整|调整
+Foco redondo|Round focus|Enfoque redondo|Mise au point ronde|Runder Fokus|円形フォーカス|圆形对焦
+Desfoque anamórfico|Anamorphic blur|Desenfoque anamórfico|Flou anamorphique|Anamorphotische Unschärfe|アナモルフィックぼかし|变形宽银幕模糊
+Lente antiga em espiral|Swirly vintage lens|Lente antigua en espiral|Vieil objectif tourbillonnant|Altes Wirbelobjektiv|渦巻くオールドレンズ|旋焦老镜头
+Centro nítido|Sharp centre|Centro nítido|Centre net|Scharfe Mitte|中心のくっきり範囲|清晰中心
+Rastro em camadas|Layered trail|Estela en capas|Traînée en couches|Geschichtete Spur|重なる残像|分层拖影
+Risco anamórfico|Anamorphic streak|Destello anamórfico|Traînée anamorphique|Anamorphotischer Streifen|アナモルフィックの光条|变形镜头光条
+Brilho de sonho|Dreamy glow|Brillo de ensueño|Lueur de rêve|Traumleuchten|夢のような輝き|梦幻柔光
+Reflexos de piscina|Pool reflections|Reflejos de piscina|Reflets de piscine|Poolreflexe|プールの反射|泳池波光
+Aurora boreal|Northern lights|Aurora boreal|Aurore boréale|Nordlicht|オーロラ|北极光
+Luz de sirene|Siren light|Luz de sirena|Lumière de gyrophare|Blaulicht|サイレンの光|警灯
+Lâmpada falhando|Flickering lamp|Lámpara fallando|Lampe qui vacille|Flackernde Lampe|ちらつく電球|闪烁的灯
+Ritmo|Rhythm|Ritmo|Rythme|Rhythmus|リズム|节奏
+Luz da janela|Window light|Luz de ventana|Lumière de fenêtre|Fensterlicht|窓の光|窗光
+Sombra de folhas|Leaf shadows|Sombra de hojas|Ombre de feuilles|Blätterschatten|葉の影|树叶阴影
+Lente suja|Dirty lens|Lente sucia|Objectif sale|Schmutzige Linse|汚れたレンズ|脏镜头
+Sujeira|Dirt|Suciedad|Saleté|Schmutz|汚れ|污渍
+Sol baixo|Low sun|Sol bajo|Soleil bas|Tiefe Sonne|低い太陽|低角度阳光
+Projetor de sala|Room projector|Proyector de sala|Projecteur de salle|Raumprojektor|部屋の映写機|室内投影
+Contraluz|Backlight|Contraluz|Contre-jour|Gegenlicht|逆光|逆光
+Folhas caindo|Falling leaves|Hojas cayendo|Feuilles qui tombent|Fallende Blätter|落ち葉|落叶
+Purpurina|Glitter|Purpurina|Poudre pailletée|Glitzerstaub|グリッター|闪粉
+Cinzas no ar|Ash in the air|Ceniza en el aire|Cendres dans l’air|Asche in der Luft|舞う灰|空中灰烬
+Tempestade de areia|Sandstorm|Tormenta de arena|Tempête de sable|Sandsturm|砂嵐|沙尘暴
+Fundo do mar|Under the sea|Fondo del mar|Fond marin|Meeresgrund|海の底|海底
+Eletricidade|Electricity|Electricidad|Électricité|Elektrizität|電気|电流
+Raios|Rays|Rayos|Rayons|Strahlen|光線|射线
+Pixels subindo|Rising pixels|Píxeles subiendo|Pixels montants|Aufsteigende Pixel|昇るピクセル|上升像素
+Plasma|Plasma|Plasma|Plasma|Plasma|プラズマ|等离子
+Estátua de ouro|Golden statue|Estatua de oro|Statue d’or|Goldstatue|黄金の像|金色雕像
+Metal líquido|Liquid metal|Metal líquido|Métal liquide|Flüssiges Metall|液体金属|液态金属
+Mármore|Marble|Mármol|Marbre|Marmor|大理石|大理石
+Veios|Veins|Vetas|Veines|Adern|筋模様|纹理
+Massinha|Modelling clay|Plastilina|Pâte à modeler|Knete|粘土|橡皮泥
+Anime|Anime|Anime|Anime|Anime|アニメ塗り|动漫
+Cores vivas|Vivid colours|Colores vivos|Couleurs vives|Kräftige Farben|鮮やかさ|鲜艳色彩
+Lápis de cor|Coloured pencil|Lápices de colores|Crayons de couleur|Buntstift|色鉛筆|彩色铅笔
+Ponto cruz|Cross-stitch|Punto de cruz|Point de croix|Kreuzstich|クロスステッチ|十字绣
+Azulejo|Glazed tile|Azulejo|Carreau de faïence|Kachel|装飾タイル|瓷砖
+Papel recortado|Paper cut-out|Papel recortado|Papier découpé|Papierschnitt|切り絵|剪纸
+Camadas|Layers|Capas|Couches|Ebenen|層|层数
+Sombra|Shadow|Sombra|Ombre|Schatten|影|阴影
+Linhas de som|Sound lines|Líneas de sonido|Lignes de son|Klanglinien|音の線|声波线条
+Silhueta|Silhouette|Silueta|Silhouette|Silhouette|シルエット|剪影
+Ciberpunk|Cyberpunk|Ciberpunk|Cyberpunk|Cyberpunk|サイバーパンク|赛博朋克
+Triângulos|Triangles|Triángulos|Triangles|Dreiecke|三角形|三角形
+Globo de espelhos|Mirror ball|Bola de espejos|Boule à facettes|Spiegelkugel|ミラーボール|镜面球
+Super 8|Super 8|Súper 8|Super 8|Super 8|スーパー8|超8胶片
+Computador antigo|Old computer|Ordenador antiguo|Vieil ordinateur|Alter Computer|昔のコンピューター|老式电脑
+Dezesseis cores|Sixteen colours|Dieciséis colores|Seize couleurs|Sechzehn Farben|16色|十六色
+Vídeo muito comprimido|Over-compressed video|Vídeo muy comprimido|Vidéo trop compressée|Stark komprimiertes Video|圧縮しすぎた動画|过度压缩视频
+Saltos|Jumps|Saltos|Sauts|Sprünge|飛び|跳动
+Sinal fraco|Weak signal|Señal débil|Signal faible|Schwaches Signal|弱い電波|信号微弱
+Chuvisco|Static|Nieve de TV|Neige|Rauschen|砂嵐ノイズ|雪花噪点
+Foto desbotada|Faded photo|Foto descolorida|Photo délavée|Verblasstes Foto|色あせた写真|褪色照片
+Marcas|Marks|Marcas|Marques|Spuren|跡|痕迹
+Bola de cristal|Crystal ball|Bola de cristal|Boule de cristal|Kristallkugel|水晶玉|水晶球
+Vidro líquido|Liquid glass|Vidrio líquido|Verre liquide|Flüssiges Glas|液体ガラス|液态玻璃
+Espiral infinita|Infinite spiral|Espiral infinita|Spirale infinie|Endlose Spirale|無限の渦|无限螺旋
+Braços|Arms|Brazos|Bras|Arme|腕の数|旋臂
+Globo|Globe|Globo|Globe terrestre|Globus|地球儀|地球仪
+Cubo giratório|Spinning cube|Cubo giratorio|Cube tournant|Drehender Würfel|回る立方体|旋转立方体
+Sala de espelhos|Hall of mirrors|Sala de espejos|Galerie des miroirs|Spiegelkabinett|鏡の部屋|镜子房间
+Curvar|Bend|Curvar|Courber|Biegen|曲げる|弯曲
+Ondular|Ripple|Ondular|Onduler|Wellen schlagen|波打つ|波动
+Torcer|Twist|Torcer|Tordre|Verdrehen|ねじる|扭曲
+Torção|Torsion|Torsión|Torsion|Verdrehung|ねじれ|扭转量
+Foto com profundidade|Photo with depth|Foto con profundidad|Photo avec profondeur|Foto mit Tiefe|奥行きのある写真|景深照片
+Câmera em volta|Orbiting camera|Cámara alrededor|Caméra en orbite|Umkreisende Kamera|回り込むカメラ|环绕镜头
+Amplitude|Amplitude|Amplitud|Amplitude|Amplitude|振れ幅|幅度
+Proximidade|Closeness|Cercanía|Proximité|Nähe|近さ|接近度
+Vertigem|Vertigo|Vértigo|Vertige|Schwindel|めまい|眩晕
+Giro na batida|Spin on the beat|Giro al compás|Rotation sur le rythme|Drehung im Takt|ビートで回転|随节拍旋转
+Por minuto|Per minute|Por minuto|Par minute|Pro Minute|1分あたり|每分钟
+Clarão na batida|Flash on the beat|Destello al compás|Flash sur le rythme|Blitz im Takt|ビートで閃光|随节拍闪光
+Cores na batida|Colours on the beat|Colores al compás|Couleurs sur le rythme|Farben im Takt|ビートで色変化|随节拍变色
+Quadro a quadro|Frame by frame|Fotograma a fotograma|Animation en volume|Einzelbildanimation|コマ撮り|逐帧动画
+Televisão antiga|Old television|Televisor antiguo|Vieille télévision|Alter Fernseher|古いテレビ|老式电视
+Janela de navegador|Browser window|Ventana de navegador|Fenêtre de navigateur|Browserfenster|ブラウザーの窓|浏览器窗口
+Claro|Light|Claro|Clair|Hell|明るい|浅色主题
+Selo postal|Postage stamp|Sello postal|Timbre-poste|Briefmarke|切手|邮票
+Quadro de gibi|Comic panel|Viñeta de cómic|Case de BD|Comicbild|漫画のコマ|漫画格
+Moldura de pincel|Brush frame|Marco de pincel|Cadre au pinceau|Pinselrahmen|筆の枠|笔刷边框
+Aspereza|Roughness|Aspereza|Rugosité|Rauheit|粗さ|粗糙度
+Linhas de composição|Composition lines|Líneas de composición|Lignes de composition|Kompositionslinien|構図線|构图线
+Tipo|Type|Tipo|Type|Typ|種類|类型
+Visor de drone|Drone viewfinder|Visor de dron|Écran de drone|Drohnenanzeige|ドローンの画面|无人机取景
+Mira|Crosshair|Mira|Viseur|Fadenkreuz|照準|准星
+Sala de cinema|Movie theatre|Sala de cine|Salle de cinéma|Kinosaal|映画館|电影院
+Brilho da tela|Screen glow|Brillo de la pantalla|Lueur de l’écran|Leinwandleuchten|画面の光|屏幕光
+Banho de prata|Silver bath|Baño de plata|Bain d’argent|Silberbad|銀残し|银盐留色
+Dia vira noite|Day into night|El día se vuelve noche|Le jour devient nuit|Tag wird Nacht|昼を夜に|白天变夜晚
+Lua|Moon|Luna|Lune|Mond|月|月亮
+Tons pastel|Pastel tones|Tonos pastel|Tons pastel|Pastelltöne|パステル調|粉彩色调
+Revelação trocada|Cross-processed|Revelado cruzado|Traitement croisé|Crossentwicklung|クロス現像|交叉冲印
+Cores ácidas|Acid colours|Colores ácidos|Couleurs acides|Grelle Farben|サイケな色|酸性色彩
+Iridescente|Iridescent|Iridiscente|Irisé|Schillernd|玉虫色|虹彩
+Mapa de cores|Colour map|Mapa de colores|Carte de couleurs|Farbkarte|カラーマップ|颜色映射
+Degradê vivo|Living gradient|Degradado vivo|Dégradé vivant|Lebendiger Verlauf|動くグラデーション|流动渐变
+Variedade|Variety|Variedad|Variété|Vielfalt|色の幅|多样性
+Claridade|Lightness|Claridad|Clarté|Helligkeitsstufe|明度|明度
+Luminária de lava|Lava lamp|Lámpara de lava|Lampe à lave|Lavalampe|ラバランプ|熔岩灯
+Ondas em camadas|Layered waves|Olas en capas|Vagues en couches|Geschichtete Wellen|重なる波|层叠波浪
+Horizonte retrô|Retro horizon|Horizonte retro|Horizon rétro|Retro-Horizont|レトロな地平線|复古地平线
+Raios do sol|Sunburst|Rayos de sol|Rayons du soleil|Sonnenstrahlen|太陽の放射線|太阳放射线
+Transparência|Transparency|Transparencia|Transparence|Transparenz|透明度|透明度
+Pontos de gibi|Comic dots|Puntos de cómic|Points de BD|Comicpunkte|漫画の網点|漫画网点
+Listras correndo|Running stripes|Rayas en marcha|Rayures défilantes|Laufende Streifen|流れるストライプ|滚动条纹
+Mar de pontos|Sea of dots|Mar de puntos|Mer de points|Punktemeer|点の海|点阵之海
+Rede de pontos|Dot network|Red de puntos|Réseau de points|Punktenetz|点のネットワーク|点线网络
+Mapa de relevo|Relief map|Mapa de relieve|Carte en relief|Höhenlinienkarte|地形図|等高线地图
+Facetas|Facets|Facetas|Facettes|Facetten|多面体の面|低多边形
+Anéis hipnóticos|Hypnotic rings|Anillos hipnóticos|Anneaux hypnotiques|Hypnotische Ringe|催眠の輪|催眠圆环
+Colmeia pulsando|Pulsing honeycomb|Panal que late|Ruche qui pulse|Pulsierende Waben|脈打つハニカム|脉动蜂巢
+Placa de circuito|Circuit board|Placa de circuito|Circuit imprimé|Leiterplatte|電子回路|电路板
+Planos cortados|Cut planes|Planos cortados|Plans coupés|Geschnittene Flächen|切り重なる面|切割平面
+Textura|Texture|Textura|Texture|Textur|質感|纹理强度
+Dobras|Folds|Pliegues|Plis|Falten|折り目|褶皱
+Faixa deslizando|Sliding bar|Franja deslizante|Bandeau glissant|Gleitender Balken|滑る帯|滑动横条
+Linha que se desenha|Line that draws itself|Línea que se dibuja|Ligne qui se trace|Sich zeichnende Linie|描かれる線|自动描绘的线
+Grossura|Thickness|Grosor|Épaisseur du trait|Strichstärke|太さ|粗细
+Colchetes|Brackets|Corchetes|Crochets|Klammern|角かっこ|方括号
+Cápsula|Pill|Cápsula|Capsule|Kapsel|カプセル|胶囊
+Faixa inclinada|Slanted bar|Franja inclinada|Bandeau incliné|Schräger Balken|斜めの帯|倾斜横条
+Tarja de jornal|News ticker|Rótulo de noticias|Bandeau d’info|Nachrichtenband|ニューステロップ|新闻条
+Posição|Position|Posición|Position|Position|位置|位置
+Caixa que se desenha|Box that draws itself|Caja que se dibuja|Cadre qui se trace|Sich zeichnender Rahmen|描かれる枠|自动描绘的框
+Fita com pontas|Ribbon with tails|Cinta con puntas|Ruban à pointes|Band mit Enden|端付きリボン|带尾丝带
+Balão de fala|Speech bubble|Globo de diálogo|Bulle de dialogue|Sprechblase|吹き出し|对话气泡
+Ponta|Tail|Punta|Pointe|Spitze|しっぽ|尖角
+Marca-texto|Highlighter|Marcador|Surligneur|Textmarker|蛍光ペン|荧光笔
+Círculo saltando|Popping circle|Círculo que salta|Cercle bondissant|Springender Kreis|飛び出す円|弹出圆形
+Ondas de sinal|Signal waves|Ondas de señal|Ondes de signal|Signalwellen|信号の波|信号波
+Selo estrelado|Star badge|Sello estrellado|Sceau étoilé|Sternsiegel|星形バッジ|星形徽章
+Pontas|Points|Puntas|Pointes|Zacken|角の数|角数
+Seta desenhada|Drawn arrow|Flecha dibujada|Flèche dessinée|Gezeichneter Pfeil|手描き矢印|手绘箭头
+Setas em sequência|Arrow sequence|Flechas en secuencia|Flèches en série|Pfeilfolge|連続矢印|连续箭头
+Círculo à mão|Hand-drawn circle|Círculo a mano|Cercle à la main|Handgezeichneter Kreis|手描きの円|手绘圆圈
+Sublinhado à mão|Hand-drawn underline|Subrayado a mano|Soulignement à la main|Handgezeichnete Unterstreichung|手描きの下線|手绘下划线
+Certo|Correct|Correcto|Juste|Richtig|正解|正确
+Errado|Wrong|Incorrecto|Faux|Falsch|不正解|错误
+Coração batendo|Beating heart|Corazón latiendo|Cœur qui bat|Schlagendes Herz|鼓動するハート|跳动的心
+Marcador de lugar|Place pin|Marcador de lugar|Repère de lieu|Ortsmarke|場所のピン|地点标记
+Explosão de gibi|Comic burst|Explosión de cómic|Explosion de BD|Comic-Explosion|漫画の爆発|漫画爆炸
+Traços|Strokes|Trazos|Traits|Striche|線の数|线条数
+Repetir a cada|Repeat every|Repetir cada|Répéter toutes les|Wiederholen alle|繰り返し間隔|重复间隔
+Pontos em órbita|Orbiting dots|Puntos en órbita|Points en orbite|Kreisende Punkte|周回する点|环绕圆点
+Mancha viva|Living blob|Mancha viva|Tache vivante|Lebendiger Klecks|動くしみ|流动色块
+Formas soltas|Loose shapes|Formas sueltas|Formes éparses|Lose Formen|散らばる図形|散落形状
+Radar|Radar|Radar|Radar|Radar|レーダー|雷达
+Painel futurista|Futuristic panel|Panel futurista|Panneau futuriste|Futuristische Anzeige|未来的パネル|未来面板
+Mira de alvo|Target sight|Mira de blanco|Viseur de cible|Zielvisier|ターゲット照準|目标瞄准
+Barra de progresso|Progress bar|Barra de progreso|Barre de progression|Fortschrittsbalken|進行バー|进度条
+Anel de progresso|Progress ring|Anillo de progreso|Anneau de progression|Fortschrittsring|進行リング|进度环
+Barras de som|Sound bars|Barras de sonido|Barres de son|Klangbalken|サウンドバー|声音柱
+Barras|Bars|Barras|Barres|Balken|バーの数|柱数
+Som em círculo|Circular sound|Sonido en círculo|Son en cercle|Klang im Kreis|円形の音|环形声波
+Onda sonora|Sound wave|Onda sonora|Onde sonore|Schallwelle|音の波形|声波
+Batimento no monitor|Heartbeat monitor|Latido en el monitor|Battement sur moniteur|Herzschlagmonitor|心拍モニター|心电监护
+Contagem de cinema|Film countdown|Cuenta atrás de cine|Décompte de cinéma|Film-Countdown|映画のカウントダウン|电影倒计时
+Gráfico de barras|Bar chart|Gráfico de columnas|Diagramme en barres|Balkendiagramm|棒グラフ|柱状图
+Gráfico de pizza|Pie chart|Gráfico circular|Diagramme circulaire|Kreisdiagramm|円グラフ|饼图
+Buraco|Hole|Agujero|Trou|Loch|穴|中心孔
+Varredura|Scan|Barrido|Balayage|Abtastung|スキャン|扫描
+Cantos animados|Animated corners|Esquinas animadas|Coins animés|Animierte Ecken|動く四隅|动态边角
+Comprimento|Length|Longitud|Longueur|Länge|長さ|长度
+Neon correndo na borda|Neon running along the edge|Neón que recorre el borde|Néon courant sur le bord|Laufendes Neon am Rand|縁を走るネオン|边缘流动霓虹
+Rastro|Trail|Estela|Traînée|Spur|残像|拖尾
+Câmera gravando|Camera recording|Cámara grabando|Caméra en marche|Kameraaufnahme|録画中のカメラ|摄像机录制
+Faixas entrando|Bars sliding in|Franjas entrando|Bandes entrantes|Einfahrende Balken|入ってくる帯|滑入黑边
+Estouro de confete|Confetti burst|Estallido de confeti|Explosion de confettis|Konfettiregen|紙吹雪の爆発|彩纸爆发
+Linhas de ação|Action lines|Líneas de acción|Lignes d’action|Actionlinien|放射集中線|动作线
+Fumaça em anel|Smoke ring|Anillo de humo|Anneau de fumée|Rauchring|煙の輪|烟圈
+Respingo líquido|Liquid splash|Salpicadura líquida|Éclaboussure liquide|Flüssiger Spritzer|液体のしぶき|液体飞溅
+Gotas|Drops|Gotas|Gouttes|Tropfen|しずく|液滴
+Mancha de tinta|Ink blot|Mancha de tinta|Tache d’encre|Tintenklecks|インクのしみ|墨渍
+Brilhos soltos|Loose sparkles|Brillos sueltos|Étincelles éparses|Lose Funkeln|散らばるきらめき|零星闪光
+Clique do mouse|Mouse click|Clic del ratón|Clic de souris|Mausklick|マウスクリック|鼠标点击
+Clicar aos|Click at|Clic a los|Cliquer à|Klick bei|クリック時刻|点击时间
+Escudo de emblema|Emblem shield|Escudo de emblema|Écusson|Wappenschild|エンブレムの盾|徽章盾牌
+Cortina de luz|Light curtain|Cortina de luz|Rideau de lumière|Lichtvorhang|光のカーテン|光幕
+Cortina neon|Neon curtain|Cortina de neón|Rideau de néon|Neonvorhang|ネオンのカーテン|霓虹幕
+Pincel largo|Wide brush|Pincel ancho|Large pinceau|Breiter Pinsel|太い筆|宽笔刷
+Escada|Staircase|Escalera|Escalier|Treppe|階段|阶梯
+Faixas de cor|Colour bands|Franjas de color|Bandes de couleur|Farbbänder|色の帯|彩色条带
+Camadas de papel|Paper layers|Capas de papel|Couches de papier|Papierschichten|紙の層|纸张层叠
+Onda líquida|Liquid wave|Ola líquida|Vague liquide|Flüssige Welle|液体の波|液态波浪
+Diafragma|Aperture|Diafragma|Diaphragme|Blende|絞り|光圈
+Clique da câmera|Camera shutter|Clic de la cámara|Déclic d’appareil|Kameraverschluss|カメラのシャッター|相机快门
+Engrenagem|Gear|Engranaje|Engrenage|Zahnrad|歯車|齿轮
+Trançado|Weave|Trenzado|Tressage|Geflecht|編み込み|编织
+Empurrar elástico|Elastic push|Empuje elástico|Poussée élastique|Elastisches Schieben|弾むプッシュ|弹性推动
+Esticar|Stretch|Estirar|Étirer|Strecken|引き伸ばし|拉伸
+Cobrir com sombra|Cover with shadow|Cubrir con sombra|Couvrir avec ombre|Mit Schatten überdecken|影付きで覆う|带阴影覆盖
+Empurrar com falha|Glitch push|Empuje con fallo|Poussée avec glitch|Schieben mit Störung|グリッチプッシュ|故障推动
+Película pulando|Film jump|Película que salta|Pellicule qui saute|Springender Film|飛ぶフィルム|胶片跳动
+Pêndulo|Pendulum|Péndulo|Pendule|Pendel|振り子|钟摆
+Pilha de fotos|Photo pile|Pila de fotos|Pile de photos|Fotostapel|写真の束|照片堆
+Nuvem|Cloud|Nube|Nuage|Wolke|雲|云朵
+Mais|Plus|Más|Plus|Plus|プラス|加号
+Respingos de tinta|Paint splatters|Salpicaduras de pintura|Éclaboussures de peinture|Farbspritzer|絵の具のしぶき|颜料飞溅
+Triângulos soltos|Loose triangles|Triángulos sueltos|Triangles épars|Lose Dreiecke|散らばる三角形|散落三角形
+Círculo pintado|Painted circle|Círculo pintado|Cercle peint|Gemalter Kreis|塗られた円|涂绘圆形
+Hiperespaço|Hyperspace|Hiperespacio|Hyperespace|Hyperraum|ハイパースペース|超空间
+Buraco de minhoca|Wormhole|Agujero de gusano|Trou de ver|Wurmloch|ワームホール|虫洞
+Troca de foco|Focus shift|Cambio de foco|Changement de mise au point|Fokuswechsel|ピント送り|焦点转移
+Mergulho na lente|Dive into the lens|Zambullida en la lente|Plongée dans l’objectif|Sprung in die Linse|レンズへ飛び込む|钻入镜头
+Mosaico em espiral|Spiral mosaic|Mosaico en espiral|Mosaïque en spirale|Spiralmosaik|渦のモザイク|螺旋马赛克
+Cubo em perspectiva|Cube in perspective|Cubo en perspectiva|Cube en perspective|Würfel in Perspektive|遠近感のある立方体|透视立方体
+Queda em 3D|3D fall|Caída en 3D|Chute en 3D|3D-Fall|3Dの落下|3D坠落
+Bandeira|Flag|Bandera|Drapeau|Flagge|旗|旗帜
+Esfera|Sphere|Esfera|Sphère|Kugel|球|球体
+Persiana em 3D|3D blinds|Persiana en 3D|Stores en 3D|3D-Jalousie|3Dブラインド|3D百叶窗
+Cubos girando|Turning cubes|Cubos girando|Cubes qui tournent|Drehende Würfel|回る立方体たち|旋转方块群
+Sanfona|Accordion|Acordeón|Accordéon|Ziehharmonika|アコーディオン|手风琴
+Virar pó|Turn to dust|Hacerse polvo|Tomber en poussière|Zu Staub zerfallen|塵になる|化为尘埃
+Congelar|Freeze|Congelar|Geler|Einfrieren|凍結|冻结
+Descarga elétrica|Electric discharge|Descarga eléctrica|Décharge électrique|Elektrische Entladung|放電|放电
+Portal de energia|Energy portal|Portal de energía|Portail d’énergie|Energieportal|エネルギーポータル|能量传送门
+Amassar papel|Crumple paper|Arrugar papel|Froisser le papier|Papier zerknüllen|紙を丸める|揉皱纸张
+Código|Code|Código|Code|Code|コード|代码
+Metamorfose|Metamorphosis|Metamorfosis|Métamorphose|Metamorphose|変身|蜕变
+Traço neon|Neon stroke|Trazo de neón|Trait néon|Neonstrich|ネオンの線|霓虹描边
+Tinta escorrendo|Dripping paint|Pintura chorreando|Peinture qui coule|Tropfende Farbe|垂れる絵の具|流淌颜料
+Interferência|Interference|Interferencia|Interférence|Störsignal|干渉|干扰
+Sol na lente|Sun in the lens|Sol en la lente|Soleil dans l’objectif|Sonne in der Linse|レンズの太陽|镜头里的太阳
+Fogos|Fireworks|Fuegos artificiales|Feux d’artifice|Feuerwerk|花火|烟花
+Pó mágico|Magic dust|Polvo mágico|Poussière magique|Magischer Staub|魔法の粉|魔法粉尘
+Dupla exposição|Double exposure|Doble exposición|Double exposition|Doppelbelichtung|二重露光|双重曝光
+Fusão em três tempos|Three-step dissolve|Fundido en tres tiempos|Fondu en trois temps|Dreistufige Überblendung|三段ディゾルブ|三段叠化
+Fusão com respiro|Breathing dissolve|Fundido con respiro|Fondu avec respiration|Atmende Überblendung|呼吸するディゾルブ|呼吸叠化
+Queima de tons|Tone burn|Quemado de tonos|Brûlure des tons|Tonwertbrand|階調の焼き込み|色调灼烧
+4D|4D|4D|4D|4D|4D|4D
+Hipercubo|Hypercube|Hipercubo|Hypercube|Hyperwürfel|超立方体|超立方体
+Hipercubo neon|Neon hypercube|Hipercubo de neón|Hypercube néon|Neon-Hyperwürfel|ネオンの超立方体|霓虹超立方体
+Cristal de 24 faces|24-cell crystal|Cristal de 24 celdas|Cristal à 24 cellules|24-Zell-Kristall|正二十四胞体の結晶|二十四胞体水晶
+Pirâmide impossível|Impossible pyramid|Pirámide imposible|Pyramide impossible|Unmögliche Pyramide|不可能なピラミッド|不可能的金字塔
+Estrela de dezesseis células|Sixteen-cell star|Estrella de dieciséis celdas|Étoile à seize cellules|Sechzehnzell-Stern|正十六胞体の星|十六胞体之星
+Rosca que vira do avesso|Ring that turns inside out|Rosca que se vuelve del revés|Tore qui se retourne|Ring, der sich umstülpt|裏返るトーラス|内外翻转的圆环
+Malha viva|Living mesh|Malla viva|Maillage vivant|Lebendiges Netz|動く網目|流动网格
+Garrafa de Klein|Klein bottle|Botella de Klein|Bouteille de Klein|Kleinsche Flasche|クラインの壺|克莱因瓶
+Laços de Hopf|Hopf rings|Lazos de Hopf|Anneaux de Hopf|Hopf-Ringe|ホップの輪|霍普夫环
+Viagem entre dimensões|Journey between dimensions|Viaje entre dimensiones|Voyage entre les dimensions|Reise zwischen Dimensionen|次元の旅|维度之旅
+Título no hipercubo|Title in the hypercube|Título en el hipercubo|Titre dans l’hypercube|Titel im Hyperwürfel|超立方体のタイトル|超立方体标题
+Hipercubo sem fundo|Hypercube without background|Hipercubo sin fondo|Hypercube sans fond|Hyperwürfel ohne Hintergrund|背景なしの超立方体|无背景超立方体
+Mar de cubos|Sea of cubes|Mar de cubos|Mer de cubes|Würfelmeer|立方体の海|方块之海
+Bolhas de vidro|Glass bubbles|Burbujas de vidrio|Bulles de verre|Glasblasen|ガラスの泡|玻璃气泡
+Dupla hélice|Double helix|Doble hélice|Double hélice|Doppelhelix|二重らせん|双螺旋
+Fitas de cetim|Satin ribbons|Cintas de satén|Rubans de satin|Satinbänder|サテンのリボン|缎带
+Picos à noite|Peaks at night|Picos de noche|Sommets la nuit|Gipfel bei Nacht|夜の峰|夜之山峰
+Voo entre prédios|Flight between buildings|Vuelo entre edificios|Vol entre les immeubles|Flug zwischen Hochhäusern|ビルの間を飛ぶ|楼宇间飞行
+Mola saltitante|Bouncing spring|Muelle saltarín|Ressort bondissant|Hüpfende Feder|跳ねるばね|弹跳弹簧
+Chuva de moedas|Rain of coins|Lluvia de monedas|Pluie de pièces|Münzregen|コインの雨|金币雨
+Terror e suspense|Horror and suspense|Terror y suspense|Horreur et suspense|Horror und Spannung|ホラーとサスペンス|恐怖与悬疑
+Comédia|Comedy|Comedia|Comédie|Komödie|コメディ|喜剧
+Vinhetas|Short stings|Cortinillas|Jingles|Kurze Jingles|ジングル|短片头音乐
+Degradê de fim de tarde|Late afternoon gradient|Degradado de atardecer|Dégradé de fin d’après-midi|Spätnachmittagsverlauf|夕暮れのグラデーション|傍晚渐变
+Degradê do mar|Sea gradient|Degradado del mar|Dégradé marin|Meeresverlauf|海のグラデーション|海洋渐变
+Lava verde|Green lava|Lava verde|Lave verte|Grüne Lava|緑の溶岩|绿色熔岩
+Ondas cor-de-rosa|Pink waves|Olas rosas|Vagues roses|Rosa Wellen|ピンクの波|粉色波浪
+Dunas|Dunes|Dunas|Dunes|Dünen|砂丘|沙丘
+Horizonte azul|Blue horizon|Horizonte azul|Horizon bleu|Blauer Horizont|青い地平線|蓝色地平线
+Raios vermelhos|Red rays|Rayos rojos|Rayons rouges|Rote Strahlen|赤い放射線|红色放射线
+Faixa de aviso|Warning tape|Cinta de aviso|Bande d’avertissement|Warnband|警告テープ|警示条
+Colmeia azul|Blue honeycomb|Panal azul|Ruche bleue|Blaue Waben|青いハニカム|蓝色蜂巢
+Preto liso|Plain black|Negro liso|Noir uni|Reines Schwarz|無地の黒|纯黑
+Nome em faixa|Name on a bar|Nombre en franja|Nom sur bandeau|Name auf Balken|帯付きの名前|横条姓名
+Nomes e legendas|Names and captions|Nombres y rótulos|Noms et légendes|Namen und Bauchbinden|名前とテロップ|姓名与字幕条
+Ana Souza|Ana Souza|Ana Souza|Ana Souza|Ana Souza|Ana Souza|Ana Souza
+Nome em faixa vermelha|Name on a red bar|Nombre en franja roja|Nom sur bandeau rouge|Name auf rotem Balken|赤い帯の名前|红色横条姓名
+Ao vivo|Live|En directo|En direct|Live|生放送|直播中
+Nome com linha|Name with a line|Nombre con línea|Nom avec ligne|Name mit Linie|線付きの名前|带线姓名
+Título entre colchetes|Title in brackets|Título entre corchetes|Titre entre crochets|Titel in Klammern|角かっこのタイトル|方括号标题
+Nome em cápsula|Name in a pill|Nombre en cápsula|Nom en capsule|Name in Kapsel|カプセルの名前|胶囊姓名
+@seucanal|@yourchannel|@tucanal|@votrechaine|@deinkanal|@yourchannel|@你的频道
+Cápsula cor-de-rosa|Pink pill|Cápsula rosa|Capsule rose|Rosa Kapsel|ピンクのカプセル|粉色胶囊
+Novidade|New|Novedad|Nouveauté|Neuheit|新着|新品
+Cápsula vazada|Outlined pill|Cápsula con contorno|Capsule en contour|Kapsel mit Kontur|輪郭だけのカプセル|空心胶囊
+Saiba mais|Learn more|Más información|En savoir plus|Mehr erfahren|詳しく見る|了解更多
+Faixa esportiva|Sports bar|Franja deportiva|Bandeau sportif|Sportbalken|スポーツ風の帯|体育横条
+FINAL|FINAL|FINAL|FINALE|FINALE|決勝|决赛
+Faixa de equipe|Team bar|Franja de equipo|Bandeau d’équipe|Teambalken|チームの帯|球队横条
+VISITANTE|AWAY|VISITANTE|VISITEURS|GAST|ビジター|客队
+Acompanhe ao vivo|Follow it live|Síguelo en directo|Suivez en direct|Live dabei|生中継中|正在直播
+Título em caixa|Title in a box|Título en caja|Titre encadré|Titel im Rahmen|枠付きタイトル|方框标题
+O CAMINHO|THE PATH|EL CAMINO|LE CHEMIN|DER WEG|道のり|征途
+Título em fita|Title on a ribbon|Título en cinta|Titre sur ruban|Titel auf Band|リボンのタイトル|丝带标题
+Parabéns!|Congratulations!|¡Felicidades!|Félicitations !|Glückwunsch!|おめでとう!|恭喜!
+Oi, tudo bem?|Hi, how are you?|Hola, ¿qué tal?|Salut, ça va ?|Hi, wie geht’s?|やあ、元気?|嗨,你好吗?
+Texto com marca-texto|Highlighted text|Texto resaltado|Texte surligné|Markierter Text|蛍光ペンの文字|荧光笔文字
+muito importante|very important|muy importante|très important|sehr wichtig|とても大事|非常重要
+Emblema com número|Badge with number|Emblema con número|Emblème avec numéro|Emblem mit Nummer|番号付きエンブレム|数字徽章
+Selo com texto|Seal with text|Sello con texto|Sceau avec texte|Siegel mit Text|文字入りバッジ|文字印章
+NOVO|NEW|NUEVO|NOUVEAU|NEU|新登場|全新
+Explosão com texto|Burst with text|Explosión con texto|Explosion avec texte|Explosion mit Text|文字入りの爆発|文字爆炸
+BOOM!|BOOM!|¡BOOM!|BOUM !|BUMM!|ドカーン!|轰!
+Formas e sinais|Shapes and signs|Formas y señales|Formes et signes|Formen und Zeichen|図形と記号|形状与符号
+Seta branca|White arrow|Flecha blanca|Flèche blanche|Weißer Pfeil|白い矢印|白色箭头
+Arraste para cima|Swipe up|Desliza hacia arriba|Balayez vers le haut|Nach oben wischen|上にスワイプ|向上滑动
+Painéis e medidores|Panels and meters|Paneles y medidores|Panneaux et jauges|Anzeigen und Messgeräte|パネルとメーター|面板与仪表
+Painel âmbar|Amber panel|Panel ámbar|Panneau ambre|Bernstein-Anzeige|琥珀色のパネル|琥珀色面板
+Molduras|Frames|Marcos|Cadres|Rahmen|フレーム枠|边框
+Elementos|Elements|Elementos|Éléments|Elemente|エレメント|元素
