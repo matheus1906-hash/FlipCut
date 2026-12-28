@@ -3,7 +3,7 @@ import { tr } from '../i18n';
 import { $, h, messageOf, plain, toast } from './dom';
 import { Thumbs } from './thumbs';
 
-/** `still`: miniatura pronta, para o que é pesado demais para desenhar na hora. */
+/** Sem `category`, aparece em todas. `still`: miniatura pronta, para o que é pesado demais para desenhar na hora. */
 export interface GalleryItem { id: string; label: string; category: string; still?: string; /** Versão animada, se não for a do próprio `still`. */ motion?: string; /** Assunto: segunda linha do cartão e segundo filtro. */ detail?: string }
 export type Sample = Partial<Side> | { transition: string };
 export interface GalleryOptions {
@@ -106,7 +106,7 @@ export function gallery(items: readonly GalleryItem[], { onPick, sample, drag, t
     visible.disconnect();
     waiting = [];
     const words = plain(search.value).split(/\s+/);
-    found = items.filter(i => (!category || i.category === category) && (!detail || i.detail === detail) && words.every(w => plain(`${tr(i.label)} ${i.label} ${i.detail ? tr(i.detail) : ''}`).includes(w)));
+    found = items.filter(i => (!category || !i.category || i.category === category) && (!detail || i.detail === detail) && words.every(w => plain(`${tr(i.label)} ${i.label} ${i.detail ? tr(i.detail) : ''}`).includes(w)));
     shown = 0;
     grid.replaceChildren(...found.length ? [] : [h('p', { className: 'hint' }, tr('Nada encontrado. Tente outra palavra.'))]);
     grid.classList.toggle('names', !sample && !items.some(i => i.still));

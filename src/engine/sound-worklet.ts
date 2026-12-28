@@ -1,16 +1,11 @@
 // Etapas de som que dependem de cada amostra. Roda na linha de áudio, sem acesso a mais nada do app.
 import type { LiveMode } from '../core/catalog/audio';
+import { STUDIO, hold, lin, toDb, type Process } from './sound-live';
 
 declare const sampleRate: number;
 declare function registerProcessor(name: string, type: unknown): void;
 declare class AudioWorkletProcessor { readonly port: MessagePort }
 
-const lin = (db: number) => 10 ** (db / 20);
-const toDb = (v: number) => 20 * Math.log10(Math.max(v, 1e-6));
-/** Quanto do valor anterior fica a cada amostra, para um tempo em segundos. */
-const hold = (seconds: number) => Math.exp(-1 / Math.max(1, seconds * sampleRate));
-
-type Process = (x: Float32Array, y: Float32Array, n: number) => void;
 interface Options { mode: LiveMode; values: number[]; at: number }
 
 /** Os dois canais recebem o mesmo ganho, para a imagem estéreo não andar. */
@@ -190,7 +185,7 @@ function slice([bpm, open]: number[], at: number) {
   });
 }
 
-const MAKERS: Record<LiveMode, (v: number[], at: number) => Process> = { gate, limit, level, transient, denoise, deess, crush, hum, follow, slice };
+const MAKERS: Record<LiveMode, (v: number[], at: number) => Process> = { gate, limit, level, transient, denoise, deess, crush, hum, follow, slice, ...STUDIO };
 
 registerProcessor('flipcut-live', class extends AudioWorkletProcessor {
   private run: Process;

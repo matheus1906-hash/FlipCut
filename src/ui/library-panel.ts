@@ -1,5 +1,5 @@
 import { AUDIO_EFFECTS } from '../core/catalog/audio';
-import { AUDIO_PRESETS } from '../core/catalog/audio-presets';
+import { PRESET_CHOICES } from '../core/catalog/audio-presets';
 import { allEffects, defaultValues, effectById } from '../core/catalog/effects';
 import { GRAPHICS } from '../core/catalog/graphics';
 import { LOOKS, nodeFromLook } from '../core/catalog/looks';
@@ -83,7 +83,7 @@ export class LibraryPanel {
       return [h('div', { className: 'switch' }, ...BANKS.map(([id, label]) => h('button', { 'aria-pressed': id === this.bank, onclick: () => { this.bank = id; this.render(); } }, tr(label)))), body];
     },
     sound: () => {
-      const list: readonly GalleryItem[] = this.soundKind === 'preset' ? AUDIO_PRESETS : AUDIO_EFFECTS, kind = this.soundKind === 'preset' ? 'sound-preset' as const : 'sound' as const;
+      const list: readonly GalleryItem[] = this.soundKind === 'preset' ? PRESET_CHOICES : AUDIO_EFFECTS, kind = this.soundKind === 'preset' ? 'sound-preset' as const : 'sound' as const;
       return [h('div', { className: 'switch' }, ...(['preset', 'effect'] as const).map(k => h('button', { 'aria-pressed': k === this.soundKind, onclick: () => { this.soundKind = k; this.render(); } },
         tr(k === 'preset' ? 'Predefinições' : 'Efeitos de som')))), gallery(list, { drag: kind, onPick: id => this.hooks.apply(kind, id) })];
     },

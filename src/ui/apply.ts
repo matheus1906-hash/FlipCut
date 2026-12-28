@@ -1,5 +1,5 @@
 // Leva um item do catálogo para o projeto: por clique, no clipe escolhido, ou solto na linha do tempo.
-import { effectsOfPreset, AUDIO_PRESETS, makeAudioEffect } from '../core/catalog/audio-presets';
+import { makeAudioEffect, presetById } from '../core/catalog/audio-presets';
 import { defaultValues, effectById } from '../core/catalog/effects';
 import { graphicById, sideOfGraphic } from '../core/catalog/graphics';
 import { LOOKS, nodeFromLook } from '../core/catalog/looks';
@@ -32,7 +32,7 @@ export class Applier {
     if (kind === 'scene') { this.addScene(id, target); return; }
     const channel = target.clip ? null : this.ctx.channel();
     if (channel && (kind === 'sound' || kind === 'sound-preset')) {
-      this.store.update(p => { const c = channelOf(p, channel); if (c) c.audio = kind === 'sound' ? [...c.audio, makeAudioEffect(id)] : effectsOfPreset(AUDIO_PRESETS.find(x => x.id === id)!); });
+      this.store.update(p => { const c = channelOf(p, channel); if (c) c.audio = kind === 'sound' ? [...c.audio, makeAudioEffect(id)] : presetById(id); });
       return;
     }
     const clip = this.clipFor(target, kind);
@@ -48,7 +48,7 @@ export class Applier {
     effect: id => s => { s.effects.push({ type: id, on: true, values: defaultValues(effectById(id)!) }); },
     look: id => s => { s.nodes.push(nodeFromLook(LOOKS.find(l => l.id === id)!)); },
     sound: id => s => { s.audio.push(makeAudioEffect(id)); },
-    'sound-preset': id => s => { s.audio = effectsOfPreset(AUDIO_PRESETS.find(x => x.id === id)!); },
+    'sound-preset': id => s => { s.audio = presetById(id); },
     transition: id => (_, c) => { c.transition = { type: id, duration: c.transition?.duration ?? TRANSITION }; },
   };
 

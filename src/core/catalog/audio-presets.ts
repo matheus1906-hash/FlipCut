@@ -1,16 +1,12 @@
 // Predefinições de som: sequências prontas dos efeitos do catálogo. Só guardam o que difere do padrão.
 import type { Effect } from '../types';
 import { audioById } from './audio';
+import { group, type AudioPreset } from './audio-preset-define';
+import { STUDIO_PRESETS } from './audio-presets-studio';
 
-export type AudioPresetCategory = 'Voz' | 'Limpeza' | 'Personagens' | 'Aparelhos' | 'Lugares' | 'Música' | 'Instrumentos' | 'Cinema' | 'Final';
-/** Cada etapa: id do efeito e, na ordem dos parâmetros, os valores que mudam (`null` mantém o padrão). */
-type Step = [string, ...(number | null)[]];
-export interface AudioPreset { id: string; label: string; category: AudioPresetCategory; steps: Step[] }
+export type { AudioPreset, AudioPresetCategory } from './audio-preset-define';
 
-const group = (category: AudioPresetCategory, rows: [string, string, ...Step[]][]): AudioPreset[] =>
-  rows.map(([id, label, ...steps]) => ({ id, label, category, steps }));
-
-export const AUDIO_PRESETS: AudioPreset[] = [
+const BASE: AudioPreset[] = [
   ...group('Voz', [
     ['voice-podcast', 'Podcast', ['low-cut', 80], ['mud-cut', 3], ['compressor', -26, 3.5, 6, 140, 6], ['presence', 3], ['de-esser'], ['limiter', -1]],
     ['voice-radio', 'Locutor de rádio', ['low-cut', 60], ['bass-boost', 5, 110], ['compressor', -30, 5, 3, 120, 9], ['presence', 4], ['air', 3], ['limiter', -1]],
@@ -165,6 +161,7 @@ export const AUDIO_PRESETS: AudioPreset[] = [
     ['master-phone', 'Para ouvir no celular', ['low-cut', 110], ['presence', 3, 2600], ['multiband', .6], ['limiter', -1, 4]],
   ]),
 ];
+export const AUDIO_PRESETS: AudioPreset[] = [...BASE, ...STUDIO_PRESETS];
 
 /** Um efeito com os valores padrão, trocando os que vierem em `values`. */
 export function makeAudioEffect(id: string, values: (number | null)[] = []): Effect {
@@ -172,3 +169,10 @@ export function makeAudioEffect(id: string, values: (number | null)[] = []): Eff
   return { type: id, on: true, values: type.params.map((q, i) => values[i] ?? q.initial) };
 }
 export const effectsOfPreset = (p: AudioPreset): Effect[] => p.steps.map(([id, ...values]) => makeAudioEffect(id, values));
+
+/** Escolha que deixa o som como foi gravado. Vem antes das predefinições, em qualquer categoria. */
+export const NO_PRESET = 'none';
+export const PRESET_CHOICES = [{ id: NO_PRESET, label: 'Nenhuma', category: '' }, ...AUDIO_PRESETS];
+const byId = new Map(AUDIO_PRESETS.map(p => [p.id, p]));
+/** Efeitos da predefinição escolhida; para `NO_PRESET`, nenhum. */
+export const presetById = (id: string): Effect[] => { const found = byId.get(id); return found ? effectsOfPreset(found) : []; };

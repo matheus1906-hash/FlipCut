@@ -2694,3 +2694,429 @@ Painéis e medidores|Panels and meters|Paneles y medidores|Panneaux et jauges|An
 Painel âmbar|Amber panel|Panel ámbar|Panneau ambre|Bernstein-Anzeige|琥珀色のパネル|琥珀色面板
 Molduras|Frames|Marcos|Cadres|Rahmen|フレーム枠|边框
 Elementos|Elements|Elementos|Éléments|Elemente|エレメント|元素
+# Predefinições de som de estúdio
+Âncora de jornal|News anchor|Presentador de noticias|Présentateur du JT|Nachrichtensprecher|ニュースキャスター|新闻主播
+Comercial de TV|TV commercial|Anuncio de TV|Pub télé|Fernsehwerbung|テレビCM|电视广告
+Aula gravada|Recorded lesson|Clase grabada|Cours enregistré|Aufgezeichneter Unterricht|収録授業|录播课
+Transmissão ao vivo|Live stream|Directo|Diffusion en direct|Livestream|ライブ配信|直播
+ASMR|ASMR|ASMR|ASMR|ASMR|ASMR|ASMR
+Meditação guiada|Guided meditation|Meditación guiada|Méditation guidée|Geführte Meditation|誘導瞑想|引导冥想
+Contador de histórias|Storyteller|Cuentacuentos|Conteur|Geschichtenerzähler|語り部|讲故事的人
+Treinador|Coach|Entrenador|Entraîneur|Trainer|コーチ|教练
+Narrador esportivo|Sports commentator|Narrador deportivo|Commentateur sportif|Sportkommentator|スポーツ実況|体育解说
+Poesia|Poetry|Poesía|Poésie|Gedicht|詩の朗読|诗歌朗诵
+Programa da madrugada|Late-night show|Programa nocturno|Émission de nuit|Nachtsendung|深夜番組|深夜节目
+Voz recortada|Crisp voice|Voz nítida|Voix incisive|Knackige Stimme|歯切れのよい声|清脆人声
+Voz encorpada|Full-bodied voice|Voz con cuerpo|Voix charnue|Volle Stimme|厚みのある声|饱满人声
+Dar peso à voz fina|Add weight to a thin voice|Dar peso a una voz fina|Étoffer une voix fine|Dünne Stimme stärken|細い声に厚みを|给单薄的声音加厚
+Tirar voz anasalada|Fix nasal voice|Quitar voz nasal|Corriger une voix nasillarde|Näseln entfernen|鼻声を直す|去鼻音
+Vídeo infantil|Kids video|Vídeo infantil para niños|Vidéo pour enfants|Kindervideo|キッズ動画|儿童视频
+Dois microfones|Two microphones|Dos micrófonos|Deux micros|Zwei Mikrofone|2本のマイク|双麦克风
+Entrevista por telefone|Phone interview|Entrevista telefónica|Interview par téléphone|Telefoninterview|電話インタビュー|电话采访
+Vídeo de empresa|Corporate video|Vídeo corporativo|Vidéo d’entreprise|Firmenvideo|企業動画|企业视频
+Notícia urgente|Breaking news|Última hora|Flash info|Eilmeldung|速報|突发新闻
+Afinação de sucesso|Hit-song tuning|Afinación de éxito|Autotune de tube|Hit-Tuning|ヒット曲のケロケロ声|热门电音嗓
+Afinação discreta|Subtle tuning|Afinación discreta|Accordage discret|Dezentes Tuning|さりげない補正|自然修音
+Trap|Trap|Trap|Trap|Trap|トラップ|陷阱说唱
+Trap sombrio|Dark trap|Trap oscuro|Trap sombre|Dunkler Trap|ダークトラップ|暗黑陷阱
+Pop brilhante|Bright pop|Pop brillante|Pop éclatante|Strahlender Pop|輝くポップ|明亮流行
+R&B suave|Smooth R&B|R&B suave y cálido|R&B doux|Sanfter R&B|なめらかR&B|柔滑R&B
+Gospel|Gospel|Góspel|Gospel|Gospel|ゴスペル|福音
+Sertanejo|Country|Country latino|Country américaine|Country-Musik|カントリー|乡村
+Samba de roda|Samba circle|Rueda de samba|Ronde de samba|Samba-Runde|サンバの輪|桑巴围圈
+Vocal de rock|Rock vocal|Voz de rock|Voix rock|Rockgesang|ロックボーカル|摇滚人声
+Gutural|Growl vocal|Gutural de metal|Chant guttural|Growl|デスボイス|死嗓
+Ópera|Opera|Ópera lírica|Opéra|Oper|オペラ|歌剧
+Jazz à meia-luz|Late-night jazz|Jazz a media luz|Jazz feutré|Jazz bei Kerzenlicht|夜更けのジャズ|午夜爵士
+Voz e violão|Voice and guitar|Voz y guitarra|Guitare-voix|Stimme und Gitarre|弾き語り|弹唱
+Coral de igreja|Church choir|Coro de iglesia|Chœur d’église|Kirchenchor|聖歌隊|教堂合唱团
+Harmonia alegre|Happy harmony|Armonía alegre|Harmonie joyeuse|Fröhliche Harmonie|明るいハモリ|欢快和声
+Harmonia triste|Sad harmony|Armonía triste|Harmonie triste|Traurige Harmonie|切ないハモリ|忧伤和声
+Cantando no chuveiro|Singing in the shower|Cantando en la ducha|Chanter sous la douche|Singen unter der Dusche|シャワーで熱唱|浴室歌手
+Balada dos anos 80|80s ballad|Balada de los 80|Ballade des années 80|80er-Ballade|80年代バラード|80年代情歌
+Vocal lo-fi|Lo-fi vocal|Voz lo-fi|Voix lo-fi|Lo-Fi-Gesang|ローファイボーカル|低保真人声
+Limpeza rápida de voz|Quick voice cleanup|Limpieza rápida de voz|Nettoyage rapide de la voix|Schnelle Stimmreinigung|声のクイック補正|快速清理人声
+Limpeza pesada de voz|Heavy voice cleanup|Limpieza intensa de voz|Nettoyage intensif de la voix|Starke Stimmreinigung|声の強力補正|强力清理人声
+Tirar eco|Remove echo|Quitar eco|Retirer l’écho|Echo entfernen|エコー除去|去回声
+Gravado no banheiro|Recorded in a bathroom|Grabado en el baño|Enregistré dans une salle de bains|Im Bad aufgenommen|浴室での録音|在浴室录制
+Estalos de disco|Record clicks|Chasquidos de disco|Craquements de disque|Plattenknistern|レコードのノイズ|唱片爆音
+Respiração forte|Heavy breathing|Respiración fuerte|Respiration forte|Lautes Atmen|息が大きい|呼吸声过大
+Barulhos de boca|Mouth noises|Ruidos de boca|Bruits de bouche|Mundgeräusche|リップノイズ|口水音
+Computador barulhento|Noisy computer|Ordenador ruidoso|Ordinateur bruyant|Lauter Computer|うるさいパソコン|嘈杂的电脑
+Gravado no carro|Recorded in the car|Grabado en el coche|Enregistré en voiture|Im Auto aufgenommen|車内での録音|在车里录制
+Gente ao fundo|People in the background|Gente de fondo|Gens en arrière-plan|Leute im Hintergrund|背景の話し声|背景人声
+Salvar chamada de vídeo|Rescue a video call|Rescatar videollamada|Sauver un appel vidéo|Videoanruf retten|ビデオ通話を救う|修复视频通话
+Restaurar fita antiga|Restore old tape|Restaurar cinta antigua|Restaurer une vieille bande|Altes Band restaurieren|古いテープを修復|修复旧磁带
+Limpar gravação de show|Clean a concert recording|Limpiar grabación de concierto|Nettoyer un concert|Konzertmitschnitt säubern|ライブ録音を整える|清理演唱会录音
+Vento do microfone|Mic pops|Golpes de aire en el micro|Pops du micro|Mikrofon-Popper|マイクの吹かれ|喷麦
+Geladeira ligada|Fridge humming|Nevera encendida|Frigo qui ronronne|Brummender Kühlschrank|冷蔵庫の音|冰箱嗡嗡声
+Vilão mascarado|Masked villain|Villano enmascarado|Méchant masqué|Maskierter Schurke|仮面の悪役|蒙面反派
+Velho mago|Old wizard|Viejo mago|Vieux mage|Alter Zauberer|老魔法使い|老巫师
+Fada|Fairy|Hada|Fée|Fee|妖精|仙女
+Duende|Goblin|Duende travieso|Lutin|Kobold|ゴブリン|地精
+Dragão|Dragon|Dragón|Dragon géant|Drache|ドラゴン|巨龙
+Zumbi|Zombie|Zombi|Zombie affamé|Zombie-Stimme|ゾンビ|僵尸
+Vampiro|Vampire|Vampiro elegante|Vampire élégant|Vampir|吸血鬼|吸血鬼伯爵
+Sereia|Mermaid|Sirena|Sirène|Meerjungfrau|人魚|美人鱼
+Robô de brinquedo|Toy robot|Robot de juguete|Robot jouet|Spielzeugroboter|おもちゃのロボット|玩具机器人
+Robô gigante|Giant robot|Robot gigante|Robot géant|Riesenroboter|巨大ロボット|巨型机器人
+Coral de robôs|Robot choir|Coro de robots|Chœur de robots|Roboterchor|ロボット合唱団|机器人合唱团
+Robô quebrando|Breaking robot|Robot averiado|Robot en panne|Kaputter Roboter|壊れたロボット|故障机器人
+Inteligência artificial|Artificial intelligence|Inteligencia artificial|Intelligence artificielle|Künstliche Intelligenz|人工知能|人工智能
+Possuído|Possessed|Poseído|Possédé|Besessen|憑依|被附身
+Legião|Legion|Legión|Légion|Legion der Stimmen|群れの声|军团
+Formiga|Ant|Hormiga|Fourmi|Ameise|アリ|蚂蚁
+Pato|Duck|Pato parlanchín|Canard|Ente|アヒル|鸭子
+Bêbado|Drunk|Borracho|Ivre|Betrunken|酔っぱらい|醉汉
+Sonolento|Sleepy|Somnoliento|Somnolent|Schläfrig|ねむい声|昏昏欲睡
+Hacker anônimo|Anonymous hacker|Hacker anónimo|Hacker anonyme|Anonymer Hacker|匿名ハッカー|匿名黑客
+Testemunha protegida|Protected witness|Testigo protegido|Témoin protégé|Geschützter Zeuge|保護された証人|受保护证人
+Deusa|Goddess|Diosa|Déesse|Göttin|女神|女神降临
+Anjo|Angel|Ángel|Ange|Engel|天使|天使低语
+Diabinho|Little devil|Diablillo|Petit diable|Teufelchen|小悪魔|小恶魔
+Capacete de astronauta|Astronaut helmet|Casco de astronauta|Casque d’astronaute|Astronautenhelm|宇宙服のヘルメット|宇航员头盔
+Mergulhador|Scuba diver|Buzo|Plongeur|Taucher|ダイバー|潜水员
+Boneca assombrada|Haunted doll|Muñeca embrujada|Poupée hantée|Spukpuppe|呪いの人形|闹鬼娃娃
+Vovô|Grandpa|Abuelo|Papi|Opa|おじいちゃん|老爷爷
+Bebê gigante|Giant baby|Bebé gigante|Bébé géant|Riesenbaby|巨大な赤ちゃん|巨婴
+Orelhão|Payphone|Teléfono público|Cabine téléphonique|Telefonzelle|公衆電話|公用电话
+Caixinha inteligente|Smart speaker|Altavoz inteligente|Enceinte connectée|Smarter Lautsprecher|スマートスピーカー|智能音箱
+Alto-falante de notebook|Laptop speakers|Altavoces de portátil|Haut-parleurs de portable|Laptop-Lautsprecher|ノートPCのスピーカー|笔记本扬声器
+Fone barato|Cheap earbuds|Auriculares baratos|Écouteurs bon marché|Billige Ohrhörer|安物イヤホン|廉价耳机
+Gravador de rolo|Reel-to-reel|Grabadora de carrete|Magnétophone à bandes|Tonbandgerät|オープンリール|开盘录音机
+Toca-fitas acabando a pilha|Dying cassette player|Walkman sin pilas|Baladeur en fin de pile|Walkman mit leerer Batterie|電池切れのカセット|快没电的随身听
+Disco de 78 rotações|78 rpm record|Disco de 78 rpm|Disque 78 tours|Schellackplatte|SPレコード|78转唱片
+Jukebox|Jukebox|Rocola|Juke-box|Jukebox im Diner|ジュークボックス|点唱机
+Rádio da polícia|Police radio|Radio de policía|Radio de police|Polizeifunk|警察無線|警用电台
+Rádio de caminhoneiro|Trucker radio|Radio de camionero|CB de routier|CB-Funk|トラック無線|卡车电台
+Ondas curtas|Shortwave|Onda corta|Ondes courtes|Kurzwelle|短波ラジオ|短波收音机
+Trocando de estação|Changing stations|Cambiando de emisora|Changer de station|Senderwechsel|選局中|换台
+Aparelho auditivo|Hearing aid|Audífono médico|Appareil auditif|Hörgerät|補聴器|助听器
+Fliperama|Arcade machine|Máquina recreativa|Borne d’arcade|Spielautomat|アーケード筐体|街机
+Som de comício|Rally loudspeakers|Altavoces de mitin|Sono de meeting|Kundgebungslautsprecher|演説会の拡声器|集会扩音器
+Ligação via satélite|Satellite call|Llamada por satélite|Appel satellite|Satellitenanruf|衛星電話|卫星电话
+Chamada travando|Choppy call|Llamada entrecortada|Appel haché|Stockender Anruf|途切れる通話|卡顿通话
+Recado na secretária|Voicemail|Mensaje de contestador|Répondeur|Anrufbeantworter|留守番電話|语音信箱
+Elevador|Elevator|Ascensor|Ascenseur|Aufzug|エレベーター|电梯
+Estação de metrô|Subway station|Estación de metro|Station de métro|U-Bahn-Station|地下鉄の駅|地铁站
+Supermercado|Supermarket|Supermercado grande|Supermarché|Supermarkt|スーパーマーケット|超市
+Ginásio|Gymnasium|Gimnasio|Gymnase|Turnhalle|体育館|体育馆
+Porão|Basement|Sótano|Sous-sol|Keller|地下室|地下室回声
+Sótão|Attic|Desván|Grenier|Dachboden|屋根裏|阁楼
+Barraca|Tent|Tienda de campaña|Tente|Zelt|テントの中|帐篷
+Praia com vento|Windy beach|Playa con viento|Plage venteuse|Windiger Strand|風の強い浜辺|多风海滩
+Na chuva|In the rain|Bajo la lluvia|Sous la pluie|Im Regen|雨の中|雨中
+Em volta da fogueira|Around the campfire|Alrededor de la hoguera|Autour du feu|Am Lagerfeuer|焚き火を囲んで|围着篝火
+Cânion|Canyon|Cañón|Grand canyon|Schlucht|大峡谷|大峡谷回响
+Esgoto|Sewer|Alcantarilla|Égout|Kanalisation|下水道|下水道回声
+Dentro do tanque|Inside a tank|Dentro del tanque|Dans une cuve|Im Tank|タンクの中|储罐内部
+Submarino|Submarine|Submarino nuclear|Sous-marin|U-Boot|潜水艦|潜水艇
+Museu|Museum|Museo|Musée|Museum bei Nacht|美術館|博物馆
+Biblioteca antiga|Old library|Biblioteca antigua|Vieille bibliothèque|Alte Bibliothek|古い図書館|老图书馆
+Restaurante cheio|Busy restaurant|Restaurante lleno|Restaurant bondé|Volles Restaurant|混んだレストラン|拥挤的餐厅
+Cabine de avião|Airplane cabin|Cabina de avión|Cabine d’avion|Flugzeugkabine|飛行機の機内|飞机客舱
+Tumba|Tomb|Tumba antigua|Tombeau|Gruft|墓所|古墓
+Batida que respira|Pumping beat|Ritmo que respira|Beat qui respire|Pumpender Beat|うねるビート|呼吸节拍
+Palco de festival|Festival stage|Escenario de festival|Scène de festival|Festivalbühne|フェスのステージ|音乐节舞台
+Som automotivo|Car audio|Audio de coche tuning|Sono de voiture|Auto-Subwoofer|カーオーディオ|汽车低音炮
+Phonk|Phonk|Phonk|Phonk|Phonk|フォンク|Phonk暗黑
+Hardstyle|Hardstyle|Hardstyle|Hardstyle|Hardstyle|ハードスタイル|硬派舞曲
+House|House|House|House|House|ハウス|浩室
+Reggaeton|Reggaeton|Reguetón|Reggaeton chaud|Reggaeton-Sound|レゲトン|雷鬼顿
+Baile funk|Baile funk|Funk carioca|Funk de favela|Baile Funk Party|バイレファンキ|巴西放克
+Ambiente etéreo|Ethereal ambient|Ambiente etéreo suave|Ambiance éthérée|Ätherisches Ambient|幽玄アンビエント|空灵氛围
+Música congelada|Frozen music|Música congelada en el aire|Musique gelée|Gefrorene Musik|凍った音楽|冻结的音乐
+Dub jamaicano|Jamaican dub|Dub jamaiquino|Dub jamaïcain|Jamaika-Dub|ジャマイカンダブ|牙买加回响
+Fim de tarde|Sunset chill|Atardecer|Fin d’après-midi|Sonnenuntergang|夕暮れチル|黄昏放松
+Janela com chuva|Rainy window|Ventana con lluvia|Fenêtre sous la pluie|Regen am Fenster|雨の窓辺|雨窗
+Sucesso antigo|Golden oldie|Éxito de antaño|Vieux tube|Oldie|懐メロ|怀旧金曲
+Abrir espaço para a voz|Make room for voice|Hacer sitio a la voz|Laisser place à la voix|Platz für die Stimme|声の居場所を作る|为人声让位
+Fora da balada|Outside the club|Fuera de la discoteca|Devant la boîte|Vor dem Club|クラブの外|夜店门外
+Parada de fita|Tape stop|Parada de cinta|Arrêt de bande|Tape-Stop|テープストップ|磁带骤停
+Remix picotado|Chopped remix|Remix troceado|Remix haché|Zerhackter Remix|チョップリミックス|切片混音
+Trance|Trance|Trance|Trance|Trance|トランス|迷幻舞曲
+Fanfarra na rua|Street marching band|Banda en la calle|Fanfare de rue|Blaskapelle auf der Straße|街のマーチングバンド|街头军乐队
+Bumbo 808|808 kick|Bombo 808|Kick 808|808-Kick|808キック|808底鼓
+Bumbo de rock|Rock kick|Bombo de rock|Grosse caisse rock|Rock-Bassdrum|ロックのキック|摇滚底鼓
+Caixa gorda|Fat snare|Caja gorda|Caisse claire grasse|Fette Snare|太いスネア|厚实军鼓
+Pratos macios|Smooth hats|Platillos suaves|Charleys doux|Weiche Hi-Hats|柔らかいハイハット|柔和踩镲
+Bateria na sala grande|Big-room drums|Batería en sala grande|Batterie en grande salle|Drums im großen Raum|大部屋ドラム|大房间鼓
+Bateria dos anos 80|80s drums|Batería de los 80|Batterie des années 80|80er-Drums|80年代ドラム|80年代鼓
+Bateria empoeirada|Dusty drums|Batería polvorienta|Batterie poussiéreuse|Staubige Drums|埃っぽいドラム|老旧鼓声
+Percussão viva|Lively percussion|Percusión viva|Percussions vivantes|Lebendige Percussion|躍動パーカッション|鲜活打击乐
+Baixo com palheta|Picked bass|Bajo con púa|Basse au médiator|Plektrum-Bass|ピック弾きベース|拨片贝斯
+Baixo subterrâneo|Sub bass|Bajo subterráneo|Basse souterraine|Subbass|サブベース|超低音贝斯
+Baixo de sintetizador|Synth bass|Bajo de sintetizador|Basse synthé|Synth-Bass|シンセベース|合成器贝斯
+Guitarra crocante|Crunch guitar|Guitarra crunch|Guitare crunch|Crunch-Gitarre|クランチギター|清脆过载吉他
+Guitarra de metal|Metal guitar|Guitarra de metal pesado|Guitare métal|Metal-Gitarre|メタルギター|金属吉他
+Guitarra de surfe|Surf guitar|Guitarra surf|Guitare surf|Surf-Gitarre|サーフギター|冲浪吉他
+Guitarra psicodélica|Psychedelic guitar|Guitarra psicodélica de los 70|Guitare psychédélique|Psychedelische Gitarre|サイケギター|迷幻吉他
+Guitarra de funk|Funk guitar|Guitarra funk|Guitare funk|Funk-Gitarre|ファンクギター|放克吉他
+Guitarra que flutua|Floating guitar|Guitarra flotante|Guitare flottante|Schwebende Gitarre|漂うギター|漂浮吉他
+Violão de perto|Close acoustic guitar|Guitarra acústica cercana|Guitare acoustique de près|Akustikgitarre nah|近いアコギ|近距离木吉他
+Piano de bar|Saloon piano|Piano de cantina|Piano de saloon|Saloon-Klavier|酒場のピアノ|酒馆钢琴
+Piano de feltro|Felt piano|Piano de fieltro|Piano feutré|Filzklavier|フェルトピアノ|毛毡钢琴
+Piano elétrico|Electric piano|Piano eléctrico|Piano électrique|E-Piano|エレピ|电钢琴
+Orquestra de cinema|Film orchestra|Orquesta de cine|Orchestre de cinéma|Filmorchester|映画オーケストラ|电影管弦乐
+Metais na cara|Bold brass|Metales potentes|Cuivres percutants|Kräftige Bläser|迫力のブラス|强力铜管
+Sax noturno|Night sax|Saxo nocturno|Sax de nuit|Nacht-Saxofon|夜のサックス|夜色萨克斯
+Violino solista|Solo violin|Violín solista|Violon soliste|Solo-Violine|ソロバイオリン|独奏小提琴
+Pancada de trailer|Trailer hit|Golpe de tráiler|Impact de bande-annonce|Trailer-Schlag|予告編の一撃|预告片重击
+Tensão crescente|Rising tension|Tensión creciente|Tension montante|Steigende Spannung|高まる緊張|渐强紧张
+Quarto assombrado|Haunted room|Habitación embrujada|Chambre hantée|Spukzimmer|幽霊部屋|闹鬼房间
+Hipnose|Hypnosis|Hipnosis|Hypnose|Hypnose-Stimme|催眠|催眠术
+Tonto depois da pancada|Dazed after a blow|Aturdido tras el golpe|Sonné|Benommen|殴られた直後|被打懵
+Ouvindo de longe|Hearing from afar|Oír a lo lejos|Entendre de loin|Aus der Ferne hören|遠のく意識|意识模糊
+Computador da nave|Ship’s computer|Ordenador de la nave|Ordinateur de bord|Bordcomputer|宇宙船のコンピューター|飞船电脑
+Mensagem alienígena|Alien message|Mensaje alienígena|Message extraterrestre|Alien-Botschaft|異星人の伝言|外星讯息
+Viagem no tempo|Time travel|Viaje en el tiempo|Voyage dans le temps|Zeitreise|タイムトラベル|时间旅行
+Rádio de guerra|War radio|Radio de guerra|Radio de guerre|Kriegsfunk|戦場の無線|战地电台
+Filme mudo|Silent film|Cine mudo|Film muet|Stummfilm|無声映画|默片
+Cinejornal|Newsreel|Noticiario antiguo|Actualités filmées|Wochenschau|ニュース映画|老新闻片
+Duelo ao meio-dia|High-noon duel|Duelo al mediodía|Duel de midi|Duell um zwölf|真昼の決闘|正午对决
+Detetive noir|Noir detective|Detective noir|Détective noir|Noir-Detektiv|ノワール探偵|黑色侦探
+Últimas palavras|Last words|Últimas palabras|Derniers mots|Letzte Worte|最期の言葉|临终遗言
+Cela de prisão|Prison cell|Celda de prisión|Cellule de prison|Gefängniszelle|独房|牢房
+Notícia ouvida ao fundo|News in the background|Noticias de fondo|Infos en fond|Nachrichten im Hintergrund|背景のニュース|背景新闻声
+Vozes do sonho|Dream voices|Voces del sueño|Voix du rêve|Traumstimmen|夢の声|梦中之声
+Passos do gigante|Giant footsteps|Pasos de gigante|Pas de géant|Riesenschritte|巨人の足音|巨人脚步
+Voz épica|Epic voice|Voz épica|Voix épique|Epische Stimme|壮大な声|史诗人声
+Herói de RPG|RPG hero|Héroe de RPG|Héros de RPG|RPG-Held|RPGの勇者|RPG英雄
+Chefão final|Final boss|Jefe final|Boss final|Endgegner|ラスボス|最终首领
+Anunciador de luta|Fight announcer|Anunciador de combate|Annonceur de combat|Kampfansager|格闘ゲームの実況|格斗播报员
+Vendedor da vila|Village merchant|Mercader del pueblo|Marchand du village|Dorfhändler|村の商人|村庄商人
+Rádio do esquadrão|Squad radio|Radio del escuadrón|Radio d’escouade|Truppfunk|部隊無線|小队电台
+Voz de cartucho|Cartridge voice|Voz de cartucho|Voix de cartouche|Modul-Stimme|カセットの声|卡带语音
+Videogame de 16 bits|16-bit console|Consola de 16 bits|Console 16 bits|16-Bit-Konsole|16ビット機|16位游戏机
+Feitiço|Magic spell|Hechizo|Sortilège|Zauberspruch|呪文|魔法咒语
+Ganhou poder|Power-up|Poder extra|Bonus de puissance|Power-up-Sound|パワーアップ|能量提升
+Masmorra|Dungeon|Mazmorra|Donjon|Verlies|ダンジョン|地牢
+Cidade cyberpunk|Cyberpunk city|Ciudad cyberpunk|Ville cyberpunk|Cyberpunk-Stadt|サイバーパンク都市|赛博朋克之城
+Pulsar a cada batida|Pulse on every beat|Pulsar en cada tiempo|Pulser à chaque temps|Puls auf jedem Schlag|拍ごとにうねる|每拍律动
+Galope|Gallop|Galope rápido|Galop|Galopp|ギャロップ|疾驰
+Sincopado|Syncopated|Sincopado latino|Syncopé|Synkopiert|シンコペーション|切分律动
+Gaguejar no ritmo|Rhythmic stutter|Tartamudeo rítmico|Bégaiement rythmé|Rhythmisches Stottern|リズムのスタッター|节奏卡顿
+Repetição longa|Long repeat|Repetición larga|Longue répétition|Lange Wiederholung|長いリピート|长重复
+Pingue-pongue no ritmo|Rhythmic ping-pong|Ping-pong rítmico|Ping-pong rythmé|Rhythmisches Pingpong|リズムのピンポン|节奏乒乓
+Filtro dançante|Dancing filter|Filtro bailarín|Filtre dansant|Tanzender Filter|踊るフィルター|舞动滤波
+Eco em tercinas|Triplet echo|Eco en tresillos|Écho en triolets|Triolen-Echo|三連エコー|三连音回声
+Eco em escada|Staircase echo|Eco en escalera|Écho en escalier|Treppen-Echo|階段エコー|阶梯回声
+Tremolo rápido no ritmo|Fast rhythmic tremolo|Trémolo rápido al ritmo|Trémolo rapide en rythme|Schnelles Tremolo im Takt|高速リズムトレモロ|快速节奏震音
+Subida antes do refrão|Pre-chorus build|Subida antes del estribillo|Montée avant le refrain|Aufbau vor dem Refrain|サビ前の盛り上がり|副歌前渐强
+Cortado em pedaços|Chopped up|Cortado en trozos|Découpé en morceaux|In Stücke gehackt|切り刻む|切成碎片
+Volta lenta na cabeça|Slow circle around you|Vuelta lenta a la cabeza|Lent tour de tête|Langsam um den Kopf|頭のまわりをゆっくり|缓慢环绕头部
+Volta rápida na cabeça|Fast circle around you|Vuelta rápida a la cabeza|Tour de tête rapide|Schnell um den Kopf|頭のまわりを高速で|快速环绕头部
+Do seu lado esquerdo|On your left|A tu izquierda|À votre gauche|Links von dir|あなたの左側|在你左边
+Do seu lado direito|On your right|A tu derecha|À votre droite|Rechts von dir|あなたの右側|在你右边
+Atrás de você|Behind you|Detrás de ti|Derrière vous|Hinter dir|あなたの後ろ|在你身后
+Sussurro no ouvido esquerdo|Whisper in the left ear|Susurro en el oído izquierdo|Murmure à l’oreille gauche|Flüstern im linken Ohr|左耳へのささやき|左耳低语
+Sussurro no ouvido direito|Whisper in the right ear|Susurro en el oído derecho|Murmure à l’oreille droite|Flüstern im rechten Ohr|右耳へのささやき|右耳低语
+Vindo de cima|From above|Desde arriba|Venu d’en haut|Von oben|頭上から|从上方传来
+Música 8D|8D music|Música 8D|Musique 8D|8D-Musik|8D音楽|8D音乐
+Abelha em volta|Bee around you|Abeja alrededor|Abeille autour|Biene um dich herum|まわりを飛ぶハチ|绕身蜜蜂
+Enorme e aberto|Huge and open|Enorme y abierto|Immense et ouvert|Riesig und offen|巨大で開放的|宏大开阔
+Tudo no centro|All in the center|Todo en el centro|Tout au centre|Alles in der Mitte|すべて中央に|全部居中
+Vinil com chuva|Vinyl and rain|Vinilo con lluvia|Vinyle et pluie|Vinyl mit Regen|レコードと雨|黑胶与雨
+Cassete esquecido no carro|Cassette left in the car|Casete olvidado en el coche|Cassette oubliée en voiture|Vergessene Autokassette|車に置き忘れたカセット|遗忘在车里的磁带
+Poeira|Dust|Polvo|Poussière|Staub|ほこり|尘埃
+Estúdio dos anos 60|60s studio|Estudio de los 60|Studio des années 60|60er-Studio|60年代スタジオ|60年代录音棚
+Derretido|Melted|Derretido al sol|Fondu|Geschmolzen|溶けた音|融化
+Lago gelado|Frozen lake|Lago helado|Lac gelé|Gefrorener See|凍った湖|冰湖
+Falha geral|Total glitch|Fallo general|Bug général|Totalausfall|全面グリッチ|全面故障
+Vídeo carregando|Buffering|Vídeo cargando|Vidéo qui charge|Video lädt|読み込み中|视频缓冲
+Língua ao contrário|Backwards talk|Lengua al revés|Langue à l’envers|Rückwärtssprache|逆さ言葉|倒放话语
+Coral submerso|Underwater choir|Coro submarino|Chœur sous-marin|Unterwasserchor|海中の合唱|水下合唱
+Cristal|Crystal|Cristal puro|Cristal fin|Kristall|クリスタル|水晶
+Cordas que falam|Talking strings|Cuerdas que hablan|Cordes parlantes|Sprechende Saiten|話す弦|会说话的琴弦
+Cordas tristes|Sad strings|Cuerdas tristes|Cordes tristes|Traurige Saiten|悲しい弦|悲伤琴弦
+Tubo grave|Low drone pipe|Tubo grave profundo|Tube grave|Tiefes Rohr|低い管の音|低音管
+Sirene em espiral|Spiral siren|Sirena en espiral|Sirène en spirale|Spiralsirene|らせんサイレン|螺旋警笛
+Demolição digital|Digital demolition|Demolición digital|Démolition numérique|Digitale Zerstörung|デジタル破壊|数码毁灭
+Boca de sintetizador|Synth mouth|Boca de sintetizador analógico|Bouche de synthé|Synth-Mund|シンセの口|合成器之口
+Meme estourado|Blown-out meme|Meme saturado|Mème saturé|Übersteuertes Meme|音割れミーム|爆音梗
+Fofoca|Gossip|Chisme|Potins|Klatsch|ひそひそ噂話|八卦
+Vídeo de reação|Reaction video|Vídeo de reacción|Vidéo de réaction|Reaktionsvideo|リアクション動画|反应视频
+Tutorial rápido|Quick tutorial|Tutorial rápido y claro|Tuto rapide|Kurzes Tutorial|時短チュートリアル|快速教程
+Vídeo de receita|Recipe video|Vídeo de recetas|Vidéo recette|Rezeptvideo|レシピ動画|美食视频
+Análise de produto|Product review|Reseña de producto|Test de produit|Produkttest|商品レビュー|产品评测
+Treino pesado|Heavy workout|Entreno duro|Entraînement intense|Hartes Training|ハードトレーニング|高强度训练
+Versão lenta com eco|Slowed and reverb|Versión lenta con eco|Version ralentie avec écho|Verlangsamt mit Hall|スロー&リバーブ|慢速混响版
+Versão acelerada|Sped-up version|Versión acelerada|Version accélérée|Beschleunigte Version|倍速バージョン|加速版
+Relato de terror|Horror story|Relato de terror nocturno|Récit d’horreur|Horrorgeschichte|怪談|恐怖故事
+Final para streaming de música|Master for music streaming|Final para streaming de música|Final pour le streaming musical|Endmischung fürs Musikstreaming|音楽配信向け仕上げ|音乐流媒体成品
+Final para vídeo curto|Master for short video|Final para vídeo corto|Final pour vidéo courte|Endmischung für Kurzvideos|ショート動画向け仕上げ|短视频成品
+Final aberto|Wide master|Final amplio|Final large|Breite Endmischung|広がる仕上げ|宽广成品
+Final em fita|Tape master|Final en cinta|Final sur bande|Endmischung auf Band|テープ仕上げ|磁带成品
+Final para música clássica|Master for classical|Final para música clásica|Final pour le classique|Endmischung für Klassik|クラシック向け仕上げ|古典成品
+Final para pista|Master for the club|Final para la pista|Final pour le club|Endmischung für den Club|クラブ向け仕上げ|舞池成品
+Para ouvir no fone|For headphones|Para auriculares|Pour le casque|Für Kopfhörer|ヘッドホン向け|适合耳机
+Para lugar barulhento|For noisy places|Para sitios ruidosos|Pour lieux bruyants|Für laute Orte|騒がしい場所向け|适合嘈杂环境
+# Animações na linha do tempo e efeitos de som de estúdio
+Selecionar tudo|Select all|Seleccionar todo|Tout sélectionner|Alles auswählen|すべて選択|全选
+Ritmo da entrada|Fade-in pace|Ritmo de la entrada|Rythme de l’entrée|Verlauf der Einblendung|フェードインの緩急|淡入节奏
+Ritmo da saída|Fade-out pace|Ritmo de la salida|Rythme de la sortie|Verlauf der Ausblendung|フェードアウトの緩急|淡出节奏
+Arraste para mudar o tempo deste ponto da animação|Drag to change the timing of this animation point|Arrastra para cambiar el tiempo de este punto de la animación|Faites glisser pour déplacer ce point d’animation dans le temps|Ziehen, um diesen Animationspunkt zeitlich zu verschieben|ドラッグしてこのアニメーション点の時間を変更|拖动以更改此动画点的时间
+Arraste para aumentar ou diminuir; botão direito muda o ritmo.|Drag to make it longer or shorter; right-click changes the pace.|Arrastra para alargar o acortar; el botón derecho cambia el ritmo.|Faites glisser pour allonger ou raccourcir ; clic droit pour changer le rythme.|Ziehen zum Verlängern oder Verkürzen; Rechtsklick ändert den Verlauf.|ドラッグで長さを調整、右クリックで緩急を変更。|拖动可加长或缩短；右键更改节奏。
+Igual do começo ao fim|Even from start to end|Igual de principio a fin|Constant du début à la fin|Gleichmäßig von Anfang bis Ende|最初から最後まで一定|始终匀速
+Rápido no começo|Fast at the start|Rápido al principio|Rapide au début|Schnell am Anfang|最初が速い|开始快
+Devagar no começo|Slow at the start|Lento al principio|Lent au début|Langsam am Anfang|最初がゆっくり|开始慢
+Rápido nas pontas|Fast at both ends|Rápido en los extremos|Rapide aux extrémités|Schnell an beiden Enden|両端が速い|两端快
+Saída|Exit|Salida|Sortie|Ausblendung|終わり|退出
+Graves, médios e agudos|Bass, mids and treble|Graves, medios y agudos|Graves, médiums et aigus|Bässe, Mitten und Höhen|低音・中音・高音|低音、中音和高音
+Sorriso|Smile curve|Curva de sonrisa|Courbe en sourire|Badewannenkurve|ドンシャリ|微笑曲线
+Só o miolo|Mids only|Solo los medios|Médiums seulement|Nur die Mitten|中域だけ|仅中频
+Equalizador dinâmico|Dynamic equalizer|Ecualizador dinámico|Égaliseur dynamique|Dynamischer Equalizer|ダイナミックEQ|动态均衡器
+Excitador de agudos|High exciter|Excitador de agudos|Excitateur d’aigus|Höhen-Exciter|高域エキサイター|高频激励器
+Oitava grave|Sub octave|Suboctava|Octave grave|Suboktave|サブオクターブ|低八度增强
+Quente e macio|Warm and soft|Cálido y suave|Chaud et doux|Warm und weich|温かく柔らかい|温暖柔和
+Pente|Comb filter|Filtro de peine|Filtre en peigne|Kammfilter|コムフィルター|梳状滤波器
+Faixa de telefone|Telephone band|Banda de teléfono|Bande téléphone|Telefonband|電話帯域|电话频段
+Corpo|Body|Cuerpo|Corps|Fülle|ボディ感|厚度
+Compressor de três faixas|Three-band compressor|Compresor de tres bandas|Compresseur trois bandes|Dreiband-Kompressor|3バンドコンプ|三段压缩器
+Realçar o que é baixo|Bring up quiet parts|Realzar lo que suena bajo|Relever les passages faibles|Leises hervorheben|小さな音を持ち上げる|提升弱音
+Expansor|Expander|Expansor|Expanseur|Expander|エキスパンダー|扩展器
+Compressor macio|Smooth compressor|Compresor suave|Compresseur doux|Sanfter Kompressor|柔らかいコンプ|柔和压缩器
+Compressor rápido|Fast compressor|Compresor rápido|Compresseur rapide|Schneller Kompressor|速いコンプ|快速压缩器
+Som de emissora|Broadcast sound|Sonido de emisora|Son de station radio|Sendersound|放送局サウンド|电台音色
+Amaciar ataques|Soften attacks|Suavizar ataques|Adoucir les attaques|Anschläge glätten|アタックを和らげる|柔化起音
+Sustentar|Sustain|Sostener|Soutenir|Ausklingen lassen|サステイン|延音
+Tirar eco da sala|Remove room echo|Quitar eco de la sala|Retirer l’écho de la pièce|Raumhall entfernen|部屋の響きを除去|去除房间回声
+Tirar estalos|Remove clicks|Quitar chasquidos|Retirer les clics|Knackser entfernen|クリックノイズ除去|去除爆音
+Tirar aspereza|Remove harshness|Quitar aspereza|Retirer l’agressivité|Schärfe entfernen|耳障りな音を抑える|去除刺耳感
+Tirar tremor de baixo|Remove low rumble|Quitar retumbo grave|Retirer le grondement|Tiefes Rumpeln entfernen|低い振動音を除去|去除低频隆隆声
+Baixar respirações|Lower breaths|Bajar respiraciones|Baisser les respirations|Atemgeräusche senken|息継ぎを抑える|降低呼吸声
+Tirar barulho de boca|Remove mouth noise|Quitar ruido de boca|Retirer les bruits de bouche|Mundgeräusche entfernen|口の音を除去|去除口腔噪音
+Limpeza completa de voz|Full voice cleanup|Limpieza completa de voz|Nettoyage complet de la voix|Komplette Stimmreinigung|声の総合クリーニング|完整人声清理
+Câmara de eco|Echo chamber|Cámara de eco|Chambre d’écho|Echokammer|エコーチェンバー|回声室
+Catedral de pedra|Stone cathedral|Catedral de piedra|Cathédrale de pierre|Steinkathedrale|石の大聖堂|石砌大教堂
+Caverna profunda|Deep cave|Cueva profunda|Grotte profonde|Tiefe Höhle|深い洞窟|深邃洞穴
+Túnel comprido|Long tunnel|Túnel largo|Long tunnel|Langer Tunnel|長いトンネル|长隧道
+Tanque de aço|Steel tank|Tanque de acero|Cuve en acier|Stahltank|鋼鉄タンク|钢罐
+Cano|Pipe|Tubería|Tuyau|Rohr|パイプ|管道
+Caixa de madeira|Wooden box|Caja de madera|Caisse en bois|Holzkiste|木の箱|木箱
+Ar livre|Outdoors|Aire libre|Plein air|Im Freien|屋外|户外
+Reverberação que floresce|Blooming reverb|Reverberación que florece|Réverbération qui s’épanouit|Aufblühender Hall|花開くリバーブ|绽放混响
+Reverberação estilhaçada|Shattered reverb|Reverberación astillada|Réverbération brisée|Zersplitterter Hall|砕けるリバーブ|碎裂混响
+Espaço escuro|Dark space|Espacio oscuro|Espace sombre|Dunkler Raum|暗い空間|黑暗空间
+Sala em movimento|Moving room|Sala en movimiento|Pièce en mouvement|Bewegter Raum|揺れる部屋|流动的房间
+Aviso em loja|Store announcement|Aviso en tienda|Annonce en magasin|Kaufhausdurchsage|店内放送|商场广播
+Eco no ritmo|Echo on the beat|Eco al ritmo|Écho en rythme|Echo im Takt|拍に合うエコー|节拍回声
+Eco pontuado|Dotted echo|Eco con puntillo|Écho pointé|Punktiertes Echo|付点エコー|附点回声
+Eco em desenho|Patterned echo|Eco con patrón|Écho à motif|Echo-Muster|パターンエコー|图案回声
+Tercinas|Triplets|Tresillos|Triolets|Triolen|三連符|三连音
+Largo|Wide|Amplio|Large|Weit|ワイド|宽
+Eco que espera a voz|Echo that waits for the voice|Eco que espera a la voz|Écho qui attend la voix|Echo, das auf die Stimme wartet|声を待つエコー|等待人声的回声
+Recuo|Ducking|Atenuación|Atténuation|Absenkung|ダッキング|闪避
+Eco de dub|Dub echo|Eco de dub|Écho dub|Dub-Echo|ダブエコー|Dub回声
+Eco de brinquedo|Toy echo|Eco de juguete|Écho jouet|Spielzeug-Echo|おもちゃのエコー|玩具回声
+Eco que sobe|Rising echo|Eco ascendente|Écho montant|Aufsteigendes Echo|上昇するエコー|上升回声
+Eco metálico|Metallic echo|Eco metálico|Écho métallique|Metallisches Echo|金属的なエコー|金属回声
+Deslocar frequências|Frequency shift|Desplazar frecuencias|Décaler les fréquences|Frequenzverschiebung|周波数シフト|频移
+Escada sem fim|Endless staircase|Escalera infinita|Escalier sans fin|Endlose Treppe|無限階段|无尽阶梯
+Conjunto|Ensemble|Conjunto|Ensemble|Ensemble|アンサンブル|合奏
+Avião a jato|Jet plane|Avión a reacción|Avion à réaction|Düsenflugzeug|ジェット機|喷气机
+Phaser profundo|Deep phaser|Phaser profundo|Phaser profond|Tiefer Phaser|深いフェイザー|深度相位器
+Fala de sintetizador|Synth talk|Habla de sintetizador|Voix de synthé|Sprechender Synth|しゃべるシンセ|合成器说话
+A|A|A|A|A|ア|A
+E|E|E|E|E|エ|E
+O|O|O|O|O|オ|O
+U|U|U|U|U|ウ|U
+Enjoo|Seasick|Mareo|Mal de mer|Seekrank|船酔い|晕船
+Tremolo harmônico|Harmonic tremolo|Trémolo armónico|Trémolo harmonique|Harmonisches Tremolo|ハーモニックトレモロ|谐波震音
+Fita saturada|Saturated tape|Cinta saturada|Bande saturée|Gesättigtes Band|テープサチュレーション|磁带饱和
+Crocante|Crunchy|Crujiente|Croustillant|Knusprig|クランチ|脆感失真
+Amplificador com defeito|Faulty amp|Amplificador averiado|Ampli défectueux|Defekter Verstärker|壊れたアンプ|故障功放
+Fuzz com oitava|Octave fuzz|Fuzz con octava|Fuzz octave|Oktav-Fuzz|オクターブファズ|八度法兹
+Amplificador limpo|Clean amp|Amplificador limpio|Ampli clair|Cleaner Verstärker|クリーンアンプ|清音音箱
+Amplificador de rock|Rock amp|Amplificador de rock|Ampli rock|Rock-Verstärker|ロックアンプ|摇滚音箱
+Amplificador de metal|Metal amp|Amplificador de metal|Ampli métal|Metal-Verstärker|メタルアンプ|金属音箱
+Amplificador de baixo|Bass amp|Amplificador de bajo|Ampli basse|Bassverstärker|ベースアンプ|贝斯音箱
+Ruína digital|Digital ruin|Ruina digital|Ruine numérique|Digitale Ruine|デジタル崩壊|数字废墟
+Afinação automática|Auto-tune|Afinación automática|Correction de hauteur|Automatische Stimmkorrektur|自動ピッチ補正|自动修音
+Tom|Key|Tonalidad|Tonalité|Tonart|キー|调
+Dó|C|Do|Do|C|ド|C
+Dó#|C#|Do#|Do#|Cis|ド#|C#
+Ré|D|Re|Ré|D|レ|D
+Ré#|D#|Re#|Ré#|Dis|レ#|D#
+Mi|E|Mi|Mi|E|ミ|E
+Fá|F|Fa|Fa|F|ファ|F
+Fá#|F#|Fa#|Fa#|Fis|ファ#|F#
+Sol|G|Sol|Sol|G|ソ|G
+Sol#|G#|Sol#|Sol#|Gis|ソ#|G#
+Lá|A|La|La|A|ラ|A
+Lá#|A#|La#|La#|Ais|ラ#|A#
+Si|B|Si|Si|H|シ|B
+Todas as notas|All notes|Todas las notas|Toutes les notes|Alle Noten|すべての音|所有音符
+Maior|Major|Mayor|Majeur|Dur|メジャー|大调
+Menor|Minor|Menor|Mineur|Moll|マイナー|小调
+Pentatônica maior|Major pentatonic|Pentatónica mayor|Pentatonique majeure|Dur-Pentatonik|メジャーペンタトニック|大调五声音阶
+Pentatônica menor|Minor pentatonic|Pentatónica menor|Pentatonique mineure|Moll-Pentatonik|マイナーペンタトニック|小调五声音阶
+Uma nota só|Single note|Una sola nota|Une seule note|Nur ein Ton|単音|单音
+Vocoder|Vocoder|Vocoder|Vocodeur|Vocoder|ボコーダー|声码器
+Nota|Note|Nota|Note|Note|音程|音高
+Serra|Sawtooth|Sierra|Dent de scie|Sägezahn|ノコギリ波|锯齿波
+Acorde maior|Major chord|Acorde mayor|Accord majeur|Dur-Akkord|メジャーコード|大三和弦
+Acorde menor|Minor chord|Acorde menor|Accord mineur|Moll-Akkord|マイナーコード|小三和弦
+Oitava acima|Octave up|Octava arriba|Octave au-dessus|Oktave höher|1オクターブ上|高八度
+Oitava abaixo|Octave down|Octava abajo|Octave en dessous|Oktave tiefer|1オクターブ下|低八度
+Coral|Choir|Coral|Chorale|Chor|合唱|合唱团
+Desafinar de leve|Slight detune|Desafinar un poco|Désaccorder légèrement|Leicht verstimmen|わずかにデチューン|轻微失谐
+Centésimos|Cents|Centésimas|Centièmes|Cent|セント|音分
+Cordas que respondem|Answering strings|Cuerdas que responden|Cordes qui répondent|Mitschwingende Saiten|共鳴する弦|共鸣琴弦
+Acorde|Chord|Acorde|Accord|Akkord|コード|和弦
+Oitavas|Octaves|Octavas|Octaves|Oktaven|オクターブ|八度
+Suspenso|Suspended|Suspendido|Suspendu|Sus-Akkord|サスペンド|挂留
+Maior com sétima|Major seventh|Mayor con séptima|Majeur septième|Dur mit Septime|メジャーセブンス|大七和弦
+Menor com sétima|Minor seventh|Menor con séptima|Mineur septième|Moll mit Septime|マイナーセブンス|小七和弦
+Diminuto|Diminished|Disminuido|Diminué|Vermindert|ディミニッシュ|减和弦
+Voz numa nota só|Voice on one note|Voz en una sola nota|Voix sur une seule note|Stimme auf einem Ton|声を単音に|单音人声
+Voz de outro mundo|Otherworldly voice|Voz de otro mundo|Voix d’un autre monde|Stimme aus einer anderen Welt|異世界の声|异界之声
+Esconder a identidade|Hide identity|Ocultar la identidad|Masquer l’identité|Identität verbergen|身元を隠す|隐藏身份
+Girar em volta da cabeça|Spin around the head|Girar alrededor de la cabeza|Tourner autour de la tête|Um den Kopf kreisen|頭のまわりを回る|环绕头部旋转
+Posição em volta da cabeça|Position around the head|Posición alrededor de la cabeza|Position autour de la tête|Position um den Kopf|頭のまわりの位置|环绕头部的位置
+Mono para estéreo|Mono to stereo|Mono a estéreo|Mono vers stéréo|Mono zu Stereo|モノラルをステレオに|单声道转立体声
+Graves no centro|Bass in the center|Graves en el centro|Graves au centre|Bässe in die Mitte|低音を中央に|低音居中
+Meio e lados|Mid and sides|Centro y lados|Centre et côtés|Mitte und Seiten|ミッドとサイド|中间与两侧
+Meio|Mid|Centro|Centre|Mitte|ミッド|中间
+Equilíbrio dos lados|Side balance|Equilibrio de lados|Équilibre des côtés|Seitenbalance|左右バランス|左右平衡
+Só o que está nos lados|Only what’s on the sides|Solo lo de los lados|Seulement les côtés|Nur die Seiten|サイドの音だけ|仅两侧声音
+Respirar na batida|Breathe with the beat|Respirar con el ritmo|Respirer sur le rythme|Mit dem Beat atmen|拍に合わせてうねる|随节拍起伏
+Porta com desenho|Patterned gate|Puerta con patrón|Porte à motif|Gate-Muster|パターンゲート|图案门限
+Colcheias|Eighth notes|Corcheas|Croches|Achtel|八分音符|八分音符
+Três e pausa|Three and a rest|Tres y pausa|Trois et une pause|Drei und Pause|3つと休み|三拍一停
+Quebrado|Broken beat|Quebrado|Brisé|Gebrochen|ブロークン|碎拍
+Meio compasso|Half bar|Medio compás|Demi-mesure|Halber Takt|半小節|半小节
+Crescente|Growing|Creciente|Croissant|Anwachsend|増えていく|渐密
+Aberto|Open|Abierto|Ouvert|Offen|オープン|开放
+Repetir a batida|Beat repeat|Repetir el ritmo|Répéter le beat|Beat-Wiederholung|ビートリピート|节拍重复
+Vezes|Times|Veces|Fois|Anzahl|回数|次数
+Tremolo no ritmo|Tremolo on the beat|Trémolo al ritmo|Trémolo en rythme|Tremolo im Takt|拍に合うトレモロ|节拍震音
+De um lado para o outro no ritmo|Side to side on the beat|De un lado a otro al ritmo|D’un côté à l’autre en rythme|Im Takt hin und her|拍に合わせて左右へ|随节拍左右移动
+Filtro no ritmo|Filter on the beat|Filtro al ritmo|Filtre en rythme|Filter im Takt|拍に合うフィルター|节拍滤波
+Disco parando|Record slowing to a stop|Disco que se detiene|Disque qui s’arrête|Platte bleibt stehen|止まるレコード|唱片停转
+A cada|Every|Cada|Toutes les|Alle|間隔|每隔
+Chiado branco|White noise|Ruido blanco|Bruit blanc|Weißes Rauschen|ホワイトノイズ|白噪声
+Chiado rosa|Pink noise|Ruido rosa|Bruit rose|Rosa Rauschen|ピンクノイズ|粉红噪声
+Chiado grave|Brown noise|Ruido marrón|Bruit brun|Braunes Rauschen|ブラウンノイズ|布朗噪声
+Estalos de vinil|Vinyl crackle|Crujido de vinilo|Craquement de vinyle|Vinylknistern|レコードのパチパチ音|黑胶噼啪声
+Estática de rádio|Radio static|Estática de radio|Parasites radio|Funkrauschen|ラジオの雑音|收音机杂音
+Fita ondulando|Wobbling tape|Cinta ondulante|Bande qui ondule|Leierndes Band|揺れるテープ|磁带抖动
+Fita gasta|Worn tape|Cinta gastada|Bande usée|Abgenutztes Band|すり減ったテープ|磨损磁带
+Projetor antigo|Old projector|Proyector antiguo|Vieux projecteur|Alter Projektor|古い映写機|老放映机
+Nuvem de grãos|Grain cloud|Nube de granos|Nuage de grains|Kornwolke|グレインクラウド|颗粒云
+Criativo|Creative|Creativo|Créatif|Kreativ|クリエイティブ|创意
+Espalhar|Spread|Dispersión|Étaler|Streuung|広がり|散布
+De trás para frente em pedaços|Reversed in chunks|Al revés por trozos|À l’envers par morceaux|Stückweise rückwärts|断片ごとに逆再生|分段倒放
+Quantas|How many|Cuántas|Combien|Wie viele|量|数量
+Misturadas|Mixed|Mezcladas|Mélangées|Gemischt|ミックス|混合
+Some|Drops out|Desaparece|Disparaît|Aussetzer|消える|消失
+Gagueja|Stutters|Tartamudea|Bégaie|Stottern|どもる|卡顿
+Volta|Goes backwards|Retrocede|Revient en arrière|Rückwärts|逆戻り|倒退
+Perde qualidade|Loses quality|Pierde calidad|Perd en qualité|Qualitätsverlust|音質が落ちる|音质下降
+Internet ruim|Bad internet|Mala conexión|Mauvaise connexion|Schlechtes Internet|悪い回線|网络不佳
+Tempo congelado|Frozen time|Tiempo congelado|Temps figé|Eingefrorene Zeit|凍った時間|冻结时间
+Chuva de oitavas|Octave rain|Lluvia de octavas|Pluie d’octaves|Oktavregen|オクターブの雨|八度雨
+Robô com defeito|Malfunctioning robot|Robot defectuoso|Robot défaillant|Defekter Roboter|故障したロボット|失灵机器人
+Procurando a estação|Searching for a station|Buscando emisora|Recherche de station|Sendersuche|放送局を探して|搜索电台
+Voz cantada|Singing voice|Voz cantada|Voix chantée|Gesang|歌声|歌声
+Espaço 3D|3D space|Espacio 3D|Espace 3D|3D-Raum|3D空間|3D空间

@@ -1,51 +1,15 @@
-// Efeitos de som. Cada um é uma receita: `stages` transforma os valores numa sequência de etapas simples,
-// que o motor em engine/sound.ts monta do mesmo jeito na prévia e na exportação.
-import { u, type EffectParam } from './define';
+// Catálogo dos efeitos de som: os essenciais ficam aqui; os de estúdio, em audio-studio.ts.
+import { MIX, au, bell, db, high, hz, low, ms, pass, pc, steep, type AudioType, type Stage } from './audio-define';
+import { AUDIO_STUDIO } from './audio-studio';
+import { u } from './define';
 
-export type Stage =
-  | { k: 'filter'; type: BiquadFilterType; f: number; q?: number; g?: number }
-  | { k: 'gain'; db: number }
-  | { k: 'comp'; threshold: number; ratio: number; attack: number; release: number; knee?: number; makeup?: number }
-  | { k: 'shape'; curve: Curve; drive: number; mix: number }
-  | { k: 'delay'; time: number; feedback: number; tone: number; mix: number; cross?: boolean }
-  | { k: 'reverb'; space: Space; seconds: number; damp: number; pre: number; mix: number }
-  | { k: 'sweep'; base: number; depth: number; rate: number; feedback: number; mix: number; spread?: boolean }
-  | { k: 'phaser'; rate: number; depth: number; feedback: number; mix: number }
-  | { k: 'pulse'; rate: number; depth: number; wave: Wave; target: 'volume' | 'pan' }
-  | { k: 'wah'; rate: number; low: number; high: number; q: number }
-  | { k: 'ring'; f: number; mix: number }
-  | { k: 'pitch'; semitones: number; mix: number; window?: number }
-  | { k: 'stereo'; matrix: [number, number, number, number]; lateRight?: number }
-  | { k: 'live'; mode: LiveMode; values: number[] };
-
-export type Curve = 'soft' | 'tube' | 'hard' | 'fold' | 'fuzz';
-export type Space = 'room' | 'hall' | 'plate' | 'spring' | 'reverse' | 'gated';
-export type Wave = 'sine' | 'square' | 'saw' | 'triangle';
-/** Etapas calculadas amostra a amostra, em engine/sound-worklet.ts. */
-export type LiveMode = 'gate' | 'denoise' | 'limit' | 'crush' | 'deess' | 'transient' | 'follow' | 'hum' | 'level' | 'slice';
-
-export type AudioCategory = 'Equalizador' | 'Dinâmica' | 'Limpeza' | 'Ambiente' | 'Eco' | 'Modulação' | 'Distorção' | 'Tom e voz' | 'Estéreo';
-export interface AudioType { id: string; label: string; category: AudioCategory; params: EffectParam[]; stages: (v: number[]) => Stage[] }
-
-const pc = (label: string, initial: number, min = 0, max = 1) => u('%', label, initial, min, max);
-const hz = (label: string, initial: number, min: number, max: number) => u('Hz', label, initial, min, max);
-const db = (label: string, initial: number, min = -24, max = 24) => u('dB', label, initial, min, max);
-const ms = (label: string, initial: number, min: number, max: number) => u('ms', label, initial, min, max);
-const au = (category: AudioCategory, id: string, label: string, params: EffectParam[], stages: AudioType['stages']): AudioType =>
-  ({ id, label, category, params, stages });
-const MIX = pc('Mistura', 0.35);
-
-const bell = (f: number, g: number, q = 1): Stage => ({ k: 'filter', type: 'peaking', f, g, q });
-const low = (f: number, g: number): Stage => ({ k: 'filter', type: 'lowshelf', f, g });
-const high = (f: number, g: number): Stage => ({ k: 'filter', type: 'highshelf', f, g });
-const pass = (type: 'highpass' | 'lowpass', f: number, q = 0.707): Stage => ({ k: 'filter', type, f, q });
-const steep = (type: 'highpass' | 'lowpass', f: number): Stage[] => [pass(type, f, 0.541), pass(type, f, 1.307)];
+export type { AudioCategory, AudioType, Curve, LiveMode, Space, Stage, StudioMode, Wave } from './audio-define';
 
 export const GRAPHIC_BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16_000];
 /** Faixas do equalizador paramétrico: frequência, ganho e largura de cada uma, nesta ordem. */
 export const PARAMETRIC_BANDS = [80, 250, 800, 2500, 6000, 12_000];
 
-export const AUDIO_EFFECTS: AudioType[] = [
+const BASE: AudioType[] = [
   au('Equalizador', 'eq-parametric', 'Equalizador paramétrico', [
     ...PARAMETRIC_BANDS.flatMap((f, i) => [hz(`Frequência ${i + 1}`, f, 20, 20_000), db(`Ganho ${i + 1}`, 0), u('', `Largura ${i + 1}`, 1, 0.1, 12)]),
     hz('Cortar abaixo de', 20, 20, 1000), hz('Cortar acima de', 20_000, 1000, 20_000),
@@ -137,12 +101,15 @@ export const AUDIO_EFFECTS: AudioType[] = [
   au('Estéreo', 'phase', 'Inverter a fase', [], () => [{ k: 'stereo', matrix: [-1, 0, 0, -1] }]),
 ];
 
+export const AUDIO_EFFECTS: AudioType[] = [...BASE, ...AUDIO_STUDIO];
+
 const byId = new Map(AUDIO_EFFECTS.map(e => [e.id, e]));
 export const audioById = (id: string) => byId.get(id);
 
 /** Quanto tempo o som ainda soa depois que a entrada acaba, em segundos. */
 export function tailOf(stage: Stage): number {
   if (stage.k === 'reverb') return stage.mix ? stage.seconds + stage.pre : 0;
+  if (stage.k === 'live') return stage.tail ?? 0;
   if (stage.k !== 'delay' || !stage.mix) return 0;
   // Até a repetição cair 50 dB.
   const turns = stage.feedback > 0.01 ? Math.log(0.003) / Math.log(stage.feedback) : 1;

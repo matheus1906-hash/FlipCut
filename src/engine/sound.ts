@@ -43,6 +43,10 @@ const shapes: Record<Curve, (x: number, drive: number) => number> = {
   hard: (x, d) => Math.max(-1, Math.min(1, x * d)),
   fold: (x, d) => Math.sin(x * d * Math.PI / 2),
   fuzz: (x, d) => Math.sign(x) * (1 - Math.exp(-Math.abs(x * d))),
+  tape: (x, d) => x * d / (1 + Math.abs(x * d)) * (1 + d) / d,
+  diode: (x, d) => x > 0 ? (1 - Math.exp(-x * d)) / (1 - Math.exp(-d)) : x * 0.35,
+  cross: (x, d) => Math.sign(x) * Math.max(0, Math.abs(x) - 0.012 * d) * (1 + 0.012 * d),
+  octave: (x, d) => Math.tanh(Math.abs(x) * d) * 2 - Math.tanh(d) * 0.3,
 };
 const curveFor = (curve: Curve, drive: number) => Float32Array.from({ length: 2049 }, (_, i) => shapes[curve](i / 1024 - 1, drive));
 
