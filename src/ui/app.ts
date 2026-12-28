@@ -68,13 +68,15 @@ class App {
   private player = new Player(this.renderer, this.lib, () => this.store.project);
   private scopes = new Scopes(this.view);
   private selected: string | null = null;
+  /** Todos os selecionados na linha do tempo; o principal, `selected`, é o que aparece nos ajustes. */
+  private group: ReadonlySet<string> = new Set();
   private saving = 0;
   /** Projeto aberto. Fica vazio na tela inicial. */
   private current: string | null = null;
   private grade: ColorNode[] | null = null;
   private reference: Tones | null = null;
   private space: Space = savedSpace();
-  private applier = new Applier(this.store, { channel: () => this.space === 'sound' ? this.inspector.channel : null, selected: () => this.selected, select: id => this.select(id), time: () => this.player.time });
+  private applier = new Applier(this.store, { channel: () => this.space === 'sound' ? this.inspector.channel : null, selected: () => this.selected, group: () => this.group, select: id => this.select(id), time: () => this.player.time });
   private library = new LibraryPanel(this.lib, {
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
@@ -86,7 +88,7 @@ class App {
     time: () => this.player.time,
     seek: t => this.player.seek(Math.round(t * this.fps) / this.fps),
     select: id => this.select(id),
-    selected: () => this.selected,
+    selected: () => this.selected, group: () => this.group, selectMany: ids => this.selectMany(ids),
     cut: (before, after) => this.editCut(before, after),
     drop: (item, target) => { const [kind, id] = item.split(':'); if (isItemKind(kind)) this.applier.apply(kind, id, target); },
   });
@@ -151,7 +153,8 @@ class App {
   private onChange(live: boolean) {
     if (live) { this.player.changed(true); return; }
     const p = this.store.project;
-    if (!findClip(p, this.selected)) this.selected = null;
+    if (this.group.size && [...this.group].some(id => !findClip(p, id))) this.group = new Set([...this.group].filter(id => findClip(p, id)));
+    if (!findClip(p, this.selected)) this.selected = [...this.group][0] ?? null;
     this.player.changed();
     redraw(() => { this.renderSelection(); this.agents.projectChanged(); this.film.render(); this.library.renderMedia(); });
     $<HTMLInputElement>('#name').value = tr(p.name);
@@ -271,9 +274,18 @@ class App {
   private level = 0;
 
   private select(id: string | null) {
-    if (id === this.selected) return;
+    if (id === this.selected && this.group.size === (id ? 1 : 0)) return;
     this.store.commit();
     this.selected = id;
+    this.group = new Set(id ? [id] : []);
+    this.renderSelection();
+  }
+
+  private selectMany(ids: string[]) {
+    this.store.commit();
+    this.group = new Set(ids);
+    // O principal continua o mesmo enquanto fizer parte do grupo: os ajustes não trocam a cada clipe tocado.
+    if (!this.selected || !this.group.has(this.selected)) this.selected = ids[0] ?? null;
     this.renderSelection();
   }
 
@@ -695,9 +707,10 @@ class App {
       { id: 'next10', label: 'Avançar 10 quadros', keys: ['shift+arrowright'], run: () => this.step(10) },
       { id: 'flip', label: 'Virar para o outro lado', icon: 'flip', keys: ['f'], enabled: selected, run: () => this.flip() },
       { id: 'split', label: 'Cortar no cursor', icon: 'split', keys: ['s'], enabled: hasClips, run: () => this.split() },
-      { id: 'delete', label: 'Apagar clipe', icon: 'trash', keys: ['delete', 'backspace'], enabled: selected, run: () => this.onSelected(edit.removeClip) },
+      { id: 'delete', label: 'Apagar clipe', icon: 'trash', keys: ['delete', 'backspace'], enabled: selected, run: () => { const { group } = this; if (group.size) this.store.update(p => edit.removeClips(p, group)); } },
       { id: 'duplicate', label: 'Duplicar clipe', icon: 'copy', keys: ['mod+d'], enabled: selected,
-        run: () => { const id = this.selected; if (id) this.editAndSelect(p => edit.duplicateClip(p, id)); } },
+        run: () => { const { group } = this; if (group.size) this.selectMany(this.store.update(p => edit.duplicateClips(p, group))); } },
+      { id: 'select-all', label: 'Selecionar tudo', keys: ['mod+a'], run: () => this.selectMany(this.store.project.tracks.flatMap(t => t.clips.map(c => c.id))) },
       { id: 'silence', label: 'Remover silêncios', icon: 'silence', enabled: () => !!this.selectedLevels(), run: () => this.removeSilence() },
       { id: 'detach', label: 'Separar o som do vídeo', icon: 'detach', enabled: () => !!this.selectedLevels(),
         run: () => this.onSelected(edit.detachAudio) },

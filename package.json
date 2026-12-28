@@ -15,6 +15,7 @@
     "dist": "npm run build && electron-builder --publish never",
     "test:e2e": "node tests/e2e/web.mjs",
     "test:studio": "node tests/e2e/studio.mjs",
+    "test:timeline": "node tests/e2e/timeline.mjs",
     "test:workspaces": "node tests/e2e/workspaces.mjs",
     "shots": "node scripts/build-shots.mjs",
     "test:projects": "node tests/e2e/projects.mjs",

@@ -17,7 +17,7 @@ import { chromaFields } from './chroma';
 import { MASTER, channelOf } from './mixer';
 import { ScenePage } from './scene-page';
 import { SoundRack } from './sound-rack';
-import { trackName } from './timeline';
+import { CURVE_LABELS, trackName } from './timeline';
 import type { Library } from '../engine/library';
 import type { Player } from '../engine/player';
 import { openTrackDialog } from './track-dialog';
@@ -37,6 +37,8 @@ const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
 export type Focus = 'clip' | 'color' | 'sound';
 
 interface Selection { clip: Clip; side: Side; track: Track; media: Media | null }
+
+const fadeLimit = (side: Side) => Math.max(0.5, Math.min(10, side.duration));
 
 export class Inspector {
   private root = $('#inspector');
@@ -163,6 +165,9 @@ export class Inspector {
       this.animated('tiltX', { label: 'Deitar', min: -90, max: 90, step: 1, reset: 0, show: degrees }),
       this.animated('depth', { label: 'Profundidade', min: -3, max: 0.8, reset: 0, show: signed }),
       this.animated('opacity', { label: 'Opacidade', min: 0, max: 1, reset: 1, show: percent }),
+      ...(clip.transition ? [] : [this.fields.slider({ label: 'Surgir', min: 0, max: fadeLimit(side), reset: 0, show: seconds }, side.showIn, (s, v) => { s.showIn = v; })]),
+      this.fields.slider({ label: 'Sumir', min: 0, max: fadeLimit(side), reset: 0, show: seconds }, side.showOut, (s, v) => { s.showOut = v; }),
+      ...this.fadeCurves(clip, side.showIn, side.showOut),
       this.fields.check('Espelhar', side.mirror, s => { s.mirror = !s.mirror; }),
       ...(media ? [this.fields.check('Preencher o fundo com desfoque', side.fillBlur, s => { s.fillBlur = !s.fillBlur; })] : []),
       this.fields.title('Composição'),
@@ -249,14 +254,22 @@ export class Inspector {
     return [h('label', { className: 'check' }, input, tr('Acompanhar a trilha principal'))];
   }
 
+  /** Ritmo da entrada e da saída, só quando existem. */
+  private fadeCurves({ sides, active, transition }: Clip, enter: number, leave: number): Node[] {
+    const side = sides[active]!;
+    return [...(enter && !transition ? [this.fields.choice('Ritmo da entrada', side.curveIn, CURVE_LABELS, (s, v) => { s.curveIn = v; })] : []),
+      ...(leave ? [this.fields.choice('Ritmo da saída', side.curveOut, CURVE_LABELS, (s, v) => { s.curveOut = v; })] : [])];
+  }
+
   private soundPage(sel: Selection): Node[] {
     const { side, track } = sel;
-    const limit = Math.max(0.5, Math.min(10, side.duration));
+    const limit = fadeLimit(side);
     return [
       ...(track.kind === 'audio' ? this.mediaFields(sel) : []),
       this.animated('volume', { label: 'Volume', min: 0, max: 2, reset: 1, show: percent }),
       this.fields.slider({ label: 'Surgir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeIn, (s, v) => { s.fadeIn = v; }),
       this.fields.slider({ label: 'Sumir', min: 0, max: limit, reset: 0, show: seconds }, side.fadeOut, (s, v) => { s.fadeOut = v; }),
+      ...(track.kind === 'audio' ? this.fadeCurves(sel.clip, side.fadeIn, side.fadeOut) : []),
       this.fields.slider({ label: 'Esquerda e direita', min: -1, max: 1, reset: 0, show: signed }, side.pan, (s, v) => { s.pan = v; }),
       this.fields.title('Efeitos de som'),
       ...this.rack.render(side.audio, q => { const f = findClip(q, this.selected()); return f ? activeSide(f.clip).audio : null; }),

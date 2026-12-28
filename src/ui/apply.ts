@@ -17,7 +17,7 @@ import { channelOf } from './mixer';
 export type ItemKind = 'effect' | 'transition' | 'look' | 'title' | 'graphic' | 'scene' | 'sound' | 'sound-preset';
 /** Onde o item foi solto. Sem isto, vale o clipe selecionado ou o que está no cursor. */
 export interface Target { clip?: string | null; time?: number; track?: string }
-interface Context { /** Canal da mesa em edição: recebe os efeitos de som no lugar do clipe. */ channel(): string | null; selected(): string | null; select(id: string | null): void; time(): number }
+interface Context { /** Canal da mesa em edição: recebe os efeitos de som no lugar do clipe. */ channel(): string | null; selected(): string | null; group(): ReadonlySet<string>; select(id: string | null): void; time(): number }
 
 const TRANSITION = 0.7;
 const SCENE_DURATION = 6;
@@ -38,8 +38,10 @@ export class Applier {
     const clip = this.clipFor(target, kind);
     if (!clip) { toast(tr('Selecione um clipe na linha do tempo primeiro.')); return; }
     const change = this.changes[kind](id);
-    this.store.update(p => { const found = findClip(p, clip.id)!; change(activeSide(found.clip), found.clip, p); });
-    this.ctx.select(clip.id);
+    // Com vários selecionados, todos os que aceitam recebem.
+    const group = this.ctx.group(), many = group.size > 1 && !target.clip && group.has(clip.id) ? [...group].filter(x => this.accepts(kind, x)) : [clip.id];
+    this.store.update(p => { for (const x of many) { const found = findClip(p, x)!; change(activeSide(found.clip), found.clip, p); } });
+    if (many.length < 2) this.ctx.select(clip.id);
   }
 
   private changes: Record<Exclude<ItemKind, 'title' | 'graphic' | 'scene'>, (id: string) => (s: Side, c: Clip, p: Project) => void> = {
@@ -50,14 +52,15 @@ export class Applier {
     transition: id => (_, c) => { c.transition = { type: id, duration: c.transition?.duration ?? TRANSITION }; },
   };
 
+  private accepts(kind: ItemKind, id: string) {
+    const p = this.store.project, { clip, track } = findClip(p, id)!;
+    return kind.startsWith('sound') ? !!mediaOf(p, activeSide(clip))?.hasAudio : kind === 'transition' || track.kind !== 'audio';
+  }
+
   /** Clipe que recebe o item: o solto embaixo do mouse, o selecionado, ou o que está no cursor. */
   private clipFor({ clip }: Target, kind: ItemKind): Clip | null {
-    const p = this.store.project, sound = kind.startsWith('sound');
-    const fits = (c: Clip | null | undefined) => {
-      if (!c) return null;
-      const audible = !!mediaOf(p, activeSide(c))?.hasAudio, { track } = findClip(p, c.id)!;
-      return sound ? (audible ? c : null) : kind === 'transition' || track.kind !== 'audio' ? c : null;
-    };
+    const p = this.store.project;
+    const fits = (c: Clip | null | undefined) => c && this.accepts(kind, c.id) ? c : null;
     if (clip) return fits(findClip(p, clip)?.clip);
     const tracks = [mainTrack(p), ...p.tracks];
     const here = fits(findClip(p, this.ctx.selected())?.clip) ?? tracks.map(t => fits(clipAt(t.clips, this.ctx.time()))).find(Boolean) ?? null;

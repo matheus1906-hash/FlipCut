@@ -213,8 +213,19 @@ textarea { width: 100%; resize: vertical; }
 .wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 42%; color: rgb(255 255 255 / .75); pointer-events: none; }
 .audio .wave { height: 70%; color: #7fd8bd; }
 .main .clip.video .wave { background: rgb(12 13 16 / .6); }
-.transition { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(to top right, rgb(255 255 255 / .55) 50%, transparent 51%); pointer-events: none; }
-.keymark { position: absolute; bottom: 5px; width: 8px; height: 8px; margin-left: -4px; background: var(--side); transform: rotate(45deg); pointer-events: none; }
+.fade { position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 1; } .fade.in, .fade.cross { left: 0; } .fade.out { right: 0; }
+.fade svg { display: block; width: 100%; height: 100%; overflow: visible; } .fade polygon { fill: rgb(8 9 12 / .62); } .fade polyline { fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .85; }
+.fade.cross polygon { fill: rgb(255 178 36 / .3); } .fade.cross polyline { stroke: var(--a); opacity: 1; }
+.grip { position: absolute; z-index: 4; top: 0; width: 16px; height: 18px; margin-left: -8px; cursor: ew-resize; touch-action: none; opacity: 0; }
+.grip::before { content: ''; position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 2px solid #16171b; }
+.grip.cross { top: 0; bottom: 0; height: auto; } .grip.cross::before { top: auto; bottom: 3px; background: var(--a); border-radius: 3px; }
+.clip:hover .label, .clip.selected .label { padding-left: 17px; }
+.grip.set, .clip:hover .grip, .clip.selected .grip, .grip.busy { opacity: 1; } .grip:hover::before, .grip.busy::before { scale: 1.25; }
+.grip-time { position: absolute; z-index: 5; top: 20px; margin-left: 10px; padding: 1px 6px; border-radius: 3px; background: #0c0d10; color: #fff; font-size: 11px; line-height: 16px; white-space: nowrap; pointer-events: none; } .grip-time.left { translate: calc(-100% - 20px) 0; }
+#marquee { position: absolute; z-index: 4; border: 1px solid var(--a); background: rgb(255 178 36 / .16); pointer-events: none; }
+.menu.fade-menu { display: grid; gap: 2px; min-width: 190px; } .fade-menu button { text-align: left; } .fade-menu b { padding: 2px 8px 6px; }
+.keymark { position: absolute; bottom: 5px; width: 8px; height: 8px; margin-left: -4px; background: var(--side); transform: rotate(45deg); cursor: ew-resize; z-index: 3; touch-action: none; }
+.keymark:hover { scale: 1.4; }
 .edge { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; z-index: 2; }
 .edge.start { left: 0; } .edge.end { right: 0; }
 .clip:hover .edge, .clip.selected .edge { background: rgb(255 255 255 / .28); }

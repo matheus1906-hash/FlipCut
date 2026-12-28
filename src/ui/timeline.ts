@@ -1,15 +1,18 @@
 import { effectById } from '../core/catalog/effects';
 import { isGraphic } from './effects-page';
+import { moveKeys } from '../core/animate';
 import * as edit from '../core/edit';
+import { clearFade, curveAt, curveOf, fadesOf, setFadeCurve, stretchFade, type FadeEdge, type Fades } from '../core/fades';
 import { activeSide, canPlace, clamp, clipEnd, findClip, isTimed, makeClip, makeSide, mediaOf, projectDuration } from '../core/project';
 import { LEVELS_PER_SECOND } from '../core/silence';
 import type { Store } from '../core/store';
-import type { Clip, Side, Track } from '../core/types';
+import { FADE_CURVES, type Clip, type FadeCurve, type Side, type Track } from '../core/types';
 import type { Library } from '../engine/library';
-import { tr } from '../i18n';
-import { $, h, trackPointer } from './dom';
+import { formatNumber, tr } from '../i18n';
+import { $, h, svg, trackPointer } from './dom';
 import { ITEM_DRAG } from './gallery';
 import { icon } from './icons';
+import { openMenu } from './menu';
 
 export const MEDIA_DRAG = 'application/x-flipcut-media';
 const SNAP_PX = 8;
@@ -21,12 +24,18 @@ const MARGIN = 1;
 const JOINED = 0.05;
 /** Menor largura de clipe, em pixels, para o botão do corte não cobrir os vizinhos. */
 const CUT_ROOM = 26;
+/** Largura mínima de um clipe para caberem as alças de entrada e saída. */
+const FADE_ROOM = 34;
+/** Perto da borda, em pixels, a linha do tempo anda sozinha enquanto se seleciona. */
+const EDGE_PX = 28;
+export const CURVE_LABELS: Record<FadeCurve, string> = { linear: 'Igual do começo ao fim', smooth: 'Suave', fast: 'Rápido no começo', slow: 'Devagar no começo', sharp: 'Rápido nas pontas' };
+const FADE_LABELS: Record<FadeEdge, string> = { in: 'Entrada', out: 'Saída', cross: 'Transição' };
 const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
 
 /** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
 export const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
 
-interface Hooks { cut(before: string, after: string): void; drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null }
+interface Hooks { cut(before: string, after: string): void; drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null; /** Clipes selecionados juntos, inclusive o principal. */ group(): ReadonlySet<string>; selectMany(ids: string[]): void }
 
 export class Timeline {
   zoom = 50; // pixels por segundo
@@ -58,6 +67,8 @@ export class Timeline {
       e.preventDefault();
       this.setZoom(this.zoom * Math.exp(-e.deltaY / 300));
     }, { passive: false });
+    // A área vazia abaixo das trilhas também começa uma seleção.
+    this.scroll.addEventListener('pointerdown', e => { if (e.target === this.scroll && e.offsetX < this.scroll.clientWidth && e.offsetY < this.scroll.clientHeight || e.target === this.content) this.marquee(e); });
     this.scroll.addEventListener('scroll', () => {
       const { scrollLeft, clientWidth } = this.scroll;
       const outside = scrollLeft < this.drawn.from && this.drawn.from > 0 || scrollLeft + clientWidth > this.drawn.to;
@@ -163,9 +174,7 @@ export class Timeline {
     const lane = h('div', { className: `lane ${t.kind}${t.muted && t.kind === 'audio' || t.hidden ? ' off' : ''}`, 'data-track': t.id },
       ...t.clips.filter(c => this.isDrawn(c)).map(c => this.clip(c, t)), ...this.cuts(t));
     lane.onpointerdown = e => {
-      if (e.target !== lane) return;
-      this.hooks.select(null);
-      this.hooks.seek(this.timeAt(e.clientX));
+      if (e.target === lane) this.marquee(e);
     };
     lane.ondragover = e => {
       const item = e.dataTransfer?.types.includes(ITEM_DRAG);
@@ -217,8 +226,8 @@ export class Timeline {
     const media = mediaOf(this.store.project, side);
     const name = side.adjust ? tr('Camada de ajuste') : side.scene ? side.scene.solids.find(x => x.text)?.text || tr('Cena 3D') : media?.name ?? (side.text.replace(/\n/g, ' ') || (isGraphic(side) ? tr(effectById(side.effects[0].type)!.label) : tr('Título')));
     const kind = side.adjust ? 'adjust' : side.scene ? 'scene' : media?.kind ?? 'text';
-    const selected = c.id === this.hooks.selected(), wavy = !!media?.hasAudio && this.lib.levels.has(media.id);
-    const key = JSON.stringify([name, kind, c.active, !!c.sides[1], selected, c.start, side.duration, this.zoom, track.kind, wavy, side.in, side.speed, side.mediaId, c.transition?.duration, side.keys, side.effects.length + side.audio.length]);
+    const selected = this.hooks.group().has(c.id), fades = fadesOf(this.store.project, c.id), wavy = !!media?.hasAudio && this.lib.levels.has(media.id);
+    const key = JSON.stringify([name, kind, c.active, !!c.sides[1], selected, c.start, side.duration, this.zoom, track.kind, wavy, side.in, side.speed, side.mediaId, fades, side.curveIn, side.curveOut, c.transition, this.stretching?.id === c.id && this.stretching.edge, side.keys, side.effects.length + side.audio.length]);
     this.seen.add(c.id);
     const old = this.kept.get(c.id);
     if (old?.key === key && !old.el.classList.contains('dragging')) {
@@ -237,16 +246,126 @@ export class Timeline {
       el.append(wave);
       this.waves.observe(wave);
     }
-    if (c.transition) el.append(h('span', { className: 'transition', style: `width:${c.transition.duration * this.zoom}px` }));
-    el.append(...this.keyMarks(side), h('span', { className: 'edge start' }), h('span', { className: 'edge end' }));
+    el.append(...this.fadeParts(c, fades), ...this.keyMarks(c.id, side), h('span', { className: 'edge start' }), h('span', { className: 'edge end' }));
     el.onpointerdown = e => { const now = findClip(this.store.project, c.id); if (now) this.grab(e, now.clip, now.track); };
     this.kept.set(c.id, { key, el });
     return el;
   }
 
-  private keyMarks(s: Side) {
+  private keyMarks(id: string, s: Side) {
     const times = new Set(Object.values(s.keys).flat().map(k => k.t).filter(t => t >= 0 && t <= s.duration));
-    return [...times].map(t => h('span', { className: 'keymark', style: `left:${t * this.zoom}px` }));
+    return [...times].map(t => h('span', { className: 'keymark', title: tr('Arraste para mudar o tempo deste ponto da animação'), style: `left:${t * this.zoom}px`,
+      onpointerdown: (e: PointerEvent) => { if (e.button === 0) { e.stopPropagation(); this.dragKey(e, id, t); } } }));
+  }
+
+  private dragKey(e: PointerEvent, id: string, from: number) {
+    e.preventDefault();
+    this.hooks.select(id);
+    const { start } = findClip(this.store.project, id)!.clip;
+    let at = from, moved = false;
+    trackPointer(ev => {
+      if (!moved && Math.abs(ev.clientX - e.clientX) < DRAG_START_PX) return;
+      moved = true;
+      const wanted = this.snap(start + from + (ev.clientX - e.clientX) / this.zoom, id) - start;
+      this.store.live(p => { at = moveKeys(activeSide(findClip(p, id)!.clip), at, wanted); });
+      this.renderSoon();
+    }, () => { if (moved) this.store.commit(); else this.hooks.seek(start + from); });
+  }
+
+  /** Clipe e ponta que estão sendo esticados agora. */
+  private stretching: { id: string; edge: FadeEdge } | null = null;
+
+  /** Desenho da entrada, da saída e da transição, cada um com a alça que muda a duração. */
+  private fadeParts(c: Clip, fades: Fades): Node[] {
+    const { duration } = activeSide(c), width = duration * this.zoom;
+    if (width < FADE_ROOM) return fades.cross ? [this.fadeShape(c.id, 'cross', fades.cross)] : [];
+    const edges: FadeEdge[] = [c.transition ? 'cross' : 'in', 'out'];
+    return edges.flatMap(edge => {
+      const value = fades[edge], label = tr(FADE_LABELS[edge]), now = `${formatNumber(value, 2)} s`;
+      const at = clamp(edge === 'out' ? width - value * this.zoom : value * this.zoom, 0, width), busy = this.stretching?.id === c.id && this.stretching.edge === edge;
+      const grip = h('span', { className: ['grip', edge, value ? 'set' : '', busy ? 'busy' : ''].join(' '), 'data-fade': edge, style: `left:${clamp(at, 7, width - 9)}px`,
+        title: `${label}: ${now}. ${tr('Arraste para aumentar ou diminuir; botão direito muda o ritmo.')}`,
+        onpointerdown: (e: PointerEvent) => { if (e.button === 0) { e.stopPropagation(); this.dragFade(e, c.id, edge); } },
+        oncontextmenu: (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); this.fadeMenu(e, c.id, edge); } });
+      const time = busy ? [h('span', { className: `grip-time${at > width / 2 ? ' left' : ''}`, style: `left:${clamp(at, 7, width - 9)}px` }, now)] : [];
+      return [...(value ? [this.fadeShape(c.id, edge, value)] : []), grip, ...time];
+    });
+  }
+
+  private fadeShape(id: string, edge: FadeEdge, value: number) {
+    const width = Math.max(1, value * this.zoom), curve = curveOf(this.store.project, id, edge), steps = 24;
+    const line = Array.from({ length: steps + 1 }, (_, i) => { const k = i / steps; return `${k * 100},${(1 - curveAt(curve, edge === 'out' ? 1 - k : k)) * 100}`; });
+    // A parte acima da linha é o que ainda não apareceu.
+    const corner = edge === 'out' ? '100,0' : '0,0';
+    return h('span', { className: `fade ${edge}`, style: `width:${width}px` }, svg('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none' },
+      svg('polygon', { points: `${corner} ${line.join(' ')}` }), svg('polyline', { points: line.join(' ') })));
+  }
+
+  private dragFade(e: PointerEvent, id: string, edge: FadeEdge) {
+    e.preventDefault();
+    this.hooks.select(id);
+    const { clip } = findClip(this.store.project, id)!, value = fadesOf(this.store.project, id)[edge], way = edge === 'out' ? -1 : 1;
+    this.stretching = { id, edge };
+    this.dragLive(e, edge === 'out' ? clipEnd(clip) - value : clip.start + value, (p, d) => stretchFade(p, id, edge, d * way) * way, id, () => { this.stretching = null; });
+    this.renderSoon();
+  }
+
+  private fadeMenu(e: MouseEvent, id: string, edge: FadeEdge) {
+    this.hooks.select(id);
+    const now = curveOf(this.store.project, id, edge), change = (fn: (p: Store['project']) => void) => { this.store.update(fn); };
+    const spot = h('i', { style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px` });
+    $('body').append(spot);
+    openMenu(spot, close => [h('b', {}, tr(FADE_LABELS[edge])),
+      ...FADE_CURVES.map(curve => h('button', { 'aria-pressed': curve === now, onclick: () => { close(); change(p => setFadeCurve(p, id, edge, curve)); } }, tr(CURVE_LABELS[curve]))),
+      h('button', { disabled: !fadesOf(this.store.project, id)[edge], onclick: () => { close(); change(p => clearFade(p, id, edge)); } }, icon('trash'), tr('Tirar'))], 'fade-menu');
+    spot.remove();
+  }
+
+  /** Retângulo que seleciona os clipes em que encosta. Um clique sem arrastar só leva o cursor. */
+  private marquee(e: PointerEvent) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const before = e.shiftKey || e.ctrlKey || e.metaKey ? [...this.hooks.group()] : [], box = h('div', { id: 'marquee' });
+    // Em coordenadas do conteúdo: o canto inicial fica no lugar mesmo quando a tela rola.
+    const point = (ev: { clientX: number; clientY: number }) => { const r = this.content.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+    const from = point(e);
+    let moved = false, last = e, wanted = '', turning = 0;
+    const draw = () => {
+      const to = point(last), view = this.content.getBoundingClientRect(), heads = this.ruler.offsetLeft;
+      const [left, right, top, bottom] = [Math.max(heads, Math.min(from.x, to.x)), Math.max(heads, from.x, to.x), Math.min(from.y, to.y), Math.max(from.y, to.y)];
+      Object.assign(box.style, { left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
+      const [t0, t1] = [(left - heads) / this.zoom, (right - heads) / this.zoom];
+      const hit = this.store.project.tracks.flatMap(t => {
+        const lane = this.lanes.querySelector(`[data-track="${CSS.escape(t.id)}"]`)?.getBoundingClientRect();
+        return lane && lane.top - view.top < bottom && lane.bottom - view.top > top ? t.clips.filter(c => c.start < t1 && clipEnd(c) > t0).map(c => c.id) : [];
+      });
+      const ids = [...new Set([...before, ...hit])], key = ids.join();
+      if (key !== wanted) { wanted = key; this.hooks.selectMany(ids); }
+    };
+    /** Arrastando até a borda, a linha do tempo continua andando. */
+    const roll = () => {
+      const r = this.scroll.getBoundingClientRect(), push = (v: number, low: number, high: number) => v < low + EDGE_PX ? v - low - EDGE_PX : v > high - EDGE_PX ? v - high + EDGE_PX : 0;
+      const dx = push(last.clientX, r.left + this.ruler.offsetLeft, r.right), dy = push(last.clientY, r.top + this.ruler.offsetHeight, r.bottom), { scrollLeft, scrollTop } = this.scroll;
+      if (dx || dy) { this.scroll.scrollBy(clamp(dx, -40, 40) / 2, clamp(dy, -40, 40) / 2); if (scrollLeft !== this.scroll.scrollLeft || scrollTop !== this.scroll.scrollTop) draw(); }
+      turning = requestAnimationFrame(roll);
+    };
+    trackPointer(ev => {
+      last = ev;
+      if (!moved) {
+        if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < DRAG_START_PX) return;
+        moved = true;
+        this.content.append(box);
+        wanted = '-';
+        turning = requestAnimationFrame(roll);
+      }
+      draw();
+    }, () => {
+      cancelAnimationFrame(turning);
+      box.remove();
+      if (moved) return;
+      if (!before.length) this.hooks.select(null);
+      this.hooks.seek(this.timeAt(e.clientX));
+    });
   }
 
   private drawWave(canvas: HTMLCanvasElement) {
@@ -270,9 +389,9 @@ export class Timeline {
     }
   }
 
-  private snap(t: number, ignore: string) {
+  private snap(t: number, ignore: string, also?: ReadonlySet<string>) {
     const points = [0, this.hooks.time(), ...this.store.project.markers];
-    for (const track of this.store.project.tracks) for (const c of track.clips) if (c.id !== ignore) points.push(c.start, clipEnd(c));
+    for (const track of this.store.project.tracks) for (const c of track.clips) if (c.id !== ignore && !also?.has(c.id)) points.push(c.start, clipEnd(c));
     const near = points.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a);
     return Math.abs(near - t) * this.zoom <= SNAP_PX ? near : t;
   }
@@ -280,7 +399,9 @@ export class Timeline {
   private grab(e: PointerEvent, c: Clip, track: Track) {
     if (e.button !== 0) return;
     e.preventDefault();
-    const edge = (e.target as HTMLElement).closest('.edge');
+    const edge = (e.target as HTMLElement).closest('.edge'), group = this.hooks.group();
+    if (e.shiftKey || e.ctrlKey || e.metaKey) { this.hooks.selectMany(group.has(c.id) ? [...group].filter(id => id !== c.id) : [...group, c.id]); return; }
+    if (!edge && !e.altKey && group.size > 1 && group.has(c.id)) { this.dragGroup(e, c, [...group]); return; }
     this.hooks.select(c.id);
     if (edge) this.dragEdge(e, c.id, edge.classList.contains('start') ? 'start' : 'end');
     else if (e.altKey && isTimed(mediaOf(this.store.project, activeSide(c)))) this.dragLive(e, 0, (p, d) => { edit.slipClip(p, c.id, -d); return d; });
@@ -308,14 +429,34 @@ export class Timeline {
   }
 
   /** Aplica a edição enquanto arrasta. `apply` devolve quanto realmente andou. */
-  private dragLive(e: PointerEvent, from: number, apply: (p: Store['project'], delta: number) => number, snapFor?: string) {
+  private dragLive(e: PointerEvent, from: number, apply: (p: Store['project'], delta: number) => number, snapFor?: string, done?: () => void) {
     let applied = 0;
     trackPointer(ev => {
       const raw = from + (ev.clientX - e.clientX) / this.zoom;
       const delta = (snapFor ? this.snap(raw, snapFor) : raw) - from;
       this.store.live(p => { applied += apply(p, delta - applied); });
       this.renderSoon();
-    }, () => this.store.commit());
+    }, () => { done?.(); this.store.commit(); this.renderSoon(); });
+  }
+
+  /** Move todos os selecionados pela mesma distância. Sem arrastar, fica só o clipe clicado. */
+  private dragGroup(e: PointerEvent, c: Clip, ids: string[]) {
+    const els = ids.flatMap(id => [...this.lanes.querySelectorAll<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)]).map(el => ({ el, left: parseFloat(el.style.left) }));
+    const chosen = new Set(ids), first = Math.min(...this.store.project.tracks.flatMap(t => t.clips).filter(x => chosen.has(x.id)).map(x => x.start));
+    let delta = 0, moved = false;
+    this.dragging = true;
+    trackPointer(ev => {
+      const dx = ev.clientX - e.clientX;
+      if (!moved && Math.abs(dx) < DRAG_START_PX) return;
+      moved = true;
+      delta = Math.max(-first, this.snap(c.start + dx / this.zoom, c.id, chosen) - c.start);
+      for (const { el, left } of els) { el.classList.add('dragging'); el.style.left = `${left + delta * this.zoom}px`; }
+    }, () => {
+      this.dragging = false;
+      if (!moved) { this.hooks.select(c.id); return; }
+      this.store.update(p => edit.moveClips(p, chosen, delta));
+      this.render();
+    });
   }
 
   private laneUnder(y: number) {

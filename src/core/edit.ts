@@ -56,6 +56,47 @@ export function removeClip(p: Project, id: string) {
   keepingLinks(p, () => { f.track.clips = f.track.clips.filter(c => c !== f.clip); });
 }
 
+/** Apaga vários clipes de uma vez. */
+export function removeClips(p: Project, ids: ReadonlySet<string>) {
+  keepingLinks(p, () => { for (const t of p.tracks) t.clips = t.clips.filter(c => !ids.has(c.id)); });
+}
+
+/** Leva vários clipes juntos. Na trilha principal, que não tem buracos, eles mudam de lugar em bloco. */
+export function moveClips(p: Project, ids: ReadonlySet<string>, delta: number) {
+  const main = mainTrack(p), chosen = main.clips.filter(c => ids.has(c.id));
+  // Quem está preso a um clipe principal que também vai junto acompanha sozinho.
+  const free = p.tracks.filter(t => t !== main).flatMap(t => t.clips).filter(c => {
+    const anchor = c.linked && clipAt(main.clips, c.start);
+    return ids.has(c.id) && !(anchor && chosen.includes(anchor));
+  });
+  const shift = Math.max(delta, -Math.min(...free.map(c => c.start), Infinity));
+  keepingLinks(p, () => {
+    if (chosen.length) {
+      const edge = delta > 0 ? clipEnd(chosen[chosen.length - 1]) + delta : chosen[0].start + delta;
+      main.clips = main.clips.filter(c => !chosen.includes(c));
+      main.clips.splice(indexByMidpoint(main.clips, edge), 0, ...chosen);
+    }
+    for (const c of free) c.start += shift;
+  });
+}
+
+/** Copia vários clipes para logo depois do último deles, com as mesmas distâncias. Devolve os ids das cópias. */
+export function duplicateClips(p: Project, ids: ReadonlySet<string>): string[] {
+  const all = p.tracks.flatMap(t => t.clips).filter(c => ids.has(c.id));
+  if (!all.length) return [];
+  const span = Math.max(...all.map(clipEnd)) - Math.min(...all.map(c => c.start)), made: string[] = [];
+  keepingLinks(p, () => {
+    for (const t of p.tracks) {
+      const copies = t.clips.filter(c => ids.has(c.id)).map(c => ({ ...structuredClone(c), id: uid(), start: c.start + span }));
+      if (!copies.length) continue;
+      made.push(...copies.map(c => c.id));
+      const last = t.clips.findLastIndex(c => ids.has(c.id));
+      t.clips.splice(t.kind === 'main' ? last + 1 : t.clips.length, 0, ...copies);
+    }
+  });
+  return made;
+}
+
 export function moveClip(p: Project, id: string, trackId: string, start: number) {
   const f = findClip(p, id);
   const to = trackById(p, trackId);
@@ -157,7 +198,7 @@ export function splitClip(p: Project, id: string, t: number): string | null {
     if (!s || tooShort(s.duration - offset)) return null;
     const right = structuredClone(s);
     shiftStart(p, right, offset);
-    right.fadeIn = 0;
+    right.fadeIn = right.showIn = 0;
     right.timing = [];
     return right;
   };
@@ -165,7 +206,7 @@ export function splitClip(p: Project, id: string, t: number): string | null {
   // O lado oculto pode ser curto demais para existir na parte da direita.
   const right: Clip = { ...clip, id: uid(), start: t, transition: null,
     sides: a ? [a, b] : [b!, null], active: a ? clip.active : 0 };
-  for (const s of clip.sides) if (s && s.duration > offset) { s.duration = offset; s.fadeOut = 0; s.timing = []; }
+  for (const s of clip.sides) if (s && s.duration > offset) { s.duration = offset; s.fadeOut = s.showOut = 0; s.timing = []; }
   track.clips.splice(track.clips.indexOf(clip) + 1, 0, right);
   return right.id;
 }

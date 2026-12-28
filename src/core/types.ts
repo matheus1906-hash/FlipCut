@@ -78,8 +78,11 @@ export const TEXT_FONTS = ['sans', 'impact', 'poster', 'narrow', 'elegant', 'scr
 export type TextFont = (typeof TEXT_FONTS)[number];
 export const TEXT_ANIMATIONS = ['none', 'pop', 'type', 'words', 'fade', 'rise', 'drop', 'slide', 'slam', 'spring', 'turn', 'flip', 'spin', 'shake', 'flicker'] as const;
 export type TextAnimation = (typeof TEXT_ANIMATIONS)[number];
-/** `type` é o id de uma transição do catálogo. */
-export interface Transition { type: string; duration: number }
+/** Ritmo de uma entrada, saída ou transição: igual, suave, rápido no começo, devagar no começo, ou rápido nas pontas. */
+export const FADE_CURVES = ['linear', 'smooth', 'fast', 'slow', 'sharp'] as const;
+export type FadeCurve = (typeof FADE_CURVES)[number];
+/** `type` é o id de uma transição do catálogo; sem `curve`, o ritmo é o suave. */
+export interface Transition { type: string; duration: number; curve?: FadeCurve }
 
 /** Uma versão do clipe. Todo clipe tem o lado A e, opcionalmente, o lado B. */
 export interface Side extends Record<AnimatedProp, number> {
@@ -91,7 +94,11 @@ export interface Side extends Record<AnimatedProp, number> {
   /** Ponto de entrada na mídia original, em segundos. */
   in: number;
   duration: number; speed: number;
-  fadeIn: number; fadeOut: number; voice: boolean; pan: number; eq: Equalizer;
+  /** Entrada e saída do som, em segundos. */
+  fadeIn: number; fadeOut: number;
+  /** Entrada e saída da imagem, em segundos. */
+  showIn: number; showOut: number; curveIn: FadeCurve; curveOut: FadeCurve;
+  voice: boolean; pan: number; eq: Equalizer;
   /** Efeitos de som, na ordem em que são aplicados. */
   audio: Effect[];
   mirror: boolean; blend: Blend; blur: number; fillBlur: boolean;

@@ -1,5 +1,6 @@
 // Decide o que aparece e o que soa em cada instante. O preview e a exportação seguem o mesmo plano.
 import { valueAt } from './animate';
+import { curveAt, pictureFade, soundFade } from './fades';
 import { EPS, activeSide, clamp, clipEnd, isTimed, mediaById, mediaOf } from './project';
 import { mediaOfScene } from './scene';
 import { moveText } from './text-motion';
@@ -62,14 +63,12 @@ export function spanSource(s: Span, t: number): number {
   return s.media && isTimed(s.media) ? clamp(source, 0, Math.max(0, s.media.duration - 0.02)) : source;
 }
 
-const smooth = (k: number) => k * k * (3 - 2 * k);
-
 function layerOf(s: Span, t: number): Layer {
   const local = Math.max(0, t - s.clip.start);
   const at = (prop: Exclude<AnimatedProp, 'volume'>) => valueAt(s.side, prop, local);
   const layer: Layer = {
     clip: s.clip, side: s.side, media: s.media, source: spanSource(s, t), local, progress: clamp(local / s.side.duration, 0, 1),
-    opacity: at('opacity'), scale: at('scale'),
+    opacity: at('opacity') * pictureFade(s.side, local, s.enter > 0), scale: at('scale'),
     x: at('x'), y: at('y'), rotation: at('rotation'), tiltX: at('tiltX'), tiltY: at('tiltY'), depth: at('depth'),
   };
   return s.media || !s.side.text ? layer : moveText(s.side.textAnimation, local, layer);
@@ -88,7 +87,7 @@ export function visualsAt(p: Project, t: number): Visual[] {
     const entering = current.enter > 0 && layer.local < current.enter;
     visuals.push({ layer, transition: entering ? {
       type: current.clip.transition!.type, from: active.length > 1 ? layerOf(active[active.length - 2], t) : null,
-      k: smooth(clamp(layer.local / current.enter, 0, 1)),
+      k: curveAt(current.clip.transition!.curve ?? 'smooth', layer.local / current.enter),
     } : null });
   }
   return visuals;
@@ -122,9 +121,7 @@ export function gainAt(track: Track, s: Span, t: number): number {
   if (track.muted || !s.media?.hasAudio || !isActive(s, t)) return 0;
   const { side } = s;
   const local = t - s.clip.start;
-  let gain = valueAt(side, 'volume', local);
-  if (side.fadeIn) gain *= clamp(local / side.fadeIn, 0, 1);
-  if (side.fadeOut) gain *= clamp((side.duration - local) / side.fadeOut, 0, 1);
+  let gain = valueAt(side, 'volume', local) * soundFade(side, local);
   if (s.enter) gain *= Math.sqrt(clamp(local / s.enter, 0, 1));
   if (s.tail && t > s.end) gain *= Math.sqrt(clamp(1 - (t - s.end) / s.tail, 0, 1));
   return gain;

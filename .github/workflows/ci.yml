@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { parte: telas, comandos: 'test:e2e test:studio test:workspaces' }
+          - { parte: telas, comandos: 'test:e2e test:timeline test:studio test:workspaces' }
           - { parte: novidades, comandos: 'test:projects test:cinema' }
           - { parte: catálogo, comandos: 'test:catalog test:audio' }
           - { parte: app, comandos: 'test:desktop test:captions test:exports' }

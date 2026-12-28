@@ -41,7 +41,7 @@ export function makeSide(media: Media | null, over: Partial<Side> = {}): Side {
   return {
     mediaId: media?.id ?? null, text: '', timing: [], textColor: '#ffffff', textBack: '#0c0d10', textFont: 'sans', textStyle: 'title', textAnimation: 'none',
     in: 0, duration: media && isTimed(media) ? Math.max(MIN_DURATION, media.duration) : STILL_DURATION, speed: 1,
-    volume: 1, fadeIn: 0, fadeOut: 0, voice: false, pan: 0, eq: { low: 0, mid: 0, high: 0 }, audio: [],
+    volume: 1, fadeIn: 0, fadeOut: 0, showIn: 0, showOut: 0, curveIn: 'linear', curveOut: 'linear', voice: false, pan: 0, eq: { low: 0, mid: 0, high: 0 }, audio: [],
     opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, tiltX: 0, tiltY: 0, depth: 0, mirror: false, blend: 'normal', blur: 0, fillBlur: false,
     nodes: [makeNode()], effects: [], mask: fullWindow(), adjust: false, profile: '', scene: null,
     chroma: neutralKey(), keys: {}, ...over,
