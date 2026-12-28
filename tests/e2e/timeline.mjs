@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { ROOT, editor, step } from './harness.mjs';
+import { ROOT, editor, nearSoon, step } from './harness.mjs';
 
 const OUT = process.env.E2E_OUT;
 const server = await preview({ root: ROOT, preview: { port: 4191, strictPort: true } });
@@ -37,7 +37,7 @@ try {
     const w = await width('.fade.in');
     assert.ok(w > 70 && w < 110, `entrada com ${w} px`);
     await ed.seek(0);
-    assert.ok((await ed.pixel(0.5, 0.5))[2] < 60, 'começa escuro');
+    await nearSoon(() => ed.pixel(0.5, 0.5), [0, 0, 0], 60, 'começa escuro');
     await page.keyboard.press('Control+z');
     assert.equal(await page.locator('.fade.in').count(), 0);
   });
@@ -93,7 +93,7 @@ try {
     const lane = await page.locator('.lane:not(.main)').first().boundingBox();
     await page.mouse.click(lane.x + 200, lane.y + 20);
     assert.equal(await chosen(), 0);
-    assert.notEqual(await page.textContent('#corner'), '00:00:00:00');
+    await page.waitForFunction(() => document.querySelector('#corner').textContent !== '00:00:00:00');
   });
   assert.deepEqual(ed.problems, []);
 } finally { await browser.close(); await server.close(); }
