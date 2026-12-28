@@ -91,7 +91,7 @@ try {
     await page.click('[data-open]');
     await page.waitForSelector('dialog.importing', { state: 'detached' });
     assert.equal((await ed.clips('main')).length, 2);
-    assert.equal(await page.locator('.clip .transition').count(), 1);
+    assert.equal(await page.locator('.clip .fade.cross').count(), 1);
     assert.equal(await page.locator('.clip[title="Veio do CapCut"]').count(), 1);
     await ed.seek(2.7);
     await nearSoon(() => ed.pixel(0.1, 0.1), [0, 177, 64], 25, 'vídeo do CapCut');
@@ -133,7 +133,26 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll('#shelf .gallery img')].slice(0, 6).every(i => i.complete && i.naturalWidth > 0));
     await shot('modelos');
     await page.locator('#shelf [data-item*="--"]').first().click();
-    await page.getByRole('button', { name: 'Usar vídeos de exemplo' }).click();
+    // A prévia toca o modelo antes de qualquer mudança no projeto.
+    const before = await ed.clips();
+    await page.getByRole('button', { name: 'Vídeos de exemplo' }).click();
+    const picture = () => page.evaluate(() => {
+      const view = document.querySelector('dialog.template canvas'), copy = document.createElement('canvas');
+      if (!view) return null;
+      copy.width = 32; copy.height = 18;
+      const g = copy.getContext('2d');
+      g.drawImage(view, 0, 0, 32, 18);
+      return [...g.getImageData(0, 0, 32, 18).data];
+    });
+    await page.waitForFunction(() => document.querySelector('dialog.template .player button:not([disabled])') && +document.querySelector('dialog.template input[type=range]').value > 0.4, null, { timeout: 30_000 });
+    const first = await picture();
+    await page.waitForFunction(() => +document.querySelector('dialog.template input[type=range]').value > 1.6, null, { timeout: 30_000 });
+    const second = await picture();
+    assert.ok(second.some(v => v > 60 && v < 255), 'a prévia não pode ser preta');
+    assert.ok(first.reduce((sum, v, i) => sum + Math.abs(v - second[i]), 0) / first.length > 2, 'a prévia precisa se mexer');
+    await shot('modelo-previa');
+    assert.deepEqual(await ed.clips(), before, 'só ver não muda o projeto');
+    await page.getByRole('button', { name: 'Usar este modelo' }).click();
     await page.waitForSelector('dialog.template', { state: 'detached', timeout: 30_000 });
     assert.ok((await ed.clips()).length >= 4);
   });

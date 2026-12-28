@@ -33,7 +33,7 @@ try {
   });
   await step('transição e título com um clique', async () => {
     await shelf('transitions'); await item('push').click();
-    assert.equal(await page.locator('.clip .transition').count(), 1);
+    assert.equal(await page.locator('.clip .fade.cross').count(), 1);
     await shelf('titles'); await page.locator('#shelf [data-item]').first().click();
     assert.equal(await page.locator('.clip.text').count(), 1);
     await undo(); await undo();
@@ -41,7 +41,14 @@ try {
   await step('área de som: predefinição no clipe, efeito no canal e medição de volume', async () => {
     await ed.clip('main', 0).click();
     await space('sound');
+    await item('voice-podcast').click();
+    assert.ok(await page.locator('#inspector .effect').count() >= 3);
+    // "Nenhuma" é a primeira da lista, em qualquer categoria, e deixa o som como foi gravado.
+    await page.locator('#shelf .chips button').nth(3).click();
     await page.locator('#shelf .gallery button').first().click();
+    assert.equal(await page.locator('#inspector .effect').count(), 0);
+    if (OUT) await page.screenshot({ path: `${OUT}/nenhuma.png` });
+    await undo();
     assert.ok(await page.locator('#inspector .effect').count() >= 3);
     await page.locator('.strip-name').last().click();
     assert.equal(await page.locator('#inspector .effect').count(), 0);
@@ -125,7 +132,7 @@ try {
   });
   await step('modelo montado com as mídias da pessoa', async () => {
     await space('edit'); await shelf('templates'); await item('short-cuts').or(page.locator('#shelf [data-item]').first()).first().click();
-    await page.getByRole('button', { name: 'Usar as minhas mídias' }).click();
+    await page.getByRole('button', { name: 'Usar este modelo' }).click();
     await page.waitForFunction(() => document.querySelectorAll('.lane.main .clip').length >= 4, null, { timeout: 30_000 });
     assert.ok(await page.locator('.lane.audio .clip').count() >= 1, 'a música do modelo deveria entrar');
     await undo();

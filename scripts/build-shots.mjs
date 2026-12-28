@@ -57,7 +57,7 @@ async function template(words, id) {
   await space('edit'); await shelf('templates');
   await page.fill('#shelf [type=search]', words);
   await page.locator(`#shelf [data-item="${id}"]`).click();
-  await page.getByRole('button', { name: 'Usar vídeos de exemplo' }).click();
+  await page.getByRole('button', { name: 'Usar este modelo' }).click();
   await page.waitForSelector('dialog.template', { state: 'detached' });
   await page.waitForTimeout(900);
   await ed.seek(3); // a capa do projeto é o quadro em que ele foi deixado

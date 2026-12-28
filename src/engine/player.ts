@@ -134,10 +134,11 @@ export class Player {
 
   /** Várias chamadas no mesmo instante viram uma só. */
   private request() {
-    if (this.queued) return;
+    if (this.queued || this.gone) return;
     this.queued = true;
     requestAnimationFrame(() => {
       this.queued = false;
+      if (this.gone) return;
       this.frame();
       if (this.playing) this.request();
     });
@@ -314,6 +315,18 @@ export class Player {
     v.gain.disconnect();
     connectSound(this.audio, v.gain, v.chain.input, side);
   }
+
+  /** Fim do uso: solta vídeos, som e processos. */
+  dispose() {
+    this.rate = 0;
+    this.gone = true;
+    this.ahead.pause();
+    for (const [key, voice] of this.voices) this.close(key, voice);
+    for (const bus of this.buses.values()) bus.chain.close();
+    this.buses.clear();
+    void this.audio.close();
+  }
+  private gone = false;
 
   private close(key: string, v: Voice) {
     v.el.onseeked = v.el.onloadeddata = null;

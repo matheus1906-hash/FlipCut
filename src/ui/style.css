@@ -308,7 +308,7 @@ progress { width: 100%; height: 8px; }
 .doubt { display: grid; gap: 6px; margin: 12px 0; }
 .converting { display: grid; gap: 6px; margin: 12px 0; } .converting button { justify-self: start; }
 .picker { width: min(720px, 92vw); } .picker canvas { width: 100%; cursor: crosshair; border-radius: 8px; }
-.template { width: 424px; } .template img { width: 100%; height: auto; border-radius: 8px; background: #000; margin-bottom: 12px; } .template .buttons { flex-wrap: wrap; }
+.template .buttons { flex-wrap: wrap; }
 .plugin { display: flex; gap: 8px; align-items: center; padding: 4px 0; } .plugin span { flex: 1; }
 
 body:is([data-space=color], [data-space=sound]) #timeline { height: max(120px, min(var(--timeline, 292px), calc(100dvh - var(--desk, 250px) - 310px))); }
@@ -375,3 +375,8 @@ dialog.track { width: min(920px, 95vw); max-height: 96vh; overflow: auto; }
 dialog.track .marks { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 10px; cursor: crosshair; background: #000; }
 dialog.track .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
 dialog.track .options[hidden] { display: none; }
+dialog.template { width: min(760px, 94vw); max-height: 96vh; overflow: auto; }
+.template .viewer { position: relative; } .template .screen { display: grid; place-items: center; height: min(52vh, 407px); background: #000; border-radius: 6px 6px 0 0; overflow: hidden; }
+.template .screen > * { display: block; max-width: 100%; max-height: min(52vh, 407px); object-fit: contain; } .template canvas { cursor: pointer; } .template img { width: 100%; height: 100%; opacity: .55; }
+.template .status { position: absolute; inset: auto 0 14px; margin: 0; text-align: center; text-shadow: 0 1px 4px #000; pointer-events: none; }
+.template .player { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 10px; background: var(--strip); border-radius: 0 0 6px 6px; margin-bottom: 12px; } .template .player output { font-variant-numeric: tabular-nums; color: var(--dim); font-size: 12px; }

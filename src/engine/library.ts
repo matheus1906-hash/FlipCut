@@ -58,6 +58,19 @@ export class Library {
     return media;
   }
 
+  /** Abre um arquivo só enquanto esta biblioteca existir, sem guardar nada no computador. */
+  async borrow(file: File): Promise<Media> {
+    const { media, playable } = await this.prepare(file);
+    await this.lend(media, playable);
+    return media;
+  }
+  async lend(m: Media, file: Blob) {
+    if (this.files.has(m.id)) return;
+    if (m.kind === 'image') this.images.set(m.id, await createImageBitmap(file));
+    this.files.set(m.id, file);
+    this.urls.set(m.id, URL.createObjectURL(file));
+  }
+
   /** Religa uma mídia perdida ao arquivo original. */
   async relink(media: Media, file: File) { await this.adopt(media, (await this.prepare(file)).playable); }
 

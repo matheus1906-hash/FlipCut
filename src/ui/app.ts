@@ -10,7 +10,7 @@ import type { Clip, ColorNode, Media, Project, Side } from '../core/types';
 import { fitMedia } from '../core/imports/edit';
 import { parseProject, validateProject } from '../core/validate';
 import { openImportDialog } from './import-dialog';
-import { sampleById, sampleUrl } from '../core/catalog/samples';
+import { sampleById } from '../core/catalog/samples';
 import { creditOf, isFree, type Song } from '../core/catalog/songs';
 import { buildTemplate, type Template } from '../core/catalog/templates';
 import { copyCredits, creditsOf } from './credits';
@@ -44,6 +44,7 @@ import { PLUGIN_FILES, installFile, openPluginDialog } from './plugin-dialog';
 import { SPACES, renderSpaces, savedSpace, type Space } from './spaces';
 import { openTrackDialog } from './track-dialog';
 import { openTemplateDialog } from './template-dialog';
+import { fetchSample, picturesOf } from './template-preview';
 import { openCloudDialog } from './cloud-dialog';
 import { UpdateBar } from './update-bar';
 import { FilmPage } from './film-page';
@@ -80,7 +81,7 @@ class App {
   private library = new LibraryPanel(this.lib, {
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
-    openTemplate: id => openTemplateDialog(id, this.store.project, (t, own) => this.useTemplate(t, own).catch((e: unknown) => { console.error(e); toast(messageOf(e)); })),
+    openTemplate: id => this.offerTemplate(id),
   });
   private agents = new AgentsPanel(this.store, this.lib, { captions: () => this.autoCaptions(), show: id => { const c = findClip(this.store.project, id)?.clip; if (c) { this.select(id); this.player.seek(c.start + 0.01); } } });
   private mixer = new Mixer(this.store, this.lib, this.player, () => this.inspector.channel, id => { this.inspector.channel = this.inspector.channel === id ? null : id; this.inspector.render(); this.mixer.render(); });
@@ -99,7 +100,7 @@ class App {
     openFile: () => $('#file').click(),
     importEdit: () => this.importEdit(),
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
-    template: id => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); openTemplateDialog(id, this.store.project, (t, own) => this.useTemplate(t, own).catch((e: unknown) => { console.error(e); toast(messageOf(e)); })); }),
+    template: id => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); this.offerTemplate(id); }),
     machine: () => this.tuning.machine,
     share: id => this.share(id),
     language: l => this.changeLanguage(l),
@@ -402,12 +403,9 @@ class App {
 
   /** Vídeo, música ou som do banco: entra no projeto como qualquer arquivo da pessoa. */
   private async importSample(id: string): Promise<Media> {
-    const sample = sampleById(id), name = `${tr(sample.label)}.${sample.file.split('.').pop()}`;
-    const response = await fetch(sampleUrl(sample));
-    if (!response.ok) throw new Error('o exemplo não veio nesta instalação');
-    const blob = await response.blob(), type = ({ mp4: 'video/mp4', webp: 'image/webp', mp3: 'audio/mpeg' })[sample.file.split('.').pop()!]!;
-    const known = this.store.project.media.find(m => m.name === name && m.size === blob.size && this.lib.files.has(m.id));
-    return known ?? this.lib.import(new File([blob], name, { type }));
+    const file = await fetchSample(id);
+    const known = this.store.project.media.find(m => m.name === file.name && m.size === file.size && this.lib.files.has(m.id));
+    return known ?? this.lib.import(file);
   }
 
   private async addSample(id: string) {
@@ -425,10 +423,14 @@ class App {
     if (media.credit) toast(tr('Esta música pede crédito. Ao exportar, copie os créditos e cole na descrição do vídeo.'));
   }
 
+  private offerTemplate(id: string) {
+    this.player.pause();
+    openTemplateDialog(id, this.store.project, this.lib, (t, own) => this.useTemplate(t, own).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }));
+  }
+
   private async useTemplate(t: Template, own: boolean) {
     this.player.pause();
-    const mine = this.store.project.media.filter(m => (m.kind === 'video' || m.kind === 'image') && this.lib.files.has(m.id));
-    const pictures = own && mine.length ? mine : [];
+    const pictures = own ? picturesOf(this.store.project, this.lib.files) : [];
     if (!pictures.length) for (const id of t.clips) pictures.push(await this.importSample(id));
     const sounds = new Map<string, Media>();
     for (const id of t.sounds) sounds.set(id, await this.importSample(id));

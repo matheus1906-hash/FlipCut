@@ -80,7 +80,7 @@ try {
   await step('botão no corte põe transição, efeito e som', async () => {
     await page.locator('[data-cut]').first().click();
     await page.locator('dialog.at-cut [data-item=dissolve]').click();
-    assert.equal(await page.locator('.clip .transition').count(), 1);
+    assert.equal(await page.locator('.clip .fade.cross').count(), 1);
     await page.click('dialog.at-cut [data-tab=effect]');
     await page.locator('dialog.at-cut [data-item]').first().click();
     await page.click('dialog.at-cut [data-tab=sound]');

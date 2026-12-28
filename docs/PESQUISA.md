@@ -27,7 +27,7 @@ Lida nas páginas oficiais do [DaVinci Resolve](https://www.blackmagicdesign.com
 | Efeitos | Mais de 90 ResolveFX; mais de 90 efeitos e transições novos no Premiere | 442 efeitos; instala plugins ISF | Extensões OpenFX, que exigem acesso ao sistema |
 | Transições | Mais de 100 no Resolve | 781; instala gl-transitions | Smooth cut |
 | Desempenho | Proxies e visualização em resolução menor | Proxies, visualização automática, exportação paralela | |
-| Som | Equalizador de 6 faixas, compressor, medidores, automação (Fairlight) | Mesa com canais, equalizador paramétrico, compressores, 73 efeitos, medidor de LUFS, baixar na fala | Automação dos efeitos, gravação de voz |
+| Som | Equalizador de 6 faixas, compressor, medidores, automação (Fairlight) | Mesa com canais, equalizador paramétrico, compressores, 182 efeitos, medidor de LUFS, baixar na fala | Automação dos efeitos, gravação de voz |
 | IA | Legenda automática, recorte de pessoas, rastreamento | Legenda automática local, com tempo por palavra; seguir um ponto e estabilizar | Recorte de pessoas |
 | Edição | Sete tipos de inserção, multicâmera, rampas de velocidade | Ripple, roll, slip, lados A e B | Multicâmera, sobrescrever, rampas |
 

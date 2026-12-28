@@ -66,6 +66,8 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 
 Trilhas ilimitadas, linha do tempo magnética e efeitos, transições, títulos e modelos sempre à vista. As divisórias se arrastam: cada um monta a tela do seu jeito.
 
+Entradas, saídas, transições e pontos de animação se ajustam no próprio desenho do clipe: arraste para esticar ou encolher, clique com o botão direito para mudar o ritmo. Segure o botão do mouse numa área vazia e arraste para selecionar vários clipes.
+
 ![Área de edição com efeitos, visualização e linha do tempo](docs/imagens/editar.webp)
 
 ### Entre duas cenas
@@ -82,7 +84,7 @@ Rodas de sombras, médios e luzes, curvas, nós, janelas, LUTs e quatro instrume
 
 ### Áudio
 
-Mesa com canais, equalizador, 73 efeitos, 135 predefinições e ajuste de volume para internet, TV ou cinema.
+Mesa com canais, equalizador, 182 efeitos, 401 predefinições e ajuste de volume para internet, TV ou cinema.
 
 ![Área de áudio com mesa de som](docs/imagens/audio.webp)
 
@@ -108,7 +110,7 @@ Escreva o que quer, veja o plano e decida o que aplicar. Seis especialistas cuid
 
 ### Modelos
 
-2.290 edições prontas, de 74 técnicas usadas nas redes em 40 assuntos. É só trocar pelas suas mídias.
+2.290 edições prontas, de 74 técnicas usadas nas redes em 40 assuntos. Cada uma toca antes de entrar no projeto, com os vídeos de exemplo ou já com as suas mídias.
 
 ![Galeria de modelos](docs/imagens/modelos.webp)
 
@@ -158,6 +160,8 @@ O que a exportação alcança depende da máquina: o programa mostra o que o seu
 | ← → | Um quadro (com Shift, dez) |
 | Alt + arrastar a borda | Roll |
 | Alt + arrastar o clipe | Slip |
+| Ctrl+A, ou arrastar numa área vazia | Selecionar vários clipes |
+| Ctrl + clique | Pôr ou tirar um clipe da seleção |
 | Ctrl + roda do mouse | Zoom |
 | Shift+1 a 6 | Trocar de área |
 | Ctrl+K | Buscar qualquer comando |

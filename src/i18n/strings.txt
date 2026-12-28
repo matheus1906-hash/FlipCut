@@ -758,8 +758,6 @@ o exemplo não veio nesta instalação|the sample is not in this installation|el
 O projeto atual será substituído. Desfazer traz ele de volta.|The current project will be replaced. Undo brings it back.|Se reemplazará el proyecto actual. Deshacer lo recupera.|Le projet actuel sera remplacé. Annuler le fait revenir.|Das aktuelle Projekt wird ersetzt. Rückgängig holt es zurück.|現在のプロジェクトは置き換えられます。「元に戻す」で復元できます。|当前项目将被替换。撤销可恢复。
 Montando…|Building…|Montando…|Assemblage…|Wird aufgebaut…|作成中…|正在搭建…
 Um projeto completo, com cortes, textos, transições e som. Tudo fica editável.|A complete project, with cuts, text, transitions and sound. Everything stays editable.|Un proyecto completo, con cortes, textos, transiciones y sonido. Todo se puede editar.|Un projet complet, avec coupes, textes, transitions et son. Tout reste modifiable.|Ein fertiges Projekt mit Schnitten, Text, Übergängen und Ton. Alles bleibt bearbeitbar.|カット、文字、トランジション、音まで揃ったプロジェクトです。すべて編集できます。|完整的项目，含剪切、文字、转场和声音，全部可编辑。
-Usar vídeos de exemplo|Use sample videos|Usar vídeos de ejemplo|Utiliser les vidéos d'exemple|Beispielvideos verwenden|サンプル動画を使う|使用示例视频
-Usar as minhas mídias|Use my media|Usar mis medios|Utiliser mes médias|Meine Medien verwenden|自分の素材を使う|使用我的素材
 # Agentes
 Ex.: tira os silêncios, deixa com cara de cinema e baixa a música quando eu falo|E.g. cut the silences, make it look like a movie and lower the music when I talk|Ej.: quita los silencios, dale aspecto de cine y baja la música cuando hablo|Ex. : coupe les silences, donne un look cinéma et baisse la musique quand je parle|Z. B.: schneide die Stille raus, gib ihm Kinolook und mach die Musik leiser, wenn ich spreche|例：無音を削除して、映画っぽくして、話すときは音楽を下げて|例如：剪掉静音，调成电影感，我说话时降低音乐
 Seu pedido|Your request|Tu petición|Votre demande|Dein Wunsch|リクエスト|你的要求
@@ -3120,3 +3118,12 @@ Robô com defeito|Malfunctioning robot|Robot defectuoso|Robot défaillant|Defekt
 Procurando a estação|Searching for a station|Buscando emisora|Recherche de station|Sendersuche|放送局を探して|搜索电台
 Voz cantada|Singing voice|Voz cantada|Voix chantée|Gesang|歌声|歌声
 Espaço 3D|3D space|Espacio 3D|Espace 3D|3D-Raum|3D空間|3D空间
+# Prévia dos modelos
+Preparando a prévia…|Preparing the preview…|Preparando la vista previa…|Préparation de l’aperçu…|Vorschau wird vorbereitet…|プレビューを準備中…|正在准备预览…
+Tocar ou pausar|Play or pause|Reproducir o pausar|Lire ou mettre en pause|Abspielen oder anhalten|再生または一時停止|播放或暂停
+Posição da prévia|Preview position|Posición de la vista previa|Position de l’aperçu|Vorschauposition|プレビュー位置|预览位置
+A prévia não abriu: {why}|The preview didn’t open: {why}|La vista previa no se abrió: {why}|L’aperçu ne s’est pas ouvert : {why}|Die Vorschau ließ sich nicht öffnen: {why}|プレビューを開けませんでした: {why}|无法打开预览：{why}
+Minhas mídias|My media|Mis archivos|Mes médias|Meine Medien|自分の素材|我的素材
+Vídeos de exemplo|Sample videos|Vídeos de ejemplo|Vidéos d’exemple|Beispielvideos|サンプル動画|示例视频
+Prévia com|Preview with|Vista previa con|Aperçu avec|Vorschau mit|プレビューに使う素材|预览使用
+Usar este modelo|Use this template|Usar esta plantilla|Utiliser ce modèle|Diese Vorlage verwenden|このテンプレートを使う|使用此模板
