@@ -1,8 +1,8 @@
 import { chooseFile, wasCancelled } from './save-file';
 import { activeSide, mediaOf } from '../core/project';
 import type { Project } from '../core/types';
-import { exportProject, type ExportOptions } from '../engine/exporter';
-import { FORMATS, FRAME_RATES, SIZES, outputSize, supportedFormats, type Quality } from '../engine/formats';
+import { exportProject, type ExportOptions, type Range } from '../engine/exporter';
+import { FORMATS, FRAME_RATES, outputSize, sizesFor, supportedFormats, type Quality } from '../engine/formats';
 import type { Library } from '../engine/library';
 import type { Budget } from '../core/resources';
 import { formatNumber, tr } from '../i18n';
@@ -17,6 +17,9 @@ const showTime = (s: number) => s < 60 ? `${Math.ceil(s)} s` : `${Math.ceil(s / 
 function select(options: [string | number, string][], chosen: string | number) {
   return h('select', {}, ...options.map(([value, label]) => h('option', { value, selected: value === chosen }, tr(label))));
 }
+/** Um trecho que dá para exportar sozinho. */
+export interface Excerpt extends Range { label: string }
+
 const row = (label: string, control: Node) => h('label', { className: 'row' }, h('span', {}, tr(label)), control);
 
 /** Combinações prontas; o formato da imagem continua sendo o do projeto. */
@@ -30,7 +33,8 @@ const PRESETS: { label: string; format: string; size: number; rate: number | nul
 class ExportDialog {
   private preset = select([['', 'Personalizado'], ...PRESETS.map((p, i): [number, string] => [i, p.label])], '');
   private format = select(FORMATS.map(f => [f.id, f.label]), FORMATS[0].id);
-  private size = select(SIZES, 1080);
+  private size: HTMLSelectElement;
+  private part: HTMLSelectElement;
   private rate: HTMLSelectElement;
   private quality = select(QUALITIES, 'high');
   private encoder = select([['auto', 'Automática: placa de vídeo, se houver'], ['cpu', 'Processador: mais lenta, arquivo um pouco melhor']], 'auto');
@@ -42,10 +46,14 @@ class ExportDialog {
   private ctl = new AbortController();
   private check = 0;
 
-  constructor(private p: Project, private lib: Library, private budget: Budget) {
+  constructor(private p: Project, private lib: Library, private budget: Budget, private excerpts: Excerpt[]) {
+    const sizes = sizesFor(p);
+    this.size = select(sizes, sizes.length > sizesFor({ width: 1920, height: 1080 }).length ? sizes[0][0] : 1080);
+    this.part = select([['', 'Projeto inteiro']], '');
+    this.part.append(...excerpts.map((e, i) => h('option', { value: i }, `${tr(e.label)} · ${showTime(e.to - e.from)}`)));
     const rates = [...new Set([...FRAME_RATES, p.fps])].sort((a, b) => a - b);
     this.rate = select(rates.map(r => [r, `${r} fps`]), p.fps);
-    this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, tr('Exportar')), row('Destino', this.preset), row('Formato', this.format), row('Tamanho', this.size),
+    this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, tr('Exportar')), row('Destino', this.preset), ...(excerpts.length ? [row('Trecho', this.part)] : []), row('Formato', this.format), row('Tamanho', this.size),
       row('Quadros', this.rate), row('Qualidade', this.quality), row('Gravação', this.encoder), this.details, this.engine, ...(creditsOf(p).length ? [h('p', { className: 'hint' }, tr('Este vídeo usa músicas que pedem crédito.') + ' ', h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []), this.progress,
       h('div', { className: 'buttons' }, h('button', { onclick: () => this.dialog.close() }, tr('Cancelar')), this.start));
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); };
@@ -68,7 +76,7 @@ class ExportDialog {
 
   private get controls() { return [this.format, this.size, this.rate, this.quality, this.encoder]; }
   private get options(): ExportOptions {
-    return { format: FORMATS.find(f => f.id === this.format.value)!, shortSide: +this.size.value, frameRate: +this.rate.value, quality: this.quality.value as Quality, encoder: this.encoder.value as ExportOptions['encoder'] };
+    return { format: FORMATS.find(f => f.id === this.format.value)!, shortSide: +this.size.value, frameRate: +this.rate.value, quality: this.quality.value as Quality, encoder: this.encoder.value as ExportOptions['encoder'], range: this.part.value ? this.excerpts[+this.part.value] : null };
   }
 
   /** Confere o que este computador grava com as opções atuais. */
@@ -103,7 +111,7 @@ class ExportDialog {
 
   private async run() {
     const { options } = this;
-    for (const control of [this.preset, ...this.controls, this.start]) control.disabled = true;
+    for (const control of [this.preset, this.part, ...this.controls, this.start]) control.disabled = true;
     this.lib.proxies.pause();
     this.dialog.classList.add('busy');
     try {
@@ -131,4 +139,4 @@ class ExportDialog {
   }
 }
 
-export const openExportDialog = (p: Project, lib: Library, budget: Budget) => { new ExportDialog(p, lib, budget); };
+export const openExportDialog = (p: Project, lib: Library, budget: Budget, excerpts: Excerpt[] = []) => { new ExportDialog(p, lib, budget, excerpts); };

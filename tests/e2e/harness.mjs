@@ -60,11 +60,12 @@ export function editor(page, { home = false } = {}) {
       await page.waitForTimeout(120);
     },
     /** Exporta pela tela, como uma pessoa faria, e devolve o conteúdo do arquivo. */
-    export: async ({ format, size, rate }, extension) => {
+    export: async ({ format, size, rate, part }, extension) => {
       await page.evaluate(() => { document.querySelector('#toast').textContent = ''; });
       await page.click('#export');
       const pick = (label, value) => value && page.locator('#exporting .row', { hasText: label }).locator('select').selectOption(String(value));
       await page.waitForFunction(() => document.querySelector('#exporting .hint').textContent);
+      if (part) await page.locator('#exporting .row', { hasText: 'Trecho' }).locator('select').selectOption({ index: part });
       await pick('Tamanho', size);
       await pick('Quadros', rate);
       await pick('Formato', format);

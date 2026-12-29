@@ -32,7 +32,7 @@ import { openCutDialog } from './cut-dialog';
 import { openLayerDialog } from './layer-dialog';
 import { Workspace } from './layout';
 import { openCaptionDialog } from './caption-dialog';
-import { openExportDialog } from './export-dialog';
+import { openExportDialog, type Excerpt } from './export-dialog';
 import { Home, skipsHome } from './home';
 import { icon } from './icons';
 import { Inspector } from './inspector';
@@ -718,7 +718,20 @@ class App {
   private export() {
     this.player.pause();
     this.store.commit();
-    openExportDialog(structuredClone(this.store.project), this.lib, this.tuning.budget);
+    openExportDialog(structuredClone(this.store.project), this.lib, this.tuning.budget, this.excerpts());
+  }
+
+  /** Trechos que fazem sentido exportar sozinhos: o que está selecionado, entre marcadores e do cursor em diante. */
+  private excerpts(): Excerpt[] {
+    const { project } = this.store, end = projectDuration(project), { time } = this.player, found: Excerpt[] = [];
+    const clips = project.tracks.flatMap(t => t.clips).filter(c => this.group.has(c.id));
+    if (clips.length) found.push({ label: 'Clipes selecionados', from: Math.min(...clips.map(c => c.start)), to: Math.max(...clips.map(clipEnd)) });
+    if (project.markers.length) {
+      const stops = [0, ...project.markers, end].sort((a, b) => a - b), next = stops.findIndex(s => s > time + 1e-3);
+      if (next > 0) found.push({ label: 'Entre os marcadores em volta do cursor', from: stops[next - 1], to: stops[next] });
+    }
+    if (time > 0) found.push({ label: 'Do cursor até o fim', from: time, to: end });
+    return found.filter(e => e.to - e.from > 0.05 && e.to - e.from < end - 0.01);
   }
 
   // Comandos e controles

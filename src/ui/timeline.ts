@@ -243,7 +243,7 @@ export class Timeline {
     if (old?.key === key && !old.el.classList.contains('dragging')) {
       const wave = old.el.querySelector<HTMLElement>('.wave:not([data-drawn])');
       if (wave) this.waves.observe(wave);
-      for (const strip of old.el.querySelectorAll('.shots:not([data-drawn])')) this.strips.observe(strip);
+      for (const strip of old.el.querySelectorAll('.clip-frames:not([data-drawn])')) this.strips.observe(strip);
       return old.el;
     }
     const el = h('div', {
@@ -253,7 +253,7 @@ export class Timeline {
     if (media?.thumb && track.kind !== 'audio') el.style.backgroundImage = `url(${media.thumb})`;
     const long = side.duration * this.zoom;
     if (media?.kind === 'video' && track.kind !== 'audio' && long >= STRIP_MIN_PX && this.lib.files.has(media.id)) for (let from = 0; from < long; from += STRIP_PX) {
-      const strip = h('canvas', { className: 'shots', 'data-clip': c.id, 'data-from': from, style: `left:${from}px` });
+      const strip = h('canvas', { className: 'clip-frames', 'data-clip': c.id, 'data-from': from, style: `left:${from}px` });
       el.append(strip);
       this.strips.observe(strip);
     }
