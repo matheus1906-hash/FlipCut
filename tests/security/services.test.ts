@@ -1,3 +1,4 @@
+import { isWrongVersion, textFor } from '../../electron/translated';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -118,5 +119,18 @@ describe('pedidos da página', () => {
     expect((await ask(`nuvens/arquivo/${picked[0].token}`, 'GET', s))!.status).toBe(404);
     await ask('nuvens/mega/abrir-site', 'POST', s);
     expect(browse).toHaveBeenCalledWith('https://mega.nz/');
+  });
+});
+
+describe('versão errada para o Mac', () => {
+  it('avisa só no Mac com chip Apple rodando a versão Intel', () => {
+    expect(isWrongVersion('darwin', true)).toBe(true);
+    expect(isWrongVersion('darwin', false)).toBe(false);
+    expect(isWrongVersion('win32', true)).toBe(false); // no Windows ARM não há outra versão para baixar
+  });
+  it('fala o idioma do sistema, ou inglês', () => {
+    expect(textFor('pt-BR')[0]).toContain('Esta é a versão');
+    expect(textFor('sv-SE')).toBe(textFor('en-US'));
+    for (const id of ['pt', 'en', 'es', 'fr', 'de', 'ja', 'zh']) expect(textFor(id)[1]).toContain('mac-arm64.dmg');
   });
 });
