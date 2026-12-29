@@ -91,6 +91,25 @@ try {
     await page.waitForFunction(() => window.asked.includes('/instalar'));
   });
   const pressX = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+  await step('física, bancada 3D e filme de cor funcionam com a rede bloqueada', async () => {
+    const colors = () => page.$eval('#view', v => { const g = new OffscreenCanvas(64, 36).getContext('2d'); g.drawImage(v, 0, 0, 64, 36); return [...g.getImageData(0, 0, 64, 36).data]; });
+    await page.click('[data-space-id=scene]');
+    await page.fill('#shelf [type=search]', 'Pano sobre o produto'); await page.locator('#shelf [data-item="cloth-reveal"]').click();
+    await page.waitForSelector('.clip.scene');
+    let seen = 0;
+    for (let i = 0; i < 40 && seen <= 20; i++) { await page.waitForTimeout(500); seen = new Set(await colors()).size; }
+    assert.ok(seen > 20, 'a cena com pano deveria aparecer');
+    await page.getByRole('button', { name: 'Abrir a bancada 3D' }).click(); await page.waitForSelector('#workshop .solid');
+    await page.getByRole('button', { name: 'Pronto' }).click();
+    await page.click('[data-space-id=color]');
+    await page.fill('#shelf [type=search]', 'TRI-X 400 +2'); await page.locator('#shelf [data-item^="film-"]').first().click();
+    await page.waitForTimeout(800);
+    const after = await colors();
+    for (let i = 0; i < after.length; i += 40) assert.ok(Math.max(...after.slice(i, i + 3)) - Math.min(...after.slice(i, i + 3)) < 14, 'o filme preto e branco deveria tirar a cor');
+    await page.fill('#shelf [type=search]', ''); await page.click('[data-space-id=edit]');
+    for (let i = 0; i < 2; i++) await page.keyboard.press('Control+z');
+    assert.deepEqual(ed.problems, []);
+  });
   await step('o X na edição salva e volta à tela inicial', async () => {
     await ed.import('azul.png');
     await ed.card('azul.png').click();

@@ -3568,3 +3568,11 @@ Couro|Leather|Cuero|Cuir|Leder|革|皮革
 Ferrugem|Rust|Óxido|Rouille|Rost|さび|锈迹
 Escamas|Scales|Escamas|Écailles|Schuppen|うろこ|鳞片
 Tecido trançado|Woven fabric|Tejido trenzado|Tissu tressé|Gewebe|織物|编织布
+Bloco|Block|Bloque|Bloc|Block|ブロック|方块
+Bola|Ball|Bola|Boule|Kugel|ボール|球
+Colina|Hill|Colina|Colline|Hügel|丘|山丘
+Ponto de foco|Focus point|Punto de enfoque|Point de mise au point|Fokuspunkt|ピント位置|对焦点
+Furo|Hole|Agujero|Trou|Loch|穴|孔
+Alvo|Target|Objetivo|Cible|Ziel|ターゲット|目标
+Rampa|Ramp|Rampa|Rampe|Rampe|スロープ|斜坡
+Trilho|Rail|Riel|Rail|Schiene|レール|轨道
