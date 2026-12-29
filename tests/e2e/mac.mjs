@@ -1,3 +1,4 @@
+// MAC_APP=mac testa a versão Intel num Mac de chip Apple, pelo Rosetta: o Mac Intel do GitHub não tem placa de vídeo.
 // Mede o programa instalado num Mac de verdade: placa, gravação, fluidez, repouso e atalhos do MacBook.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
@@ -5,15 +6,15 @@ import { mkdirSync, mkdtempSync } from 'node:fs';
 import { cpus, tmpdir, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, SOFTWARE_GPU, editor, skipHome, step } from './harness.mjs';
+import { ROOT, editor, skipHome, step } from './harness.mjs';
 
-const APP = join(ROOT, 'release', process.arch === 'arm64' ? 'mac-arm64' : 'mac', 'FlipCut.app'), PORT = 9334, OUT = join(ROOT, 'medidas');
+const APP = join(ROOT, 'release', process.env.MAC_APP ?? (process.arch === 'arm64' ? 'mac-arm64' : 'mac'), 'FlipCut.app'), PORT = 9334, OUT = join(ROOT, 'medidas');
 mkdirSync(OUT, { recursive: true });
 const run = (cmd, ...args) => { try { return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); } catch (e) { return `${e.stdout ?? ''}${e.stderr ?? ''}`.trim(); } };
 console.log(cpus()[0].model, `${cpus().length} núcleos`, `${Math.round(totalmem() / 2 ** 30)} GB`, run('sw_vers', '-productVersion'));
 console.log('arquitetura:', run('lipo', '-archs', join(APP, 'Contents/MacOS/FlipCut')), '| macOS mínimo:', run('defaults', 'read', join(APP, 'Contents/Info.plist'), 'LSMinimumSystemVersion'));
 console.log('assinatura:', run('codesign', '--verify', '--deep', '--strict', APP) || 'íntegra');
-const app = spawn(join(APP, 'Contents/MacOS/FlipCut'), [`--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], { stdio: 'inherit' });
+const app = spawn(join(APP, 'Contents/MacOS/FlipCut'), [`--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`], { stdio: 'inherit' });
 const opened = Date.now();
 /** Processador e memória do programa e dos processos dele. */
 const load = () => { const rows = run('ps', '-Ao', '%cpu,rss,command').split('\n').filter(l => l.includes('FlipCut.app') && !l.includes(' ps ')).map(l => l.trim().split(/\s+/)); return `${rows.reduce((s, r) => s + Number(r[0].replace(',', '.')), 0).toFixed(0)}% de um núcleo, ${Math.round(rows.reduce((s, r) => s + Number(r[1]), 0) / 1024)} MB`; };
@@ -66,7 +67,7 @@ try {
     console.log('  reprodução:', await drawn, load());
     await page.keyboard.press('k');
   });
-  await page.screenshot({ path: join(OUT, `mac-${process.arch}.png`) });
+  await page.screenshot({ path: join(OUT, `${process.env.MAC_APP ?? process.arch}.png`) });
   await page.waitForTimeout(8000);
   console.log('  parado:', load());
   await ed.stubSavePicker();
