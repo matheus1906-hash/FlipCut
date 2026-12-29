@@ -42,10 +42,10 @@ describe('dicionário de nomes', () => {
     expect(joinTerms(parseTerms('BELLA'), list).map(t => t.text)).toEqual(['BELLA', 'Victor Krauss']);
     expect(parseTerms(Array.from({ length: 3000 }, (_, i) => `Nome${i}`).join('\n'))).toHaveLength(1000);
   });
-  it('é rápido com lista cheia e fala longa', () => {
-    const terms = parseTerms(Array.from({ length: 1000 }, (_, i) => `Nome Próprio ${i}`).join('\n')), words = 'uma frase comum de vídeo falada devagar'.repeat(60).split(' '), began = performance.now();
-    findFixes(words, terms);
-    expect(performance.now() - began).toBeLessThan(4000);
+  it('mil legendas e duzentos nomes não travam a tela', () => {
+    const terms = parseTerms(Array.from({ length: 200 }, (_, i) => `Marca ${String.fromCharCode(97 + i % 26)}ona${i} Silva`).join('\n')), began = performance.now();
+    for (let i = 0; i < 1000; i++) { fixesIn(`a frase número ${i} fala de um produto`, terms); doubtsIn(`a frase número ${i} fala de um produto`, terms); }
+    expect(performance.now() - began).toBeLessThan(1500); // 0,4 s no servidor de testes; eram 5,3 s
   });
 });
 
