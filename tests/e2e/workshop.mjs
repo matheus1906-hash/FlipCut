@@ -20,6 +20,7 @@ const canvas = page.locator('.view3d canvas');
 try {
   await page.goto(`http://localhost:${PORT}/`);
   await page.click('[data-space-id=scene]');
+  await page.locator('#shelf [type=search]').fill('Mola saltitante');
   await page.locator('#shelf [data-item="shape-spring"]').click();
   await page.waitForSelector('.clip.scene');
   await step('abre a bancada e adiciona objetos', async () => {

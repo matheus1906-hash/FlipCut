@@ -741,6 +741,7 @@ class App {
     const hasClips = () => this.hasClips;
     return [
       { id: 'play', label: 'Reproduzir ou pausar', icon: 'play', keys: ['space'], enabled: hasClips, run: () => this.player.toggle() },
+      { id: 'workshop', label: 'Abrir a bancada 3D', icon: 'cube', enabled: () => { const f = findClip(this.store.project, this.selected); return !!f && !!activeSide(f.clip).scene; }, run: () => void this.inspector.openWorkshop() },
       { id: 'forward', label: 'Avançar (repita para acelerar)', keys: ['l'], enabled: hasClips, run: () => this.player.shuttle(1) },
       { id: 'back', label: 'Voltar (repita para acelerar)', keys: ['j'], enabled: hasClips, run: () => this.player.shuttle(-1) },
       { id: 'stop', label: 'Parar', keys: ['k'], run: () => this.player.pause() },

@@ -408,3 +408,5 @@ dialog.template { width: min(760px, 94vw); max-height: 96vh; overflow: auto; }
 .solid.off > button:first-child { opacity: .5; } .ops { display: grid; grid-template-columns: 1fr; gap: 3px; } .ops button { justify-content: space-between; }
 .keys3d dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; } .keys3d dd { margin: 0; } svg.by-level { background: linear-gradient(90deg, #6b6b72 0, #22222600 60%); }
 @media (max-width: 1000px) { #workshop { grid-template-columns: 150px minmax(0, 1fr) 260px; } }
+/* Na lista estreita da bancada, o nome vem primeiro: copiar e apagar aparecem com o ponteiro ou o foco. */
+#workshop .solid:not(:hover, :focus-within) > .icon ~ .icon { display: none; } #workshop .solid > button:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
