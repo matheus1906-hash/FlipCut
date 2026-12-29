@@ -45,7 +45,7 @@ export function pointNormals(m: Mesh): V3[] {
   for (const face of m.faces) { const n = faceNormal(m, face); face.forEach((p, i) => { out[p] = add(out[p], mul(n, cornerAngle(m, face, i))); }); }
   return out.map(unit);
 }
-export const copyMesh = (m: Mesh): Mesh => ({ points: m.points.map(p => [...p] as V3), faces: m.faces.map(f => [...f]) });
+export const clone = (m: Mesh): Mesh => ({ points: m.points.map(p => [...p] as V3), faces: m.faces.map(f => [...f]) });
 export const join = (...list: Mesh[]): Mesh => {
   const out: Mesh = { points: [], faces: [] };
   for (const m of list) { const at = out.points.length; for (const p of m.points) out.points.push([...p]); for (const f of m.faces) out.faces.push(f.map(i => i + at)); }

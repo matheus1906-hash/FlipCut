@@ -65,6 +65,7 @@ let lastMesh = 0;
 /** Malhas nunca mudam por dentro, só são trocadas: um número basta para reconhecê-las. */
 const meshId = (m: object) => { let id = meshIds.get(m); if (!id) { id = ++lastMesh; meshIds.set(m, id); } return id; };
 const keyOf = (value: unknown, skip: ReadonlySet<string>) => JSON.stringify(value, (k, v: unknown) => skip.has(k) ? undefined : k === 'mesh' && v ? meshId(v as object) : v);
+const NEUTRAL = new T.Color('#202329'), PLAIN = { solid: new T.MeshStandardMaterial({ color: '#b9bec9', roughness: 0.7 }), wire: new T.MeshBasicMaterial({ color: '#8fd8e6', wireframe: true }) };
 const NOTHING: ReadonlySet<string> = new Set();
 
 export class Stage3D implements SceneSource {
@@ -145,14 +146,22 @@ export class Stage3D implements SceneSource {
   resize(width: number, height: number) { if (this.canvas.width !== width || this.canvas.height !== height) this.gl.setSize(width, height, false); }
 
   /** Desenha com outra câmera e guias por cima: é a vista da bancada. */
-  view(id: string, scene: Scene3D, t: number, duration: number, camera: T.Camera, frameOf: (mediaId: string) => Frame | null, guides?: T.Object3D) {
+  view(id: string, scene: Scene3D, t: number, duration: number, camera: T.Camera, frameOf: (mediaId: string) => Frame | null, guides?: T.Object3D, shading: 'ready' | 'solid' | 'wire' = 'ready') {
     const built = this.sceneFor(id, scene);
     this.pictures(built, frameOf);
     this.move(built, t, duration);
     this.gl.toneMappingExposure = scene.brightness;
     if (guides) built.world.add(guides);
+    const plain = shading === 'ready' ? null : PLAIN[shading], coats = new Map<T.Mesh, T.Material | T.Material[]>(), { background, fog } = built.world;
+    if (plain) {
+      // Sem materiais nem fundo: mais rápido, e mostra só a forma.
+      for (const g of built.groups) g.root.traverse(o => { if (o instanceof T.Mesh && !(o.material instanceof T.ShaderMaterial)) { coats.set(o, o.material); o.material = plain; } });
+      built.world.background = NEUTRAL; built.world.fog = null;
+    }
     this.gl.render(built.world, camera);
     if (guides) built.world.remove(guides);
+    for (const [mesh, coat] of coats) mesh.material = coat;
+    built.world.background = background; built.world.fog = fog;
   }
   /** Câmera da cena em `t`, para a vista da bancada e para mostrar o enquadramento. */
   eye(id: string, scene: Scene3D, t: number, duration: number, aspect: number) { this.aim(this.sceneFor(id, scene), t, duration, aspect); return this.camera; }

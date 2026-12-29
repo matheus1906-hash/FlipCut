@@ -60,10 +60,19 @@ export class Inspector {
   constructor(private store: Store, private scopes: Scopes, renderer: Renderer, private player: Player, private lib: Library, private selected: () => string | null,
     private time: () => number, private flip: () => void, private refreshView: () => void) {
     this.fields = new Fields(store, selected);
-    this.scenePage = new ScenePage(this.fields, () => this.render(), id => renderer.scenes?.actionsOf(id) ?? []);
+    this.scenePage = new ScenePage(this.fields, () => this.render(), { actionsOf: id => renderer.scenes?.actionsOf(id) ?? [], time: () => this.clipTime(), open: () => void this.openWorkshop() });
     this.rack = new SoundRack(store, this.fields);
     this.channels = new ChannelPanel(store, this.fields, time);
     this.colorPage = new ColorPage(this.fields, scopes, renderer, () => { this.render(); this.refreshView(); });
+  }
+
+  /** Tempo do cursor dentro do clipe escolhido. */
+  private clipTime() { const found = findClip(this.store.project, this.selected()); return found ? Math.min(Math.max(0, this.time() - found.clip.start), activeSide(found.clip).duration) : 0; }
+  /** A bancada carrega o motor 3D inteiro, então só vem quando é aberta. */
+  async openWorkshop() {
+    this.player.pause();
+    const { openWorkshop } = await import('./workshop/workshop');
+    await openWorkshop(this.fields, this.lib, this.time, t => { this.player.seek(t); this.render(); });
   }
 
   onFrame() { for (const f of this.followers) f(); }

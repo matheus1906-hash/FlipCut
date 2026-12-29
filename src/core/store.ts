@@ -17,7 +17,8 @@ export class Store {
 
   constructor(public project: Project = newProject()) { this.saved = JSON.stringify(project); }
 
-  onChange(fn: Listener) { this.listeners.push(fn); }
+  /** Devolve a função que para de avisar. */
+  onChange(fn: Listener) { this.listeners.push(fn); return () => { this.listeners = this.listeners.filter(x => x !== fn); }; }
   get canUndo() { return this.past.length > 0; }
   get canRedo() { return this.future.length > 0; }
 
