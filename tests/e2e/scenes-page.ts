@@ -14,7 +14,7 @@ const media: Media = { id: 'foto', name: 'foto', kind: 'image', size: 1, duratio
 
 const canvas = document.createElement('canvas');
 const renderer = new Renderer(canvas, () => null);
-const ready = Stage3D.create([], () => null).then(s => { renderer.scenes = s; });
+const ready = Stage3D.create(SCENES.map(x => x.make()), () => null).then(s => { renderer.scenes = s; });
 
 /** Desenha uma cena e devolve uma cópia, mostrada na página. */
 function draw(id: string, t: number) {

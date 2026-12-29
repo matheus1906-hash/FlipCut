@@ -31,7 +31,7 @@ export class Rig {
     const fallen = this.moved?.(i, t);
     if (fallen) return fallen;
     const v = solidAt(s, t), k = v.size / s.size, turn = turnsTogether(s) ? new T.Euler(v.rx * RAD, v.ry * RAD, v.rz * RAD) : new T.Euler();
-    let out = new T.Matrix4().compose(new T.Vector3(v.x, v.y, v.z), new T.Quaternion().setFromEuler(turn), new T.Vector3(v.sx * k, v.sy * k, v.sz * k));
+    let out = new T.Matrix4().compose(new T.Vector3(v.x, v.y, v.z), new T.Quaternion().setFromEuler(turn), s.layout === 'single' ? new T.Vector3(v.sx * k, v.sy * k, v.sz * k) : new T.Vector3(k, k, k));
     const inside = [...busy, i], parent = this.find(s.parent, inside);
     if (parent !== null) out = this.world(parent, t, inside).clone().multiply(out);
     if (!s.rules.some(r => r.on)) return out;

@@ -62,7 +62,8 @@ export function surfaceMaterial(s: Solid, x: Surface, color: string, accent: str
         if (bumpy != 0.) {
           // Inclina a luz conforme o desenho sobe ou desce, medindo na própria tela.
           vec3 sx = dFdx(vViewPosition), sy = dFdy(vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx);
-          float det = dot(sx, r1); vec2 slope = vec2(dFdx(mark), dFdy(mark)) * bumpy * -.06;
+          float det = dot(sx, r1); vec3 along = dFdx(vSpot) * patternScale, across = dFdy(vSpot) * patternScale;
+          vec2 slope = (vec2(pattern(vSpot * patternScale + along), pattern(vSpot * patternScale + across)) - mark) * bumpy * -.06;
           normal = normalize(abs(det) * normal - sign(det) * (slope.x * r1 + slope.y * r2));
         }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${x.texture === 'none' ? '' : 'totalEmissiveRadiance *= 1. - mark;'}`);

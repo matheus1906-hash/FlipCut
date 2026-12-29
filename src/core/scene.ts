@@ -126,7 +126,7 @@ export const isSimulation = (kind: SolidKind) => kind in NATURAL;
 export const makeSolid = (kind: SolidKind, over: Partial<Solid> = {}): Solid => ({
   id: crypto.randomUUID(), name: '', hidden: false, parent: '', sx: 1, sy: 1, sz: 1, mesh: kind === 'mesh' ? cube() : kind === 'path' ? { points: BEND.map(q => [...q] as V3), faces: [] } : null, closed: false, smooth: 35, modifiers: [], rules: [], surface: null, body: makeBody(), lamp: { kind: 'point', power: 1, angle: 45, soft: 0.5 }, keys: {},
   kind, text: kind === 'text' ? 'FLIPCUT' : '', action: '', media: [], x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, size: 1, thick: 0.25,
-  color: '#ffb224', accent: '#4fc9de', finish: 'gloss', layout: 'single', count: 1, spread: 1, motion: 'none', speed: 1, amount: 1, ...NATURAL[kind], ...over,
+  color: '#ffb224', accent: '#4fc9de', finish: 'gloss', layout: 'single', count: 1, spread: 1, motion: 'none', speed: 1, amount: 1, ...kind === 'lamp' ? { color: '#ffffff', rx: 90, y: 2.5 } : {}, ...kind === 'path' ? { thick: 0.12 } : {}, ...NATURAL[kind], ...over,
 });
 type SceneOver = Partial<Omit<Scene3D, 'camera'>> & { camera?: Partial<Scene3D['camera']> };
 export const makeScene = (solids: Solid[], over: SceneOver = {}): Scene3D => ({
@@ -145,6 +145,12 @@ export const cameraAt = (c: Camera, t: number) => Object.fromEntries(CAMERA_KEYS
 /** Formas feitas de faces: aceitam modificadores e podem virar malha editável. */
 const FIXED: ReadonlySet<SolidKind> = new Set(['phone', 'laptop', 'tv', 'frame', 'podium', 'terrain', 'ocean', 'grid', 'tunnel', 'dust', 'ribbon', 'lamp', 'empty', 'path', 'model']);
 export const isShape = (kind: SolidKind) => !FIXED.has(kind) && !isSimulation(kind) && !isHyper(kind);
+/** Peças ligadas por nomes nas cenas prontas: troca o nome pelo código de cada uma. */
+export function wire(solids: Solid[]): Solid[] {
+  const id = (name: string) => solids.find(s => s.name === name)?.id ?? '';
+  for (const s of solids) { s.parent = id(s.parent); for (const x of [...s.rules, ...s.modifiers]) x.target = id(x.target); }
+  return solids;
+}
 export const nameOfSolid = (s: Solid) => s.name || (s.kind === 'text' && s.text) || SOLIDS[s.kind];
 
 export const solidById = (s: Scene3D, id: string) => id ? s.solids.find(x => x.id === id) ?? null : null;

@@ -17,7 +17,7 @@ let engine: Promise<void> | null = null;
 export const loadPhysics = () => engine ??= RAPIER.init();
 
 interface Rigid { actor: Actor; body: RAPIER.RigidBody; scale: T.Vector3; free: boolean }
-interface Soft { actor: Actor; now: Float32Array; speed: Float32Array; rest: Float32Array; links: { a: number; b: number; length: number; soft: number }[]; faces: number[][]; pinned: Uint8Array; turn: T.Quaternion }
+interface Soft { actor: Actor; now: Float32Array; speed: Float32Array; rest: Float32Array; /** Pares de pontos ligados, com o comprimento e a folga de cada ligação. */ pairs: Int32Array; ties: Float32Array; faces: number[][]; pinned: Uint8Array; /** Quanto cada ponto ainda pode andar sem chegar perto de um obstáculo. */ clear: Float32Array; turn: T.Quaternion }
 
 export class Bake {
   private world: RAPIER.World;
@@ -55,13 +55,13 @@ export class Bake {
   private addSoft(actor: Actor) {
     const { mesh, solid } = actor, n = mesh.points.length, { pin, kind, stiff } = solid.body;
     if (n > MAX_CLOTH || !n) return;
-    const now = placed(mesh, actor.at(0)), pinned = new Uint8Array(n), links: Soft['links'] = [], faces = mesh.faces, edges = edgesOf(mesh);
+    const now = placed(mesh, actor.at(0)), pinned = new Uint8Array(n), pairs: number[] = [], ties: number[] = [], faces = mesh.faces, edges = edgesOf(mesh);
     const range = (a: number) => mesh.points.reduce(([l, h], q) => [Math.min(l, q[a]), Math.max(h, q[a])], [Infinity, -Infinity]), up = range(1)[1] - range(1)[0] > 1e-3 ? 1 : 2, [low, high] = range(up), [left, right] = range(0);
     if (kind === 'cloth') mesh.points.forEach((q, i) => {
       const top = high - q[up] < (high - low) * 0.02 + 1e-6, side = Math.min(q[0] - left, right - q[0]) < (right - left) * 0.02 + 1e-6;
       if (pin === 'top' && top || pin === 'corners' && top && side || pin === 'left' && q[0] - left < (right - left) * 0.02 + 1e-6) pinned[i] = 1;
     });
-    const link = (a: number, b: number, soft: number) => links.push({ a, b, length: Math.hypot(now[a * 3] - now[b * 3], now[a * 3 + 1] - now[b * 3 + 1], now[a * 3 + 2] - now[b * 3 + 2]), soft });
+    const link = (a: number, b: number, soft: number) => { pairs.push(a * 3, b * 3); ties.push(Math.hypot(now[a * 3] - now[b * 3], now[a * 3 + 1] - now[b * 3 + 1], now[a * 3 + 2] - now[b * 3 + 2]), soft); };
     for (const [key, list] of edges) {
       const [a, b] = ends(key);
       link(a, b, 0);
@@ -69,7 +69,7 @@ export class Bake {
       if (list.length === 2) { const far = list.map(f => faces[f].filter(p => p !== a && p !== b)); if (far[0].length && far[1].length) link(far[0][0], far[1][far[1].length - 1], 2e-3 * (1 - stiff) ** 2 + 1e-6); }
     }
     for (const f of faces) if (f.length === 4) { link(f[0], f[2], 1e-6); link(f[1], f[3], 1e-6); }
-    this.soft.push({ actor, now, speed: new Float32Array(n * 3), rest: now.slice(), links, faces, pinned, turn: new T.Quaternion() });
+    this.soft.push({ actor, now, speed: new Float32Array(n * 3), rest: now.slice(), pairs: Int32Array.from(pairs), ties: Float32Array.from(ties), faces, pinned, clear: new Float32Array(n), turn: new T.Quaternion() });
   }
 
   private step() {
@@ -112,7 +112,8 @@ export class Bake {
   }
 
   private bend(s: Soft, time: number) {
-    const h = 1 / RATE / CLOTH_STEPS, { now, speed, links, pinned } = s, n = now.length / 3, body = s.actor.solid.body, before = new Float32Array(now.length), anchor = placed(s.actor.mesh, s.actor.at(time)), waiting = time <= body.start;
+    const h = 1 / RATE / CLOTH_STEPS, { now, speed, pairs, ties, pinned } = s, n = now.length / 3, body = s.actor.solid.body, before = new Float32Array(now.length), anchor = placed(s.actor.mesh, s.actor.at(time)), waiting = time <= body.start, rush = this.fastest() * h;
+    s.clear.fill(0); // os obstáculos já andaram: tudo é medido de novo no começo do quadro
     if (waiting) { now.set(anchor); return; }
     const last = now.slice(), drag = body.kind === 'cloth' ? 0.35 : 0.1, force = new T.Vector3(), here = new T.Vector3();
     for (let step = 1; step <= CLOTH_STEPS; step++) {
@@ -125,15 +126,15 @@ export class Bake {
         if (this.fields.length) { this.pull(here.set(now[k], now[k + 1], now[k + 2]), time, force.set(0, 0, 0), 1); speed[k] += force.x * h; speed[k + 1] += force.y * h; speed[k + 2] += force.z * h; }
         for (let a = 0; a < 3; a++) { speed[k + a] *= 1 - drag * h; now[k + a] += speed[k + a] * h; }
       }
-      for (const { a, b, length, soft } of links) {
-        const wa = pinned[a] ? 0 : 1, wb = pinned[b] ? 0 : 1, w = wa + wb;
+      for (let l = 0; l < pairs.length; l += 2) {
+        const a = pairs[l], b = pairs[l + 1], wa = pinned[a / 3] ? 0 : 1, wb = pinned[b / 3] ? 0 : 1, w = wa + wb;
         if (!w) continue;
-        const x = now[a * 3] - now[b * 3], y = now[a * 3 + 1] - now[b * 3 + 1], z = now[a * 3 + 2] - now[b * 3 + 2], d = Math.hypot(x, y, z) || 1e-9, k = (d - length) / d / (w + soft / (h * h));
-        now[a * 3] -= x * k * wa; now[a * 3 + 1] -= y * k * wa; now[a * 3 + 2] -= z * k * wa;
-        now[b * 3] += x * k * wb; now[b * 3 + 1] += y * k * wb; now[b * 3 + 2] += z * k * wb;
+        const x = now[a] - now[b], y = now[a + 1] - now[b + 1], z = now[a + 2] - now[b + 2], d = Math.sqrt(x * x + y * y + z * z) || 1e-9, k = (d - ties[l]) / d / (w + ties[l + 1] / (h * h));
+        now[a] -= x * k * wa; now[a + 1] -= y * k * wa; now[a + 2] -= z * k * wa;
+        now[b] += x * k * wb; now[b + 1] += y * k * wb; now[b + 2] += z * k * wb;
       }
       if (body.kind === 'soft') this.keepShape(s, 0.02 + body.stiff ** 2 * 0.25);
-      this.keepOut(s, before, h);
+      this.keepOut(s, before, h, rush);
       for (let k = 0; k < now.length; k++) speed[k] = (now[k] - before[k]) / h;
     }
   }
@@ -168,17 +169,22 @@ export class Bake {
     for (let i = 0; i < n; i++) { v.set(rest[i * 3] - r[0], rest[i * 3 + 1] - r[1], rest[i * 3 + 2] - r[2]).applyQuaternion(turn); now[i * 3] += (v.x + c[0] - now[i * 3]) * power; now[i * 3 + 1] += (v.y + c[1] - now[i * 3 + 1]) * power; now[i * 3 + 2] += (v.z + c[2] - now[i * 3 + 2]) * power; }
   }
 
-  private keepOut({ now, pinned, actor }: Soft, before: Float32Array, h: number) {
+  /** Velocidade do obstáculo mais rápido. */
+  private fastest() { return this.rigid.reduce((m, { body }) => { const v = body.linvel(), w = body.angvel(); return Math.max(m, Math.hypot(v.x, v.y, v.z) + Math.hypot(w.x, w.y, w.z) * 3); }, 0); }
+
+  private keepOut({ now, pinned, actor, clear }: Soft, before: Float32Array, h: number, rush: number) {
     const grip = Math.min(1, actor.solid.body.grip * 30 * h), solid = this.rigid.length > 0;
     for (let i = 0; i < pinned.length; i++) {
       if (pinned[i]) continue;
       const k = i * 3, p = { x: now[k], y: now[k + 1], z: now[k + 2] };
       let touched = false;
       if (this.scene.floor && p.y < FLOOR + SKIN) { p.y = FLOOR + SKIN; touched = true; }
-      const hit = solid ? this.world.projectPoint(p, true) : null;
+      clear[i] -= Math.hypot(p.x - before[k], p.y - before[k + 1], p.z - before[k + 2]) + rush;
+      const hit = solid && clear[i] <= SKIN ? this.world.projectPoint(p, true) : null;
       if (hit) {
         let [x, y, z] = [p.x - hit.point.x, p.y - hit.point.y, p.z - hit.point.z];
         const d = Math.hypot(x, y, z);
+        clear[i] = hit.isInside ? 0 : d;
         if (hit.isInside || d < SKIN && d > 1e-9) {
           if (hit.isInside && d <= SKIN * 20) { x = -x; y = -y; z = -z; }
           const way = d > 1e-9 ? SKIN / d : 0;

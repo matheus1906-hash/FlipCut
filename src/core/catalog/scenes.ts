@@ -1,13 +1,23 @@
 // Cenas 3D prontas. `SLOT` marca onde entram as fotos e os vídeos do projeto.
-import { makeScene, makeSolid, type Scene3D, type Solid } from '../scene';
+import { grid } from '../mesh';
+import { makeModifier } from '../modifiers';
+import { makeRule } from '../rules';
+import { makeBody, makeScene, makeSolid, makeSurface, wire, type Scene3D, type Solid } from '../scene';
+import type { Keyframe } from '../types';
 
 export const SLOT = 'slot';
-export interface SceneTemplate { id: string; label: string; category: 'Títulos 3D' | 'Produto' | 'Fotos e vídeos' | 'Fundos' | 'Cenários' | 'Formas' | 'Cinema' | '4D'; make: () => Scene3D }
+export interface SceneTemplate { id: string; label: string; category: 'Títulos 3D' | 'Produto' | 'Fotos e vídeos' | 'Fundos' | 'Cenários' | 'Formas' | 'Cinema' | '4D' | 'Física' | 'Modelagem' | 'Materiais'; make: () => Scene3D }
 
 const s = makeSolid;
 type Over = NonNullable<Parameters<typeof makeScene>[1]>;
 const scene = (category: SceneTemplate['category'], id: string, label: string, solids: () => Solid[], over: Over = {}): SceneTemplate =>
   ({ id, label, category, make: () => makeScene(solids(), over) });
+/** Modificador e regra com alguns valores trocados; o alvo é o nome de outra peça. */
+const mod = (type: string, values: number[] = [], target = '') => { const m = makeModifier(type); return { ...m, values: m.values.map((v, i) => values[i] ?? v), target }; };
+const rule = (type: string, target = '', values: number[] = []) => { const r = makeRule(type); return { ...r, values: r.values.map((v, i) => values[i] ?? v), target }; };
+const keys = (...list: [t: number, v: number][]): Keyframe[] => list.map(([t, v]) => ({ t, v, ease: 'smooth' }));
+const falls = makeBody({ kind: 'solid' }), stays = makeBody({ kind: 'fixed' });
+const fine = { samples: 16, corners: 0.8, floor: true } as const;
 const dust = (color: string, accent = color, over: Partial<Solid> = {}) => s('dust', { count: 12, color, accent, thick: 0.15, motion: 'float', ...over });
 
 export const SCENES: SceneTemplate[] = [
@@ -125,6 +135,37 @@ export const SCENES: SceneTemplate[] = [
   scene('Cenários', 'place-skyline-fly', 'Voo entre prédios', () => [s('building', { layout: 'grid', count: 140, spread: 1.05, y: -3.2, z: -14, size: 1.2, color: '#3b4666', accent: '#ffb224', finish: 'metal' })], { light: 'sunset', color: '#f08a4b', accent: '#2b1230', fog: 0.3, camera: { move: 'fly', height: 2.6 } }),
   scene('Formas', 'shape-spring', 'Mola saltitante', () => [s('spring', { size: 1.7, finish: 'chrome', color: '#e6ecff', motion: 'bounce', amount: 0.6 })], { light: 'studio', color: '#ff7a59', accent: '#5e1a0a', floor: true }),
   scene('Formas', 'shape-coins', 'Chuva de moedas', () => [s('coin', { layout: 'cloud', count: 70, size: 0.5, spread: 1.4, finish: 'metal', color: '#ffc14d', accent: '#8a5410', motion: 'fall' })], { light: 'drama', color: '#2a1c08', accent: '#050302' }),
+
+  scene('Física', 'fall-letters', 'Letras que caem', () => [s('text', { y: 2.6, finish: 'gloss', color: '#ffb224', accent: '#7a3d00', body: { ...falls, bounce: 0.45, start: 0.6 }, rz: 4 })], { floor: true, color: '#33415e', accent: '#0b0e16', camera: { move: 'still', distance: 8, height: 1.2 } }),
+  scene('Física', 'fall-dominoes', 'Dominós', () => [s('box', { layout: 'row', count: 14, spread: 0.36, size: 1, sx: 0.16, sy: 1.1, sz: 0.55, y: -0.65, thick: 0.25, color: '#ffffff', accent: '#ffb224', body: falls }), s('sphere', { x: -4.4, y: 1.2, size: 0.6, finish: 'metal', color: '#ff5c5c', body: { ...falls, mass: 6 }, rules: [] }), s('mesh', { name: 'rampa', x: -4.6, y: -0.35, sx: 2, sy: 0.08, sz: 1, rz: -32, finish: 'matte', color: '#4b5568', body: stays })],
+    { floor: true, light: 'soft', color: '#cfe0f5', accent: '#8ea6c4', camera: { move: 'side', distance: 7, height: 1.6 } }),
+  scene('Física', 'fall-balls', 'Bolas na tigela', () => [s('sphere', { layout: 'cloud', count: 40, size: 0.55, spread: 0.28, y: 4.2, finish: 'gloss', color: '#ff3e6c', accent: '#4fc9de', body: { ...falls, bounce: 0.6 } }), s('sphere', { size: 2.6, y: 0.6, finish: 'glass', color: '#dff2ff', modifiers: [mod('bisect', [1, 0.1, 1, 0]), mod('solidify', [0.05])], body: stays })],
+    { floor: true, color: '#3b4256', accent: '#0c0e14', camera: { move: 'orbit', distance: 8.5, height: 2.6, speed: 0.5 } }),
+  scene('Física', 'fall-jelly', 'Gelatinas', () => [s('mesh', { name: 'a', y: 1.6, rz: 30, rx: 20, size: 1.2, color: '#ff3e6c', surface: makeSurface({ rough: 0.12, clear: 1, velvet: 0.4 }), modifiers: [mod('bevel', [0.12, 2]), mod('subdivide', [2])], body: makeBody({ kind: 'soft', stiff: 0.35 }) }), s('sphere', { x: 1.9, y: 2.8, size: 0.9, color: '#35d0a5', surface: makeSurface({ rough: 0.12, clear: 1 }), body: makeBody({ kind: 'soft', stiff: 0.3 }) }), s('sphere', { x: -1.8, y: 3.4, size: 0.8, color: '#ffb224', surface: makeSurface({ rough: 0.12, clear: 1 }), body: makeBody({ kind: 'soft', stiff: 0.5 }) })],
+    { floor: true, light: 'soft', color: '#ffe3d1', accent: '#f0a08a', camera: { move: 'still', distance: 7, height: 1 } }),
+  scene('Física', 'cloth-flag', 'Bandeira ao vento', () => [s('mesh', { name: 'pano', mesh: grid(36, 22, 3.4, 2), smooth: 180, media: [SLOT], color: '#e63946', accent: '#ffffff', surface: makeSurface({ rough: 0.7, velvet: 0.5 }), body: makeBody({ kind: 'cloth', pin: 'left', stiff: 0.85 }) }), s('cylinder', { x: -1.78, y: -0.9, sx: 0.09, sz: 0.09, sy: 3.6, finish: 'metal', color: '#d5dbe6' })],
+    { backdrop: 'sky', wind: 9, sunHeight: 24, camera: { move: 'sway', distance: 7, height: 0.2 } }),
+  scene('Física', 'cloth-reveal', 'Pano sobre o produto', () => [s('mesh', { name: 'pano', mesh: grid(44, 44, 4, 4), rx: -90, y: 1.9, smooth: 180, color: '#7a1f3d', accent: '#ff8fab', surface: makeSurface({ rough: 0.55, velvet: 1 }), body: makeBody({ kind: 'cloth', pin: 'none', stiff: 0.5 }) }), s('torus', { size: 1.5, y: -0.2, rx: 90, thick: 0.35, finish: 'metal', color: '#ffc14d', body: stays })],
+    { floor: true, light: 'drama', color: '#3a1420', accent: '#0a0305', camera: { move: 'orbit', speed: 0.5, distance: 7, height: 2 } }),
+
+  scene('Modelagem', 'model-cut', 'Peça vazada', () => wire([s('box', { name: 'bloco', size: 2, thick: 0.25, color: '#ffb224', surface: makeSurface({ rough: 0.3, clear: 0.6 }), motion: 'turn', modifiers: [mod('subdivide', [1, 0]), mod('boolean', [2], 'bola'), mod('boolean', [0], 'furo')] }), s('sphere', { name: 'bola', size: 1.95, hidden: true, color: '#ffffff' }), s('cylinder', { name: 'furo', rx: 90, size: 1.2, thick: 0.6, hidden: true })]),
+    { ...fine, color: '#5b6a94', accent: '#1a2036', camera: { move: 'orbit', speed: 0.6, distance: 6, height: 1.4 } }),
+  scene('Modelagem', 'model-growth', 'Esfera viva', () => [s('sphere', { size: 1.9, smooth: 60, color: '#ff5c5c', accent: '#ffd23f', surface: makeSurface({ rough: 0.35, texture: 'noise', scale: 2.2, blur: 0.6 }), modifiers: [mod('subdivide', [1]), mod('noise', [0.35, 1.4, 4, 0.35])] })], { light: 'soft', color: '#2a1c3f', accent: '#07040d', camera: { move: 'orbit', speed: 0.4 } }),
+  scene('Modelagem', 'model-hair', 'Bola de pelos', () => [s('sphere', { size: 1.4, color: '#35d0a5', surface: makeSurface({ rough: 0.8, velvet: 0.6 }), motion: 'float', modifiers: [mod('hair', [3200, 0.45, 0.012, 0.35, 0.3, 0.6])] })], { floor: true, light: 'soft', color: '#ffe3d1', accent: '#f0a08a' }),
+  scene('Modelagem', 'model-twist', 'Torre torcida', () => [s('box', { size: 1, thick: 0.25, y: 0.2, sy: 3, color: '#4fc9de', accent: '#114a57', surface: makeSurface({ rough: 0.2, metal: 0.8 }), smooth: 20, modifiers: [mod('subdivide', [4, 0]), { ...mod('twist', [0]), keys: [keys([0, 0], [4, 360]), []] }, mod('taper', [-0.5]), mod('wireframe', [0.02])] })], { floor: true, camera: { move: 'orbit', distance: 7, height: 1.4, speed: 0.5 } }),
+  scene('Modelagem', 'model-explode', 'Explosão em pedaços', () => [s('sphere', { size: 1.8, smooth: 0, color: '#ffb224', finish: 'metal', modifiers: [mod('explode', [1.6, 0.8, 1.5, 4])] })], { light: 'drama', color: '#3b1a08', accent: '#070301', camera: { move: 'impact' } }),
+  scene('Modelagem', 'model-build', 'Montagem em aramado', () => [s('torus', { size: 2, rx: 60, thick: 0.4, color: '#4fc9de', finish: 'glow', modifiers: [mod('build', [3, 0.2, 1]), mod('dots', [0.012])] })], { light: 'neon', color: '#071a24', accent: '#010406' }),
+  scene('Modelagem', 'model-train', 'Trem na linha', () => wire([s('path', { name: 'trilho', closed: true, thick: 0.1, finish: 'metal', color: '#8a94a8', mesh: { points: [[-3, 0, 0], [-1.5, 0.9, -2], [1.5, 0, -2], [3, 0.6, 0], [1.2, -0.4, 1.8], [-1.6, 0.4, 1.6]], faces: [] } }), ...[0, 1, 2, 3].map(i => s('round', { size: 0.5, thick: 0.2, sx: 1.4, color: i ? '#ffb224' : '#ff3e6c', rules: [rule('path', 'trilho', [0.9 - i * 0.05, 0.15])] })), s('empty', { name: 'olhar', rules: [rule('path', 'trilho', [0.84, 0.15])] })]),
+    { floor: true, light: 'sun', color: '#7fb4e8', accent: '#dfeefc', camera: { move: 'still', distance: 8, height: 2.6 } }),
+  scene('Modelagem', 'model-forest', 'Colina com pedras', () => wire([s('mesh', { name: 'colina', mesh: grid(24, 24, 9, 9), rx: -90, y: -1, smooth: 180, color: '#4d7c3a', accent: '#2c5226', surface: makeSurface({ rough: 0.95, texture: 'noise', scale: 2 }), modifiers: [mod('noise', [0.9, 0.35, 3]), mod('hair', [6000, 0.2, 0.01, 0.4, 0.2, 1]), mod('scatter', [40, 0.35, 0.7, 3], 'pedra')] }), s('gem', { name: 'pedra', hidden: true })]),
+    { backdrop: 'sky', sunHeight: 14, fog: 0.05, camera: { move: 'orbit', distance: 8, height: 1.6, speed: 0.3 } }),
+
+  scene('Materiais', 'surface-gallery', 'Galeria de materiais', () => (['marble', 'wood', 'bricks', 'rust', 'leather', 'weave', 'cells', 'cracks', 'checker'] as const).map((texture, i) => s('sphere', { x: (i % 3 - 1) * 1.7, y: (1 - Math.floor(i / 3)) * 1.6 + 0.5, size: 1.1, color: ['#f2efe8', '#a8713f', '#b4553c', '#8b939e', '#5b3420', '#2f6db3', '#ff5c5c', '#c9ccd3', '#ffffff'][i], accent: ['#3b3f4a', '#5a3418', '#d9d2c5', '#a4501f', '#2a160c', '#16365c', '#3a0a1a', '#1c1f26', '#16181d'][i], surface: makeSurface({ rough: [0.12, 0.5, 0.9, 0.55, 0.5, 0.8, 0.3, 0.7, 0.15][i], metal: texture === 'rust' ? 0.5 : 0, clear: texture === 'marble' ? 0.8 : 0, texture, scale: [2, 2.4, 4, 2, 7, 9, 4, 3, 5][i], bump: [0, 0.2, 0.8, 0.6, 0.8, 0.6, 0.6, 1, 0][i], blur: 0.2 }), motion: 'spin', speed: 0.4 })),
+    { light: 'studio', color: '#3b4256', accent: '#0c0e14', camera: { move: 'still', distance: 8 } }),
+  scene('Materiais', 'surface-glass', 'Vidro e luz', () => [s('knot', { size: 1.5, color: '#bfe8ff', surface: makeSurface({ rough: 0.02, glass: 1, ior: 1.5 }), motion: 'spin', speed: 0.5 }), s('sphere', { x: 2.4, y: 0.8, z: -1.5, size: 0.9, color: '#ffd1f0', surface: makeSurface({ rough: 0.1, rainbow: 1, metal: 0.6 }) }), s('lamp', { x: -3, y: 2.5, z: 2, color: '#ff8a3d' })], { ...fine, samples: 8, color: '#5b6a94', accent: '#1a2036', camera: { move: 'sway' } }),
+  scene('Materiais', 'surface-focus', 'Foco de cinema', () => wire([s('sphere', { layout: 'depth', count: 9, x: -1.1, z: 1.6, size: 0.9, finish: 'gloss', color: '#ffb224', accent: '#ff3e6c' }), s('empty', { name: 'foco', x: -1, z: 1.5, keys: { z: keys([0.5, 1.5], [4, -9]) } })]),
+    { ...fine, color: '#5b6a94', accent: '#1a2036', camera: { move: 'free', x: 1.4, y: 0.7, z: 5.4, tx: -0.6, tz: -3, blur: 0.5, keys: { focus: keys([0.5, 4.2], [4, 15]) } } }),
+  scene('Materiais', 'surface-dawn', 'Nascer do sol', () => [s('terrain', { color: '#6b5a4a', finish: 'matte', motion: 'none', amount: 1.1 }), s('ocean', { color: '#1c4f6b', y: 0.4 })], { backdrop: 'sky', sunHeight: 7, sunTurn: 150, fog: 0.04, camera: { move: 'crane', distance: 8, height: 1.4, speed: 0.6 } }),
 ];
 
 /** Troca `SLOT` pelas mídias dadas e o texto de exemplo pelo escolhido. */

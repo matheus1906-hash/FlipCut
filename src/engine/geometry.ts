@@ -8,11 +8,13 @@ import { MAX_POINTS, modifierById, modifierValues, type Modifier } from '../core
 /** Malha pronta para desenhar. `owner` diz de qual face veio cada triângulo. */
 export interface Drawn { geometry: T.BufferGeometry; owner: Uint32Array }
 
-export function drawn(m: Mesh, smooth: number): Drawn {
+/** `rest`: a forma antes de mexer, para a foto acompanhar um pano que se dobra. */
+export function drawn(m: Mesh, smooth: number, rest: Mesh = m): Drawn {
   const normals = m.faces.map(f => M.faceNormal(m, f)), areas = m.faces.map(f => M.areaNormal(m, f)), around: number[][] = m.points.map(() => []);
   m.faces.forEach((f, i) => { for (const p of f) around[p].push(i); });
   const count = m.faces.reduce((n, f) => n + f.length - 2, 0) * 3, limit = Math.cos(smooth * Math.PI / 180);
   const position = new Float32Array(count * 3), normal = new Float32Array(count * 3), uv = new Float32Array(count * 2), owner = new Uint32Array(count / 3);
+  const low = [0, 1, 2].map(a => rest.points.reduce((v, q) => Math.min(v, q[a]), Infinity)), wide = [0, 1, 2].map(a => rest.points.reduce((v, q) => Math.max(v, q[a]), -Infinity) - low[a] || 1), spot = (q: V3, a: number) => (q[a] - low[a]) / wide[a];
   let at = 0;
   m.faces.forEach((face, f) => {
     const n = normals[f], corner = new Map<number, V3>();
@@ -23,13 +25,14 @@ export function drawn(m: Mesh, smooth: number): Drawn {
       corner.set(p, M.unit(sum));
     }
     // A foto entra pelo lado para onde a face está virada, como em uma projeção de caixa.
-    const main = Math.abs(n[0]) > Math.abs(n[1]) && Math.abs(n[0]) > Math.abs(n[2]) ? 0 : Math.abs(n[1]) > Math.abs(n[2]) ? 1 : 2;
+    const r = rest === m ? n : M.faceNormal(rest, face), main = Math.abs(r[0]) > Math.abs(r[1]) && Math.abs(r[0]) > Math.abs(r[2]) ? 0 : Math.abs(r[1]) > Math.abs(r[2]) ? 1 : 2, back = r[main] < 0;
     for (const tri of M.triangulate(m, face)) {
       owner[at / 3] = f;
       for (const p of tri) {
-        const q = m.points[p], w = corner.get(p) ?? n, turn = n[main] < 0 ? -1 : 1;
+        const q = m.points[p], w = corner.get(p) ?? n, o = rest.points[p], x = spot(o, 0), y = spot(o, 1), z = spot(o, 2);
         position.set(q, at * 3); normal.set(w, at * 3);
-        uv.set(main === 0 ? [0.5 - q[2] * turn, 0.5 + q[1]] : main === 1 ? [0.5 + q[0], 0.5 - q[2] * turn] : [0.5 + q[0] * turn, 0.5 + q[1]], at * 2);
+        // A imagem chega com o topo primeiro, então a altura entra invertida.
+        uv.set(main === 0 ? [back ? z : 1 - z, 1 - y] : main === 1 ? [x, back ? 1 - z : z] : [back ? 1 - x : x, 1 - y], at * 2);
         at++;
       }
     }
