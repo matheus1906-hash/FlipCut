@@ -56,10 +56,11 @@ try {
   });
   await step('roda de cor e scopes', async () => {
     await page.getByRole('tab', { name: 'Cor' }).click();
+    await page.locator('.disc').nth(0).scrollIntoViewIfNeeded();
     const box = await page.locator('.disc').nth(0).boundingBox();
-    await page.mouse.move(box.x + 37, box.y + 37);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    await page.mouse.move(box.x + 37, box.y + 2, { steps: 4 });
+    await page.mouse.move(box.x + box.width / 2, box.y + 2, { steps: 4 });
     await page.mouse.up();
     await wait(200);
     const [r] = await ed.pixel(0.5, 0.5);

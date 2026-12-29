@@ -82,7 +82,7 @@ try {
     await page.getByRole('button', { name: 'Zerar cor' }).click();
   });
   await step('copia a cor para todos os clipes', async () => {
-    await page.locator('#inspector').getByRole('button', { name: 'Visuais', exact: true }).click();
+    await page.locator('#inspector').getByRole('button', { name: /^Visuais \(/ }).click();
     await wait(600);
     await shot('visuais');
     await page.locator('.gallery button').first().click();

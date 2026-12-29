@@ -17,7 +17,7 @@ As operações de malha do FlipCut são código próprio. Para saber se estão c
 | Parte | O que faz | Tamanho no Blender 5.3.1 |
 | --- | --- | --- |
 | Objetos e malhas | Cada objeto aponta para dados; vários objetos podem dividir a mesma malha | 250 comandos de objeto, 171 de malha |
-| Modificadores | Pilha que muda a forma sem estragar o original | 80 tipos, 26 deles só de desenho 2D |
+| Modificadores | Pilha que muda a forma sem estragar o original | 83 tipos, 26 deles só de desenho 2D |
 | Restrições | Regras entre objetos: olhar, seguir, limitar | 29 tipos |
 | Nós | Materiais, geometria e composição montados por ligações | 107 de material, 291 de geometria, 91 de composição |
 | Desenho 2D no espaço | Grease Pencil | 124 comandos |
@@ -36,7 +36,7 @@ O que torna o Blender forte não é a quantidade, e sim três ideias: **nada est
 | Escolha na malha | Pontos, arestas, faces, ligados, anel, crescer, inverter, retângulo | Também por semelhança, por laço e por atributo | Parcial |
 | Edição de malha | Puxar, encolher para dentro, corte em anel, chanfro, dividir, tampar, juntar, soldar, alisar, copiar, virar | 171 comandos | Parcial |
 | Edição suave | Alcance ajustável | Mais formatos de curva | Parcial |
-| Modificadores | 32, em pilha, com ordem, ligar e desligar e keyframes | 80 | Parcial |
+| Modificadores | 32, em pilha, com ordem, ligar e desligar e keyframes | 83 | Parcial |
 | Regras entre objetos | 11 | 29 | Parcial |
 | Pai e filho | Com posição preservada e bloqueio de voltas sem fim | O mesmo | Igual no essencial |
 | Caminhos | Curva editável que guia objetos e molda formas | Também Bézier e NURBS | Parcial |

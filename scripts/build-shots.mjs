@@ -80,6 +80,12 @@ async function photograph() {
       await shot(id ? 'explosao' : 'hipercubo', '#view'); await shot(id ? 'tres-explosao' : 'tres-hipercubo');
       await page.keyboard.press('Control+z');
     }
+    await ed.seek(16.1); await page.fill('#shelf [type=search]', 'Bola de pelos'); await page.locator('#shelf [data-item=model-hair]').click();
+    await page.waitForSelector('.clip.scene'); await page.fill('#shelf [type=search]', '');
+    await page.getByRole('button', { name: 'Abrir a bancada 3D' }).click(); await page.waitForSelector('#workshop .solid');
+    await page.keyboard.press('r'); await page.keyboard.press('Escape'); await page.locator('.view3d .tools button').first().click();
+    await page.locator('#workshop .parts').getByRole('tab', { name: 'Modificadores' }).click(); await shot('bancada');
+    await page.getByRole('button', { name: 'Pronto' }).click(); await page.keyboard.press('Control+z');
     await page.click('#go-home'); await page.click('[data-start=import]');
     const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-way=video]')]);
     await chooser.setFiles(fixture('pronto.webm'));

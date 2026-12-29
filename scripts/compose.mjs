@@ -51,6 +51,7 @@ export async function compose(browser, raw) {
   await render('audio', ...CARD, `${back('silhueta')}${shade('linear-gradient(90deg,#08090c99,#0000 80%)')}${panel('audio', 70, 120, 860, [0, 270, 596, 330])}${panel('audio', 70, 640, 1530, [0, 652, 1240, 200])}`);
   await render('cinema', ...CARD, `${back('explosao')}${panel('tres-explosao', 70, 90, 430, [84, 44, 290, 486])}`);
   await render('hipercubo', ...CARD, `${back('hipercubo')}${panel('tres-hipercubo', 1090, 90, 430, [1134, 44, 306, 486])}`);
+  await render('bancada', ...CARD, `${back('orbita', 'inset:-40px;filter:blur(24px) brightness(.6)')}${panel('bancada', 80, 0, 1440, [0, 0, 1440, 900])}`);
   await render('filme', ...CARD, `${back('torre', 'inset:-40px;filter:blur(24px) brightness(.6)')}${panel('planos', 80, 110, 1560, [0, 0, 1240, 540])}`);
   await render('agentes', ...CARD, `${back('torre')}${shade('linear-gradient(90deg,#08090c80,#0000)')}${panel('agentes', 90, 90, 560, [0, 0, 372, 478])}`);
   await render('modelos', ...CARD, `${back('neon', 'inset:-40px;filter:blur(24px) brightness(.6)')}${panel('modelos-lista', 100, 80, 1400)}`);

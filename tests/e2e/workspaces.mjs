@@ -65,7 +65,7 @@ try {
   });
   await step('área de cor: rodas, tons e curvas na mesa', async () => {
     await ed.clip('main', 1).click(); await ed.seek(5); await space('color');
-    assert.equal(await page.locator('#desk .disc').count(), 3);
+    assert.equal(await page.locator('#desk .disc').count(), 4);
     await ed.slider('Saturação', -1);
     const [r, g, b] = await ed.pixel(0.5, 0.5);
     assert.ok(Math.max(r, g, b) - Math.min(r, g, b) < 12, `cinza esperado, veio ${[r, g, b]}`);
