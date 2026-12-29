@@ -3576,3 +3576,5 @@ Furo|Hole|Agujero|Trou|Loch|穴|孔
 Alvo|Target|Objetivo|Cible|Ziel|ターゲット|目标
 Rampa|Ramp|Rampa|Rampe|Rampe|スロープ|斜坡
 Trilho|Rail|Riel|Rail|Schiene|レール|轨道
+{points} pontos|{points} points|{points} puntos|{points} points|{points} Punkte|点 {points}|{points} 个点
+Criar ponto|Add point|Crear punto|Créer un point|Punkt anlegen|点を追加|添加点

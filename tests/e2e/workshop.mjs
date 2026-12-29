@@ -104,6 +104,21 @@ try {
     await page.waitForTimeout(400);
     await shot('camera');
   });
+  await step('caminho: cria e apaga pontos, sem operações de face', async () => {
+    await page.locator('#workshop .bar select').nth(1).selectOption('free');
+    await page.locator('#workshop .bar select').first().selectOption('path');
+    await canvas.hover();
+    await keys('Tab');
+    const points = async () => Number((await page.locator('#workshop .props > p').nth(1).innerText()).match(/\d+/)[0]), before = await points();
+    assert.equal(await page.locator('#workshop .ops button').count(), 3);
+    await keys('Control+b', 'd', 'p');
+    assert.equal(await points(), before);
+    await keys('e', 'y', '1', 'Enter');
+    assert.equal(await points(), before + 1);
+    await keys('x');
+    assert.equal(await points(), before);
+    await keys('Tab');
+  });
   await step('exporta GLB válido', async () => {
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exportar GLB' }).click()]);
     const bytes = readFileSync(await file.path());

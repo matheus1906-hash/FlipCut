@@ -136,16 +136,19 @@ class Workshop {
   }
   private toolBar() {
     const { view, session } = this, pickTool = (act: typeof view.tool) => { view.tool = view.tool === act ? null : act; this.toolBar(); view.refresh(); };
-    const parts: [Element, IconName, string][] = [['point', 'points', 'Pontos (1)'], ['edge', 'edges', 'Arestas (2)'], ['face', 'faces', 'Faces (3)']];
+    const parts: [Element, IconName, string][] = this.onPath ? [] : [['point', 'points', 'Pontos (1)'], ['edge', 'edges', 'Arestas (2)'], ['face', 'faces', 'Faces (3)']];
     this.tools.replaceChildren(this.tool('move', 'Mover (G)', view.tool === 'move', () => pickTool('move')), this.tool('rotate', 'Girar (R)', view.tool === 'rotate', () => pickTool('rotate')), this.tool('scale', 'Escalar (S)', view.tool === 'scale', () => pickTool('scale')),
       this.tool('snap', 'Encaixar em medidas redondas', view.snap, () => { view.snap = !view.snap; this.toolBar(); view.refresh(); }), this.tool('aim', 'Aproximar do escolhido (.)', false, () => view.frame()),
-      ...(session ? [h('hr'), ...parts.map(([e, i, l]) => this.tool(i, l, session.element === e, () => { session.setElement(e); this.toolBar(); view.refresh(); }))] : []));
+      ...(session && parts.length ? [h('hr'), ...parts.map(([e, i, l]) => this.tool(i, l, session.element === e, () => { session.setElement(e); this.toolBar(); view.refresh(); }))] : []));
   }
 
   private meshPanel(): Node[] {
     const s = this.session!, { view } = this, op = (label: string, keys: string, run: () => boolean) => h('button', { title: keys, onclick: () => { this.operate(run); view.canvas.focus(); } }, tr(label), h('kbd', {}, keys));
     const soft = h('input', { type: 'range', min: 0, max: 4, step: 0.05, value: view.soft, 'aria-label': tr('Alcance suave') }), shown = h('output', {}, view.soft.toFixed(2));
     soft.oninput = () => { view.soft = +soft.value; shown.textContent = view.soft.toFixed(2); };
+    // Um caminho só tem pontos: as operações de face o desmanchariam.
+    if (this.onPath) return [h('p', { className: 'hint' }, tr('Clique para escolher; Shift junta mais; arraste com Shift para pegar vários.')), h('p', {}, tr('{points} pontos', { points: s.mesh.points.length })),
+      h('div', { className: 'ops' }, op('Criar ponto', 'E', () => this.pull()), op('Inverter a escolha', 'Ctrl+I', () => { s.invert(); return true; }), h('button', { title: 'X', onclick: () => this.removeChosen() }, tr('Apagar'), h('kbd', {}, 'X')))];
     return [h('p', { className: 'hint' }, tr('Clique para escolher; Shift junta mais; arraste com Shift para pegar vários.')), h('p', {}, tr('{points} pontos, {faces} faces', { points: s.mesh.points.length, faces: s.mesh.faces.length })),
       h('div', { className: 'field' }, h('span', {}, tr('Alcance suave')), soft, shown),
       h('div', { className: 'ops' }, op('Puxar', 'E', () => this.pull()), op('Encolher para dentro', 'I', () => s.inset(0.1)), op('Cortar em anel', 'Ctrl+R', () => s.cut()), op('Escolher o anel', 'Alt+R', () => { s.ring(); return true; }), op('Chanfrar tudo', 'Ctrl+B', () => s.bevel(0.06)), op('Subdividir', 'D', () => s.subdivide(false)), op('Dividir arredondando', 'Shift+S', () => s.subdivide(true)),
@@ -249,6 +252,8 @@ class Workshop {
 
   // Malha
 
+  private get onPath() { return this.main()?.kind === 'path'; }
+
   /** Troca a forma pronta por uma malha igual, que aceita edição ponto a ponto. */
   private toMesh(id: string): boolean {
     const i = this.scene.solids.findIndex(s => s.id === id), s = this.scene.solids[i];
@@ -318,6 +323,7 @@ class Workshop {
       numpad5: () => view.flat(), numpad0: () => { view.camView(!view.throughCamera); this.menuBar(); view.refresh(); }, z: () => { view.shading = view.shading === 'ready' ? 'solid' : view.shading === 'solid' ? 'wire' : 'ready'; this.menuBar(); view.ask(); },
       escape: () => { if (s) this.toggleMesh(); else this.close(); }, arrowleft: () => { this.go(Math.max(0, this.t - 1 / f.store.project.fps)); this.arrive(); }, arrowright: () => { this.go(Math.min(this.length, this.t + 1 / f.store.project.fps)); this.arrive(); },
     };
+    if (s && this.onPath) return { ...shared, e: op(() => this.pull()), 'ctrl+i': op(() => { s.invert(); return true; }) };
     if (s) return { ...shared, 1: element('point'), 2: element('edge'), 3: element('face'), e: op(() => this.pull()), i: op(() => s.inset(0.1)), 'ctrl+r': op(() => s.cut()), 'alt+r': op(() => { s.ring(); return true; }), 'ctrl+b': op(() => s.bevel(0.06)), d: op(() => s.subdivide(false)), 'shift+s': op(() => s.subdivide(true)), p: op(() => s.poke()), f: op(() => s.fill()), m: op(() => s.merge()), l: op(() => s.relax()), 'shift+d': op(() => { const ok = s.duplicate(); if (ok) queueMicrotask(() => view.run('move')); return ok; }), 'ctrl+l': op(() => { s.linked(); return true; }), 'ctrl+i': op(() => { s.invert(); return true; }), 'shift++': op(() => { s.grow(true); return true; }), '+': op(() => { s.grow(true); return true; }), '-': op(() => { s.grow(false); return true; }), 'alt+n': op(() => s.flip()), 'shift+n': op(() => s.outward()), 'alt+m': op(() => s.weld()) };
     return { ...shared, 'shift+d': () => { let ids: string[] = []; this.change(x => { ids = duplicate(x, this.chosen); }); this.chosen = ids; this.render(); view.run('move'); }, i: () => this.record(), h: () => this.change(x => { for (const o of x.solids) if (this.chosen.includes(o.id)) o.hidden = true; }), 'alt+h': () => this.change(x => { for (const o of x.solids) o.hidden = false; }), 'ctrl+p': () => this.parent(), 'alt+p': () => this.attach(this.chosen, ''), 'alt+g': () => this.clear('g'), 'alt+r': () => this.clear('r'), 'alt+s': () => this.clear('s') };
   }
