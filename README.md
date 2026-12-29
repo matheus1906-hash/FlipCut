@@ -21,13 +21,13 @@ Estique uma transição direto no clipe. Puxe o canto para a cena surgir aos pou
 
 ## Cor que conta a história
 
-Rodas de sombras, médios e luzes, curvas, nós, janelas, LUTs e quatro instrumentos de medição, ao lado da imagem.
+Rodas de sombras, médios e luzes, curvas, nós, janelas, LUTs e quatro instrumentos de medição, ao lado da imagem. E 240 visuais prontos: 136 imitam filmes fotográficos de verdade, como Kodak Portra, Fuji Velvia e Polaroid.
 
 <img src="docs/imagens/cor.webp" alt="Rodas de cor, ajustes de luz e medidor RGB sobre a cena" width="100%">
 
 ## Som de estúdio, sem sair da edição
 
-Mesa com canais, equalizador, 182 efeitos e 401 predefinições. O volume sai certo para internet, TV ou cinema.
+Mesa livre, com grupos, envios e movimentos gravados ao vivo, equalizador de 12 faixas, 183 efeitos e 401 predefinições. O volume sai certo para internet, TV ou cinema.
 
 <img src="docs/imagens/audio.webp" alt="Mesa de som com os canais do projeto tocando" width="100%">
 
@@ -36,9 +36,17 @@ Mesa com canais, equalizador, 182 efeitos e 401 predefinições. O volume sai ce
 Explosões, fogo, portais, títulos com volume, objetos em quatro dimensões e seus próprios modelos 3D.
 
 <table><tr>
-<td width="50%" valign="top"><img src="docs/imagens/cinema.webp" alt="Explosão 3D sobre uma cena filmada" width="100%"><br><b>Efeitos de cinema</b><br>94 cenas prontas para ajustar.</td>
+<td width="50%" valign="top"><img src="docs/imagens/cinema.webp" alt="Explosão 3D sobre uma cena filmada" width="100%"><br><b>Efeitos de cinema</b><br>112 cenas prontas para ajustar.</td>
 <td width="50%" valign="top"><img src="docs/imagens/hipercubo.webp" alt="Hipercubo dourado girando" width="100%"><br><b>3D e 4D de verdade</b><br>Acabamento, luz e câmera na sua mão.</td>
 </tr></table>
+
+## Modele, anime e simule sem sair do vídeo
+
+A bancada 3D usa os atalhos do Blender: G, R e S para mover, girar e escalar, Tab para editar a forma ponto a ponto. Tem 32 modificadores, materiais físicos, pano, corpos que caem e câmera com foco. A cena continua sendo um clipe da sua linha do tempo.
+
+<img src="docs/imagens/bancada.webp" alt="Bancada 3D com objetos, modificadores e linha de keyframes" width="100%">
+
+Veja o [relatório de comparação com o Blender](docs/BLENDER.md): o que já existe, o que falta e o que vem depois.
 
 ## Do roteiro à entrega
 
@@ -111,12 +119,13 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | | |
 | --- | --- |
 | **Montagem** | Trilhas ilimitadas, ripple, roll, slip, marcadores, cortes em J e L, 27 modos de mistura |
-| **Biblioteca** | 442 efeitos, 781 transições, 86 gráficos animados, 71 visuais de cor, 94 cenas em 3D e 4D, 2.290 modelos |
+| **Biblioteca** | 442 efeitos, 781 transições, 86 gráficos animados, 240 visuais de cor, 112 cenas em 3D e 4D, 2.290 modelos |
 | **Sons e músicas** | 813 sons sem necessidade de crédito e 4.823 músicas livres para uso comercial; o texto do crédito sai pronto |
 | **Camadas** | Imagem, vídeo, texto, gráfico, 3D ou ajuste pronto por cima, com chroma key, formato, entrada animada e fundo desfocado |
 | **Movimento** | Keyframes, seguir um ponto, tirar o tremor da mão ou travar a câmera |
 | **Legendas** | Automáticas, com destaque palavra a palavra; importa SRT e VTT, exporta SRT |
-| **3D e 4D** | Hipercubo, garrafa de Klein e outras formas de quatro dimensões; modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH |
+| **Som** | Grupos, envios, abaixar a música quando alguém fala, equalizador livre, movimentos de volume e posição gravados ao vivo |
+| **3D e 4D** | Bancada com edição de malha, 32 modificadores, 11 regras entre objetos, 17 texturas, física de corpos e panos, caminhos e luzes; hipercubo, garrafa de Klein e outras formas de quatro dimensões; modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH; salva GLB |
 | **Câmeras** | ProRes, DNxHD, DNxHR, CineForm, XAVC, XDCAM e AVC-Intra |
 | **Plugins** | Efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`) |
 | **Nuvem** | Google Drive, OneDrive, Dropbox, MEGA, iCloud, Box e pCloud, sem pedir sua senha |
@@ -157,7 +166,7 @@ O que a exportação alcança depende da máquina: o programa mostra o que o seu
 - Um vídeo já exportado é uma imagem só: efeitos e textos gravados nele são detectados e cobertos, não removidos por mágica.
 - Do CapCut não vêm adesivos, vídeo ao contrário nem o recorte de pessoas dele. Projetos cifrados e do celular não abrem.
 - As músicas precisam de internet para ouvir e trazer, e só funcionam no programa instalado. Licença livre não impede que um sistema automático, como o Content ID, marque um vídeo por engano; o crédito e o link da licença servem para contestar.
-- Fogo, fumaça e destroços são animações calculadas, não simulação física. O rastreio é na imagem; não reconstrói a câmera em 3D.
+- No 3D, corpos e panos são simulados; fogo, fumaça e destroços são animações calculadas. Não há escultura, esqueleto próprio nem traçado de raios: veja [o que falta](docs/BLENDER.md#o-que-falta). O rastreio é na imagem; não reconstrói a câmera em 3D.
 - Exportar em uma taxa maior que a da gravação repete quadros do vídeo; só animações ficam mais fluidas.
 - Plugins VST e OFX não funcionam: eles exigem acesso ao sistema, que o app bloqueia por segurança.
 - Ainda não há recorte de pessoas nem rampas de velocidade.
@@ -177,6 +186,7 @@ O programa só usa a internet para procurar atualizações, no GitHub, e para to
 ## Mais
 
 - [Desenvolvimento](docs/DESENVOLVIMENTO.md): rodar pelo código, organização e como publicar
+- [Comparação com o Blender](docs/BLENDER.md)
 - [Pesquisa](docs/PESQUISA.md): de onde veio cada escolha
 - [Créditos](docs/CREDITOS.md) e [origem de cada som e foto](docs/ORIGENS.tsv)
 

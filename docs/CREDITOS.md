@@ -11,6 +11,9 @@ A legenda automática usa projetos abertos, que vão dentro do instalador:
 
 - **[FFmpeg](https://ffmpeg.org) 8.1.4**: lê os arquivos de câmera. Só as partes com licença LGPL 2.1, compiladas por [scripts/build-decoder.sh](../scripts/build-decoder.sh).
 - **[three.js](https://threejs.org)**: cenas 3D. Licença MIT.
+- **[three-bvh-csg](https://github.com/gkjohnson/three-bvh-csg) e [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh)**, de Garrett Johnson: cortes entre formas. Licença MIT.
+- **[Rapier](https://rapier.rs)**, da Dimforge: física. Licença Apache 2.0.
+- **[RawTherapee Film Simulation Collection](https://rawpedia.rawtherapee.com/Film_Simulation)**, de Pat David, Pavlov Dmitry e Michael Ezra: 136 visuais de filmes fotográficos e 33 climas de cinema. Licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br), que também vale para as nossas versões reduzidas, em `public/films`. Os nomes dos filmes são marcas dos seus donos, que não têm ligação com o FlipCut.
 - **[mediabunny](https://mediabunny.dev)**: leitura e gravação de vídeo. Licença MPL 2.0.
 
 ## Plugins

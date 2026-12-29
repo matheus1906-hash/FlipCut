@@ -3136,3 +3136,435 @@ Entre os marcadores em volta do cursor|Between the markers around the playhead|E
 Do cursor até o fim|From the playhead to the end|Del cursor hasta el final|Du curseur à la fin|Vom Cursor bis zum Ende|再生ヘッドから最後まで|从播放头到结尾
 Projeto inteiro|Whole project|Proyecto completo|Projet entier|Gesamtes Projekt|プロジェクト全体|整个项目
 Trecho|Range|Tramo|Portion|Abschnitt|範囲|片段
+Abrir a bancada 3D|Open the 3D workbench|Abrir el banco 3D|Ouvrir l’atelier 3D|3D-Werkbank öffnen|3Dワークベンチを開く|打开3D工作台
+Apagar este grupo|Delete this group|Eliminar este grupo|Supprimer ce groupe|Diese Gruppe löschen|このグループを削除|删除此编组
+Crie um grupo na mesa para juntar canais ou dividir uma reverberação entre eles.|Create a group on the mixer to combine channels or share one reverb between them.|Crea un grupo en la mesa para unir canales o compartir una reverberación.|Créez un groupe sur la console pour réunir des canaux ou partager une réverbération.|Lege im Mischpult eine Gruppe an, um Kanäle zusammenzufassen oder einen Hall zu teilen.|ミキサーでグループを作ると、チャンネルをまとめたりリバーブを共有したりできます。|在调音台上创建编组，可合并通道或共用同一个混响。
+Enviar para {name}|Send to {name}|Enviar a {name}|Envoyer vers {name}|An {name} senden|{name}へ送る|发送到 {name}
+Dê play e mexa no controle: cada movimento fica gravado naquele ponto do vídeo.|Press play and move the control: every move is recorded at that point in the video.|Reproduce y mueve el control: cada movimiento queda grabado en ese punto del video.|Lancez la lecture et bougez la commande : chaque mouvement est enregistré à cet endroit.|Starte die Wiedergabe und bewege den Regler: Jede Bewegung wird an dieser Stelle aufgezeichnet.|再生しながら操作すると、その位置に動きが記録されます。|播放并移动控件：每次移动都会记录在视频的对应位置。
+Gravar movimentos do volume|Record volume moves|Grabar movimientos del volumen|Enregistrer les mouvements de volume|Lautstärkebewegungen aufzeichnen|音量の動きを記録|录制音量变化
+Gravar movimentos da posição|Record pan moves|Grabar movimientos de la posición|Enregistrer les mouvements de position|Panoramabewegungen aufzeichnen|定位の動きを記録|录制声像变化
+Efeitos do canal|Channel effects|Efectos del canal|Effets du canal|Kanaleffekte|チャンネルエフェクト|通道效果
+Abertura do estéreo|Stereo width|Amplitud estéreo|Largeur stéréo|Stereobreite|ステレオ幅|立体声宽度
+Caminho do som|Signal path|Ruta del sonido|Chemin du son|Signalweg|信号の流れ|信号路径
+Sai para|Output to|Sale a|Sortie vers|Ausgang nach|出力先|输出到
+Quanto enviar|Send amount|Cuánto enviar|Quantité envoyée|Sendepegel|センド量|发送量
+Antes do volume do canal|Before the channel volume|Antes del volumen del canal|Avant le volume du canal|Vor der Kanallautstärke|チャンネル音量の前|在通道音量之前
+Abaixar quando outro soar|Duck when another plays|Bajar cuando suene otro|Baisser quand un autre joue|Absenken, wenn ein anderer spielt|他の音が鳴ったら下げる|其他声音响起时压低
+Quem manda|Controlled by|Quién manda|Qui commande|Gesteuert von|制御元|由谁控制
+Ninguém|No one|Nadie|Personne|Niemand|なし|无人
+A partir de|Starting at|A partir de|À partir de|Ab|しきい値|起始电平
+Quanto abaixa|How much it drops|Cuánto baja|Réduction|Absenkung|下げる量|压低量
+Desce em|Drops in|Baja en|Descend en|Senkt in|下がる時間|下降时间
+Volta em|Returns in|Vuelve en|Revient en|Zurück in|戻る時間|恢复时间
+Movimentos|Moves|Movimientos|Mouvements|Bewegungen|動き|运动记录
+Meu visual|My look|Mi estilo|Mon rendu|Mein Look|マイルック|我的风格
+Guardado em Visuais, na categoria Meus visuais.|Saved in Looks, under My looks.|Guardado en Estilos, en la categoría Mis estilos.|Enregistré dans Rendus, catégorie Mes rendus.|Unter Looks in der Kategorie Meine Looks gespeichert.|ルックの「マイルック」に保存しました。|已保存到“风格”的“我的风格”分类。
+Apagar visual guardado|Delete a saved look|Eliminar estilo guardado|Supprimer un rendu enregistré|Gespeicherten Look löschen|保存したルックを削除|删除已保存的风格
+Cor viva|Vibrance|Intensidad de color|Vibrance|Dynamik|自然な彩度|自然饱和度
+Girar as cores|Rotate hues|Girar los tonos|Faire tourner les teintes|Farbtöne drehen|色相を回す|旋转色相
+Presença|Presence|Presencia|Présence|Präsenz|存在感|临场感
+Principais|Primaries|Principales|Primaires|Primär|プライマリー|主色轮
+Por faixa de luz|By light range|Por rango de luz|Par plage de lumière|Nach Helligkeitsbereich|明るさの範囲別|按亮度范围
+Só sombras|Shadows only|Solo sombras|Ombres seules|Nur Schatten|シャドウのみ|仅阴影
+Só médios|Midtones only|Solo medios|Tons moyens seuls|Nur Mitteltöne|中間調のみ|仅中间调
+Só luzes|Highlights only|Solo luces|Hautes lumières seules|Nur Lichter|ハイライトのみ|仅高光
+Meus visuais|My looks|Mis estilos|Mes rendus|Meine Looks|マイルック|我的风格
+Saturação por saturação|Saturation by saturation|Saturación por saturación|Saturation selon la saturation|Sättigung nach Sättigung|彩度別の彩度|按饱和度调饱和度
+Saturação por brilho|Saturation by brightness|Saturación por brillo|Saturation selon la luminosité|Sättigung nach Helligkeit|明るさ別の彩度|按亮度调饱和度
+Brilho por saturação|Brightness by saturation|Brillo por saturación|Luminosité selon la saturation|Helligkeit nach Sättigung|彩度別の明るさ|按饱和度调亮度
+Aplicar antes|Apply earlier|Aplicar antes|Appliquer avant|Früher anwenden|先に適用|提前应用
+Aplicar depois|Apply later|Aplicar después|Appliquer après|Später anwenden|後に適用|延后应用
+Duplicar nó|Duplicate node|Duplicar nodo|Dupliquer le nœud|Node duplizieren|ノードを複製|复制节点
+Guardar visual|Save look|Guardar estilo|Enregistrer le rendu|Look speichern|ルックを保存|保存风格
+Centro do contraste|Contrast pivot|Centro del contraste|Pivot du contraste|Kontrastmitte|コントラストの基準|对比度中心
+Escolher a cor na imagem|Pick the color from the image|Elegir el color en la imagen|Choisir la couleur dans l’image|Farbe aus dem Bild wählen|画像から色を選ぶ|从画面中取色
+Filme e LUT|Film and LUT|Película y LUT|Film et LUT|Film und LUT|フィルムとLUT|胶片与LUT
+Perfil de filme|Film profile|Perfil de película|Profil de film|Filmprofil|フィルムプロファイル|胶片配置
+Nova faixa|New band|Nueva banda|Nouvelle bande|Neues Band|新しいバンド|新频段
+Clique duplo no vazio cria uma faixa; no ponto, tira. A roda do mouse muda a largura.|Double-click empty space to add a band, or a point to remove it. The mouse wheel changes the width.|Doble clic en el vacío crea una banda; en un punto, la quita. La rueda del ratón cambia el ancho.|Double-cliquez dans le vide pour créer une bande, sur un point pour l’enlever. La molette change la largeur.|Doppelklick ins Leere legt ein Band an, auf einen Punkt entfernt es. Das Mausrad ändert die Breite.|空いた所をダブルクリックで追加、点の上で削除。ホイールで幅を変えます。|双击空白处添加频段，双击点则删除。滚轮可调整宽度。
+Lugar|Stereo place|Lugar|Emplacement|Ort im Stereobild|適用位置|作用位置
+Junta canais num só controle, ou recebe cópias para um efeito compartilhado|Combines channels under one control, or receives copies for a shared effect|Une canales en un solo control o recibe copias para un efecto compartido|Réunit des canaux sous une commande, ou reçoit des copies pour un effet partagé|Fasst Kanäle unter einem Regler zusammen oder empfängt Kopien für einen gemeinsamen Effekt|チャンネルを一つにまとめる、または共有エフェクト用の信号を受け取ります|将通道合并为一个控制，或接收副本用于共享效果
+Grupo {n}|Group {n}|Grupo {n}|Groupe {n}|Gruppe {n}|グループ {n}|编组 {n}
+Grupo|Group|Grupo|Groupe|Gruppe|グループ|编组
+Envios|Sends|Envíos|Envois|Sends|センド|发送
+Apagar este keyframe|Delete this keyframe|Eliminar este keyframe|Supprimer cette image clé|Diesen Keyframe löschen|このキーフレームを削除|删除此关键帧
+Keyframe|Keyframe|Keyframe|Image clé|Keyframe|キーフレーム|关键帧
+Este tipo de objeto não aceita modificadores. Use uma forma, um texto ou uma malha.|This kind of object doesn’t take modifiers. Use a shape, a text or a mesh.|Este tipo de objeto no acepta modificadores. Usa una forma, un texto o una malla.|Ce type d’objet n’accepte pas de modificateurs. Utilisez une forme, un texte ou un maillage.|Dieser Objekttyp nimmt keine Modifikatoren an. Nutze eine Form, einen Text oder ein Netz.|この種類のオブジェクトにはモディファイアーを使えません。形、文字、メッシュを使ってください。|此类对象不支持修改器。请使用形状、文字或网格。
+Adicionar modificador|Add modifier|Añadir modificador|Ajouter un modificateur|Modifikator hinzufügen|モディファイアーを追加|添加修改器
+Aplicados de cima para baixo. A forma original continua guardada.|Applied from top to bottom. The original shape is kept.|Se aplican de arriba abajo. La forma original se conserva.|Appliqués de haut en bas. La forme d’origine est conservée.|Werden von oben nach unten angewendet. Die Originalform bleibt erhalten.|上から順に適用されます。元の形は保たれます。|自上而下依次应用。原始形状会保留。
+Este objeto traz a própria aparência.|This object has its own appearance.|Este objeto trae su propia apariencia.|Cet objet a sa propre apparence.|Dieses Objekt bringt sein eigenes Aussehen mit.|このオブジェクトは独自の見た目を持っています。|此对象自带外观。
+Adicionar regra|Add constraint|Añadir regla|Ajouter une contrainte|Regel hinzufügen|コンストレイントを追加|添加约束
+Quem acompanha outro objeto anda, gira e cresce junto com ele.|An object that follows another moves, turns and scales with it.|Quien acompaña a otro objeto se mueve, gira y crece con él.|Un objet qui en suit un autre bouge, tourne et grandit avec lui.|Wer einem anderen Objekt folgt, bewegt, dreht und skaliert sich mit ihm.|親に従うオブジェクトは、一緒に動き、回り、拡大します。|跟随其他对象的对象会随之移动、旋转和缩放。
+Pano e gelatina precisam de uma forma ou de uma malha.|Cloth and soft bodies need a shape or a mesh.|La tela y la gelatina necesitan una forma o una malla.|Le tissu et la gelée ont besoin d’une forme ou d’un maillage.|Stoff und Weichkörper brauchen eine Form oder ein Netz.|布とソフトボディには形またはメッシュが必要です。|布料和软体需要形状或网格。
+Precisa de pontos para dobrar: use uma malha dividida ou o modificador Subdividir.|It needs points to bend: use a divided mesh or the Subdivide modifier.|Necesita puntos para doblarse: usa una malla dividida o el modificador Subdividir.|Il faut des points pour plier : utilisez un maillage divisé ou le modificateur Subdiviser.|Zum Biegen braucht es Punkte: Nutze ein unterteiltes Netz oder den Modifikator Unterteilen.|曲げるには点が必要です。分割したメッシュか「細分化」を使ってください。|弯曲需要足够的点：请使用细分过的网格或“细分”修改器。
+Ligue o chão em Câmera, luz e fundo para os objetos pararem nele.|Turn on the floor in Camera, light and background so objects land on it.|Activa el suelo en Cámara, luz y fondo para que los objetos se detengan en él.|Activez le sol dans Caméra, lumière et fond pour que les objets s’y posent.|Schalte unter Kamera, Licht und Hintergrund den Boden ein, damit Objekte darauf landen.|「カメラ、光、背景」で床をオンにすると、オブジェクトが止まります。|在“摄像机、灯光和背景”中打开地面，对象便会落在上面。
+Não aparece no vídeo. Serve de pai, alvo ou ponto de foco para os outros.|It doesn’t show in the video. Use it as a parent, target or focus point.|No aparece en el video. Sirve de padre, objetivo o punto de enfoque.|N’apparaît pas dans la vidéo. Sert de parent, de cible ou de point de mise au point.|Erscheint nicht im Video. Dient als Elternobjekt, Ziel oder Fokuspunkt.|動画には映りません。親、ターゲット、ピント位置として使います。|不会出现在视频中。可作为父级、目标或对焦点。
+Na bancada, aperte Tab para mover, criar e apagar os pontos do caminho.|On the workbench, press Tab to move, add and delete path points.|En el banco, pulsa Tab para mover, crear y borrar los puntos del camino.|Dans l’atelier, appuyez sur Tab pour déplacer, créer et supprimer les points du chemin.|Drücke in der Werkbank Tab, um Pfadpunkte zu bewegen, anzulegen und zu löschen.|ワークベンチでTabを押すと、パスの点を動かしたり追加・削除したりできます。|在工作台按 Tab 可移动、添加和删除路径点。
+Acima de 1, a cena ganha borrão de movimento, desfoque da lente, sombras macias e bordas lisas. Demora mais para desenhar.|Above 1, the scene gets motion blur, lens blur, soft shadows and smooth edges. It takes longer to draw.|Por encima de 1, la escena gana desenfoque de movimiento y de lente, sombras suaves y bordes lisos. Tarda más en dibujarse.|Au-delà de 1, la scène gagne flou de mouvement, flou d’objectif, ombres douces et bords lisses. Le rendu est plus long.|Über 1 bekommt die Szene Bewegungs- und Linsenunschärfe, weiche Schatten und glatte Kanten. Das Zeichnen dauert länger.|1より大きいと、モーションブラー、レンズぼけ、柔らかい影、滑らかな輪郭が加わります。描画に時間がかかります。|大于1时，场景会有运动模糊、镜头虚化、柔和阴影和平滑边缘，但绘制更慢。
+Objeto|Object|Objeto|Objet|Objekt|オブジェクト|对象
+Modificadores|Modifiers|Modificadores|Modificateurs|Modifikatoren|モディファイアー|修改器
+Material|Material|Material|Matériau|Material|マテリアル|材质
+Materiais|Materials|Materiales|Matériaux|Materialien|マテリアル集|材质展示
+Regras e parentesco|Constraints and parenting|Reglas y parentesco|Contraintes et parenté|Regeln und Verknüpfung|コンストレイントと親子関係|约束与父子关系
+Física|Physics|Física|Physique|Physik|物理|物理
+Câmera, luz e fundo|Camera, light and background|Cámara, luz y fondo|Caméra, lumière et fond|Kamera, Licht und Hintergrund|カメラ、光、背景|摄像机、灯光和背景
+Mostrar objeto|Show object|Mostrar objeto|Afficher l’objet|Objekt zeigen|オブジェクトを表示|显示对象
+Esconder objeto|Hide object|Ocultar objeto|Masquer l’objet|Objekt ausblenden|オブジェクトを隠す|隐藏对象
+Gravar um keyframe aqui|Add a keyframe here|Grabar un keyframe aquí|Poser une image clé ici|Hier einen Keyframe setzen|ここにキーフレームを打つ|在此添加关键帧
+Escolha um objeto|Choose an object|Elige un objeto|Choisissez un objet|Objekt wählen|オブジェクトを選ぶ|选择对象
+Desligar|Turn off|Desactivar|Désactiver|Ausschalten|オフにする|关闭
+Ligar|Turn on|Activar|Activer|Einschalten|オンにする|打开
+Remover|Remove|Quitar|Retirer|Entfernen|取り除く|移除
+Gerar|Generate|Generar|Générer|Erzeugen|生成|生成
+Deformar|Deform|Deformar|Déformer|Verformen|変形|变形
+Caminho|Path|Camino|Chemin|Pfad|パス|路径
+Acabamento pronto|Ready-made finish|Acabado listo|Finition prête|Fertige Oberfläche|既製の仕上げ|预设质感
+Material físico|Physical material|Material físico|Matériau physique|Physikalisches Material|物理マテリアル|物理材质
+Metal|Metal|Metal|Métal|Metall|金属|金属
+Verniz|Clear coat|Barniz|Vernis|Klarlack|クリアコート|清漆
+Desvio da luz|Light bending (IOR)|Desvío de la luz|Réfraction|Lichtbrechung|屈折率|折射率
+Brilho próprio|Emission|Brillo propio|Émission|Eigenleuchten|発光|自发光
+Veludo|Velvet|Terciopelo|Velours|Samt|ベルベット|丝绒
+Furta-cor|Iridescence|Tornasol|Irisation|Schillern|虹色|虹彩
+Repetição|Repeat scale|Repetición|Répétition|Wiederholung|繰り返し|重复度
+Maciez|Softness|Suavidad|Douceur|Weichheit|柔らかさ|柔和度
+Acompanha|Follows|Acompaña a|Suit|Folgt|親|跟随
+Comportamento|Behavior|Comportamiento|Comportement|Verhalten|ふるまい|行为
+Peso|Weight|Peso|Poids|Gewicht|重さ|重量
+Quique|Bounce|Rebote|Rebond|Abprall|跳ね返り|弹性
+Atrito|Friction|Fricción|Frottement|Reibung|摩擦|摩擦力
+Firmeza|Stiffness|Firmeza|Rigidité|Steifheit|硬さ|硬度
+Preso|Pinned|Sujeto|Fixé|Befestigung|固定|固定方式
+Solta em (s)|Released at (s)|Se suelta en (s)|Lâché à (s)|Löst sich bei (s)|放す時刻（秒）|释放时间（秒）
+Gravidade|Gravity|Gravedad|Gravité|Schwerkraft|重力|重力
+Maciez da sombra|Shadow softness|Suavidad de la sombra|Douceur de l’ombre|Schattenweichheit|影の柔らかさ|阴影柔和度
+Caminho fechado|Closed path|Camino cerrado|Chemin fermé|Geschlossener Pfad|閉じたパス|闭合路径
+Alisar até|Smooth up to|Suavizar hasta|Lisser jusqu’à|Glätten bis|滑らかにする角度|平滑角度
+Converter em malha editável|Convert to editable mesh|Convertir en malla editable|Convertir en maillage modifiable|In bearbeitbares Netz umwandeln|編集できるメッシュに変換|转换为可编辑网格
+Altura do sol|Sun height|Altura del sol|Hauteur du soleil|Sonnenhöhe|太陽の高さ|太阳高度
+Direção do sol|Sun direction|Dirección del sol|Direction du soleil|Sonnenrichtung|太陽の向き|太阳方向
+Foto de 360°|360° photo|Foto de 360°|Photo à 360°|360°-Foto|360°写真|360°照片
+Olha para X|Looks at X|Mira a X|Regarde X|Blick X|注視点 X|注视 X
+Olha para Y|Looks at Y|Mira a Y|Regarde Y|Blick Y|注視点 Y|注视 Y
+Olha para Z|Looks at Z|Mira a Z|Regarde Z|Blick Z|注視点 Z|注视 Z
+Olha sempre para|Always looks at|Mira siempre a|Regarde toujours|Blickt immer auf|常に見る対象|始终注视
+Lente e qualidade|Lens and quality|Lente y calidad|Objectif et qualité|Objektiv und Qualität|レンズと画質|镜头与质量
+Amostras por quadro|Samples per frame|Muestras por fotograma|Échantillons par image|Samples pro Bild|1フレームのサンプル数|每帧采样数
+Borrão de movimento|Motion blur|Desenfoque de movimiento|Flou de mouvement|Bewegungsunschärfe|モーションブラー|运动模糊
+Desfoque do fundo|Depth of field|Profundidad de campo|Profondeur de champ|Schärfentiefe|被写界深度|景深
+Distância do foco (0 = automática)|Focus distance (0 = automatic)|Distancia de enfoque (0 = automática)|Distance de mise au point (0 = automatique)|Fokusabstand (0 = automatisch)|ピント距離（0＝自動）|对焦距离（0 = 自动）
+Sombra nos cantos|Corner shadows|Sombra en las esquinas|Ombre dans les coins|Eckenschatten|隅の影|角落阴影
+Texto, linhas e apoio|Text, lines and helpers|Texto, líneas y apoyo|Texte, lignes et repères|Text, Linien und Hilfen|文字、線、補助|文字、线条与辅助
+Fotos, vídeos e aparelhos|Photos, videos and devices|Fotos, videos y dispositivos|Photos, vidéos et appareils|Fotos, Videos und Geräte|写真、動画、機器|照片、视频和设备
+Simulações|Simulations|Simulaciones|Simulations|Simulationen|シミュレーション|模拟
+Quatro dimensões|Four dimensions|Cuatro dimensiones|Quatre dimensions|Vier Dimensionen|4次元|四维
+Bancada 3D|3D workbench|Banco 3D|Atelier 3D|3D-Werkbank|3Dワークベンチ|3D工作台
+Adicionar|Add|Añadir|Ajouter|Hinzufügen|追加|添加
+Vista|View|Vista|Vue|Ansicht|ビュー|视图
+Aparência|Shading|Apariencia|Affichage|Darstellung|表示方法|显示方式
+Sair da edição|Leave edit mode|Salir de la edición|Quitter l’édition|Bearbeitung verlassen|編集を終える|退出编辑
+Alcance suave|Soft reach|Alcance suave|Portée douce|Weiche Reichweite|なめらかな範囲|柔和范围
+Clique para escolher; Shift junta mais; arraste com Shift para pegar vários.|Click to select; Shift adds more; drag with Shift to grab several.|Clic para elegir; Shift añade más; arrastra con Shift para tomar varios.|Cliquez pour choisir ; Maj en ajoute ; glissez avec Maj pour en prendre plusieurs.|Klick wählt aus, Umschalt fügt hinzu, Ziehen mit Umschalt erfasst mehrere.|クリックで選択、Shiftで追加、Shift+ドラッグでまとめて選択。|单击选择；按 Shift 追加；按住 Shift 拖动可框选多个。
+{points} pontos, {faces} faces|{points} points, {faces} faces|{points} puntos, {faces} caras|{points} points, {faces} faces|{points} Punkte, {faces} Flächen|点 {points}、面 {faces}|{points} 个点，{faces} 个面
+Grava posição, giro e escala (I)|Records position, rotation and scale (I)|Graba posición, giro y escala (I)|Enregistre position, rotation et échelle (I)|Zeichnet Position, Drehung und Größe auf (I)|位置・回転・拡大率を記録（I）|记录位置、旋转和缩放（I）
+Gravar aqui|Key here|Grabar aquí|Poser une clé|Key setzen|ここに記録|在此记录
+Escolha os filhos primeiro e, por último, com Shift, quem eles vão acompanhar.|Select the children first and, last, with Shift, the one they will follow.|Elige primero los hijos y, por último, con Shift, a quién acompañarán.|Choisissez d’abord les enfants puis, en dernier avec Maj, celui qu’ils suivront.|Wähle zuerst die Kinder und zuletzt mit Umschalt das Objekt, dem sie folgen.|先に子を選び、最後にShiftを押しながら親を選んでください。|先选择子对象，最后按住 Shift 选择它们要跟随的对象。
+Agora eles acompanham o último escolhido.|They now follow the last one selected.|Ahora acompañan al último elegido.|Ils suivent maintenant le dernier choisi.|Sie folgen jetzt dem zuletzt gewählten.|最後に選んだものに従うようになりました。|它们现在跟随最后选择的对象。
+A câmera do vídeo olha daqui. Sem nada escolhido, use Gravar câmera para animá-la.|The video camera now looks from here. With nothing selected, use Key camera to animate it.|La cámara del video mira desde aquí. Sin nada elegido, usa Grabar cámara para animarla.|La caméra de la vidéo regarde d’ici. Sans rien choisir, utilisez Clé de caméra pour l’animer.|Die Videokamera blickt jetzt von hier. Ohne Auswahl kannst du sie mit Kamera-Key animieren.|動画のカメラがここから見るようになりました。何も選ばずに「カメラを記録」で動かせます。|视频摄像机现在从此处观看。不选择任何对象时，可用“记录摄像机”制作动画。
+Esta forma tem pontos demais para editar.|This shape has too many points to edit.|Esta forma tiene demasiados puntos para editar.|Cette forme a trop de points pour être modifiée.|Diese Form hat zu viele Punkte zum Bearbeiten.|この形は点が多すぎて編集できません。|此形状的点过多，无法编辑。
+Este tipo de objeto não pode ser editado ponto a ponto.|This kind of object can’t be edited point by point.|Este tipo de objeto no se puede editar punto por punto.|Ce type d’objet ne peut pas être modifié point par point.|Dieser Objekttyp lässt sich nicht punktweise bearbeiten.|この種類のオブジェクトは点単位で編集できません。|此类对象无法逐点编辑。
+Escolha um objeto primeiro.|Select an object first.|Elige un objeto primero.|Choisissez d’abord un objet.|Wähle zuerst ein Objekt.|先にオブジェクトを選んでください。|请先选择一个对象。
+A forma virou malha editável. Desfazer volta ao que era.|The shape is now an editable mesh. Undo brings it back.|La forma ahora es una malla editable. Deshacer la devuelve.|La forme est devenue un maillage modifiable. Annuler la rétablit.|Die Form ist jetzt ein bearbeitbares Netz. Rückgängig stellt sie wieder her.|形が編集できるメッシュになりました。取り消すと元に戻ります。|形状已变为可编辑网格。撤销即可恢复。
+Escolha antes o que mudar: arestas para cortar em anel, faces para puxar ou encolher.|Select what to change first: edges for a loop cut, faces to extrude or inset.|Elige antes qué cambiar: aristas para cortar en anillo, caras para extruir o encoger.|Choisissez d’abord quoi modifier : arêtes pour couper en boucle, faces pour extruder ou rétrécir.|Wähle zuerst, was sich ändern soll: Kanten für den Ringschnitt, Flächen zum Ziehen oder Einrücken.|先に対象を選んでください。ループカットは辺、押し出しとインセットは面です。|请先选择要更改的部分：环切选边，挤出或内插选面。
+Um caminho precisa de pelo menos dois pontos.|A path needs at least two points.|Un camino necesita al menos dos puntos.|Un chemin a besoin d’au moins deux points.|Ein Pfad braucht mindestens zwei Punkte.|パスには少なくとも2点が必要です。|路径至少需要两个点。
+Atalhos da bancada|Workbench shortcuts|Atajos del banco|Raccourcis de l’atelier|Kürzel der Werkbank|ワークベンチのショートカット|工作台快捷键
+Cena salva em GLB. Texturas calculadas viram cor lisa no arquivo.|Scene saved as GLB. Computed textures become a flat color in the file.|Escena guardada en GLB. Las texturas calculadas pasan a color liso en el archivo.|Scène enregistrée en GLB. Les textures calculées deviennent une couleur unie dans le fichier.|Szene als GLB gespeichert. Berechnete Texturen werden in der Datei zu einfarbigen Flächen.|シーンをGLBで保存しました。計算で作る模様は単色になります。|场景已保存为 GLB。程序纹理在文件中会变为纯色。
+Constante|Constant speed|Constante|Constant|Gleichmäßig|一定|匀速
+Parado até o próximo|Hold until the next|Quieto hasta el siguiente|Fixe jusqu’à la suivante|Halten bis zum nächsten|次まで停止|保持到下一个
+Vista livre|Free view|Vista libre|Vue libre|Freie Ansicht|自由ビュー|自由视图
+Câmera do vídeo|Video camera|Cámara del video|Caméra de la vidéo|Videokamera|動画のカメラ|视频摄像机
+De frente|Front|De frente|De face|Vorne|正面|正面
+De trás|Back|De atrás|De derrière|Hinten|背面|背面
+Da direita|Right|Desde la derecha|De droite|Rechts|右|右侧
+Da esquerda|Left|Desde la izquierda|De gauche|Links|左|左侧
+De cima|Top|Desde arriba|De dessus|Oben|上|顶部
+De baixo|Bottom|Desde abajo|De dessous|Unten|下|底部
+Resultado final|Final result|Resultado final|Résultat final|Endergebnis|仕上がり|最终效果
+Só a forma|Shape only|Solo la forma|Forme seule|Nur die Form|形だけ|仅形状
+Aramado|Wireframe|Alámbrico|Fil de fer|Drahtgitter|ワイヤーフレーム|线框
+Editar a forma|Edit the shape|Editar la forma|Modifier la forme|Form bearbeiten|形を編集|编辑形状
+Usar esta vista na câmera|Use this view for the camera|Usar esta vista en la cámara|Caméra depuis cette vue|Kamera auf diese Ansicht|このビューをカメラに使う|将此视图用于摄像机
+A câmera do vídeo passa a olhar daqui|The video camera will look from here|La cámara del video mirará desde aquí|La caméra de la vidéo regardera d’ici|Die Videokamera blickt dann von hier|動画のカメラがここから見るようになります|视频摄像机将从此处观看
+Exportar GLB|Export GLB|Exportar GLB|Exporter en GLB|GLB exportieren|GLBを書き出す|导出 GLB
+Salva a cena para abrir em outros programas 3D|Saves the scene to open in other 3D programs|Guarda la escena para abrirla en otros programas 3D|Enregistre la scène pour l’ouvrir dans d’autres logiciels 3D|Speichert die Szene für andere 3D-Programme|他の3Dソフトで開けるように保存します|保存场景以便在其他3D软件中打开
+Atalhos|Shortcuts|Atajos|Raccourcis|Tastenkürzel|ショートカット|快捷键
+Pontos (1)|Points (1)|Puntos (1)|Points (1)|Punkte (1)|点（1）|点（1）
+Arestas (2)|Edges (2)|Aristas (2)|Arêtes (2)|Kanten (2)|辺（2）|边（2）
+Faces (3)|Faces (3)|Caras (3)|Faces (3)|Flächen (3)|面（3）|面（3）
+Mover (G)|Move (G)|Mover (G)|Déplacer (G)|Bewegen (G)|移動（G）|移动（G）
+Girar (R)|Rotate (R)|Girar (R)|Tourner (R)|Drehen (R)|回転（R）|旋转（R）
+Escalar (S)|Scale (S)|Escalar (S)|Redimensionner (S)|Skalieren (S)|拡大縮小（S）|缩放（S）
+Encaixar em medidas redondas|Snap to round values|Ajustar a medidas redondas|Aimanter aux valeurs rondes|Auf runde Werte einrasten|きりのよい値にスナップ|吸附到整数值
+Aproximar do escolhido (.)|Zoom to selection (.)|Acercar a lo elegido (.)|Cadrer la sélection (.)|Auf Auswahl zoomen (.)|選択に寄る（.）|聚焦所选（.）
+Puxar|Extrude|Extruir|Extruder|Extrudieren|押し出し|挤出
+Encolher para dentro|Inset|Encoger hacia dentro|Rétrécir vers l’intérieur|Nach innen einrücken|インセット|向内插入
+Cortar em anel|Loop cut|Cortar en anillo|Couper en boucle|Ringschnitt|ループカット|环切
+Escolher o anel|Select ring|Elegir el anillo|Choisir l’anneau|Ring wählen|リングを選択|选择循环边
+Chanfrar tudo|Bevel all|Biselar todo|Biseauter tout|Alles abfasen|すべてベベル|全部倒角
+Dividir arredondando|Subdivide smoothly|Subdividir redondeando|Subdiviser en arrondissant|Rund unterteilen|滑らかに細分化|平滑细分
+Dividir em triângulos|Split into triangles|Dividir en triángulos|Diviser en triangles|In Dreiecke teilen|三角形に分ける|分成三角形
+Criar face ou tampar|Make face or cap|Crear cara o tapar|Créer une face ou boucher|Fläche anlegen oder schließen|面を張る・穴をふさぐ|创建面或封口
+Juntar no centro|Merge at center|Unir en el centro|Fusionner au centre|In der Mitte verbinden|中心で結合|合并到中心
+Alisar|Smooth|Alisar|Lisser|Glätten|なめらかにする|平滑处理
+Copiar parte|Duplicate part|Copiar parte|Dupliquer la partie|Teil duplizieren|部分を複製|复制部分
+Escolher ligados|Select linked|Elegir conectados|Choisir les éléments liés|Verbundene wählen|つながりを選択|选择相连元素
+Aumentar a escolha|Grow selection|Ampliar la selección|Étendre la sélection|Auswahl vergrößern|選択を広げる|扩大选择
+Diminuir a escolha|Shrink selection|Reducir la selección|Réduire la sélection|Auswahl verkleinern|選択を縮める|缩小选择
+Inverter a escolha|Invert selection|Invertir la selección|Inverser la sélection|Auswahl umkehren|選択を反転|反选
+Virar tudo para fora|Make all face outward|Girar todo hacia fuera|Tourner tout vers l’extérieur|Alles nach außen drehen|すべて外向きにする|全部朝外
+Soldar pontos juntos|Weld close points|Soldar puntos juntos|Souder les points proches|Nahe Punkte verschweißen|近い点を結合|焊接相邻点
+Grava o enquadramento da câmera|Records the camera framing|Graba el encuadre de la cámara|Enregistre le cadrage de la caméra|Zeichnet den Kameraausschnitt auf|カメラの構図を記録します|记录摄像机取景
+Gravar câmera|Key camera|Grabar cámara|Clé de caméra|Kamera-Key|カメラを記録|记录摄像机
+Objetos soltos.|Objects released.|Objetos sueltos.|Objets détachés.|Objekte gelöst.|親子関係を解除しました。|对象已解除跟随。
+Mover, girar e escalar com o ponteiro|Move, rotate and scale with the pointer|Mover, girar y escalar con el puntero|Déplacer, tourner et redimensionner au pointeur|Mit dem Zeiger bewegen, drehen und skalieren|ポインターで移動・回転・拡大縮小|用指针移动、旋转和缩放
+Durante a ação, prende no eixo; com Shift, solta só ele|During the action, locks to the axis; with Shift, frees every axis but that one|Durante la acción, fija el eje; con Shift, excluye solo ese|Pendant l’action, bloque sur l’axe ; avec Maj, exclut seulement cet axe|Während der Aktion auf die Achse beschränken; mit Umschalt nur diese ausschließen|操作中に軸を固定。Shiftを足すとその軸だけ除外|操作时锁定到该轴；按住 Shift 则仅排除该轴
+Durante a ação, digita a medida exata|During the action, types the exact value|Durante la acción, escribe la medida exacta|Pendant l’action, saisit la valeur exacte|Während der Aktion den genauen Wert eingeben|操作中に正確な値を入力|操作时输入精确数值
+Entra e sai da edição da forma|Enters and leaves shape editing|Entra y sale de la edición de la forma|Entre et sort de l’édition de la forme|Formbearbeitung starten und beenden|形の編集を始める・終える|进入和退出形状编辑
+Pontos, arestas e faces|Points, edges and faces|Puntos, aristas y caras|Points, arêtes et faces|Punkte, Kanten und Flächen|点・辺・面|点、边和面
+Puxar e encolher para dentro (na forma)|Extrude and inset (in shape editing)|Extruir y encoger hacia dentro (en la forma)|Extruder et rétrécir (dans la forme)|Extrudieren und einrücken (in der Form)|押し出しとインセット（形の編集中）|挤出和内插（形状编辑中）
+Cortar em anel e chanfrar|Loop cut and bevel|Cortar en anillo y biselar|Couper en boucle et biseauter|Ringschnitt und Abfasen|ループカットとベベル|环切和倒角
+Copiar e já mover|Duplicate and move|Copiar y mover|Dupliquer et déplacer|Duplizieren und bewegen|複製してそのまま移動|复制并移动
+Gravar keyframe (no objeto)|Add keyframe (on the object)|Grabar keyframe (en el objeto)|Poser une image clé (sur l’objet)|Keyframe setzen (am Objekt)|キーフレームを打つ（オブジェクト）|添加关键帧（对象）
+Acompanhar outro objeto e soltar|Follow another object and release|Acompañar a otro objeto y soltar|Suivre un autre objet et détacher|Einem Objekt folgen und lösen|親子付けと解除|跟随其他对象和解除
+Zerar posição, giro e escala|Reset position, rotation and scale|Restablecer posición, giro y escala|Réinitialiser position, rotation et échelle|Position, Drehung und Größe zurücksetzen|位置・回転・拡大率をリセット|重置位置、旋转和缩放
+Esconder e mostrar tudo|Hide, and show everything|Ocultar y mostrar todo|Masquer et tout afficher|Ausblenden und alles zeigen|隠す・すべて表示|隐藏和全部显示
+Frente, lado, cima, sem perspectiva e câmera|Front, side, top, no perspective and camera|Frente, lado, arriba, sin perspectiva y cámara|Face, côté, dessus, sans perspective et caméra|Vorne, Seite, oben, ohne Perspektive und Kamera|正面・横・上・平行投影・カメラ|正面、侧面、顶部、无透视和摄像机
+Troca a aparência: final, forma ou aramado|Switches the shading: final, shape or wireframe|Cambia la apariencia: final, forma o alámbrico|Change l’affichage : final, forme ou fil de fer|Wechselt die Darstellung: Ergebnis, Form oder Drahtgitter|表示を切り替え：仕上がり・形・ワイヤー|切换显示：最终、形状或线框
+Aproxima do escolhido|Zooms to the selection|Acerca a lo elegido|Cadre la sélection|Zoomt auf die Auswahl|選択に寄る|聚焦所选对象
+Escolher tudo e apagar|Select all and delete|Elegir todo y borrar|Tout choisir et supprimer|Alles wählen und löschen|すべて選択と削除|全选和删除
+Filme Kodak|Kodak film|Película Kodak|Film Kodak|Kodak-Film|Kodakフィルム|柯达胶片
+Filme Fuji|Fuji film|Película Fuji|Film Fuji|Fuji-Film|Fujiフィルム|富士胶片
+Outros filmes|Other films|Otras películas|Autres films|Andere Filme|その他のフィルム|其他胶片
+Instantâneo|Instant film|Instantánea|Instantané|Sofortbild|インスタント|拍立得
+Filme preto e branco|Black-and-white film|Película en blanco y negro|Film noir et blanc|Schwarzweißfilm|白黒フィルム|黑白胶片
+Clima de cinema|Cinema mood|Ambiente de cine|Ambiance cinéma|Kinostimmung|映画の雰囲気|电影氛围
+Azul, magenta e ouro|Blue, magenta and gold|Azul, magenta y oro|Bleu, magenta et or|Blau, Magenta und Gold|青・マゼンタ・金|蓝、洋红与金
+Calor suave|Soft warmth|Calor suave|Chaleur douce|Sanfte Wärme|やわらかな暖かさ|柔和暖意
+Cores de outono|Autumn colors|Colores de otoño|Couleurs d’automne|Herbstfarben|秋の色|秋日色彩
+Esfumaçado|Smoky|Ahumado|Fumé|Rauchig|スモーキー|烟熏
+Fim do pôr do sol|Late sunset|Final del atardecer|Fin du coucher de soleil|Später Sonnenuntergang|日没の終わり|落日余晖
+Futuro frio|Cold future|Futuro frío|Futur froid|Kalte Zukunft|冷たい未来|冷峻未来
+Inverno nítido|Crisp winter|Invierno nítido|Hiver net|Klarer Winter|澄んだ冬|清冽冬日
+Luz de vela|Candlelight|Luz de vela|Lueur de bougie|Kerzenlicht|ろうそくの光|烛光
+Negativo colorido|Color negative|Negativo en color|Négatif couleur|Farbnegativ|カラーネガ|彩色负片
+Noite com neblina|Foggy night|Noche con niebla|Nuit brumeuse|Neblige Nacht|霧の夜|雾夜
+Quente nítido|Crisp warm|Cálido nítido|Chaud et net|Klare Wärme|くっきり暖色|清晰暖调
+Sem azuis|No blues|Sin azules|Sans bleus|Ohne Blau|青なし|去除蓝色
+Sem banho|Bleach bypass|Sin blanqueo|Sans blanchiment|Bleichauslassung|銀残し|跳漂白
+Tensão verde|Green tension|Tensión verde|Tension verte|Grüne Spannung|緑の緊張感|绿色张力
+Terror azul|Blue horror|Terror azul|Horreur bleue|Blauer Horror|青いホラー|蓝色惊悚
+Vermelho, azul e amarelo|Red, blue and yellow|Rojo, azul y amarillo|Rouge, bleu et jaune|Rot, Blau und Gelb|赤・青・黄|红、蓝与黄
+Equalizador livre (12 faixas)|Free equalizer (12 bands)|Ecualizador libre (12 bandas)|Égaliseur libre (12 bandes)|Freier Equalizer (12 Bänder)|自由イコライザー（12バンド）|自由均衡器（12 段）
+Desligada|Off|Apagada|Désactivée|Aus|オフ|关
+Ligada|On|Encendida|Activée|An|オン|开
+Prateleira grave|Low shelf|Estante de graves|Plateau grave|Tiefen-Shelf|ローシェルフ|低架
+Prateleira aguda|High shelf|Estante de agudos|Plateau aigu|Höhen-Shelf|ハイシェルフ|高架
+Corta-graves|Low cut|Corte de graves|Coupe-bas|Tiefen-Cut|ローカット|低切
+Corta-graves forte|Strong low cut|Corte de graves fuerte|Coupe-bas fort|Starker Tiefen-Cut|強いローカット|强低切
+Corta-agudos|High cut|Corte de agudos|Coupe-haut|Höhen-Cut|ハイカット|高切
+Corta-agudos forte|Strong high cut|Corte de agudos fuerte|Coupe-haut fort|Starker Höhen-Cut|強いハイカット|强高切
+Entalhe|Notch|Muesca|Encoche|Kerbe|ノッチ|陷波
+Só esta faixa|Band only|Solo esta banda|Cette bande seule|Nur dieses Band|この帯域だけ|仅此频段
+Laterais|Sides|Laterales|Côtés|Seiten|サイド|侧声道
+Letras que caem|Falling letters|Letras que caen|Lettres qui tombent|Fallende Buchstaben|落ちる文字|坠落字母
+Dominós|Dominoes|Fichas de dominó|Dominos|Dominosteine|ドミノ|多米诺骨牌
+Bolas na tigela|Balls in a bowl|Bolas en el cuenco|Boules dans un bol|Kugeln in der Schale|器の中のボール|碗中小球
+Gelatinas|Jellies|Gelatinas|Gelées|Wackelpudding|ゼリー|果冻
+Bandeira ao vento|Flag in the wind|Bandera al viento|Drapeau au vent|Fahne im Wind|風になびく旗|迎风旗帜
+Pano sobre o produto|Cloth over the product|Tela sobre el producto|Tissu sur le produit|Tuch über dem Produkt|製品にかかる布|盖在产品上的布
+Peça vazada|Hollowed part|Pieza calada|Pièce ajourée|Durchbrochenes Teil|くり抜いた部品|镂空零件
+Modelagem|Modeling|Modelado|Modélisation|Modellieren|モデリング|建模
+Esfera viva|Living sphere|Esfera viva|Sphère vivante|Lebende Kugel|生きた球|律动球体
+Bola de pelos|Fur ball|Bola de pelo|Boule de poils|Fellkugel|毛玉|毛球
+Torre torcida|Twisted tower|Torre torcida|Tour torsadée|Verdrehter Turm|ねじれた塔|扭转塔
+Explosão em pedaços|Exploding pieces|Explosión en pedazos|Explosion en morceaux|Explosion in Stücke|ばらばらの爆発|碎片爆开
+Montagem em aramado|Wireframe assembly|Montaje alámbrico|Assemblage en fil de fer|Drahtgitter-Aufbau|ワイヤーの組み立て|线框组装
+Trem na linha|Train on the track|Tren en la vía|Train sur les rails|Zug auf dem Gleis|線路を走る列車|轨道列车
+Colina com pedras|Hill with rocks|Colina con piedras|Colline avec des pierres|Hügel mit Steinen|岩のある丘|石头山丘
+Galeria de materiais|Material gallery|Galería de materiales|Galerie de matériaux|Materialgalerie|マテリアルギャラリー|材质画廊
+Vidro e luz|Glass and light|Vidrio y luz|Verre et lumière|Glas und Licht|ガラスと光|玻璃与光
+Foco de cinema|Cinema focus|Enfoque de cine|Mise au point cinéma|Kinofokus|映画のピント|电影对焦
+Nascer do sol|Sunrise|Amanecer|Lever du soleil|Sonnenaufgang|日の出|日出
+Repetir em linha|Repeat in a line|Repetir en línea|Répéter en ligne|In einer Reihe wiederholen|直線に並べる|线性阵列
+Passo em X|Step X|Paso en X|Pas X|Schritt X|間隔 X|间距 X
+Passo em Y|Step Y|Paso en Y|Pas Y|Schritt Y|間隔 Y|间距 Y
+Passo em Z|Step Z|Paso en Z|Pas Z|Schritt Z|間隔 Z|间距 Z
+Giro por cópia|Turn per copy|Giro por copia|Rotation par copie|Drehung pro Kopie|コピーごとの回転|每个副本旋转
+Tamanho por cópia|Size per copy|Tamaño por copia|Taille par copie|Größe pro Kopie|コピーごとの大きさ|每个副本缩放
+Repetir em roda|Repeat in a circle|Repetir en círculo|Répéter en cercle|Im Kreis wiederholen|円に並べる|环形阵列
+Arco|Arc|Arco|Arc|Bogen|円弧|弧度
+Subida por volta|Rise per turn|Subida por vuelta|Montée par tour|Anstieg pro Umdrehung|1周ごとの上昇|每圈上升
+Em X|On X|En X|En X|Auf X|X方向|沿 X
+Em Y|On Y|En Y|En Y|Auf Y|Y方向|沿 Y
+Em Z|On Z|En Z|En Z|Auf Z|Z方向|沿 Z
+Não|No|No|Non|Nein|いいえ|否
+Sim|Yes|Sí|Oui|Ja|はい|是
+Cortar o que passa do espelho|Cut what crosses the mirror|Cortar lo que pasa del espejo|Couper ce qui dépasse du miroir|Überstand am Spiegel abschneiden|鏡面を越えた部分を切る|裁掉越过镜面的部分
+Subdividir|Subdivide|Subdividir|Subdiviser|Unterteilen|細分化|细分
+Arredondar|Round off|Redondear|Arrondir|Abrunden|丸める|圆滑
+Chanfrar arestas|Bevel edges|Biselar aristas|Biseauter les arêtes|Kanten abfasen|辺をベベル|边倒角
+Dar espessura|Solidify|Dar grosor|Donner de l’épaisseur|Dicke geben|厚みをつける|加厚
+Lado|Side|Lado|Côté|Seite|側|侧
+Só as arestas|Edges only|Solo las aristas|Arêtes seules|Nur die Kanten|辺だけ|仅保留边
+Cortar com plano|Cut with a plane|Cortar con un plano|Couper avec un plan|Mit Ebene schneiden|平面で切る|平面切割
+Altura do corte|Cut height|Altura del corte|Hauteur de coupe|Schnitthöhe|切る高さ|切割高度
+Guardar o outro lado|Keep the other side|Conservar el otro lado|Garder l’autre côté|Andere Seite behalten|反対側を残す|保留另一侧
+Tampar|Cap|Tapar|Boucher|Verschließen|ふたをする|封口
+Soldar pontos|Weld points|Soldar puntos|Souder les points|Punkte verschweißen|点を結合|焊接点
+Reduzir detalhes|Reduce detail|Reducir detalle|Réduire les détails|Details reduzieren|ポリゴンを減らす|减少细节
+Tamanho dos blocos|Block size|Tamaño de los bloques|Taille des blocs|Blockgröße|ブロックの大きさ|块大小
+Triangular|Triangulate|Triangular|Trianguler|Triangulieren|三角形化|三角化
+Construir aos poucos|Build up|Construir poco a poco|Construire peu à peu|Nach und nach aufbauen|少しずつ組み立てる|逐步构建
+Começo|Start|Comienzo|Début|Beginn|始まり|开始
+Fora de ordem|Out of order|Sin orden|Dans le désordre|Ungeordnet|順不同|乱序
+Desmontar|Take apart|Desmontar|Démonter|Zerlegen|分解する|拆解
+Combinar com outro objeto|Combine with another object|Combinar con otro objeto|Combiner avec un autre objet|Mit anderem Objekt kombinieren|別のオブジェクトと合成|与其他对象布尔运算
+Operação|Operation|Operación|Opération|Operation|演算|运算
+Unir|Union|Unir|Union|Vereinigen|和|并集
+Interseção|Intersection|Intersección|Intersection|Schnittmenge|積|交集
+Afinar|Taper|Afinar|Effiler|Verjüngen|先細り|锥化
+Arredondar para esfera|Round to a sphere|Redondear a esfera|Arrondir en sphère|Zur Kugel runden|球に近づける|趋向球形
+Quanto|How much|Cuánto|Combien|Wie viel|どれだけ|程度
+Raio (0 = médio)|Radius (0 = average)|Radio (0 = medio)|Rayon (0 = moyen)|Radius (0 = Mittelwert)|半径（0＝平均）|半径（0 = 平均）
+Inflar|Inflate|Inflar|Gonfler|Aufblasen|ふくらませる|膨胀
+Relevo de ruído|Noise relief|Relieve de ruido|Relief de bruit|Rausch-Relief|ノイズの凹凸|噪波起伏
+Sorteio|Random seed|Sorteo|Tirage|Zufallswert|乱数|随机种子
+Relevo de células|Cell relief|Relieve de células|Relief cellulaire|Zell-Relief|セルの凹凸|细胞起伏
+Em círculos|In circles|En círculos|En cercles|In Kreisen|円形に|环形波
+Degraus|Steps|Escalones|Marches|Stufen|段差|台阶
+Duração (0 = parado)|Duration (0 = still)|Duración (0 = quieto)|Durée (0 = fixe)|Dauer (0 = still)|長さ（0＝静止）|时长（0 = 静止）
+Explodir|Explode|Explotar|Exploser|Explodieren|爆発|爆炸
+Acompanhar caminho|Bend along path|Doblar por el camino|Épouser un chemin|Am Pfad ausrichten|パスに沿わせる|沿路径变形
+Esticar até o fim|Stretch to the end|Estirar hasta el final|Étirer jusqu’au bout|Bis zum Ende strecken|端まで伸ばす|拉伸至末端
+Colar em outro objeto|Stick to another object|Pegar a otro objeto|Coller à un autre objet|An anderes Objekt anlegen|別のオブジェクトに貼り付け|贴附到其他对象
+Pelos e grama|Hair and grass|Pelo y hierba|Poils et herbe|Haare und Gras|毛と草|毛发与草
+Queda|Droop|Caída|Retombée|Herabhängen|垂れ具合|下垂
+Espalhar cópias|Scatter copies|Esparcir copias|Disperser des copies|Kopien verstreuen|コピーをばらまく|散布副本
+Mostrar a base|Show the base|Mostrar la base|Afficher la base|Basis zeigen|元の形を表示|显示底面
+Bolinhas nos pontos|Balls on the points|Bolitas en los puntos|Billes sur les points|Kugeln an den Punkten|点に球を置く|点上放小球
+Varetas nas arestas|Rods on the edges|Varillas en las aristas|Tiges sur les arêtes|Stäbe an den Kanten|辺に棒を置く|边上放细杆
+Olhar para|Look at|Mirar a|Regarder vers|Blicken auf|向ける|看向
+Só de lado|Sideways only|Solo de lado|Sur le côté seulement|Nur seitlich|横だけ|仅水平
+Seguir caminho|Follow path|Seguir camino|Suivre un chemin|Pfad folgen|パスに沿って動く|沿路径移动
+Voltas por segundo|Turns per second|Vueltas por segundo|Tours par seconde|Umdrehungen pro Sekunde|1秒あたりの周回|每秒圈数
+Virar com a curva|Turn with the curve|Girar con la curva|Tourner avec la courbe|Mit der Kurve drehen|曲線に合わせて向く|随曲线转向
+Repetir|Repeat|Repetir|Répéter|Wiederholen|繰り返す|重复
+Copiar posição|Copy position|Copiar posición|Copier la position|Position kopieren|位置をコピー|复制位置
+Afastar X|Offset X|Separar X|Décalage X|Versatz X|オフセット X|偏移 X
+Afastar Y|Offset Y|Separar Y|Décalage Y|Versatz Y|オフセット Y|偏移 Y
+Afastar Z|Offset Z|Separar Z|Décalage Z|Versatz Z|オフセット Z|偏移 Z
+Copiar giro|Copy rotation|Copiar giro|Copier la rotation|Drehung kopieren|回転をコピー|复制旋转
+Copiar tamanho|Copy scale|Copiar tamaño|Copier la taille|Größe kopieren|大きさをコピー|复制大小
+Manter distância|Keep distance|Mantener distancia|Garder la distance|Abstand halten|距離を保つ|保持距离
+Só não passar dela|Only as a maximum|Solo como máximo|Seulement un maximum|Nur als Höchstwert|上限としてだけ|仅作为上限
+Seguir com atraso|Follow with a delay|Seguir con retraso|Suivre avec retard|Verzögert folgen|遅れてついていく|延迟跟随
+Limitar posição|Limit position|Limitar posición|Limiter la position|Position begrenzen|位置を制限|限制位置
+Menor X|Minimum X|Mínimo X|X minimum|Kleinstes X|最小 X|最小 X
+Maior X|Maximum X|Máximo X|X maximum|Größtes X|最大 X|最大 X
+Menor Y|Minimum Y|Mínimo Y|Y minimum|Kleinstes Y|最小 Y|最小 Y
+Maior Y|Maximum Y|Máximo Y|Y maximum|Größtes Y|最大 Y|最大 Y
+Menor Z|Minimum Z|Mínimo Z|Z minimum|Kleinstes Z|最小 Z|最小 Z
+Maior Z|Maximum Z|Máximo Z|Z maximum|Größtes Z|最大 Z|最大 Z
+X por segundo|X per second|X por segundo|X par seconde|X pro Sekunde|X／秒|每秒 X
+Y por segundo|Y per second|Y por segundo|Y par seconde|Y pro Sekunde|Y／秒|每秒 Y
+Z por segundo|Z per second|Z por segundo|Z par seconde|Z pro Sekunde|Z／秒|每秒 Z
+Transparente|Transparent|Transparente|Transparent|Transparent|透明|透明
+Cor lisa|Flat color|Color liso|Couleur unie|Einfarbig|単色|纯色
+Estrelas|Stars|Estrellas|Étoiles|Sterne|星空|星空
+Céu com sol|Sunny sky|Cielo con sol|Ciel ensoleillé|Himmel mit Sonne|太陽のある空|晴空太阳
+Foto em volta (360°)|Surrounding photo (360°)|Foto envolvente (360°)|Photo tout autour (360°)|Umgebungsfoto (360°)|周囲の写真（360°）|环境照片（360°）
+Sem física|No physics|Sin física|Sans physique|Keine Physik|物理なし|无物理
+Corpo que cai e bate|Falls and collides|Cuerpo que cae y choca|Corps qui tombe et cogne|Fällt und stößt an|落ちてぶつかる|下落并碰撞
+Obstáculo|Obstacle|Obstáculo|Obstacle|Hindernis|障害物|障碍物
+Pano|Cloth|Tela|Tissu|Stoff|布|布料
+Ímã (atrai ou repele)|Magnet (attracts or repels)|Imán (atrae o repele)|Aimant (attire ou repousse)|Magnet (zieht an oder stößt ab)|磁石（引く・押す）|磁铁（吸引或排斥）
+Livre, com keyframes|Free, with keyframes|Libre, con keyframes|Libre, avec images clés|Frei, mit Keyframes|自由（キーフレーム）|自由（关键帧）
+Parada|Still|Quieta|Fixe|Stillstehend|静止|静止
+Dar a volta|Orbit around|Dar la vuelta|Faire le tour|Umrunden|周りを回る|环绕
+Balançar de leve|Gentle sway|Balanceo suave|Léger balancement|Leicht schwanken|ゆるく揺れる|轻微摇摆
+Aproximar|Move in|Acercar|S’approcher|Heranfahren|近づく|推近
+Descer|Move down|Bajar|Descendre|Absenken|下がる|下降
+Voar para a frente|Fly forward|Volar hacia delante|Voler vers l’avant|Vorwärts fliegen|前へ飛ぶ|向前飞行
+Passar de lado|Slide past|Pasar de lado|Passer sur le côté|Seitlich vorbeifahren|横に流れる|侧向掠过
+Revelar girando|Reveal while turning|Revelar girando|Révéler en tournant|Drehend enthüllen|回って見せる|旋转揭示
+Na mão|Handheld|En mano|À l’épaule|Handkamera|手持ち|手持
+Tremer com o impacto|Impact shake|Temblar con el impacto|Trembler à l’impact|Beim Aufprall beben|衝撃で揺れる|撞击震动
+Volta rápida com o tempo lento|Fast orbit in slow motion|Vuelta rápida en cámara lenta|Tour rapide au ralenti|Schnelle Umrundung in Zeitlupe|スローの中を高速で回る|慢动作中快速环绕
+Fosco|Matte|Mate|Mat|Matt|つや消し|哑光
+Brilhante|Glossy|Brillante|Brillant|Glänzend|つやあり|光亮
+Lâmpada|Bulb|Bombilla|Ampoule|Glühlampe|電球|灯泡
+Painel|Panel|Panel|Panneau|Panel|パネル|面板
+Um só|Just one|Uno solo|Un seul|Nur eines|1つだけ|单个
+Em linha|In a line|En línea|En ligne|In einer Reihe|一列|成行
+Em grade|In a grid|En cuadrícula|En grille|Im Raster|格子状|网格排列
+Em roda|In a circle|En círculo|En cercle|Im Kreis|円形|环形排列
+Em esfera|On a sphere|En esfera|En sphère|Auf einer Kugel|球状|球形排列
+Em espiral|In a spiral|En espiral|En spirale|In einer Spirale|らせん状|螺旋排列
+Espalhados|Scattered|Esparcidos|Dispersés|Verstreut|散らばる|散布
+Empilhados|Stacked|Apilados|Empilés|Gestapelt|積み重ね|堆叠
+Em fila para o fundo|In a row into the distance|En fila hacia el fondo|En file vers le fond|Hintereinander in die Tiefe|奥へ一列|向远处排列
+Estúdio|Studio|Estudio|Studio|Studio|スタジオ|影棚
+Dramática|Dramatic|Dramática|Dramatique|Dramatisch|ドラマチック|戏剧性
+Noite|Night|Noche|Nuit|Nacht|夜|夜晚
+Palco|Stage|Escenario|Scène|Bühne|ステージ|舞台
+Parado|Still|Quieto|Immobile|Still|静止|静止
+Vaivém|Back and forth|Vaivén|Va-et-vient|Hin und her|行ったり来たり|来回摆动
+Orbitar|Orbit|Orbitar|Orbiter|Kreisen|軌道を回る|公转
+Rolar no ar|Tumble in the air|Rodar en el aire|Rouler dans l’air|In der Luft rollen|空中で転がる|空中翻滚
+Entrar caindo|Drop in|Entrar cayendo|Entrer en tombant|Hereinfallen|落ちて登場|坠落入场
+Entrar crescendo|Grow in|Entrar creciendo|Entrer en grandissant|Hereinwachsen|大きくなって登場|放大入场
+Entrar virando|Flip in|Entrar girando|Entrer en pivotant|Hereinklappen|回って登場|翻转入场
+Juntar as peças|Assemble the pieces|Juntar las piezas|Assembler les pièces|Teile zusammensetzen|パーツが集まる|拼合部件
+Entrar deslizando|Slide in|Entrar deslizando|Entrer en glissant|Hereingleiten|滑って登場|滑动入场
+Solto|Loose|Suelto|Libre|Lose|固定なし|不固定
+Preso em cima|Pinned at the top|Sujeto arriba|Fixé en haut|Oben befestigt|上で固定|顶部固定
+Preso pelos cantos|Pinned at the corners|Sujeto por las esquinas|Fixé par les coins|An den Ecken befestigt|角で固定|四角固定
+Preso de um lado|Pinned on one side|Sujeto de un lado|Fixé d’un côté|An einer Seite befestigt|片側で固定|单侧固定
+Texto com volume|Text with volume|Texto con volumen|Texte en volume|Text mit Volumen|立体文字|立体文字
+Caixa arredondada|Rounded box|Caja redondeada|Boîte arrondie|Abgerundeter Quader|角丸の箱|圆角盒
+Cone|Cone|Cono|Cône|Kegel|円すい|圆锥
+Rosca|Torus|Rosca|Tore|Ring|ドーナツ形|圆环
+Pedra|Gem|Piedra|Pierre|Stein|石|石头
+Seta|Arrow|Flecha|Flèche|Pfeil|矢印|箭头
+Moeda|Coin|Moneda|Pièce|Münze|コイン|硬币
+Cartão|Card|Tarjeta|Carte|Karte|カード|卡片
+Notebook|Laptop|Portátil|Ordinateur portable|Laptop|ノートパソコン|笔记本电脑
+Malha editável|Editable mesh|Malla editable|Maillage modifiable|Bearbeitbares Netz|編集メッシュ|可编辑网格
+Ponto de apoio|Helper point|Punto de apoyo|Point d’appui|Hilfspunkt|補助点|辅助点
+Grade de luz|Light grid|Cuadrícula de luz|Grille lumineuse|Lichtgitter|光のグリッド|光之网格
+Pódio|Podium|Podio|Podium|Podest|表彰台|领奖台
+Prédio|Building|Edificio|Bâtiment|Gebäude|ビル|楼房
+Modelo importado|Imported model|Modelo importado|Modèle importé|Importiertes Modell|読み込んだモデル|导入的模型
+Destroços|Debris|Escombros|Débris|Trümmer|破片|碎片
+Portal|Portal|Portal|Portail|Portal|ポータル|传送门
+Feixe de energia|Energy beam|Rayo de energía|Rayon d’énergie|Energiestrahl|エネルギー光線|能量光束
+Hipercubo (4D)|Hypercube (4D)|Hipercubo (4D)|Hypercube (4D)|Hyperwürfel (4D)|超立方体（4D）|超立方体（4D）
+Pentácoro (4D)|5-cell (4D)|Pentácoron (4D)|Pentachore (4D)|Pentachoron (4D)|正五胞体（4D）|正五胞体（4D）
+Hexadecácoro (4D)|16-cell (4D)|Hexadecacoron (4D)|Hexadécachore (4D)|16-Zeller (4D)|正十六胞体（4D）|正十六胞体（4D）
+Icositetrácoro (4D)|24-cell (4D)|Icositetracoron (4D)|Icositétrachore (4D)|24-Zeller (4D)|正二十四胞体（4D）|正二十四胞体（4D）
+Rosca de Clifford (4D)|Clifford torus (4D)|Toro de Clifford (4D)|Tore de Clifford (4D)|Clifford-Torus (4D)|クリフォードトーラス（4D）|克利福德环面（4D）
+Garrafa de Klein (4D)|Klein bottle (4D)|Botella de Klein (4D)|Bouteille de Klein (4D)|Kleinsche Flasche (4D)|クラインの壺（4D）|克莱因瓶（4D）
+Laços de Hopf (4D)|Hopf links (4D)|Lazos de Hopf (4D)|Entrelacs de Hopf (4D)|Hopf-Schleifen (4D)|ホップの輪（4D）|霍普夫链环（4D）
+Lisa|Plain|Lisa|Unie|Glatt|無地|平滑
+Xadrez|Checkerboard|Ajedrez|Damier|Schachbrett|市松模様|棋盘格
+Listras|Stripes|Rayas|Rayures|Streifen|しま模様|条纹
+Tijolos|Bricks|Ladrillos|Briques|Ziegel|レンガ|砖块
+Nuvens|Clouds|Nubes|Nuages|Wolken|雲|云朵
+Madeira|Wood|Madera|Bois|Holz|木目|木纹
+Células|Cells|Células|Cellules|Zellen|セル|细胞
+Rachaduras|Cracks|Grietas|Fissures|Risse|ひび|裂纹
+Mágica|Magic|Mágica|Magique|Magie|マジック|魔幻
+Couro|Leather|Cuero|Cuir|Leder|革|皮革
+Ferrugem|Rust|Óxido|Rouille|Rost|さび|锈迹
+Escamas|Scales|Escamas|Écailles|Schuppen|うろこ|鳞片
+Tecido trançado|Woven fabric|Tejido trenzado|Tissu tressé|Gewebe|織物|编织布

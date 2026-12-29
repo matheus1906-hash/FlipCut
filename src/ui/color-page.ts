@@ -11,7 +11,7 @@ import { h, toast } from './dom';
 import { degrees, percent, signed, type Fields } from './fields';
 import { openGallery } from './gallery';
 import { icon, type IconName } from './icons';
-import { keepLook, ownLooks } from './own-looks';
+import { dropLook, keepLook, ownLooks } from './own-looks';
 import { SCOPES, type ScopeKind, type Scopes } from './scopes';
 import { colorWheel } from './wheel';
 
@@ -135,6 +135,7 @@ export class ColorPage {
       this.tool('up', 'Aplicar antes', s => shift(s, -1)), this.tool('down', 'Aplicar depois', s => shift(s, 1)),
       this.tool('copy', 'Duplicar nó', s => { const at = s.nodes.findIndex(x => x.id === n.id), copy = { ...structuredClone(s.nodes[at]), id: makeNode().id }; s.nodes.splice(at + 1, 0, copy); this.nodeId = copy.id; }),
       f.button('Guardar visual', () => { keepLook(n, `${tr('Meu visual')} ${ownLooks().length + 1}`); toast(tr('Guardado em Visuais, na categoria Meus visuais.')); this.redraw(); }),
+      ...(ownLooks().length ? [f.select('', { '': 'Apagar visual guardado', ...Object.fromEntries(ownLooks().map(l => [l.id, l.name])) }, id => { if (id) dropLook(id); this.redraw(); })] : []),
       f.button('Zerar cor', () => this.edit(false, x => Object.assign(x, makeNode(x.name), { id: x.id }))),
       f.button('Apagar nó', () => f.change(s => { s.nodes = s.nodes.filter(x => x.id !== n.id); }))), this.slide(n, 'Intensidade', n.mix, 0, 1, (x, v) => { x.mix = v; }));
   }
