@@ -131,7 +131,8 @@ export function inspect(path) {
 }
 
 // Servidores de teste não têm placa de vídeo: o WebGL roda por software. O Mac resolve isso sozinho, com o Metal.
-export const SOFTWARE_GPU = process.platform === 'darwin' ? [] : ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
+/** O Mac Intel do GitHub não tem placa de vídeo; o de chip Apple tem. */
+export const SOFTWARE_GPU = process.platform === 'darwin' && process.arch === 'arm64' ? [] : ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
 /** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra. */
 export const launchApp = () => _electron.launch({
   args: [ROOT, '--lang=pt-BR', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });
