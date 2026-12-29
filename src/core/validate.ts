@@ -1,5 +1,7 @@
 // Arquivos de projeto podem vir de qualquer lugar. Nada deles é usado sem passar por aqui:
 // só campos conhecidos são copiados, com tipo, tamanho e faixa conferidos.
+import { CAPTION_STYLES, type SpeechSettings } from './captions';
+import { LONGEST_TERM, MOST_SPELLINGS, MOST_TERMS, type Term } from './dictionary';
 import { settle } from './edit';
 import { audioById } from './catalog/audio';
 import type { EffectParam } from './catalog/define';
@@ -217,10 +219,14 @@ const shot = record<Shot>({
 const film = record<Film>({
   script: text(500_000), shots: list(shot, 5000), team: record(Object.fromEntries(CREW.map(c => [c.id, text(200)])) as Shape<Film['team']>, () => Object.fromEntries(CREW.map(c => [c.id, '']))),
 }, makeFilm);
+const speech = record<SpeechSettings>({
+  language: matching(/^([a-z]{2,3})?$/, 3), style: oneOf(keysOf(CAPTION_STYLES)),
+  terms: list(record<Term>({ text: text(LONGEST_TERM), also: list(text(LONGEST_TERM), MOST_SPELLINGS) }, () => ({ also: [] })), MOST_TERMS),
+}, () => ({ style: 'words', terms: [] }));
 const project = record<Project>({
   name: text(200), width: num(16, 8192), height: num(16, 8192), fps: num(1, 240),
   media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel), buses: list(bus, 32),
-  film: (v, w) => v === undefined ? undefined : film(v, w),
+  film: (v, w) => v === undefined ? undefined : film(v, w), speech: (v, w) => v === undefined ? undefined : speech(v, w),
 }, () => ({ markers: [], master: makeChannel(), buses: [] }));
 
 function checkReferences(p: Project) {

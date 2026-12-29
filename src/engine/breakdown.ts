@@ -32,7 +32,7 @@ export async function breakDown(media: Media, file: Blob, o: BreakdownOptions, o
     if (o.speech && media.hasAudio) {
       const covered = texts.reduce((sum, t) => sum + t.end - t.start, 0);
       // Se o vídeo já tinha legenda na imagem, ela foi lida acima; outra por cima ficaria repetida.
-      if (covered < media.duration * 0.5) captions = await listen(media, file, o.cores, signal, r => onProgress('listening', r));
+      if (covered < media.duration * 0.5) captions = await listen(media, file, o.language, o.cores, signal, r => onProgress('listening', r));
     }
     return { passages, texts, bars, captions, fps: Math.min(240, Math.max(1, Math.round(averagePacketRate * 1000) / 1000)) || 30 };
   } finally { input.dispose(); }
@@ -142,10 +142,10 @@ function inkOf({ data, width }: ImageData, x0: number, y0: number, x1: number, y
   return n ? `#${sum.map(v => Math.round(v / n).toString(16).padStart(2, '0')).join('')}` : '#ffffff';
 }
 
-async function listen(media: Media, file: Blob, cores: number, signal: AbortSignal, onProgress: (r: number) => void) {
+async function listen(media: Media, file: Blob, language: string, cores: number, signal: AbortSignal, onProgress: (r: number) => void) {
   const transcriber = new Transcriber('whisper-small', cores, signal);
   try {
-    const { words } = await transcriber.transcribe({ sound: await readSpeech(file, 0, media.duration, signal), language: null, toEnglish: false }, onProgress);
+    const { words } = await transcriber.transcribe({ sound: await readSpeech(file, 0, media.duration, signal), language, toEnglish: false }, onProgress);
     return groupWords(words, CAPTION_STYLES.phrases);
   } finally { transcriber.close(); }
 }

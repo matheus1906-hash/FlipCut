@@ -11,12 +11,15 @@ try {
   const ed = editor(page);
   await skipHome(page);
   const captions = () => page.$$eval('.lane .clip', els => els.map(e => ({ text: e.title, left: parseFloat(e.style.left) })).filter(c => !c.text.endsWith('.webm')));
-  const create = async (options, answer = /Legendas criadas/) => {
+  const create = async (options, answer = /Legendas criadas/, onCheck = async () => {}) => {
+    await page.click('[data-shelf=media]');
     await page.click('#cmd-captions');
     for (const [label, value] of Object.entries(options)) await page.locator('#captioning .row', { hasText: label }).locator('select').selectOption(value);
     if (OUT) await page.screenshot({ path: `${OUT}/legendas-janela.png` });
     await page.evaluate(() => { document.querySelector('#toast').textContent = ''; });
     await page.locator('#captioning .primary').click();
+    await page.waitForFunction(() => /[Ll]egendas criadas|fala/.test(document.querySelector('#toast').textContent) || document.querySelector('#captioning h2')?.textContent === 'Confira antes de criar', null, { timeout: LIMIT });
+    if (await page.locator('#captioning h2', { hasText: 'Confira' }).count()) { await onCheck(); await page.locator('#captioning .primary').click(); }
     await page.waitForFunction(() => /[Ll]egendas|fala/.test(document.querySelector('#toast').textContent), null, { timeout: LIMIT });
     assert.match(await page.textContent('#toast'), answer);
   };
@@ -47,7 +50,13 @@ try {
   for (const model of MODELS) {
     await step(`${model} descobre o português e escreve a frase`, async () => {
       const began = Date.now();
-      await create({ 'Transcrição': model });
+      let checked = false;
+      await create({ 'Transcrição': model, 'Idioma falado': '' }, undefined, async () => {
+        // O idioma descoberto aparece antes de qualquer mudança no projeto.
+        assert.equal(await page.locator('#captioning .row', { hasText: 'Idioma detectado' }).locator('select').inputValue(), 'pt');
+        checked = true;
+      });
+      assert.ok(checked, 'a detecção deveria pedir confirmação');
       const got = await captions(), text = got.map(c => c.text).join(' ').toLowerCase();
       if (OUT) await page.screenshot({ path: `${OUT}/legendas-${model}.png` });
       console.log(`  ${((Date.now() - began) / 1000).toFixed(1)} s: ${text}`);

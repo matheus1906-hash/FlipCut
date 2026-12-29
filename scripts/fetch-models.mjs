@@ -49,10 +49,21 @@ await Promise.all(Object.entries(models).flatMap(([name, model]) => FILES.map(as
 })));
 if (locking) await writeFile(LIST, `${JSON.stringify(models, null, 2)}\n`);
 
+// Detectores de rosto e de corpo, para a legenda não cobrir quem aparece.
+await mkdir(join(FOLDER, 'detect'), { recursive: true });
+await Promise.all(Object.entries(JSON.parse(await readFile(join(HERE, 'detectors.json'), 'utf8'))).map(async ([name, { url, sha256 }]) => {
+  const path = join(FOLDER, 'detect', name);
+  if (await hashOf(path) === sha256) return;
+  const bytes = await download(url);
+  if (createHash('sha256').update(bytes).digest('hex') !== sha256) throw new Error(`${name} não é o arquivo esperado`);
+  await writeFile(`${path}.parcial`, bytes);
+  await rename(`${path}.parcial`, path);
+}));
+
 // Leitor de textos na imagem: já vem conferido pelo npm; aqui só vai para a pasta que entra no instalador.
 const { resolve } = createRequire(import.meta.url), READER = join(FOLDER, 'reader');
 await mkdir(READER, { recursive: true });
 await copyFile(join(dirname(resolve('tesseract.js/package.json')), 'dist/worker.min.js'), join(READER, 'worker.js'));
 await copyFile(join(dirname(resolve('tesseract.js-core/package.json')), 'tesseract-core-simd-lstm.wasm.js'), join(READER, 'core.js'));
 await Promise.all(['por', 'eng', 'spa', 'fra', 'deu', 'jpn', 'chi_sim'].map(l => copyFile(join(dirname(resolve(`@tesseract.js-data/${l}/package.json`)), `4.0.0_best_int/${l}.traineddata.gz`), join(READER, `${l}.traineddata.gz`))));
-console.log('Modelos de fala e de leitura prontos.');
+console.log('Modelos de fala, de rosto e de leitura prontos.');

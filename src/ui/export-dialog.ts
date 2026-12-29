@@ -1,4 +1,5 @@
 import { chooseFile, wasCancelled } from './save-file';
+import { captionClips, captionFile, withoutCaptions } from '../core/captions';
 import { activeSide, mediaOf } from '../core/project';
 import type { Project } from '../core/types';
 import { exportProject, type ExportOptions, type Range } from '../engine/exporter';
@@ -38,6 +39,7 @@ class ExportDialog {
   private rate: HTMLSelectElement;
   private quality = select(QUALITIES, 'high');
   private encoder = select([['auto', 'Automática: placa de vídeo, se houver'], ['cpu', 'Processador: mais lenta, arquivo um pouco melhor']], 'auto');
+  private captions = select([['burn', 'Gravada na imagem'], ['file', 'Fora da imagem, em arquivo .srt'], ['both', 'Na imagem e em arquivo .srt'], ['none', 'Sem legenda']], 'burn');
   private details = h('p', { className: 'hint' });
   private engine = h('p', { className: 'hint engine' });
   private progress = h('progress', { max: 1, value: 0, hidden: true });
@@ -54,7 +56,7 @@ class ExportDialog {
     const rates = [...new Set([...FRAME_RATES, p.fps])].sort((a, b) => a - b);
     this.rate = select(rates.map(r => [r, `${r} fps`]), p.fps);
     this.dialog = h('dialog', { id: 'exporting' }, h('h2', {}, tr('Exportar')), row('Destino', this.preset), ...(excerpts.length ? [row('Trecho', this.part)] : []), row('Formato', this.format), row('Tamanho', this.size),
-      row('Quadros', this.rate), row('Qualidade', this.quality), row('Gravação', this.encoder), this.details, this.engine, ...(creditsOf(p).length ? [h('p', { className: 'hint' }, tr('Este vídeo usa músicas que pedem crédito.') + ' ', h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []), this.progress,
+      row('Quadros', this.rate), row('Qualidade', this.quality), row('Gravação', this.encoder), ...(captionClips(p).length ? [row('Legenda', this.captions)] : []), this.details, this.engine, ...(creditsOf(p).length ? [h('p', { className: 'hint' }, tr('Este vídeo usa músicas que pedem crédito.') + ' ', h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []), this.progress,
       h('div', { className: 'buttons' }, h('button', { onclick: () => this.dialog.close() }, tr('Cancelar')), this.start));
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); };
     for (const control of this.controls) control.onchange = () => { this.preset.value = ''; void this.refresh(); };
@@ -111,7 +113,7 @@ class ExportDialog {
 
   private async run() {
     const { options } = this;
-    for (const control of [this.preset, this.part, ...this.controls, this.start]) control.disabled = true;
+    for (const control of [this.preset, this.part, this.captions, ...this.controls, this.start]) control.disabled = true;
     this.lib.proxies.pause();
     this.dialog.classList.add('busy');
     try {
@@ -128,7 +130,8 @@ class ExportDialog {
     // Se falhar ou for cancelado, o gravador é descartado e o arquivo anterior fica intacto.
     const open = async () => handle ? handle.createWritable() : null;
     const started = performance.now();
-    const blob = await exportProject(this.p, this.lib, o, this.budget, open, ({ ratio: r, workers, speed, hardware }) => {
+    const choice = this.captions.value, burned = choice === 'burn' || choice === 'both', apart = captionClips(this.p).length > 0 && (choice === 'file' || choice === 'both');
+    const blob = await exportProject(burned ? this.p : withoutCaptions(this.p), this.lib, o, this.budget, open, ({ ratio: r, workers, speed, hardware }) => {
       this.progress.hidden = false;
       this.progress.value = r;
       const left = (performance.now() - started) / 1000 * (1 - r) / r;
@@ -136,6 +139,7 @@ class ExportDialog {
       if (o.format.video && speed) this.engine.textContent = tr('{speed} quadros por segundo · {workers} trechos ao mesmo tempo · gravação pela {engine}', { speed: formatNumber(speed, speed < 10 ? 1 : 0), workers, engine: tr(hardware ? 'placa de vídeo' : 'CPU') });
     }, this.ctl.signal);
     if (blob) download(blob, name);
+    if (apart) download(new Blob([captionFile(this.p, 'srt', o.range ?? undefined)], { type: 'text/plain' }), name.replace(/\.\w+$/, '.srt'));
   }
 }
 

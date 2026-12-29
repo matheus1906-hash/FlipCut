@@ -1,3 +1,4 @@
+import type { SpeechSettings } from './captions';
 import type { Film } from './film';
 import type { Scene3D } from './scene';
 
@@ -160,4 +161,6 @@ export interface Project {
   tracks: Track[];
   /** Roteiro, planos e equipe, quando o projeto é um filme. */
   film?: Film;
+  /** Idioma falado, estilo de legenda e nomes próprios deste projeto. */
+  speech?: SpeechSettings;
 }

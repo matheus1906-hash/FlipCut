@@ -53,7 +53,7 @@ export function openImportDialog(cores: number, onOpen: Open) {
     if (!file) return;
     const check = (label: string, id: string) => { const input = h('input', { type: 'checkbox', checked: true, 'data-option': id }); return { input, label: h('label', { className: 'check' }, input, tr(label)) }; };
     const texts = check('Ler os textos da imagem e criar textos editáveis', 'texts'), cover = check('Cobrir o texto original com desfoque, para o novo aparecer no lugar', 'cover'), speech = check('Criar legendas a partir da fala', 'speech'), split = check('Separar o som da imagem', 'split');
-    const language = h('select', { 'aria-label': tr('Idioma dos textos') }, ...Object.entries(LOCALES).map(([id, name]) => h('option', { value: id, selected: id === locale() }, name)));
+    const language = h('select', { 'aria-label': tr('Idioma dos textos e da fala') }, ...Object.entries(LOCALES).map(([id, name]) => h('option', { value: id, selected: id === locale() }, name)));
     const progress = h('progress', { max: 1, value: 0, hidden: true }), status = h('p', { className: 'hint', role: 'status' }, tr('Feito no seu computador: nada é enviado.')), go = h('button', { className: 'primary', 'data-go': '' }, tr('Analisar'));
     go.onclick = async () => {
       for (const c of [texts.input, cover.input, speech.input, split.input, language, go]) c.disabled = true;
@@ -68,7 +68,7 @@ export function openImportDialog(cores: number, onOpen: Open) {
         found(rebuild(media, parts.fps, parts, { cover: cover.input.checked, split: split.input.checked }), [file]);
       } catch (e) { fail(e); }
     };
-    body.replaceChildren(h('h3', {}, file.name), texts.label, h('label', { className: 'row' }, h('span', {}, tr('Idioma dos textos')), language), cover.label, speech.label, split.label, status, progress, h('div', { className: 'buttons' }, h('button', { onclick: choose }, tr('Voltar')), go));
+    body.replaceChildren(h('h3', {}, file.name), texts.label, h('label', { className: 'row' }, h('span', {}, tr('Idioma dos textos e da fala')), language), cover.label, speech.label, split.label, status, progress, h('div', { className: 'buttons' }, h('button', { onclick: choose }, tr('Voltar')), go));
   };
 
   /** Mostra tudo o que foi achado e procura os arquivos que a edição usa. */

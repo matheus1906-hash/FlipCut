@@ -1,4 +1,4 @@
-import { addCaptions, captionsOf, removeCaptions, parseCaptions, toSrt } from '../core/captions';
+import { addCaptions, captionFile, captionsOf, removeCaptions, parseCaptions, type CaptionFile } from '../core/captions';
 import * as edit from '../core/edit';
 import { clamp, activeSide, clipAt, clipEnd, findClip, isPicture, isTimed, mainTrack, makeClip, makeNode, makeSide, mediaOf, newProject, projectDuration, uid } from '../core/project';
 import { balancedTones, matchNode, tonesOf, type Tones } from '../core/match';
@@ -31,7 +31,9 @@ import { backdropOf } from './chroma';
 import { openCutDialog } from './cut-dialog';
 import { openLayerDialog } from './layer-dialog';
 import { Workspace } from './layout';
-import { openCaptionDialog } from './caption-dialog';
+import { openCaptionDialog, speechOf } from './caption-dialog';
+import { CaptionPanel } from './caption-panel';
+import { Guides } from './guides';
 import { openExportDialog, type Excerpt } from './export-dialog';
 import { Home, skipsHome } from './home';
 import { icon } from './icons';
@@ -80,7 +82,10 @@ class App {
   private reference: Tones | null = null;
   private space: Space = savedSpace();
   private applier = new Applier(this.store, { channel: () => this.space === 'sound' ? this.inspector.channel : null, selected: () => this.selected, group: () => this.group, select: id => this.select(id), time: () => this.player.time });
+  private captions = new CaptionPanel(this.store, { create: () => this.commands.get('captions').run(), seek: t => { this.player.pause(); this.player.seek(t); }, time: () => this.player.time, select: id => this.select(id), save: kind => this.exportCaptions(kind) });
+  private guides = new Guides(() => this.store.project);
   private library = new LibraryPanel(this.lib, {
+    captions: this.captions,
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
     openTemplate: id => this.offerTemplate(id),
@@ -169,6 +174,7 @@ class App {
     if (![...format.options].some(o => o.value === size)) format.append(h('option', { value: size, 'data-own': '' }, `${p.width}×${p.height}`));
     format.value = size;
     $<HTMLSelectElement>('#fps').value = String(p.fps);
+    this.guides.render();
     this.player.seek(this.player.time);
     clearTimeout(this.saving);
     $('#saved').textContent = this.current ? tr('Salvando…') : '';
@@ -266,6 +272,7 @@ class App {
     this.timeline.tick(this.player.playing);
     this.inspector.onFrame();
     this.scopes.update();
+    this.captions.follow();
     if (this.space === 'sound') { this.mixer.onFrame(); this.inspector.rack.spectrum(this.player.playing ? this.player.spectrum() : null); }
   }
   private shownPlaying = false;
@@ -528,11 +535,15 @@ class App {
 
   private autoCaptions() {
     this.player.pause();
-    openCaptionDialog(this.store.project, this.lib, this.selected, this.tuning.budget.usableCores, ({ captions, style, replace }) =>
+    openCaptionDialog(this.store.project, this.lib, this.selected, this.tuning.budget.usableCores, ({ captions, style, place, replace, speech }) => {
       this.store.update(p => {
         if (replace) removeCaptions(p);
-        addCaptions(p, captions, style);
-      }));
+        addCaptions(p, captions, style, place);
+        p.speech = speech;
+      });
+      // Quem acabou de criar precisa revisar: a lista abre ao lado do vídeo.
+      if (this.space === 'edit') this.library.open('captions');
+    }, terms => this.store.update(p => { p.speech = { ...speechOf(p), terms }; }));
   }
 
   private addTitle() {
@@ -710,9 +721,9 @@ class App {
     download(new Blob([JSON.stringify(project)], { type: 'application/json' }), `${safeFileName(tr(project.name))}.flipcut`);
   }
 
-  private exportCaptions() {
+  private exportCaptions(kind: CaptionFile) {
     const { project } = this.store;
-    download(new Blob([toSrt(captionsOf(project))], { type: 'text/plain' }), `${safeFileName(tr(project.name))}.srt`);
+    download(new Blob([captionFile(project, kind)], { type: 'text/plain' }), `${safeFileName(tr(project.name))}.${kind}`);
   }
 
   private export() {
@@ -798,7 +809,8 @@ class App {
       { id: 'import-edit', label: 'Trazer uma edição pronta', icon: 'film', run: () => this.importEdit() },
       { id: 'share', label: 'Compartilhar projeto', icon: 'share', run: () => this.share(this.current).catch((e: unknown) => toast(messageOf(e))) },
       { id: 'save', label: 'Salvar arquivo do projeto', icon: 'save', keys: ['mod+s'], run: () => this.saveProjectFile() },
-      { id: 'srt', label: 'Exportar legendas (.srt)', enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions() },
+      ...([['srt', 'Exportar legendas (.srt)'], ['vtt', 'Exportar legendas (.vtt)'], ['ass', 'Exportar legendas (.ass)']] as const).map(([kind, label]) => ({ id: kind, label, enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions(kind) })),
+      { id: 'review-captions', label: 'Revisar legendas', icon: 'captions', run: () => { this.enter('edit'); this.library.open('captions'); } },
       { id: 'edl', label: 'Exportar lista de cortes (.edl)', enabled: hasClips, run: () => download(new Blob([toEdl(this.store.project)], { type: 'text/plain' }), `${safeFileName(tr(this.store.project.name))}.edl`) },
       { id: 'export', label: 'Exportar vídeo', keys: ['mod+e'], enabled: hasClips, run: () => this.export() },
       { id: 'palette', label: 'Buscar comando', keys: ['mod+k'], run: () => openPalette(this.commands.all.filter(c => c.id !== 'palette')) },
@@ -819,6 +831,7 @@ class App {
     $('#go-home').onclick = () => void this.goHome();
     $('#search').onclick = () => commands.get('palette').run();
     $('#export').onclick = () => this.export();
+    $('#stage .strip-head .group').append(this.guides.select);
     this.mountFields();
     this.mountFileDrop();
   }

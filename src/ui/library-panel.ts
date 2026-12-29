@@ -21,9 +21,9 @@ import { SONG_STYLES, creditOf, isFree, type Song } from '../core/catalog/songs'
 import { fetchSong, isDesktop } from '../engine/services';
 import { soundList, stopPreview, type SoundItem } from './sound-list';
 
-export type Shelf = 'media' | 'effects' | 'transitions' | 'titles' | 'graphics' | 'scenes' | 'looks' | 'sound' | 'samples' | 'templates';
+export type Shelf = 'media' | 'captions' | 'effects' | 'transitions' | 'titles' | 'graphics' | 'scenes' | 'looks' | 'sound' | 'samples' | 'templates';
 const SHELVES: [Shelf, IconName, string][] = [
-  ['media', 'folder', 'Mídia'], ['effects', 'sparkle', 'Efeitos'], ['transitions', 'transition', 'Transições'], ['titles', 'text', 'Títulos'], ['graphics', 'shapes', 'Gráficos'], ['scenes', 'cube', '3D e 4D'],
+  ['media', 'folder', 'Mídia'], ['effects', 'sparkle', 'Efeitos'], ['transitions', 'transition', 'Transições'], ['titles', 'text', 'Títulos'], ['captions', 'captions', 'Legendas'], ['graphics', 'shapes', 'Gráficos'], ['scenes', 'cube', '3D e 4D'],
   ['looks', 'palette', 'Visuais'], ['sound', 'sound', 'Som'], ['samples', 'note', 'Banco'], ['templates', 'template', 'Modelos'],
 ];
 
@@ -38,6 +38,7 @@ interface Hooks {
   addSong(song: Song, file: Blob): Promise<void>;
   openTemplate(id: string): void;
   managePlugins(): void;
+  captions: { open(): Node[]; refresh(): void };
 }
 
 /** Painel da esquerda: uma prateleira para cada tipo de coisa, sempre à vista. */
@@ -63,11 +64,13 @@ export class LibraryPanel {
 
   /** Só os cartões das mídias: chamado a cada edição, não pode refazer o catálogo inteiro. */
   renderMedia() {
+    if (this.shelf === 'captions') this.hooks.captions.refresh();
     if (this.shelf === 'media') $('#media')?.replaceChildren(...mediaCards(this.hooks.project(), this.lib, m => this.hooks.addMedia(m)));
   }
 
   private shelves: Record<Shelf, () => Node[]> = {
     media: () => [h('div', { id: 'media' })],
+    captions: () => this.hooks.captions.open(),
     effects: () => [gallery(allEffects(), { drag: 'effect', onPick: id => this.hooks.apply('effect', id), tools: [this.pluginButton()],
       sample: id => ({ effects: [{ type: id, on: true, values: defaultValues(effectById(id)!) }] }) })],
     transitions: () => [gallery(allTransitions(), { drag: 'transition', onPick: id => this.hooks.apply('transition', id), tools: [this.pluginButton()], sample: id => ({ transition: id }) })],

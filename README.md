@@ -123,7 +123,8 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | **Sons e músicas** | 813 sons sem necessidade de crédito e 4.823 músicas livres para uso comercial; o texto do crédito sai pronto |
 | **Camadas** | Imagem, vídeo, texto, gráfico, 3D ou ajuste pronto por cima, com chroma key, formato, entrada animada e fundo desfocado |
 | **Movimento** | Keyframes, seguir um ponto, tirar o tremor da mão ou travar a câmera |
-| **Legendas** | Automáticas, com destaque palavra a palavra; importa SRT e VTT, exporta SRT |
+| **Legendas** | Automáticas, com destaque palavra a palavra, dicionário de nomes, revisão ao lado do vídeo e desvio de rostos; importa SRT e VTT, exporta SRT, VTT e ASS, gravadas na imagem ou não |
+| **Vídeo em pé** | Molduras do YouTube Shorts, TikTok e Reels mostram o que os botões cobrem, e a legenda já nasce fora dessa área |
 | **Som** | Grupos, envios, abaixar a música quando alguém fala, equalizador livre, movimentos de volume e posição gravados ao vivo |
 | **3D e 4D** | Bancada com edição de malha, 32 modificadores, 11 regras entre objetos, 17 texturas, física de corpos e panos, caminhos e luzes; hipercubo, garrafa de Klein e outras formas de quatro dimensões; modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH; salva GLB |
 | **Câmeras** | ProRes, DNxHD, DNxHR, CineForm, XAVC, XDCAM e AVC-Intra |
@@ -175,7 +176,8 @@ O que a exportação alcança depende da máquina: o programa mostra o que o seu
 - Mudar a velocidade também muda o tom do som.
 - R3D (RED), BRAW (Blackmagic), ARRIRAW, X-OCN (Sony) e Cinema RAW Light (Canon) são formatos fechados; o app explica como converter.
 - Os agentes não são um modelo de conversa: entendem pedidos de edição e às vezes erram. Nada muda antes de você aceitar.
-- Sempre revise as legendas: nomes próprios e vozes baixas são os erros mais comuns.
+- Sempre revise as legendas, ainda mais com música ou voz baixa. O dicionário acerta a escrita dos nomes, mas não recupera uma palavra que a transcrição ouviu errado.
+- As molduras do TikTok e do Reels são aproximadas: os aplicativos mudam os botões sem avisar.
 
 </details>
 
@@ -188,6 +190,7 @@ O programa só usa a internet para procurar atualizações, no GitHub, e para to
 - [Desenvolvimento](docs/DESENVOLVIMENTO.md): rodar pelo código, organização e como publicar
 - [Comparação com o Blender](docs/BLENDER.md)
 - [Pesquisa](docs/PESQUISA.md): de onde veio cada escolha
+- [Novidades](docs/NOVIDADES.md) de cada versão, em linguagem simples
 - [Créditos](docs/CREDITOS.md) e [origem de cada som e foto](docs/ORIGENS.tsv)
 
 As imagens e o vídeo desta página mostram o programa de verdade. As cenas editadas neles são de [Tears of Steel](https://mango.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recortadas e recoloridas, e do acervo público da [NASA](https://images.nasa.gov), que não tem ligação com o FlipCut.

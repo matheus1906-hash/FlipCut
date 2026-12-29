@@ -1562,7 +1562,6 @@ Apagar|Delete|Borrar|Supprimer|Löschen|削除|删除
 Onde fica a pasta do projeto do CapCut?|Where is the CapCut project folder?|¿Dónde está la carpeta del proyecto de CapCut?|Où se trouve le dossier du projet CapCut ?|Wo liegt der CapCut-Projektordner?|CapCutのプロジェクトフォルダはどこ？|CapCut项目文件夹在哪里？
 No Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. No Mac: Filmes, CapCut, User Data, Projects, com.lveditor.draft. Cada projeto é uma pasta. O CapCut do celular não guarda uma pasta que dê para abrir: nesse caso, use o vídeo exportado.|On Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. On Mac: Movies, CapCut, User Data, Projects, com.lveditor.draft. Each project is a folder. CapCut on the phone keeps no folder that can be opened: in that case, use the exported video.|En Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. En Mac: Películas, CapCut, User Data, Projects, com.lveditor.draft. Cada proyecto es una carpeta. CapCut del celular no guarda una carpeta que se pueda abrir: en ese caso, usa el video exportado.|Sous Windows : AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. Sur Mac : Vidéos, CapCut, User Data, Projects, com.lveditor.draft. Chaque projet est un dossier. CapCut sur téléphone ne garde pas de dossier ouvrable : utilisez alors la vidéo exportée.|Unter Windows: AppData, Local, CapCut, User Data, Projects, com.lveditor.draft. Auf dem Mac: Filme, CapCut, User Data, Projects, com.lveditor.draft. Jedes Projekt ist ein Ordner. CapCut auf dem Handy legt keinen Ordner an, der sich öffnen lässt: Nutze dann das exportierte Video.|Windows：AppData、Local、CapCut、User Data、Projects、com.lveditor.draft。Mac：ムービー、CapCut、User Data、Projects、com.lveditor.draft。プロジェクトごとに1フォルダです。スマホ版CapCutには開けるフォルダがないため、書き出した動画を使ってください。|Windows：AppData、Local、CapCut、User Data、Projects、com.lveditor.draft。Mac：影片、CapCut、User Data、Projects、com.lveditor.draft。每个项目是一个文件夹。手机版CapCut没有可打开的文件夹，请使用导出的视频。
 não achei um projeto do CapCut nesta pasta|no CapCut project found in this folder|no encontré un proyecto de CapCut en esta carpeta|aucun projet CapCut trouvé dans ce dossier|kein CapCut-Projekt in diesem Ordner gefunden|このフォルダにCapCutのプロジェクトが見つかりません|此文件夹中未找到CapCut项目
-Idioma dos textos|Language of the texts|Idioma de los textos|Langue des textes|Sprache der Texte|文字の言語|文字语言
 Feito no seu computador: nada é enviado.|Done on your computer: nothing is sent.|Se hace en tu equipo: no se envía nada.|Fait sur votre ordinateur : rien n’est envoyé.|Läuft auf deinem Computer: Nichts wird gesendet.|パソコン内で処理します。何も送信しません。|在你的电脑上完成：不会上传任何内容。
 Analisar|Analyze|Analizar|Analyser|Analysieren|解析する|分析
 Voltar|Back|Volver|Retour|Zurück|戻る|返回
@@ -3578,3 +3577,77 @@ Rampa|Ramp|Rampa|Rampe|Rampe|スロープ|斜坡
 Trilho|Rail|Riel|Rail|Schiene|レール|轨道
 {points} pontos|{points} points|{points} puntos|{points} points|{points} Punkte|点 {points}|{points} 个点
 Criar ponto|Add point|Crear punto|Créer un point|Punkt anlegen|点を追加|添加点
+# Legendas: dicionário, revisão e molduras
+o detector de rostos não veio com o programa|the face detector is missing from the program|el detector de rostros no vino con el programa|le détecteur de visages manque dans le programme|der Gesichtsdetektor fehlt im Programm|顔検出器がプログラムに含まれていません|程序中缺少人脸检测器
+a busca de rostos parou|the face search stopped|la búsqueda de rostros se detuvo|la recherche de visages s'est arrêtée|die Gesichtssuche wurde beendet|顔の検索が停止しました|人脸搜索已停止
+Exportar legendas (.vtt)|Export captions (.vtt)|Exportar subtítulos (.vtt)|Exporter les sous-titres (.vtt)|Untertitel exportieren (.vtt)|字幕を書き出す (.vtt)|导出字幕 (.vtt)
+Exportar legendas (.ass)|Export captions (.ass)|Exportar subtítulos (.ass)|Exporter les sous-titres (.ass)|Untertitel exportieren (.ass)|字幕を書き出す (.ass)|导出字幕 (.ass)
+Revisar legendas|Review captions|Revisar subtítulos|Relire les sous-titres|Untertitel prüfen|字幕を確認|检查字幕
+Automático: sem cobrir rostos|Automatic: keep faces clear|Automático: sin tapar rostros|Automatique : sans couvrir les visages|Automatisch: Gesichter frei lassen|自動：顔を隠さない|自动：不遮挡人脸
+Dicionário de nomes ({n})|Name dictionary ({n})|Diccionario de nombres ({n})|Dictionnaire de noms ({n})|Namenswörterbuch ({n})|名前の辞書 ({n})|名称词典 ({n})
+Descobrir o idioma pode errar quando há música ou pouca fala. Se você sabe o idioma, escolha na lista.|Detecting the language can fail with music or little speech. If you know the language, pick it from the list.|Detectar el idioma puede fallar con música o poca voz. Si sabes el idioma, elígelo en la lista.|La détection de la langue peut se tromper avec de la musique ou peu de paroles. Si vous connaissez la langue, choisissez-la dans la liste.|Die Spracherkennung kann sich bei Musik oder wenig Sprache irren. Wenn du die Sprache kennst, wähle sie aus der Liste.|音楽がある場合や話し声が少ない場合、言語の判定を誤ることがあります。言語が分かる場合は一覧から選んでください。|有音乐或说话较少时，语言识别可能出错。如果您知道语言，请从列表中选择。
+Este trecho é curto: a chance de erro é maior.|This section is short, so mistakes are more likely.|Este fragmento es corto: es más probable que falle.|Ce passage est court : le risque d'erreur est plus grand.|Dieser Abschnitt ist kurz, Fehler sind wahrscheinlicher.|この部分は短いため、誤りの可能性が高くなります。|此片段较短，出错的可能性更大。
+Confira antes de criar|Check before creating|Revisa antes de crear|Vérifiez avant de créer|Vor dem Erstellen prüfen|作成前に確認|创建前请检查
+Nomes do dicionário encontrados na fala. Só muda o que estiver marcado.|Dictionary names found in the speech. Only checked items change.|Nombres del diccionario encontrados en la voz. Solo cambia lo marcado.|Noms du dictionnaire trouvés dans les paroles. Seuls les éléments cochés changent.|Namen aus dem Wörterbuch in der Sprache gefunden. Nur Markiertes wird geändert.|音声の中に辞書の名前が見つかりました。チェックした項目だけが変わります。|在语音中找到词典里的名称。只更改勾选的项目。
+Procurando rostos: {percent}%|Looking for faces: {percent}%|Buscando rostros: {percent}%|Recherche de visages : {percent} %|Gesichter werden gesucht: {percent} %|顔を検索中：{percent}%|正在查找人脸：{percent}%
+Refazer neste idioma|Redo in this language|Rehacer en este idioma|Refaire dans cette langue|In dieser Sprache wiederholen|この言語でやり直す|用此语言重做
+Idioma detectado|Detected language|Idioma detectado|Langue détectée|Erkannte Sprache|検出された言語|检测到的语言
+Procurar|Find|Buscar|Rechercher|Suchen|検索|查找
+Procurar nas legendas|Find in captions|Buscar en los subtítulos|Rechercher dans les sous-titres|In Untertiteln suchen|字幕内を検索|在字幕中查找
+Trocar por|Replace with|Cambiar por|Remplacer par|Ersetzen durch|置換後の文字|替换为
+Usar em todas|Apply to all|Usar en todos|Appliquer à tous|Auf alle anwenden|すべてに適用|应用到全部
+Exportar legendas|Export captions|Exportar subtítulos|Exporter les sous-titres|Untertitel exportieren|字幕を書き出す|导出字幕
+Dicionário|Dictionary|Diccionario|Dictionnaire|Wörterbuch|辞書|词典
+Corrigir nomes|Fix names|Corregir nombres|Corriger les noms|Namen korrigieren|名前を修正|更正名称
+Palavra inteira|Whole word|Palabra completa|Mot entier|Ganzes Wort|単語全体|全字匹配
+Trocar em todas|Replace in all|Cambiar en todos|Remplacer partout|Überall ersetzen|すべて置換|全部替换
+Mostrar mais|Show more|Mostrar más|Afficher plus|Mehr anzeigen|さらに表示|显示更多
+Este projeto ainda não tem legendas. Crie pela fala ou importe um arquivo .srt ou .vtt.|This project has no captions yet. Create them from speech or import an .srt or .vtt file.|Este proyecto aún no tiene subtítulos. Créalos a partir de la voz o importa un archivo .srt o .vtt.|Ce projet n'a pas encore de sous-titres. Créez-les à partir de la voix ou importez un fichier .srt ou .vtt.|Dieses Projekt hat noch keine Untertitel. Erstelle sie aus der Sprache oder importiere eine .srt- oder .vtt-Datei.|このプロジェクトにはまだ字幕がありません。音声から作成するか、.srt または .vtt ファイルを読み込んでください。|此项目还没有字幕。可从语音创建，或导入 .srt 或 .vtt 文件。
+Conferir este nome|Check this name|Revisar este nombre|Vérifier ce nom|Diesen Namen prüfen|この名前を確認|检查此名称
+Legendas: {n}|Captions: {n}|Subtítulos: {n}|Sous-titres : {n}|Untertitel: {n}|字幕：{n} 件|字幕：{n} 条
+Mostrar todas|Show all|Mostrar todos|Tout afficher|Alle anzeigen|すべて表示|显示全部
+{n} com nomes para conferir|{n} with names to check|{n} con nombres por revisar|{n} avec des noms à vérifier|{n} mit zu prüfenden Namen|名前の確認が必要：{n} 件|{n} 条含待检查的名称
+{n} entram na área coberta pelo {app}.|{n} overlap the area covered by {app}.|{n} entran en la zona que cubre {app}.|{n} entrent dans la zone couverte par {app}.|{n} liegen im von {app} verdeckten Bereich.|{n} 件が {app} の表示に隠れる範囲に入っています。|{n} 条进入被 {app} 遮挡的区域。
+Texto da legenda|Caption text|Texto del subtítulo|Texte du sous-titre|Untertiteltext|字幕の文字|字幕文本
+Ir para esta legenda|Go to this caption|Ir a este subtítulo|Aller à ce sous-titre|Zu diesem Untertitel|この字幕へ移動|跳到此字幕
+Escreva o que procurar.|Type what to find.|Escribe qué buscar.|Écrivez ce qu'il faut rechercher.|Gib ein, wonach gesucht wird.|検索する文字を入力してください。|请输入要查找的内容。
+Legendas mudadas: {n}.|Captions changed: {n}.|Subtítulos cambiados: {n}.|Sous-titres modifiés : {n}.|Geänderte Untertitel: {n}.|変更した字幕：{n} 件。|已更改字幕：{n} 条。
+Escrita certa|Correct spelling|Escritura correcta|Bonne orthographe|Richtige Schreibweise|正しい表記|正确写法
+Conferir “{name}”|Check “{name}”|Revisar “{name}”|Vérifier « {name} »|„{name}“ prüfen|「{name}」を確認|检查“{name}”
+Aparece em {n} legendas.|Appears in {n} captions.|Aparece en {n} subtítulos.|Apparaît dans {n} sous-titres.|Kommt in {n} Untertiteln vor.|{n} 件の字幕に出ています。|出现在 {n} 条字幕中。
+Guardar no dicionário do projeto|Save to the project dictionary|Guardar en el diccionario del proyecto|Enregistrer dans le dictionnaire du projet|Im Projektwörterbuch speichern|プロジェクトの辞書に保存|保存到项目词典
+Corrigir em todas|Fix in all|Corregir en todos|Corriger partout|Überall korrigieren|すべて修正|全部更正
+O dicionário está vazio. Escreva os nomes que a legenda deve respeitar.|The dictionary is empty. Write the names captions must respect.|El diccionario está vacío. Escribe los nombres que los subtítulos deben respetar.|Le dictionnaire est vide. Écrivez les noms que les sous-titres doivent respecter.|Das Wörterbuch ist leer. Trage die Namen ein, die Untertitel richtig schreiben sollen.|辞書が空です。字幕で守りたい名前を入力してください。|词典为空。请写下字幕必须遵守的名称。
+Os nomes do dicionário já estão certos nas legendas.|Dictionary names are already right in the captions.|Los nombres del diccionario ya están bien en los subtítulos.|Les noms du dictionnaire sont déjà corrects dans les sous-titres.|Die Namen aus dem Wörterbuch stimmen in den Untertiteln bereits.|辞書の名前は字幕ですでに正しく書かれています。|字幕中的词典名称已经正确。
+Só muda o que estiver marcado.|Only checked items change.|Solo cambia lo marcado.|Seuls les éléments cochés changent.|Nur Markiertes wird geändert.|チェックした項目だけが変わります。|只更改勾选的项目。
+Nomes: {n}|Names: {n}|Nombres: {n}|Noms : {n}|Namen: {n}|名前：{n} 件|名称：{n} 个
+Esta lista é grande demais. O limite é {n} nomes.|This list is too big. The limit is {n} names.|Esta lista es demasiado grande. El límite es {n} nombres.|Cette liste est trop grande. La limite est de {n} noms.|Diese Liste ist zu groß. Das Limit sind {n} Namen.|リストが大きすぎます。上限は {n} 件です。|此列表过大，上限为 {n} 个名称。
+Importar lista|Import list|Importar lista|Importer une liste|Liste importieren|リストを読み込む|导入列表
+Exportar lista|Export list|Exportar lista|Exporter la liste|Liste exportieren|リストを書き出す|导出列表
+Dicionário de nomes|Name dictionary|Diccionario de nombres|Dictionnaire de noms|Namenswörterbuch|名前の辞書|名称词典
+Um nome por linha, escrito como deve sair. Depois do sinal de igual, escreva os erros que a legenda costuma cometer, separados por vírgula.|One name per line, spelled as it should appear. After the equals sign, list the mistakes captions usually make, separated by commas.|Un nombre por línea, escrito como debe salir. Después del signo igual, escribe los errores habituales de los subtítulos, separados por comas.|Un nom par ligne, écrit comme il doit apparaître. Après le signe égal, indiquez les erreurs habituelles des sous-titres, séparées par des virgules.|Ein Name pro Zeile, so geschrieben, wie er erscheinen soll. Nach dem Gleichheitszeichen folgen die üblichen Fehler, durch Kommas getrennt.|1 行に 1 つ、表示したいとおりに名前を書きます。等号の後に、字幕でよくある間違いをカンマ区切りで書きます。|每行一个名称，按应显示的样子书写。在等号后写下字幕常犯的错误，用逗号分隔。
+Dicionário guardado.|Dictionary saved.|Diccionario guardado.|Dictionnaire enregistré.|Wörterbuch gespeichert.|辞書を保存しました。|词典已保存。
+Guardar|Save|Guardar|Enregistrer|Speichern|保存|保存
+Dicionário do projeto|Project dictionary|Diccionario del proyecto|Dictionnaire du projet|Projektwörterbuch|プロジェクトの辞書|项目词典
+Vale só neste projeto e vai junto com ele.|Applies only to this project and travels with it.|Vale solo en este proyecto y va con él.|Valable uniquement pour ce projet et voyage avec lui.|Gilt nur für dieses Projekt und wird mit ihm gespeichert.|このプロジェクトだけで使われ、プロジェクトと一緒に保存されます。|仅用于此项目，并随项目保存。
+Meu dicionário|My dictionary|Mi diccionario|Mon dictionnaire|Mein Wörterbuch|自分の辞書|我的词典
+Vale em todos os projetos deste computador.|Applies to every project on this computer.|Vale en todos los proyectos de este ordenador.|Valable pour tous les projets de cet ordinateur.|Gilt für alle Projekte auf diesem Computer.|このパソコンのすべてのプロジェクトで使われます。|适用于此电脑上的所有项目。
+Gravada na imagem|Burned into the picture|Grabado en la imagen|Incrustés dans l'image|Ins Bild eingebrannt|映像に焼き込む|烧录到画面
+Fora da imagem, em arquivo .srt|Outside the picture, as an .srt file|Fuera de la imagen, en archivo .srt|Hors de l'image, en fichier .srt|Außerhalb des Bildes, als .srt-Datei|映像には入れず .srt ファイルにする|不进画面，存为 .srt 文件
+Na imagem e em arquivo .srt|In the picture and as an .srt file|En la imagen y en archivo .srt|Dans l'image et en fichier .srt|Im Bild und als .srt-Datei|映像と .srt ファイルの両方|画面中并另存 .srt 文件
+Sem legenda|No captions|Sin subtítulos|Sans sous-titres|Ohne Untertitel|字幕なし|无字幕
+Legenda|Captions|Subtítulos|Sous-titres|Untertitel|字幕|字幕
+Correções sugeridas|Suggested fixes|Correcciones sugeridas|Corrections proposées|Vorgeschlagene Korrekturen|修正の候補|建议的更正
+confira|check|revisa|à vérifier|prüfen|要確認|请检查
+Sem moldura|No overlay|Sin marco|Sans cadre|Ohne Rahmen|枠なし|无边框
+Moldura do aplicativo|App overlay|Marco de la aplicación|Cadre de l'application|App-Rahmen|アプリの枠|应用边框
+Mostra o que os botões do aplicativo cobrem. Não sai no vídeo.|Shows what the app's buttons cover. Not included in the video.|Muestra lo que tapan los botones de la aplicación. No sale en el vídeo.|Montre ce que couvrent les boutons de l'application. N'apparaît pas dans la vidéo.|Zeigt, was die Schaltflächen der App verdecken. Erscheint nicht im Video.|アプリのボタンで隠れる範囲を表示します。動画には入りません。|显示应用按钮遮挡的部分，不会出现在视频中。
+medida aproximada|approximate|medida aproximada|mesure approximative|ungefähres Maß|おおよその値|近似值
+Shorts: palavra em destaque|Shorts: highlighted word|Shorts: palabra destacada|Shorts : mot mis en avant|Shorts: hervorgehobenes Wort|ショート：単語を強調|短视频：突出单词
+Shorts: caixa escura|Shorts: dark box|Shorts: caja oscura|Shorts : cadre sombre|Shorts: dunkler Kasten|ショート：暗いボックス|短视频：深色框
+Grande e de alto contraste|Large, high contrast|Grande y de alto contraste|Grand et très contrasté|Groß und kontrastreich|大きく高コントラスト|大号高对比度
+No meio|Middle|En el medio|Au milieu|Mitte|中央|中间
+SRT: YouTube, Instagram e quase tudo|SRT: YouTube, Instagram and almost anything|SRT: YouTube, Instagram y casi todo|SRT : YouTube, Instagram et presque tout|SRT: YouTube, Instagram und fast alles|SRT：YouTube、Instagram などほぼすべて|SRT：YouTube、Instagram 等几乎所有平台
+VTT: sites|VTT: websites|VTT: sitios web|VTT : sites web|VTT: Websites|VTT：ウェブサイト|VTT：网站
+ASS: mantém estilo e palavra em destaque|ASS: keeps the style and highlighted word|ASS: conserva el estilo y la palabra destacada|ASS : conserve le style et le mot mis en avant|ASS: behält Stil und hervorgehobenes Wort|ASS：スタイルと単語の強調を保持|ASS：保留样式和突出单词
+Idioma dos textos e da fala|Language of text and speech|Idioma de los textos y la voz|Langue des textes et de la voix|Sprache von Text und Ton|文字と音声の言語|文字和语音的语言

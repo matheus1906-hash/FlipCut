@@ -7,6 +7,15 @@ A legenda automática usa projetos abertos, que vão dentro do instalador:
 - **[Transformers.js](https://github.com/huggingface/transformers.js)**, da Hugging Face. Licença Apache 2.0.
 - **[ONNX Runtime](https://github.com/microsoft/onnxruntime)**, da Microsoft. Licença MIT.
 
+O automático que evita cobrir rostos e bichos usa dois detectores, que também rodam só na sua máquina:
+
+- **[YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet)**, de Shiqi Yu, pelo OpenCV Zoo: acha rostos (0,2 MB). Licença MIT.
+- **[YOLOX Nano](https://github.com/Megvii-BaseDetection/YOLOX)**, da Megvii: acha pessoas e animais (3,7 MB). Licença Apache 2.0.
+
+Os endereços e as somas SHA-256 conferidas estão em [scripts/detectors.json](../scripts/detectors.json).
+
+As medidas das molduras vêm do [guia oficial do Google](https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf), para o Shorts, e do [levantamento da Socialync](https://www.socialync.io/tools/safe-zones), para TikTok e Reels, que são aproximadas.
+
 ## Vídeo, som e 3D
 
 - **[FFmpeg](https://ffmpeg.org) 8.1.4**: lê os arquivos de câmera. Só as partes com licença LGPL 2.1, compiladas por [scripts/build-decoder.sh](../scripts/build-decoder.sh).
