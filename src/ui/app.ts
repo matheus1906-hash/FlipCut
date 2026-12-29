@@ -88,6 +88,7 @@ class App {
   private agents = new AgentsPanel(this.store, this.lib, { captions: () => this.autoCaptions(), show: id => { const c = findClip(this.store.project, id)?.clip; if (c) { this.select(id); this.player.seek(c.start + 0.01); } } });
   private mixer = new Mixer(this.store, this.lib, this.player, () => this.inspector.channel, id => { this.inspector.channel = this.inspector.channel === id ? null : id; this.inspector.render(); this.mixer.render(); });
   private timeline = new Timeline(this.store, this.lib, {
+    busy: () => this.player.playing || !!document.querySelector('#exporting.busy'),
     time: () => this.player.time,
     seek: t => this.player.seek(Math.round(t * this.fps) / this.fps),
     select: id => this.select(id),
