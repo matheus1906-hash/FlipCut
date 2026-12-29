@@ -4,7 +4,7 @@ permissions: { contents: read }
 env: { ONNXRUNTIME_NODE_INSTALL: skip }
 jobs:
   mac:
-    strategy: { fail-fast: false, matrix: { os: [macos-15] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -15,9 +15,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder --mac dir --x64 --publish never
-      - run: arch -x86_64 /usr/bin/true && echo tem Rosetta || softwareupdate --install-rosetta --agree-to-license
       - run: node tests/e2e/mac.mjs
-        env: { MAC_APP: mac }
         timeout-minutes: 12
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
