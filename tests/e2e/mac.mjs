@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync } from 'node:fs';
 import { cpus, tmpdir, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, editor, skipHome, step } from './harness.mjs';
+import { ROOT, SOFTWARE_GPU, editor, skipHome, step } from './harness.mjs';
 
 const APP = join(ROOT, 'release', process.arch === 'arm64' ? 'mac-arm64' : 'mac', 'FlipCut.app'), PORT = 9334, OUT = join(ROOT, 'medidas');
 mkdirSync(OUT, { recursive: true });
@@ -13,7 +13,7 @@ const run = (cmd, ...args) => { try { return execFileSync(cmd, args, { encoding:
 console.log(cpus()[0].model, `${cpus().length} núcleos`, `${Math.round(totalmem() / 2 ** 30)} GB`, run('sw_vers', '-productVersion'));
 console.log('arquitetura:', run('lipo', '-archs', join(APP, 'Contents/MacOS/FlipCut')), '| macOS mínimo:', run('defaults', 'read', join(APP, 'Contents/Info.plist'), 'LSMinimumSystemVersion'));
 console.log('assinatura:', run('codesign', '--verify', '--deep', '--strict', APP) || 'íntegra');
-const app = spawn(join(APP, 'Contents/MacOS/FlipCut'), [`--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`], { stdio: 'inherit' });
+const app = spawn(join(APP, 'Contents/MacOS/FlipCut'), [`--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], { stdio: 'inherit' });
 const opened = Date.now();
 /** Processador e memória do programa e dos processos dele. */
 const load = () => { const rows = run('ps', '-Ao', '%cpu,rss,command').split('\n').filter(l => l.includes('FlipCut.app') && !l.includes(' ps ')).map(l => l.trim().split(/\s+/)); return `${rows.reduce((s, r) => s + Number(r[0].replace(',', '.')), 0).toFixed(0)}% de um núcleo, ${Math.round(rows.reduce((s, r) => s + Number(r[1]), 0) / 1024)} MB`; };
