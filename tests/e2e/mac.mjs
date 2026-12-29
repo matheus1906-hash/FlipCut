@@ -24,7 +24,12 @@ try {
   for (let i = 0; !browser; i++) try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`); } catch (e) { if (i > 480 || app.exitCode !== null) throw new Error(`o programa não respondeu; saída ${app.exitCode ?? 'nenhuma, ainda aberto'}`, { cause: e });
     /* O Rosetta traduz tudo na primeira vez: pode levar minutos. */ await new Promise(ok => setTimeout(ok, 250)); }
   const context = browser.contexts()[0], page = context.pages()[0] ?? await context.waitForEvent('page'), ed = editor(page);
-  await page.waitForSelector('#home .starts', { timeout: 30_000 });
+  page.on('console', m => ['error', 'warning'].includes(m.type()) && console.log('  página:', m.text().slice(0, 300)));
+  await page.waitForSelector('#home .starts', { timeout: 180_000 }).catch(async e => { // o que a pessoa veria no lugar
+    console.log('tela no lugar da inicial:', JSON.stringify(await page.evaluate(() => [document.readyState, document.body.innerText.slice(0, 400)]).catch(String)));
+    await page.screenshot({ path: join(OUT, 'nao-abriu.png'), timeout: 10_000 }).catch(() => {});
+    throw e;
+  });
   console.log(`abriu em ${((Date.now() - opened) / 1000).toFixed(1)} s`);
   await skipHome(page);
   await page.selectOption('#language', 'pt');
