@@ -71,10 +71,12 @@ try {
   console.log('  parado:', load());
   await ed.stubSavePicker();
   const hevc = await page.evaluate(async () => (await VideoEncoder.isConfigSupported({ codec: 'hvc1.1.6.L153.B0', width: 3840, height: 2160, framerate: 30, bitrate: 2e7 })).supported);
-  for (const [name, size, rate, format] of [['1080p 60', 1080, 60, 'mp4-h264'], ['4K 30', 2160, 30, 'mp4-h264'], ['4K 30 H.265', 2160, 30, 'mp4-hevc']]) if (format === 'mp4-hevc' && !hevc) console.log('  sem gravador de H.265 neste Mac'); else await step(`exporta ${name}`, async () => {
+  for (const [name, size, rate, format] of [['1080p 60', 1080, 60, 'mp4-h264'], ['4K 30', 2160, 30, 'mp4-h264'], ['720p 30 H.265', 720, 30, 'mp4-hevc'], ['4K 30 H.265', 2160, 30, 'mp4-hevc']]) if (format === 'mp4-hevc' && !hevc) console.log('  sem gravador de H.265 neste Mac'); else await step(`exporta ${name}`, async () => {
     const seen = page.evaluate(() => new Promise(done => { let best = ''; const id = setInterval(() => { const t = document.querySelector('#exporting')?.textContent ?? '', m = /[\d,.]+ quadros por segundo[^·]*·[^·]*· gravação pel. [^\d]*?(placa de vídeo|CPU)/.exec(t); if (m) best = m[0]; if (/exportado|falhou/.test(document.querySelector('#toast').textContent) && best) { clearInterval(id); done(best); } }, 50); setTimeout(() => { clearInterval(id); done(best); }, 120000); }));
     const start = Date.now();
-    await ed.export({ format, size, rate }, 'mp4');
+    // Se passar do tempo, o andamento diz se travou ou se só é lento.
+    const watch = setInterval(() => void page.textContent('#exporting').then(s => console.log('  andamento:', /\d+% pronto.{0,140}/.exec(s)?.[0] ?? 'sem números ainda')).catch(() => {}), 20_000);
+    try { await ed.export({ format, size, rate }, 'mp4'); } finally { clearInterval(watch); }
     const total = (Date.now() - start) / 1000;
     console.log(`  ${total.toFixed(1)} s |`, await Promise.race([seen, new Promise(ok => setTimeout(() => ok('rápido demais para medir'), 1500))]));
   });
