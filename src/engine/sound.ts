@@ -58,9 +58,15 @@ function blend(ctx: BaseAudioContext, mix: number, inside: (from: AudioNode) => 
   return { input, output };
 }
 
+/**
+ * Escurece cada repetição de um eco. O filtro padrão do navegador reforça as frequências perto do corte em até 25%:
+ * dentro de um laço, isso faz o som crescer sem parar. Com este Q, em decibéis, nenhuma frequência passa de 1.
+ */
+const damped = (ctx: BaseAudioContext, frequency: number) => new BiquadFilterNode(ctx, { type: 'lowpass', frequency, Q: 20 * Math.log10(Math.SQRT1_2) });
+
 function loop(delay: DelayNode, feedback: number, tone?: number) {
   const back = new GainNode(delay.context, { gain: feedback });
-  if (tone) delay.connect(new BiquadFilterNode(delay.context, { type: 'lowpass', frequency: tone })).connect(back).connect(delay);
+  if (tone) delay.connect(damped(delay.context, tone)).connect(back).connect(delay);
   else delay.connect(back).connect(delay);
 }
 
@@ -102,7 +108,7 @@ const BUILD: { [K in Stage['k']]: Builder<K> } = {
     const left = new DelayNode(ctx, { maxDelayTime: 3, delayTime: s.time }), right = new DelayNode(ctx, { maxDelayTime: 3, delayTime: s.time });
     const back = new GainNode(ctx, { gain: s.feedback }), out = new ChannelMergerNode(ctx, { numberOfInputs: 2 });
     const mono = new GainNode(ctx, { channelCount: 1, channelCountMode: 'explicit' });
-    from.connect(mono).connect(left).connect(right).connect(new BiquadFilterNode(ctx, { type: 'lowpass', frequency: s.tone })).connect(back).connect(left);
+    from.connect(mono).connect(left).connect(right).connect(damped(ctx, s.tone)).connect(back).connect(left);
     left.connect(out, 0, 0); right.connect(out, 0, 1);
     return out;
   }, true),

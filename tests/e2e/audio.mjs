@@ -7,7 +7,7 @@ const { page, close } = await openCatalog(Number(process.env.PORT ?? 4193), 'tes
 try {
   const total = await page.evaluate(() => window.bench.count()), part = await page.evaluate(() => window.bench.part);
   const only = process.argv[2];
-  for (const [kind, name] of [['effects', 'todo efeito de som age, sem silêncio nem estouro'], ['presets', 'toda predefinição de som age']]) {
+  for (const [kind, name] of [['effects', 'todo efeito de som age, sem silêncio nem estouro'], ['runaways', 'nenhum efeito cresce sozinho depois que o som acaba'], ['presets', 'toda predefinição de som age']]) {
     if (only && only !== kind) continue;
     await step(`${name} (${total[kind]})`, async () => {
       const problems = [];
