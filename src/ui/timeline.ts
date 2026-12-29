@@ -7,6 +7,7 @@ import { activeSide, canPlace, clamp, clipEnd, findClip, isTimed, makeClip, make
 import { LEVELS_PER_SECOND } from '../core/silence';
 import type { Store } from '../core/store';
 import { FADE_CURVES, type Clip, type FadeCurve, type Side, type Track } from '../core/types';
+import { Filmstrips, stripTime } from '../engine/filmstrips';
 import type { Library } from '../engine/library';
 import { formatNumber, tr } from '../i18n';
 import { $, h, svg, trackPointer } from './dom';
@@ -35,7 +36,10 @@ const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
 /** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
 export const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
 
-interface Hooks { cut(before: string, after: string): void; drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null; /** Clipes selecionados juntos, inclusive o principal. */ group(): ReadonlySet<string>; selectMany(ids: string[]): void }
+/** Um clipe comprido é dividido em pedaços: só os que aparecem são desenhados. */
+const STRIP_PX = 1600, STRIP_MIN_PX = 24;
+
+interface Hooks { /** Tocando ou exportando: não é hora de gastar a máquina com quadrinhos. */ busy(): boolean; cut(before: string, after: string): void; drop(item: string, target: { clip: string | null; time: number; track: string }): void; time(): number; seek(t: number): void; select(id: string | null): void; selected(): string | null; /** Clipes selecionados juntos, inclusive o principal. */ group(): ReadonlySet<string>; selectMany(ids: string[]): void }
 
 export class Timeline {
   zoom = 50; // pixels por segundo
@@ -49,6 +53,11 @@ export class Timeline {
     for (const e of entries) if (e.isIntersecting) { this.waves.unobserve(e.target); this.drawWave(e.target as HTMLCanvasElement); }
   }, { root: this.scroll, rootMargin: '200px' });
 
+  private strips = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { this.strips.unobserve(e.target); this.drawStrip(e.target as HTMLCanvasElement); }
+  }, { root: this.scroll, rootMargin: '300px' });
+  private film: Filmstrips;
+
   /** Trecho desenhado, em pixels. Só ele tem elementos na tela. */
   private drawn = { from: 0, to: 0 };
   /** Elementos já montados: só o clipe que mudou é refeito. */
@@ -57,6 +66,7 @@ export class Timeline {
   private dragging = false;
 
   constructor(private store: Store, private lib: Library, private hooks: Hooks) {
+    this.film = new Filmstrips(lib.files, () => hooks.busy());
     this.ruler.onpointerdown = e => {
       const go = (ev: PointerEvent) => hooks.seek(this.timeAt(ev.clientX));
       go(e);
@@ -233,6 +243,7 @@ export class Timeline {
     if (old?.key === key && !old.el.classList.contains('dragging')) {
       const wave = old.el.querySelector<HTMLElement>('.wave:not([data-drawn])');
       if (wave) this.waves.observe(wave);
+      for (const strip of old.el.querySelectorAll('.shots:not([data-drawn])')) this.strips.observe(strip);
       return old.el;
     }
     const el = h('div', {
@@ -240,6 +251,12 @@ export class Timeline {
       title: name, 'data-id': c.id, style: `left:${c.start * this.zoom}px;width:${Math.max(4, side.duration * this.zoom - 2)}px`,
     }, h('span', { className: 'label' }, name));
     if (media?.thumb && track.kind !== 'audio') el.style.backgroundImage = `url(${media.thumb})`;
+    const long = side.duration * this.zoom;
+    if (media?.kind === 'video' && track.kind !== 'audio' && long >= STRIP_MIN_PX && this.lib.files.has(media.id)) for (let from = 0; from < long; from += STRIP_PX) {
+      const strip = h('canvas', { className: 'shots', 'data-clip': c.id, 'data-from': from, style: `left:${from}px` });
+      el.append(strip);
+      this.strips.observe(strip);
+    }
     if (side.effects.length + side.audio.length) el.append(h('span', { className: 'fx' }, `fx ${side.effects.length + side.audio.length}`));
     if (wavy) {
       const wave = h('canvas', { className: 'wave', 'data-clip': c.id });
@@ -366,6 +383,21 @@ export class Timeline {
       if (!before.length) this.hooks.select(null);
       this.hooks.seek(this.timeAt(e.clientX));
     });
+  }
+
+  /** Quadros do próprio trecho, lado a lado: dá para achar um momento só de olhar. */
+  private drawStrip(canvas: HTMLCanvasElement) {
+    const clip = findClip(this.store.project, canvas.dataset.clip!)?.clip, side = clip && activeSide(clip), media = side && mediaOf(this.store.project, side);
+    if (!clip || !side || !media || !media.height) return;
+    const from = Number(canvas.dataset.from), height = canvas.height = Math.max(1, canvas.clientHeight), width = canvas.width = Math.ceil(Math.min(STRIP_PX, side.duration * this.zoom - from));
+    canvas.style.width = `${width}px`;
+    canvas.dataset.drawn = '';
+    const g = canvas.getContext('2d')!, tile = Math.max(8, height * media.width / media.height), step = tile / this.zoom * side.speed;
+    for (let n = Math.floor(from / tile); n * tile < from + width; n++) {
+      const x = n * tile - from, t = stripTime(side.in + (n + 0.5) * step, step, media.duration);
+      const paint = (picture: CanvasImageSource) => g.drawImage(picture, x, 0, tile, height), ready = this.film.get(media.id, t);
+      if (ready) paint(ready); else this.film.ask(media.id, { t, wanted: () => canvas.isConnected, done: paint });
+    }
   }
 
   private drawWave(canvas: HTMLCanvasElement) {

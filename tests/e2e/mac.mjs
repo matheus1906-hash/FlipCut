@@ -45,8 +45,8 @@ try {
     const at = () => page.textContent('#clock').catch(() => '');
     await page.keyboard.press('Meta+ArrowRight'); await page.waitForTimeout(200); const end = await at();
     await page.keyboard.press('Meta+ArrowLeft'); await page.waitForTimeout(200); assert.notEqual(await at(), end);
-    const before = await ed.zoom(), b = await page.locator('.lane.main').boundingBox();
-    await page.evaluate(([x, y]) => document.elementFromPoint(x, y).dispatchEvent(new WheelEvent('wheel', { deltaY: -40, ctrlKey: true, bubbles: true, cancelable: true, clientX: x, clientY: y })), [b.x + 200, b.y + 10]);
+    const before = await ed.zoom();
+    await page.evaluate(() => { const s = document.querySelector('#scroll'), b = s.getBoundingClientRect(); s.dispatchEvent(new WheelEvent('wheel', { deltaY: -40, ctrlKey: true, bubbles: true, cancelable: true, clientX: b.x + 300, clientY: b.y + 20 })); });
     await page.waitForTimeout(200); assert.notEqual(await ed.zoom(), before);
     await page.keyboard.press('Shift+Z');
   });
