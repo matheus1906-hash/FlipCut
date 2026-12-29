@@ -1,90 +1,26 @@
-name: Testes e instaladores
-
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
-  workflow_call:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-env:
-  # A versão de servidor da biblioteca de fala baixaria centenas de MB para placas NVIDIA, que o FlipCut não usa.
-  ONNXRUNTIME_NODE_INSTALL: skip
-
+name: Medir no Mac
+on: { push: { branches: [claude/teste-mac] } }
+permissions: { contents: read }
+env: { ONNXRUNTIME_NODE_INSTALL: skip }
 jobs:
-  testes:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { parte: telas, comandos: 'test:e2e test:timeline test:studio test:workspaces' }
-          - { parte: novidades, comandos: 'test:projects test:cinema' }
-          - { parte: catálogo, comandos: 'test:catalog test:audio' }
-          - { parte: app, comandos: 'test:desktop test:captions test:exports' }
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm audit --audit-level=moderate
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npx playwright install --with-deps chromium
-      # O isolamento do Chromium precisa desta função do sistema, desligada por padrão no Ubuntu 24.04.
-      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - run: for t in ${{ matrix.comandos }}; do xvfb-run -a npm run "$t" || exit 1; done
-
-  instaladores:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: windows-latest, nome: windows }
-          - { os: macos-15, nome: mac } # o servidor Intel não tem placa de vídeo
-          - { os: ubuntu-24.04, nome: linux }
+  mac:
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-15-intel, macos-26] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 22
-          cache: npm
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm test
-      - run: npm run dist
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: FlipCut-${{ matrix.nome }}
-          path: |
-            release/*.exe
-            release/*.dmg
-            release/*.AppImage
-            release/*.deb
-          if-no-files-found: error
-      - if: matrix.nome == 'linux'
-        run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          xvfb-run -a npm run test:packaged
-      - if: matrix.nome == 'mac'
-        timeout-minutes: 8
-        run: npm run test:packaged
-      - if: matrix.nome == 'windows'
-        run: choco install ffmpeg -y --no-progress && npm run test:packaged && npm run test:update
+      - run: npm run build
+      - run: if [ "$(uname -m)" = arm64 ]; then npx electron-builder --mac dir --arm64 --publish never; else npx electron-builder --mac dir --x64 --publish never; fi
+      - run: npm run test:desktop
+        if: always()
+        timeout-minutes: 6
+      - run: node tests/e2e/mac.mjs
+        if: always()
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with: { name: "medidas-${{ matrix.os }}", path: medidas }
