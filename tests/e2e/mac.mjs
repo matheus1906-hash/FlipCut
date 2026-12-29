@@ -21,7 +21,8 @@ const load = () => { const rows = run('ps', '-Ao', '%cpu,rss,command').split('\n
 
 try {
   let browser;
-  for (let i = 0; !browser; i++) try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`); } catch (e) { if (i > 480 || app.exitCode !== null) throw new Error(`o programa não respondeu; saída ${app.exitCode ?? 'nenhuma, ainda aberto'}`, { cause: e }); // o Rosetta traduz tudo na primeira vez await new Promise(ok => setTimeout(ok, 250)); }
+  for (let i = 0; !browser; i++) try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`); } catch (e) { if (i > 480 || app.exitCode !== null) throw new Error(`o programa não respondeu; saída ${app.exitCode ?? 'nenhuma, ainda aberto'}`, { cause: e });
+    /* O Rosetta traduz tudo na primeira vez: pode levar minutos. */ await new Promise(ok => setTimeout(ok, 250)); }
   const context = browser.contexts()[0], page = context.pages()[0] ?? await context.waitForEvent('page'), ed = editor(page);
   await page.waitForSelector('#home .starts', { timeout: 30_000 });
   console.log(`abriu em ${((Date.now() - opened) / 1000).toFixed(1)} s`);
