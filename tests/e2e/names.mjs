@@ -60,7 +60,8 @@ try {
     });
     const text = (await captions()).join(' ');
     console.log(`  ${text}`);
-    assert.match(listed, /objetivo principal → Objetivo Principal/i);
+    // O que a transcrição ouve varia um pouco entre processadores (já veio "objeixo principal"); a correção não pode variar.
+    assert.match(listed, /\S+ → Objetivo Principal/);
     assert.match(text, /Objetivo Principal/); assert.match(text, /Ciência/); assert.doesNotMatch(text, /[\u0400-\u04ff]/);
   });
   await step('com um cachorro embaixo, a legenda sobe sozinha', async () => {

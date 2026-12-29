@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { doubtsIn, findFixes, fixText, fixWords, fixesIn, joinTerms, parseTerms, replaceText, retime, showTerms } from '../../src/core/dictionary';
 import type { Word } from '../../src/core/speech';
 
-const TERMS = parseTerms('Bella\nVictor Krauss\nAchadinhos BR\nOPERAÇÃO BELLA\nMercado Livre\nRyzen\nGalaxy');
+const TERMS = parseTerms('Bella\nVictor Krauss\nAchadinhos BR\nOPERAÇÃO BELLA\nMercado Livre\nRyzen\nGalaxy\nObjetivo Principal');
 const say = (text: string): Word[] => text.split(' ').map((w, i) => ({ text: ` ${w}`, start: i, end: i + 0.9 }));
 /** Só o que vem marcado, como quem aceita a lista sem mexer. */
 const corrected = (text: string) => fixText(text, fixesIn(text, TERMS).filter(f => f.sure));
@@ -15,6 +15,7 @@ describe('dicionário de nomes', () => {
     ['aqui é o achadinhos br', 'aqui é o Achadinhos BR'],
     ['Começa a operação Bela.', 'Começa a OPERAÇÃO BELLA.'],
     ['tem um ryzen dentro', 'tem um Ryzen dentro'],
+    ['O objeixo principal é', 'O Objetivo Principal é'],
     ['a pequena Bela correu', 'a pequena Bella correu'],
   ])('%s', (before, after) => expect(corrected(before)).toBe(after));
 
