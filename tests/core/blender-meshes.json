@@ -1,0 +1,360 @@
+{
+ "_": "Medidas feitas no Blender 5.3.1 (bpy), para conferir as operações do FlipCut.",
+ "subdivide-cube-1": {
+  "points": 26,
+  "faces": 24,
+  "edges": 48,
+  "area": 2.87228,
+  "volume": 0.42708,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "subdivide-cube-2": {
+  "points": 98,
+  "faces": 96,
+  "edges": 192,
+  "area": 2.43164,
+  "volume": 0.35019,
+  "low": [
+   -0.4392,
+   -0.4392,
+   -0.4392
+  ],
+  "high": [
+   0.4392,
+   0.4392,
+   0.4392
+  ]
+ },
+ "subdivide-cube-3": {
+  "points": 386,
+  "faces": 384,
+  "edges": 768,
+  "area": 2.33171,
+  "volume": 0.33308,
+  "low": [
+   -0.4246,
+   -0.4246,
+   -0.4246
+  ],
+  "high": [
+   0.4246,
+   0.4246,
+   0.4246
+  ]
+ },
+ "subdivide-flat-2": {
+  "points": 98,
+  "faces": 96,
+  "edges": 192,
+  "area": 6.0,
+  "volume": 1.0,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "subdivide-grid-2": {
+  "points": 289,
+  "faces": 256,
+  "edges": 544,
+  "area": 0.98047,
+  "volume": 0.0,
+  "low": [
+   -0.5,
+   -0.5,
+   0.0
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.0
+  ]
+ },
+ "bevel-cube": {
+  "points": 24,
+  "faces": 26,
+  "edges": 48,
+  "area": 5.26693,
+  "volume": 0.94533,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "solidify-grid": {
+  "points": 50,
+  "faces": 48,
+  "edges": 96,
+  "area": 2.8,
+  "volume": 0.2,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.2
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.0
+  ]
+ },
+ "solidify-cube": {
+  "points": 16,
+  "faces": 12,
+  "edges": 24,
+  "area": 9.84,
+  "volume": 0.488,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "wireframe-cube": {
+  "points": 40,
+  "faces": 48,
+  "edges": 96,
+  "area": 2.34343,
+  "volume": 0.02392,
+  "low": [
+   -0.5289,
+   -0.5289,
+   -0.5289
+  ],
+  "high": [
+   0.5289,
+   0.5289,
+   0.5289
+  ]
+ },
+ "triangulate-cube": {
+  "points": 8,
+  "faces": 12,
+  "edges": 18,
+  "area": 6.0,
+  "volume": 1.0,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "mirror-x": {
+  "points": 12,
+  "faces": 10,
+  "edges": 20,
+  "area": 10.0,
+  "volume": 2.0,
+  "low": [
+   -1.0,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   1.0,
+   0.5,
+   0.5
+  ]
+ },
+ "smooth-grid": {
+  "points": 25,
+  "faces": 16,
+  "edges": 40,
+  "area": 0.71027,
+  "volume": 0.02066,
+  "low": [
+   -0.4257,
+   -0.4257,
+   0.0716
+  ],
+  "high": [
+   0.4257,
+   0.4257,
+   0.1393
+  ]
+ },
+ "extrude-cube": {
+  "points": 12,
+  "faces": 10,
+  "edges": 20,
+  "area": 7.6,
+  "volume": 1.4,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.9
+  ]
+ },
+ "inset-cube": {
+  "points": 12,
+  "faces": 10,
+  "edges": 20,
+  "area": 6.07554,
+  "volume": 1.06533,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.6
+  ]
+ },
+ "loopcut-cube": {
+  "points": 12,
+  "faces": 10,
+  "edges": 20,
+  "area": 6.0,
+  "volume": 1.0,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "poke-cube": {
+  "points": 9,
+  "faces": 9,
+  "edges": 16,
+  "area": 6.0,
+  "volume": 1.0,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "bisect-cube": {
+  "points": 8,
+  "faces": 6,
+  "edges": 12,
+  "area": 3.66301,
+  "volume": 0.4,
+  "low": [
+   -0.5,
+   -0.15,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "merge-cube": {
+  "points": 7,
+  "faces": 6,
+  "edges": 11,
+  "area": 5.12132,
+  "volume": 0.66667,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "icosphere-3": {
+  "points": 162,
+  "faces": 320,
+  "edges": 480,
+  "area": 3.08227,
+  "volume": 0.50588,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "uvsphere": {
+  "points": 482,
+  "faces": 512,
+  "edges": 992,
+  "area": 3.11642,
+  "volume": 0.51524,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "cone": {
+  "points": 33,
+  "faces": 33,
+  "edges": 64,
+  "area": 2.53206,
+  "volume": 0.26012,
+  "low": [
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  "high": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ }
+}

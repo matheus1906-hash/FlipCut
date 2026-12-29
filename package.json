@@ -30,6 +30,7 @@
     "test:update": "node tests/e2e/update.mjs"
   },
   "dependencies": {
+    "@dimforge/rapier3d-deterministic-compat": "^0.21.0",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/bangers": "^5.3.1",
     "@fontsource/bebas-neue": "^5.3.1",
@@ -56,7 +57,9 @@
     "mediabunny": "^1.66.8",
     "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "tesseract.js": "^7.0.0",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "three-bvh-csg": "^0.0.19",
+    "three-mesh-bvh": "^0.10.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

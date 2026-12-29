@@ -7,7 +7,10 @@ import { effectById } from './catalog/effects';
 import { CREW } from './catalog/crew';
 import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, makeFilm, makeStates, type Film, type Shot } from './film';
 import { clamp, fullWindow, makeBus, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
-import { BACKDROPS, CAMERAS, FINISHES, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeScene, makeSolid, mediaOfScene, type Scene3D, type Solid } from './scene';
+import type { Mesh, V3 } from './mesh';
+import { modifierById, type Modifier } from './modifiers';
+import { ruleById, type Rule } from './rules';
+import { BACKDROPS, BODIES, CAMERAS, CAMERA_KEYS, FINISHES, LAMPS, LAYOUTS, LIGHTS, MOTIONS, PINS, SOLIDS, SOLID_KEYS, TEXTURES, makeBody, makeScene, makeSolid, makeSurface, mediaOfScene, type Body, type Camera, type Keys, type Lamp, type Scene3D, type Solid, type Surface } from './scene';
 import {
   ALL_CURVES, ANIMATED, AUTOMATED, BLENDS, EASES, FADE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, WINDOW_SHAPES,
   type Bus, type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Duck, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Send, type Side,
@@ -124,14 +127,45 @@ const keyframes: Check<Side['keys']> = (v, w) => {
 
 const keysOf = <T extends object>(o: T) => Object.keys(o) as (keyof T & string)[];
 const place = num(-1000, 1000), angle = num(-3600, 3600);
+const keyed = <K extends string>(names: readonly K[]): Check<Keys<K>> => (v, w) => {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new InvalidProject(w);
+  return Object.fromEntries(names.filter(k => Object.hasOwn(v, k)).map(k => [k, moments((v as Keys<K>)[k], `${w}.${k}`).sort((a, b) => a.t - b.t)] as const).filter(([, keys]) => keys.length)) as Keys<K>;
+};
+const MAX_MESH = 60_000;
+const spotAt: Check<V3> = (v, w) => { const out = list(place, 3)(v, w); if (out.length !== 3) throw new InvalidProject(w); return out as V3; };
+const mesh: Check<Mesh> = (v, w) => {
+  if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
+  const points = list(spotAt, MAX_MESH)((v as Mesh).points, `${w}.points`), corner = whole(0, Math.max(0, points.length - 1));
+  const faces = list(list(corner, 4096), MAX_MESH)((v as Mesh).faces, `${w}.faces`);
+  if (faces.some(f => f.length < 3)) throw new InvalidProject(`${w}.faces`);
+  return { points, faces };
+};
+/** Valores fora da faixa são trazidos para ela; faltando, usam o inicial. */
+const tuned = (params: { min: number; max: number; initial: number }[], v: unknown, w: string) => { const given = list(num(-1e6, 1e6), 32)(v, w); return params.map((q, i) => clamp(given[i] ?? q.initial, q.min, q.max)); };
+const modifier: Check<Modifier> = (v, w) => {
+  const x = record<Modifier>({ type: text(40), on: bool, values: v2 => v2 as number[], target, keys: list(moments, 32) }, () => ({ on: true, target: '', keys: [] }))(v, w), type = modifierById(x.type);
+  if (!type) throw new InvalidProject(`${w}.type`);
+  return { ...x, values: tuned(type.params, x.values, `${w}.values`), keys: x.keys.slice(0, type.params.length).map(k => [...k].sort((a, b) => a.t - b.t)) };
+};
+const rule: Check<Rule> = (v, w) => {
+  const x = record<Rule>({ type: text(40), on: bool, values: v2 => v2 as number[], target }, () => ({ on: true, target: '' }))(v, w), type = ruleById(x.type);
+  if (!type) throw new InvalidProject(`${w}.type`);
+  return { ...x, values: tuned(type.params, x.values, `${w}.values`) };
+};
+const surface = record<Surface>({ rough: fraction, metal: fraction, glow: num(0, 20), clear: fraction, glass: fraction, ior: num(1, 2.5), velvet: fraction, rainbow: fraction, alpha: fraction, texture: oneOf(keysOf(TEXTURES)), scale: num(0.05, 60), blur: fraction, bump: num(-2, 2) }, () => makeSurface());
+const body = record<Body>({ kind: oneOf(keysOf(BODIES)), mass: num(0.01, 1000), bounce: num(0, 1), grip: num(0, 2), stiff: fraction, pull: num(-100, 100), pin: oneOf(keysOf(PINS)), start: num(0, 3600) }, () => makeBody());
+const stretch = num(-100, 100);
 const solid = record<Solid>({
+  id, name: text(120), hidden: bool, parent: target, sx: stretch, sy: stretch, sz: stretch, mesh: nullable(mesh), closed: bool, smooth: num(0, 180), modifiers: list(modifier, 24), rules: list(rule, 16), surface: nullable(surface), body,
+  lamp: record<Lamp>({ kind: oneOf(keysOf(LAMPS)), power: num(0, 100), angle: num(1, 89), soft: fraction }, () => makeSolid('lamp').lamp), keys: keyed(SOLID_KEYS),
   kind: oneOf(keysOf(SOLIDS)), text: text(500), action: text(200), media: list(id, 64), x: place, y: place, z: place, rx: angle, ry: angle, rz: angle, size: num(0.01, 100), thick: num(0, 2),
   color: hex, accent: hex, finish: oneOf(keysOf(FINISHES)), layout: oneOf(keysOf(LAYOUTS)), count: whole(1, 400), spread: num(0.05, 20),
   motion: oneOf(keysOf(MOTIONS)), speed: num(-20, 20), amount: num(0, 10),
 }, () => makeSolid('box'));
 const scene = record<Scene3D>({
-  solids: list(solid, 40), camera: record({ move: oneOf(keysOf(CAMERAS)), distance: num(0.5, 100), height: num(-50, 50), zoom: num(0.2, 5), speed: num(-10, 10) }, () => makeScene([]).camera),
+  solids: list(solid, 200), camera: record<Camera>({ move: oneOf(keysOf(CAMERAS)), distance: num(0.5, 100), height: num(-50, 50), zoom: num(0.2, 5), speed: num(-10, 10), x: place, y: place, z: place, tx: place, ty: place, tz: place, roll: angle, target, blur: fraction, focus: num(0, 500), keys: keyed(CAMERA_KEYS) }, () => makeScene([]).camera),
   light: oneOf(keysOf(LIGHTS)), brightness: num(0, 4), backdrop: oneOf(keysOf(BACKDROPS)), color: hex, accent: hex, fog: fraction, floor: bool,
+  sunHeight: num(-10, 90), sunTurn: angle, photo: target, gravity: num(-50, 50), wind: num(-50, 50), samples: whole(1, 128), shutter: fraction, corners: num(0, 2),
 }, () => makeScene([]));
 
 const currentSide = record<Side>({
