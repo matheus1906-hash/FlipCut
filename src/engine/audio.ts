@@ -1,7 +1,8 @@
 import { AudioBufferSink, type InputAudioTrack } from 'mediabunny';
 import { gainAt, spansOf, type Span } from '../core/plan';
 import { isHeard, isTimed } from '../core/project';
-import type { Channel, Project, Side, Track } from '../core/types';
+import type { Project, Side, Track } from '../core/types';
+import { Desk, deskNeedsWorklet, deskTail } from './desk';
 import { Chain, needsWorklet, prepareSound, tailOfAll } from './sound';
 
 export const SAMPLE_RATE = 48_000;
@@ -28,13 +29,6 @@ export function connectSound(ctx: BaseAudioContext, input: AudioNode, output: Au
   [...chain, output].reduce((from, to) => from.connect(to), input);
 }
 
-/** Efeitos, volume e posição de um canal. Devolve a entrada dele. */
-function connectChannel(ctx: BaseAudioContext, c: Channel, output: AudioNode, at: number) {
-  const chain = new Chain(ctx, c.audio, at);
-  chain.output.connect(new GainNode(ctx, { gain: c.volume })).connect(new StereoPannerNode(ctx, { pan: c.pan })).connect(output);
-  return chain.input;
-}
-
 /** Mistura o som em blocos, para a memória não crescer com a duração do vídeo. */
 export class AudioMixer {
   private sinks = new Map<string, AudioBufferSink>();
@@ -43,13 +37,14 @@ export class AudioMixer {
   private worklet: boolean;
 
   constructor(private p: Project, private trackOf: (mediaId: string) => Promise<InputAudioTrack | null>) {
-    this.spans = p.tracks.filter(t => isHeard(p, t)).flatMap(t => spansOf(p, t)
+    // Uma trilha deixada de fora pelo solo ainda pode mandar outra abaixar.
+    const keys = new Set([...p.tracks, ...p.buses].map(c => c.duck?.by));
+    this.spans = p.tracks.filter(t => isHeard(p, t) || keys.has(t.id)).flatMap(t => spansOf(p, t)
       .filter(s => s.media?.hasAudio && isTimed(s.media)).map(s => [t, s] as [Track, Span]));
-    const channels = p.tracks.map(t => t.audio), clips = this.spans.map(([, s]) => s.side.audio);
-    this.worklet = [p.master.audio, ...channels, ...clips].some(needsWorklet);
+    const clips = this.spans.map(([, s]) => s.side.audio);
+    this.worklet = deskNeedsWorklet(p) || clips.some(needsWorklet);
     // Ecos e reverberações de antes do bloco ainda soam dentro dele: é preciso começar a calcular mais cedo.
-    const longest = (chains: typeof clips) => Math.max(0, ...chains.map(tailOfAll));
-    this.preroll = Math.min(MAX_PREROLL, Math.max(PREROLL, longest(clips) + longest(channels) + tailOfAll(p.master.audio)));
+    this.preroll = Math.min(MAX_PREROLL, Math.max(PREROLL, Math.max(0, ...clips.map(tailOfAll)) + deskTail(p)));
   }
 
   /** Quanto misturar por vez. Com ecos longos, blocos curtos passariam mais tempo recalculando o que já soou. */
@@ -61,12 +56,12 @@ export class AudioMixer {
     const length = Math.max(1, Math.round((to - from) * SAMPLE_RATE));
     const ctx = new OfflineAudioContext(2, skip + length, SAMPLE_RATE);
     if (this.worklet) await prepareSound(ctx);
-    const master = connectChannel(ctx, this.p.master, ctx.destination, start);
-    const buses = new Map<Track, AudioNode>();
+    const desk = new Desk(ctx, ctx.destination, { at: start });
+    desk.set(this.p, start, (chain, effects) => chain.set(effects), this.worklet);
+    desk.automate(this.p, start, to - start);
     for (const [track, span] of this.spans) {
       if (span.clip.start >= to || span.end + span.tail <= start) continue;
-      if (!buses.has(track)) buses.set(track, connectChannel(ctx, track, master, start));
-      await this.schedule(ctx, track, span, start, to, buses.get(track)!);
+      await this.schedule(ctx, track, span, start, to, desk.input(track.id));
     }
     const mixed = await ctx.startRendering();
     const out = new AudioBuffer({ length, numberOfChannels: 2, sampleRate: SAMPLE_RATE });

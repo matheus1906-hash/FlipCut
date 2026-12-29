@@ -12,7 +12,7 @@ import type { Store } from '../core/store';
 import type { Clip, Project, Side } from '../core/types';
 import { tr } from '../i18n';
 import { toast } from './dom';
-import { channelOf } from './mixer';
+import { channelOf } from '../core/desk';
 
 export type ItemKind = 'effect' | 'transition' | 'look' | 'title' | 'graphic' | 'scene' | 'sound' | 'sound-preset';
 /** Onde o item foi solto. Sem isto, vale o clipe selecionado ou o que está no cursor. */

@@ -15,6 +15,7 @@ try {
       assert.deepEqual(problems, []);
     });
   }
+  if (!only || only === 'desk') await step('a mesa soma, envia, abaixa, automatiza e equaliza como prometido', async () => { assert.deepEqual(await page.evaluate(() => window.bench.desk()), []); });
   if (!only || only === 'seams') await step('blocos da exportação se emendam sem estalos', async () => {
     assert.deepEqual(await page.evaluate(() => window.bench.seams(['reverb-hall', 'echo', 'tape-echo', 'chorus', 'flanger', 'phaser', 'tremolo', 'auto-wah', 'robot', 'slicer', 'pitch', 'rotary', 'compressor', 'eq-graphic', 'vocoder', 'talk-wah', 'freq-shift', 'beat-repeat', 'reverse-chunks', 'glitch', 'noise-vinyl', 'noise-rain', 'tape-wobble', 'record-stop', 'pump', 'gate-pattern', 'three-band', 'sub-octave', 'granular', 'chord-resonator', 'echo-pattern', 'echo-shy', 'tape-worn', 'orbit', 'mono-to-wide'])), []);
   });

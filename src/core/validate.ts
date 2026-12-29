@@ -6,11 +6,11 @@ import type { EffectParam } from './catalog/define';
 import { effectById } from './catalog/effects';
 import { CREW } from './catalog/crew';
 import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, makeFilm, makeStates, type Film, type Shot } from './film';
-import { clamp, fullWindow, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
+import { clamp, fullWindow, makeBus, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
 import { BACKDROPS, CAMERAS, FINISHES, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeScene, makeSolid, mediaOfScene, type Scene3D, type Solid } from './scene';
 import {
-  ANIMATED, BLENDS, EASES, FADE_CURVES, HUE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
-  type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Side,
+  ANIMATED, AUTOMATED, BLENDS, EASES, FADE_CURVES, HUE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
+  type Bus, type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Duck, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Send, type Side,
   type Track, type Transition, type Wheel, type Window,
 } from './types';
 
@@ -65,6 +65,7 @@ const record = <T extends object>(shape: Shape<T>, defaults?: () => Partial<T>):
 const id = matching(/^[\w-]+$/, 64);
 const hex = matching(/^#[0-9a-f]{6}$/i, 7);
 const unit = num(-1, 1);
+const target: Check<string> = (v, w) => v === '' ? '' : id(v, w);
 
 const wheel = record<Wheel>({ x: unit, y: unit, level: unit });
 const fraction = num(0, 1);
@@ -90,7 +91,7 @@ const node = record<ColorNode>({
 
 /** Cada valor fica na faixa do seu parâmetro; os que faltam usam o padrão. */
 const effectOf = (find: (id: string) => { params: EffectParam[] } | null | undefined): Check<Effect> => (v, w) => {
-  const raw = record<Effect>({ type: text(64), on: bool, values: list(num(-1e6, 1e6), 32) })(v, w);
+  const raw = record<Effect>({ type: text(64), on: bool, values: list(num(-1e6, 1e6), 96) })(v, w);
   const type = find(raw.type);
   // Plugin que não está neste computador: fica guardado, sem agir, até ser instalado.
   if (!type) return { ...raw, type: id(raw.type, `${w}.type`) };
@@ -105,13 +106,13 @@ const upgradeSide = (v: unknown): unknown =>
   typeof v === 'object' && v !== null && Object.hasOwn(v, 'color') && !Object.hasOwn(v, 'nodes')
     ? { ...v, nodes: [(v as { color: unknown }).color] } : v;
 
+const moments = list(record<Keyframe>({ t: num(-DAY, DAY), v: num(-1000, 1000), ease: oneOf(EASES) }), 5000);
 const keyframes: Check<Side['keys']> = (v, w) => {
   if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
   const out: Side['keys'] = {};
-  const check = list(record<Keyframe>({ t: num(-DAY, DAY), v: num(-1000, 1000), ease: oneOf(EASES) }), 5000);
   for (const prop of ANIMATED) {
     if (!Object.hasOwn(v, prop)) continue;
-    const keys = check((v as Side['keys'])[prop], `${w}.${prop}`).sort((a, b) => a.t - b.t);
+    const keys = moments((v as Side['keys'])[prop], `${w}.${prop}`).sort((a, b) => a.t - b.t);
     if (keys.length) out[prop] = keys;
   }
   return out;
@@ -153,7 +154,20 @@ const media = record<Media>({
   duration: num(0, DAY), width: num(0, 32_768), height: num(0, 32_768), hasAudio: bool,
   thumb: matching(/^(data:image\/jpeg;base64,[A-Za-z0-9+/=]*)?$/, 200_000), credit: (v, w) => v === undefined ? undefined : text(1000)(v, w),
 });
-const channel = { volume: num(0, 4), pan: unit, audio: sounds };
+const automation: Check<Channel['keys']> = (v, w) => {
+  if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
+  const out: Channel['keys'] = {};
+  for (const prop of AUTOMATED) if (Object.hasOwn(v, prop)) {
+    const keys = moments((v as Channel['keys'])[prop], `${w}.${prop}`).sort((a, b) => a.t - b.t);
+    if (keys.length) out[prop] = keys;
+  }
+  return out;
+};
+const channel: Shape<Channel> = {
+  volume: num(0, 4), pan: unit, audio: sounds, width: num(0, 2), flip: bool, out: target, sends: list(record<Send>({ to: id, level: num(0, 4), pre: bool }), 32),
+  duck: nullable(record<Duck>({ by: id, threshold: num(-80, 0), depth: num(0, 60), attack: num(0.001, 2), release: num(0.01, 5) })), keys: automation,
+};
+const bus = record<Bus>({ id, name: text(100), muted: bool, ...channel }, () => makeBus(''));
 const track = record<Track>({
   id, kind: oneOf(['video', 'main', 'audio'] as const), name: text(100), muted: bool, hidden: bool, solo: bool, ...channel, clips: list(clip, 50_000),
 }, () => ({ solo: false, ...makeChannel() }));
@@ -167,9 +181,9 @@ const film = record<Film>({
 }, makeFilm);
 const project = record<Project>({
   name: text(200), width: num(16, 8192), height: num(16, 8192), fps: num(1, 240),
-  media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel),
+  media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel), buses: list(bus, 32),
   film: (v, w) => v === undefined ? undefined : film(v, w),
-}, () => ({ markers: [], master: makeChannel() }));
+}, () => ({ markers: [], master: makeChannel(), buses: [] }));
 
 function checkReferences(p: Project) {
   if (p.tracks.filter(t => t.kind === 'main').length !== 1) throw new InvalidProject('trilha principal');

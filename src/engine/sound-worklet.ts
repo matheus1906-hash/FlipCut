@@ -209,3 +209,30 @@ registerProcessor('flipcut-live', class extends AudioWorkletProcessor {
     return this.alive;
   }
 });
+
+/** Abaixa a primeira entrada enquanto a segunda soa. */
+registerProcessor('flipcut-duck', class extends AudioWorkletProcessor {
+  private alive = true;
+  private g = 1;
+  private level = 0;
+  private open: number; private floor: number; private down: number; private up: number;
+  private fall = hold(0.05);
+
+  constructor({ processorOptions: o }: { processorOptions: { threshold: number; depth: number; attack: number; release: number } }) {
+    super();
+    this.open = lin(o.threshold); this.floor = lin(-o.depth); this.down = hold(o.attack); this.up = hold(o.release);
+    this.port.onmessage = () => { this.alive = false; };
+  }
+
+  process([input, key]: Float32Array[][], [output]: Float32Array[][]) {
+    const n = output[0].length, [a, b] = [input[0], input[1] ?? input[0]], [k, l] = [key[0], key[1] ?? key[0]];
+    for (let i = 0; i < n; i++) {
+      this.level = Math.max(k ? Math.max(Math.abs(k[i]), Math.abs(l[i])) : 0, this.level * this.fall);
+      const target = this.level > this.open ? this.floor : 1, c = target < this.g ? this.down : this.up;
+      this.g = target + (this.g - target) * c;
+      output[0][i] = a ? a[i] * this.g : 0;
+      output[1][i] = b ? b[i] * this.g : 0;
+    }
+    return this.alive;
+  }
+});

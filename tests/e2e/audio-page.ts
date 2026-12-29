@@ -1,6 +1,10 @@
 import { AUDIO_EFFECTS } from '../../src/core/catalog/audio';
 import { AUDIO_PRESETS, effectsOfPreset, makeAudioEffect } from '../../src/core/catalog/audio-presets';
 import type { Effect } from '../../src/core/types';
+import { addBus, setSend, toggleAutomation, setLevel } from '../../src/core/desk';
+import { newProject } from '../../src/core/project';
+import type { Project } from '../../src/core/types';
+import { Desk } from '../../src/engine/desk';
 import { Chain, prepareSound, tailOfAll } from '../../src/engine/sound';
 
 const RATE = 48_000, SECONDS = 1.6;
@@ -60,7 +64,57 @@ async function runaway(id: string, params: number[]): Promise<string[]> {
 const PART = 20;
 const all = async <T>(items: T[], from: number, one: (x: T) => Promise<string[]>) => { const out: string[] = []; for (const x of items.slice(from, from + PART)) out.push(...await one(x)); return out; };
 
+/** Passa sons pela mesa inteira: cada trilha recebe dois tons, um em cada lado. */
+async function mix(edit: (p: Project) => void, tones: [number, number][] = [[440, 440]]) {
+  const p = newProject(), ctx = new OfflineAudioContext(2, RATE, RATE);
+  edit(p);
+  await prepareSound(ctx);
+  const desk = new Desk(ctx, ctx.destination);
+  desk.set(p, 0, (chain, effects) => chain.set(effects), true);
+  desk.automate(p, 0, 1);
+  tones.forEach((pair, i) => {
+    const buffer = new AudioBuffer({ length: RATE, sampleRate: RATE, numberOfChannels: 2 });
+    pair.forEach((f, ch) => { const x = buffer.getChannelData(ch); for (let k = 0; k < RATE; k++) x[k] = f ? 0.25 * Math.sin(k / RATE * 2 * Math.PI * f) : 0; });
+    const source = new AudioBufferSourceNode(ctx, { buffer });
+    source.connect(desk.input(p.tracks[i].id));
+    source.start();
+  });
+  const out = await ctx.startRendering();
+  return [0, 1].map(ch => out.getChannelData(ch));
+}
+const PLAIN_RMS = 0.25 * Math.SQRT1_2;
+async function desk() {
+  const problems: string[] = [], late = (x: Float32Array) => rms(x, RATE / 2);
+  const expect = (what: string, got: number, wanted: number, slack = 0.01) => { if (Math.abs(got / PLAIN_RMS - wanted) > slack) problems.push(`${what}: ${(got / PLAIN_RMS).toFixed(3)}, esperado ${wanted}`); };
+  const pair: [number, number][] = [[440, 440], [440, 440]];
+  expect('canal neutro não muda nada', late((await mix(() => {}))[0]), 1, 1e-3);
+  expect('grupo silenciado cala quem sai por ele', late((await mix(p => { p.tracks[0].out = addBus(p, 'g')!.id; p.buses[0].muted = true; }))[0]), 0);
+  expect('grupo soma e regula', late((await mix(p => { p.tracks[0].out = p.tracks[1].out = addBus(p, 'g')!.id; p.buses[0].volume = 0.5; }, pair))[0]), 1);
+  expect('envio depois do volume segue o canal', late((await mix(p => { setSend(p.tracks[0], addBus(p, 'g')!.id, 1); p.tracks[0].volume = 0.5; }))[0]), 1);
+  expect('envio antes do volume não segue', late((await mix(p => { setSend(p.tracks[0], addBus(p, 'g')!.id, 1, true); p.tracks[0].volume = 0; }))[0]), 1);
+  expect('trilha silenciada cala até o envio antes do volume', late((await mix(p => { setSend(p.tracks[0], addBus(p, 'g')!.id, 1, true); p.tracks[0].muted = true; }))[0]), 0);
+  expect('laço entre grupos é impossível', late((await mix(p => { const [a, b] = [addBus(p, 'a')!, addBus(p, 'b')!]; a.out = b.id; b.out = a.id; p.tracks[0].out = a.id; }))[0]), 1);
+  expect('fase invertida cancela', late((await mix(p => { p.tracks[1].flip = true; }, pair))[0]), 0);
+  const mono = await mix(p => { p.tracks[0].width = 0; }, [[440, 0]]);
+  expect('largura zero reparte igual', late(mono[0]), 0.5); expect('largura zero reparte igual (direita)', late(mono[1]), 0.5);
+  const duck = (p: Project) => { p.tracks[1].duck = { by: p.tracks[0].id, threshold: -30, depth: 20, attack: 0.01, release: 0.1 }; p.tracks[0].out = addBus(p, 'mudo')!.id; p.buses[0].muted = true; };
+  expect('abaixa quando o outro soa', late((await mix(duck, pair))[0]), 0.1);
+  expect('não abaixa quando o outro cala', late((await mix(duck, [[0, 0], [440, 440]]))[0]), 1);
+  const moved = (await mix(p => { const c = p.tracks[0]; toggleAutomation(c, 'volume', 0); setLevel(c, 'volume', 0.5, 0); }))[0];
+  expect('movimento gravado: meio do caminho', rms(moved.subarray(RATE * 0.24, RATE * 0.26)), 0.5, 0.03); expect('movimento gravado: fim', late(moved), 0);
+  const eq = (over: Record<number, number>) => { const e = makeAudioEffect('eq-free'); for (const [k, v] of Object.entries(over)) e.values[+k] = v; return e; };
+  expect('equalizador livre neutro', late((await mix(p => { p.tracks[0].audio = [eq({})]; }))[0]), 1, 1e-3);
+  expect('faixa de +6 dB', late((await mix(p => { p.tracks[0].audio = [eq({ 1: 0, 2: 440, 3: 6 })]; }))[0]), 1.995);
+  // Só as laterais cortadas: o que é igual nos dois lados fica inteiro, o que é oposto some.
+  const sides = eq({ 1: 6, 2: 100, 5: 2 });
+  expect('corte das laterais poupa o centro', late((await mix(p => { p.tracks[0].audio = [sides]; }))[0]), 1);
+  const half = await mix(p => { p.tracks[0].audio = [sides]; }, [[440, 0]]);
+  expect('corte das laterais fecha o estéreo', late(half[0]) - late(half[1]), 0, 0.02);
+  return problems;
+}
+
 Object.assign(window, { bench: {
+  desk,
   part: PART,
   count: () => ({ effects: AUDIO_EFFECTS.length, runaways: AUDIO_EFFECTS.length, presets: AUDIO_PRESETS.length }),
   effects: (from: number) => all(AUDIO_EFFECTS, from, async e => {

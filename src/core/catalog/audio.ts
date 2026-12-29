@@ -1,5 +1,5 @@
 // Catálogo dos efeitos de som: os essenciais ficam aqui; os de estúdio, em audio-studio.ts.
-import { MIX, au, bell, db, high, hz, low, ms, pass, pc, steep, type AudioType, type Stage } from './audio-define';
+import { BAND_PLACES, BAND_SHAPES, FREE_BANDS, FREE_STRIDE, MIX, au, bell, db, freeBand, high, hz, low, ms, pass, pc, steep, type AudioType, type Stage } from './audio-define';
 import { AUDIO_STUDIO } from './audio-studio';
 import { u } from './define';
 
@@ -9,6 +9,8 @@ export const GRAPHIC_BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16_
 /** Faixas do equalizador paramétrico: frequência, ganho e largura de cada uma, nesta ordem. */
 export const PARAMETRIC_BANDS = [80, 250, 800, 2500, 6000, 12_000];
 
+const FREE_START = [60, 150, 3000, 10_000, 400, 800, 1500, 2200, 4500, 6500, 8000, 14_000];
+
 const BASE: AudioType[] = [
   au('Equalizador', 'eq-parametric', 'Equalizador paramétrico', [
     ...PARAMETRIC_BANDS.flatMap((f, i) => [hz(`Frequência ${i + 1}`, f, 20, 20_000), db(`Ganho ${i + 1}`, 0), u('', `Largura ${i + 1}`, 1, 0.1, 12)]),
@@ -17,6 +19,12 @@ const BASE: AudioType[] = [
     ...PARAMETRIC_BANDS.map((_, i) => i === 0 ? low(v[0], v[1]) : i === 5 ? high(v[15], v[16]) : bell(v[i * 3], v[i * 3 + 1], v[i * 3 + 2])),
     ...(v[18] > 20.5 ? [pass('highpass', v[18])] : []), ...(v[19] < 19_990 ? [pass('lowpass', v[19])] : []),
   ]),
+  au('Equalizador', 'eq-free', 'Equalizador livre (12 faixas)', Array.from({ length: FREE_BANDS }, (_, i) => [
+    { label: `Faixa ${i + 1}`, initial: i < 4 ? 1 : 0, min: 0, max: 1, steps: ['Desligada', 'Ligada'] },
+    { label: 'Formato', initial: [1, 0, 0, 2][i] ?? 0, min: 0, max: BAND_SHAPES.length - 1, steps: [...BAND_SHAPES] },
+    hz('Frequência', FREE_START[i], 20, 20_000), db('Ganho', 0, -30, 30), u('', 'Largura', 1, 0.1, 30),
+    { label: 'Lugar', initial: 0, min: 0, max: 2, steps: [...BAND_PLACES] },
+  ]).flat(), v => Array.from({ length: FREE_BANDS }, (_, i) => freeBand(v.slice(i * FREE_STRIDE, (i + 1) * FREE_STRIDE))).flat()),
   au('Equalizador', 'eq-graphic', 'Equalizador gráfico de 10 faixas', GRAPHIC_BANDS.map(f => db(f < 1000 ? `${f} Hz` : `${f / 1000} kHz`, 0, -15, 15)),
     v => GRAPHIC_BANDS.map((f, i) => bell(f, v[i], 1.41))),
   au('Equalizador', 'eq-tilt', 'Inclinação de timbre', [db('Escuro ou claro', 0, -12, 12), hz('Centro', 900, 200, 4000)], v => [low(v[1], -v[0]), high(v[1], v[0])]),

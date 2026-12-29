@@ -121,14 +121,32 @@ export interface Clip {
   linked: boolean;
 }
 
-/** Canal da mesa de som: o de uma trilha ou o geral. */
-export interface Channel { volume: number; pan: number; audio: Effect[] }
+/** Cópia do som de um canal para um grupo. `pre`: antes do volume do canal, então não muda com ele. */
+export interface Send { to: string; level: number; pre: boolean }
+/** Abaixa este canal enquanto a trilha `by` soa. Limiar e redução em decibéis, tempos em segundos. */
+export interface Duck { by: string; threshold: number; depth: number; attack: number; release: number }
+export const AUTOMATED = ['volume', 'pan'] as const;
+export type Automated = (typeof AUTOMATED)[number];
+/** Canal da mesa de som: o de uma trilha, de um grupo ou o geral. */
+export interface Channel {
+  volume: number; pan: number; audio: Effect[];
+  /** Abertura do estéreo: 0 deixa mono, 1 não muda, 2 abre ao máximo. */
+  width: number;
+  /** Inverte a onda, para casar microfones que se cancelam. */
+  flip: boolean;
+  /** Grupo que recebe este som; vazio vai direto para o geral. */
+  out: string; sends: Send[]; duck: Duck | null;
+  /** Movimentos gravados, no tempo do projeto. */
+  keys: Partial<Record<Automated, Keyframe[]>>;
+}
+/** Grupo da mesa: junta canais ou recebe envios, como o retorno de uma reverberação. */
+export interface Bus extends Channel { id: string; name: string; muted: boolean }
 /** `solo`: enquanto alguma trilha estiver em solo, só as marcadas são ouvidas. */
 export interface Track extends Channel { id: string; kind: TrackKind; name: string; muted: boolean; hidden: boolean; solo: boolean; clips: Clip[] }
 
 export interface Project {
   name: string; width: number; height: number; fps: number;
-  media: Media[]; markers: number[]; master: Channel;
+  media: Media[]; markers: number[]; master: Channel; buses: Bus[];
   /** Na ordem da tela: vídeo de cima para baixo, principal, áudio. */
   tracks: Track[];
   /** Roteiro, planos e equipe, quando o projeto é um filme. */

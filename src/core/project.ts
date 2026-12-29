@@ -1,4 +1,4 @@
-import type { Channel, ChromaKey, Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
+import type { Bus, Channel, ChromaKey, Clip, ColorNode, Curves, Media, Project, Side, Track, TrackKind, Window } from './types';
 
 export const MIN_DURATION = 0.1;
 export const STILL_DURATION = 4;
@@ -23,14 +23,15 @@ export const makeNode = (name = 'Nó 1'): ColorNode => ({
 });
 
 export const neutralKey = (): ChromaKey => ({ on: false, mode: 'color', color: '#00b140', similarity: 0.3, softness: 0.15, spill: 1, shrink: 0, smooth: 0 });
-export const makeChannel = (): Channel => ({ volume: 1, pan: 0, audio: [] });
+export const makeChannel = (): Channel => ({ volume: 1, pan: 0, audio: [], width: 1, flip: false, out: '', sends: [], duck: null, keys: {} });
+export const makeBus = (name: string): Bus => ({ id: uid(), name, muted: false, ...makeChannel() });
 export const makeTrack = (kind: TrackKind, name: string): Track =>
   ({ id: uid(), kind, name, muted: false, hidden: false, solo: false, ...makeChannel(), clips: [] });
 /** Leva em conta o silêncio e o solo de todas as trilhas. */
 export const isHeard = (p: Project, t: Track) => !t.muted && (t.solo || !p.tracks.some(x => x.solo));
 
 export const newProject = (): Project => ({
-  name: 'Projeto sem título', width: 1920, height: 1080, fps: 30, media: [], markers: [], master: makeChannel(),
+  name: 'Projeto sem título', width: 1920, height: 1080, fps: 30, media: [], markers: [], master: makeChannel(), buses: [],
   tracks: [makeTrack('video', 'Vídeo 2'), makeTrack('main', 'Principal'), makeTrack('audio', 'Áudio 1')],
 });
 

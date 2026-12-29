@@ -14,7 +14,8 @@ import { Fields, decibels, degrees, percent, seconds, signed, type Range } from 
 import { openGallery } from './gallery';
 import { icon } from './icons';
 import { chromaFields } from './chroma';
-import { MASTER, channelOf } from './mixer';
+import { MASTER, channelOf } from '../core/desk';
+import { ChannelPanel } from './channel-panel';
 import { ScenePage } from './scene-page';
 import { SoundRack } from './sound-rack';
 import { CURVE_LABELS, trackName } from './timeline';
@@ -50,6 +51,7 @@ export class Inspector {
 
   private scenePage: ScenePage;
   readonly rack: SoundRack;
+  private channels: ChannelPanel;
   private focus: Focus = 'clip';
   private lastClip = '';
   /** Canal da mesa em edição; null mostra o clipe selecionado. */
@@ -60,6 +62,7 @@ export class Inspector {
     this.fields = new Fields(store, selected);
     this.scenePage = new ScenePage(this.fields, () => this.render(), id => renderer.scenes?.actionsOf(id) ?? []);
     this.rack = new SoundRack(store, this.fields);
+    this.channels = new ChannelPanel(store, this.fields, time);
     this.colorPage = new ColorPage(this.fields, scopes, renderer, () => { this.render(); this.refreshView(); });
   }
 
@@ -78,9 +81,9 @@ export class Inspector {
     const p = this.store.project, clip = found && mediaOf(p, activeSide(found.clip))?.hasAudio ? found.clip : null;
     if (this.channel && !channelOf(p, this.channel)) this.channel = null;
     const id = this.channel;
-    const pick = this.fields.select(id ?? '', { '': clip ? 'Clipe selecionado' : 'Nenhum clipe', ...Object.fromEntries(p.tracks.map(t => [t.id, trackName(t)])), [MASTER]: 'Geral' }, v => { this.channel = v || null; this.render(); });
+    const pick = this.fields.select(id ?? '', { '': clip ? 'Clipe selecionado' : 'Nenhum clipe', ...Object.fromEntries([...p.tracks.map(t => [t.id, trackName(t)]), ...p.buses.map(b => [b.id, b.name])]), [MASTER]: 'Geral' }, v => { this.channel = v || null; this.render(); });
     pick.setAttribute('aria-label', tr('Canal'));
-    const body = id ? this.rack.render(channelOf(p, id)!.audio, q => channelOf(q, id)?.audio ?? null)
+    const body = id ? [...this.channels.render(id), ...this.rack.render(channelOf(p, id)!.audio, q => channelOf(q, id)?.audio ?? null)]
       : found && clip ? this.soundPage({ ...found, side: activeSide(clip), media: mediaOf(p, activeSide(clip)) }) : [h('p', { className: 'empty' }, tr('Clique num clipe com som ou no nome de um canal da mesa.'))];
     return [this.fields.row('Tratar', pick), ...body];
   }

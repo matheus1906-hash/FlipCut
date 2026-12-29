@@ -277,9 +277,13 @@ progress { width: 100%; height: 8px; }
 .desk-part h2 { font-size: 12px; font-weight: 600; margin: -10px -12px 10px; padding: 5px 12px; color: var(--text); background: var(--strip); border-bottom: 1px solid var(--seam); }
 #desk .wheels { margin: 4px 0; } #desk .disc { width: min(120px, 100%); } #desk .curve { height: 158px; }
 .mixer { display: flex; gap: 1px; padding: 1px; overflow-x: auto; flex: 1; }
-.strip { width: 84px; flex: none; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 5px; padding: 6px; background: var(--strip); justify-items: center; border: 1px solid transparent; }
-.strip.chosen { border-color: var(--b); } .strip.master { background: #2b2b31; }
+.strip { flex: 1 0 96px; max-width: 150px; min-width: 0; display: grid; grid-template-rows: auto auto auto auto minmax(60px, 1fr) auto auto; gap: 5px; padding: 6px; background: var(--strip); justify-items: center; border: 1px solid transparent; }
+.strip.chosen { border-color: var(--b); } .strip.master { background: #2b2b31; } .strip.bus { background: #22292e; }
 .strip-name { width: 100%; padding: 3px 4px; font-size: 12px; background: transparent; overflow: hidden; } .strip-name small { color: var(--b); }
+.inserts { width: 100%; display: flex; flex-direction: column; gap: 2px; } .inserts button { width: 100%; display: block; padding: 1px 5px; font-size: 10.5px; line-height: 15px; border-radius: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); background: var(--bg); } .inserts [aria-pressed=true] { color: var(--b); } .inserts small, .route { font-size: 10.5px; color: var(--dim); }
+.route { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 14px; }
+.new-bus { flex: none; width: 58px; flex-direction: column; font-size: 11.5px; color: var(--dim); background: transparent; border: 1px dashed var(--seam); border-radius: 7px; margin: 6px 4px; }
+.recorded { accent-color: #ff6b61; }
 .pan { width: 100%; margin: 0; }
 .throw { display: flex; gap: 10px; min-height: 0; height: 100%; }
 .fader { writing-mode: vertical-lr; direction: rtl; height: 100% !important; width: 24px; margin: 0; }
@@ -292,7 +296,9 @@ progress { width: 100%; height: 8px; }
 .flag.muted[aria-pressed=true] { background: #c8453b; color: #fff; } .flag.solo[aria-pressed=true] { background: var(--a); color: var(--a-ink); }
 .loudness { display: flex; flex-direction: column; gap: 7px; width: 190px; flex: none; padding: 8px 12px; margin-left: auto; }
 .lufs { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.eq { width: 100%; background: #08090a; border-radius: 7px; display: block; touch-action: none; }
+.eq { position: relative; width: 100%; background: #08090a; border-radius: 7px; display: block; touch-action: none; }
+.eq > * { display: block; width: 100%; height: auto; } .eq-live { position: absolute; inset: 0; pointer-events: none; } .eq-dot { cursor: grab; stroke: transparent; stroke-width: 3; } .eq-dot.chosen, .eq-dot:focus-visible { stroke: #fff; outline: 0; }
+.eq-band { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; } .eq-band select { flex: 1; min-width: 88px; }
 .solids { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; } .solids { flex-direction: column; } .solid { display: flex; gap: 2px; align-items: center; border-radius: 7px; background: var(--bg); border: 1px solid transparent; } .solid.chosen { border-color: var(--side); }
 .solid > button:first-child { flex: 1; background: transparent; justify-content: flex-start; overflow: hidden; } .solid small { color: var(--dim); overflow: hidden; text-overflow: ellipsis; }
 .pictures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }

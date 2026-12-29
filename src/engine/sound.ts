@@ -81,6 +81,19 @@ const BUILD: { [K in Stage['k']]: Builder<K> } = {
       for (const [param, v] of [[node.frequency, next.f], [node.Q, next.q ?? 0.707], [node.gain, next.g ?? 0]] as const) param.setTargetAtTime(v, ctx.currentTime, 0.015);
     } };
   },
+  half(ctx, s) {
+    // Centro = (E + D) / 2, laterais = (E − D) / 2. Só uma das metades passa pelo filtro.
+    const input = new GainNode(ctx, { channelCount: 2, channelCountMode: 'explicit' }), split = new ChannelSplitterNode(ctx, { numberOfOutputs: 2 }), join = new ChannelMergerNode(ctx, { numberOfInputs: 2 });
+    const gain = (v: number) => new GainNode(ctx, { gain: v }), mid = gain(1), side = gain(1);
+    input.connect(split);
+    split.connect(gain(0.5), 0).connect(mid); split.connect(gain(0.5), 1).connect(mid);
+    split.connect(gain(0.5), 0).connect(side); split.connect(gain(-0.5), 1).connect(side);
+    const filter = BUILD.filter(ctx, { ...s, k: 'filter' }, 0), treated = s.half === 'mid' ? mid : side, other = treated === mid ? side : mid;
+    treated.connect(filter.input);
+    const [m, d] = s.half === 'mid' ? [filter.output, other] : [other, filter.output];
+    m.connect(join, 0, 0); m.connect(join, 0, 1); d.connect(join, 0, 0); d.connect(gain(-1)).connect(join, 0, 1);
+    return { input, output: join, tune: next => { if (next.k === 'half') filter.tune!({ ...next, k: 'filter' }); } };
+  },
   gain(ctx, s) {
     const node = new GainNode(ctx, { gain: lin(s.db) });
     return { ...one(node), tune: next => { if (next.k === 'gain') node.gain.setTargetAtTime(lin(next.db), ctx.currentTime, 0.015); } };
@@ -231,7 +244,7 @@ export class Chain {
     const stages = stagesOf(effects);
     const before = this.stages;
     this.stages = stages;
-    const same = stages.length === before.length && stages.every((s, i) => s.k === before[i].k && (s.k !== 'filter' || s.type === (before[i] as typeof s).type));
+    const same = stages.length === before.length && stages.every((s, i) => s.k === before[i].k && (s.k !== 'filter' && s.k !== 'half' || s.type === (before[i] as typeof s).type && (s.k !== 'half' || s.half === (before[i] as typeof s).half)));
     const changed = stages.map((s, i) => !same || JSON.stringify(s) !== JSON.stringify(before[i]));
     if (same && stages.every((_, i) => !changed[i] || this.parts[i].tune)) {
       stages.forEach((s, i) => { if (changed[i]) this.parts[i].tune!(s); });

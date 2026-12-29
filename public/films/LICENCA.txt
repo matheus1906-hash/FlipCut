@@ -1,0 +1,13 @@
+Perfis de cor de filmes
+
+Estes arquivos vêm da "RawTherapee Film Simulation Collection", versão 2015-09-20.
+Autores: Pat David, Pavlov Dmitry e Michael Ezra.
+Fonte: https://rawtherapee.com/shared/HaldCLUT.zip
+Licença: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Mudanças feitas pelo FlipCut: escolha de 169 perfis, redução de cada tabela para 25 x 25 x 25 cores
+e gravação em bytes RGB, com o vermelho variando primeiro. Os arquivos .bin desta pasta continuam sob CC BY-SA 4.0.
+
+As marcas citadas nos nomes servem só para informar qual filme cada perfil imita.
+Nem os autores nem o FlipCut são ligados às empresas donas delas.

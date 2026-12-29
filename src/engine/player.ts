@@ -1,23 +1,23 @@
 import { gainAt, isActive, screensOf, spanSource, spansBetween, layersAt, visualsAt, type Layer, type Span } from '../core/plan';
-import { FRAME_NUDGE, activeSide, clamp, isHeard, isTimed, projectDuration } from '../core/project';
+import { FRAME_NUDGE, activeSide, clamp, isTimed, projectDuration } from '../core/project';
 import { Ahead } from './ahead';
 import { DraftGovernor, QualityGovernor } from '../core/resources';
-import type { Channel, Clip, Effect, Project, Side, Track } from '../core/types';
+import type { Clip, Effect, Project, Side, Track } from '../core/types';
+import { MASTER } from '../core/desk';
 import { connectSound } from './audio';
+import { Desk, deskNeedsWorklet } from './desk';
 import type { Library } from './library';
 import type { Frame, Renderer } from './renderer';
 import { attachScenes, scenesOf } from './scenes';
 import { Chain, needsWorklet, prepareSound, tailOfAll } from './sound';
 
 interface Voice {
-  el: HTMLVideoElement; source: MediaElementAudioSourceNode; gain: GainNode; chain: Chain; bus: Bus; target: number;
+  el: HTMLVideoElement; source: MediaElementAudioSourceNode; gain: GainNode; chain: Chain; track: string; target: number;
   /** Tratamento de som atual e versão do projeto em que foi conferido. */
   sound: string; version: number;
   /** Até quando fica aberta depois de sair de cena, para os ecos terminarem. */
   tail: number; until: number;
 }
-/** Canal da mesa: efeitos, volume, posição e medidor. */
-interface Bus { chain: Chain; gain: GainNode; pan: StereoPannerNode; meter: AnalyserNode; version: number }
 
 const PRELOAD = 2; // segundos de antecedência para preparar o próximo clipe
 const MAX_DRIFT = 0.2;
@@ -25,7 +25,6 @@ const MAX_RATE = 8;
 
 const keyOf = ({ clip, media }: Pick<Span, 'clip' | 'media'>) => `${clip.id}:${clip.active}:${media!.id}`;
 const soundOf = (s: Side) => JSON.stringify([s.voice, s.pan, s.eq]);
-const MASTER = 'master';
 
 /** Reprodução em tempo real para o preview. */
 const READY_LINES = 720;
@@ -56,7 +55,8 @@ export class Player {
   private lastFrame = -1;
   /** Desde quando a tela espera a imagem de um salto; 0 quando não espera. */
   private waitingSince = 0;
-  private buses = new Map<string, Bus>();
+  private desk = new Desk(this.audio, this.audio.destination, { live: true });
+  private deskVersion = -1;
   private version = 0;
   private workletReady = false;
 
@@ -72,18 +72,18 @@ export class Player {
 
   /** Volume de um canal agora, de 0 a 1 por lado; sem `id`, o do som final. */
   meter(id = MASTER): number {
-    const bus = this.buses.get(id);
-    if (!bus) return 0;
-    const samples = new Float32Array(bus.meter.fftSize);
-    bus.meter.getFloatTimeDomainData(samples);
+    const meter = this.desk.meter(id);
+    if (!meter) return 0;
+    const samples = new Float32Array(meter.fftSize);
+    meter.getFloatTimeDomainData(samples);
     return samples.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   }
   /** Espectro do som final, em decibéis. */
   spectrum(id = MASTER): { bins: Float32Array; rate: number } | null {
-    const bus = this.buses.get(id);
-    if (!bus) return null;
-    const bins = new Float32Array(bus.meter.frequencyBinCount);
-    bus.meter.getFloatFrequencyData(bins);
+    const meter = this.desk.meter(id);
+    if (!meter) return null;
+    const bins = new Float32Array(meter.frequencyBinCount);
+    meter.getFloatFrequencyData(bins);
     return { bins, rate: this.audio.sampleRate };
   }
 
@@ -230,9 +230,12 @@ export class Player {
 
   private sync(p: Project, t: number) {
     const used = new Set<string>(), now = performance.now();
-    const master = this.bus(MASTER, p.master, null, true);
+    if (this.deskVersion !== this.version) {
+      this.deskVersion = this.version;
+      if (deskNeedsWorklet(p)) this.wakeWorklet();
+      this.desk.set(p, t, (chain, effects) => this.setEffects(chain, effects), this.workletReady);
+    } else this.desk.follow(p, t);
     for (const track of p.tracks) {
-      const bus = this.bus(track.id, track, master, isHeard(p, track));
       const spans = spansBetween(p, track, t, t + PRELOAD);
       if (track.kind !== 'audio') for (const { side, clip } of spans) this.renderer.warm(side.effects.filter(e => e.on).map(e => e.type), clip.transition?.type);
       for (const span of [...spans, ...spans.flatMap(x => screensOf(p, x))]) {
@@ -244,8 +247,8 @@ export class Player {
         let voice = this.voices.get(key);
         // A cópia leve ficou pronta: troca assim que a reprodução parar.
         if (voice && voice.el.src !== url && !this.playing) { this.close(key, voice); voice = undefined; }
-        voice ??= this.open(key, url, bus);
-        if (voice.version !== this.version || voice.bus !== bus) this.shape(voice, span.side, bus);
+        voice ??= this.open(key, url, track.id);
+        if (voice.version !== this.version || voice.track !== track.id) this.shape(voice, span.side, track.id);
         voice.until = this.playing ? now + voice.tail * 1000 : 0;
         this.drive(voice, track, span, t);
       }
@@ -253,7 +256,6 @@ export class Player {
     for (const [key, voice] of this.voices) if (!used.has(key)) {
       if (this.playing && now < voice.until) { voice.gain.gain.value = 0; if (!voice.el.paused) voice.el.pause(); } else this.close(key, voice);
     }
-    for (const [id, bus] of this.buses) if (id !== MASTER && !p.tracks.some(x => x.id === id)) { bus.chain.close(); bus.meter.disconnect(); this.buses.delete(id); }
   }
 
   /** Leva o elemento de mídia ao ponto certo, tocando ou parado. */
@@ -273,33 +275,20 @@ export class Player {
     if (!v.el.seeking && v.target !== wanted) { v.target = wanted; v.el.currentTime = wanted + FRAME_NUDGE; }
   }
 
-  private bus(id: string, channel: Channel, to: Bus | null, heard: boolean): Bus {
-    let bus = this.buses.get(id);
-    if (!bus) {
-      const chain = new Chain(this.audio), gain = new GainNode(this.audio), pan = new StereoPannerNode(this.audio), meter = new AnalyserNode(this.audio, { fftSize: 2048, smoothingTimeConstant: 0.75 });
-      chain.output.connect(gain).connect(pan).connect(meter).connect(to ? to.chain.input : this.audio.destination);
-      bus = { chain, gain, pan, meter, version: -1 };
-      this.buses.set(id, bus);
-    }
-    if (bus.version !== this.version) {
-      bus.version = this.version;
-      bus.gain.gain.setTargetAtTime(heard ? channel.volume : 0, this.audio.currentTime, 0.015);
-      bus.pan.pan.setTargetAtTime(channel.pan, this.audio.currentTime, 0.015);
-      this.setEffects(bus.chain, channel.audio);
-    }
-    return bus;
-  }
-
   private setEffects(chain: Chain, effects: Effect[]) {
     if (needsWorklet(effects) && !this.workletReady) {
-      // Só na primeira vez que um efeito precisa: até lá toca sem ele.
-      void prepareSound(this.audio).then(() => { if (!this.workletReady) { this.workletReady = true; this.changed(); } }, e => this.onProblem(e));
+      this.wakeWorklet();
       return;
     }
     chain.set(effects);
   }
 
-  private open(key: string, url: string, bus: Bus): Voice {
+  /** Só na primeira vez que um efeito precisa: até lá toca sem ele. */
+  private wakeWorklet() {
+    if (!this.workletReady) void prepareSound(this.audio).then(() => { if (!this.workletReady) { this.workletReady = true; this.changed(); } }, e => this.onProblem(e));
+  }
+
+  private open(key: string, url: string, track: string): Voice {
     const el = document.createElement('video');
     el.preload = 'auto'; el.playsInline = true; el.preservesPitch = false;
     el.onseeked = el.onloadeddata = () => this.refresh();
@@ -307,21 +296,21 @@ export class Player {
     const source = this.audio.createMediaElementSource(el);
     const gain = new GainNode(this.audio, { gain: 0 }), chain = new Chain(this.audio);
     source.connect(gain).connect(chain.input);
-    chain.output.connect(bus.chain.input);
-    const voice: Voice = { sound: '', version: -1, el, source, gain, chain, bus, target: NaN, tail: 0, until: 0 };
+    chain.output.connect(this.desk.input(track));
+    const voice: Voice = { sound: '', version: -1, el, source, gain, chain, track, target: NaN, tail: 0, until: 0 };
     this.voices.set(key, voice);
     return voice;
   }
 
   /** Refaz o caminho do som só no que mudou. */
-  private shape(v: Voice, side: Side, bus: Bus) {
+  private shape(v: Voice, side: Side, track: string) {
     v.version = this.version;
     v.tail = tailOfAll(side.audio);
     this.setEffects(v.chain, side.audio);
-    if (v.bus !== bus) {
-      v.bus = bus;
+    if (v.track !== track) {
+      v.track = track;
       v.chain.output.disconnect();
-      v.chain.output.connect(bus.chain.input);
+      v.chain.output.connect(this.desk.input(track));
     }
     const sound = soundOf(side);
     if (v.sound === sound) return;
@@ -336,8 +325,7 @@ export class Player {
     this.gone = true;
     this.ahead.pause();
     for (const [key, voice] of this.voices) this.close(key, voice);
-    for (const bus of this.buses.values()) bus.chain.close();
-    this.buses.clear();
+    this.desk.close();
     void this.audio.close();
   }
   private gone = false;

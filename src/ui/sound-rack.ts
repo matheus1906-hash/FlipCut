@@ -5,12 +5,10 @@ import type { Effect, Project } from '../core/types';
 import { tr } from '../i18n';
 import { h } from './dom';
 import { effectCard } from './effects-page';
-import { eqEditor, type EqEditor } from './eq-editor';
+import { drawnValues, eqEditor, hasEditor, type EqEditor } from './eq-editor';
 import type { Fields } from './fields';
 import { openGallery } from './gallery';
 import { icon } from './icons';
-
-const PARAMETRIC = 'eq-parametric';
 
 /** Fila de efeitos de som de um clipe, de uma trilha ou do som geral. */
 export class SoundRack {
@@ -36,13 +34,11 @@ export class SoundRack {
   private card(e: Effect, i: number, count: number, live: (fn: (l: Effect[]) => void) => void, change: (fn: (l: Effect[]) => void) => void) {
     const type: AudioType | undefined = audioById(e.type);
     const extra: Node[] = [];
-    if (e.type === PARAMETRIC) {
-      const editor = eqEditor(e.values, v => live(l => { l[i].values = v; }), () => this.store.commit());
+    if (hasEditor(e.type)) {
+      const editor = eqEditor(e.type, e.values, v => live(l => { l[i].values = v; }), () => this.store.commit());
       this.editors.push(editor);
       extra.push(editor.root);
     }
-    // No equalizador, os seis pontos já mostram frequência, ganho e largura; sobram os cortes.
-    const from = e.type === PARAMETRIC ? 18 : 0;
-    return effectCard(this.fields, { effect: e, index: i, count, label: type?.label ?? null, params: type?.params ?? [], from, extra, live, change });
+    return effectCard(this.fields, { effect: e, index: i, count, label: type?.label ?? null, params: type?.params ?? [], from: drawnValues(e.type), extra, live, change });
   }
 }

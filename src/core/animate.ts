@@ -11,9 +11,11 @@ const EASING: Record<Ease, (k: number) => number> = {
 };
 
 /** Valor da propriedade em `t` segundos após o início do clipe. */
-export function valueAt(s: Side, prop: AnimatedProp, t: number): number {
-  const keys = s.keys[prop];
-  if (!keys?.length) return s[prop];
+export const valueAt = (s: Side, prop: AnimatedProp, t: number): number => keyedAt(s.keys[prop], s[prop], t);
+
+/** Valor de uma lista de keyframes em `t`; sem keyframes, `still`. */
+export function keyedAt(keys: Keyframe[] | undefined, still: number, t: number): number {
+  if (!keys?.length) return still;
   const next = keys.findIndex(k => k.t > t);
   if (next === 0) return keys[0].v;
   if (next < 0) return keys[keys.length - 1].v;
