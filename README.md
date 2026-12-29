@@ -10,8 +10,8 @@
 
 ## Veja em ação
 
-<a href="docs/imagens/flipcut.mp4"><img src="docs/imagens/flipcut.webp" alt="O FlipCut em uso: linha do tempo, transições, cor, som, 3D e modelos" width="100%"></a>
-<p align="center"><a href="docs/imagens/flipcut.mp4"><b>▶ Assistir com som</b></a></p>
+<a href="https://cdn.jsdelivr.net/gh/matheus1906-hash/FlipCut@main/docs/imagens/flipcut.mp4"><img src="docs/imagens/flipcut.webp" alt="O FlipCut em uso: linha do tempo, transições, cor, som, 3D e modelos" width="100%"></a>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/matheus1906-hash/FlipCut@main/docs/imagens/flipcut.mp4"><b>▶ Assistir com som</b></a></p>
 
 ## A montagem segue a sua mão
 
