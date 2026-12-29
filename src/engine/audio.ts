@@ -8,6 +8,7 @@ export const SAMPLE_RATE = 48_000;
 /** Aquecimento do compressor antes de cada bloco, descartado na saída. */
 const PREROLL = 0.5;
 const MAX_PREROLL = 12;
+const SHORT_BLOCK = 5, LONG_BLOCK = 24; // segundos
 const CURVE_RATE = 100;
 
 export type SoundSettings = Pick<Side, 'voice' | 'pan' | 'eq'>;
@@ -50,6 +51,9 @@ export class AudioMixer {
     const longest = (chains: typeof clips) => Math.max(0, ...chains.map(tailOfAll));
     this.preroll = Math.min(MAX_PREROLL, Math.max(PREROLL, longest(clips) + longest(channels) + tailOfAll(p.master.audio)));
   }
+
+  /** Quanto misturar por vez. Com ecos longos, blocos curtos passariam mais tempo recalculando o que já soou. */
+  get block() { return Math.min(LONG_BLOCK, Math.max(SHORT_BLOCK, Math.ceil(this.preroll * 2))); }
 
   async render(from: number, to: number): Promise<AudioBuffer> {
     const start = Math.max(0, from - this.preroll);

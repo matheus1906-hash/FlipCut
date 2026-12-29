@@ -14,7 +14,8 @@ export interface ExportOptions { format: Format; shortSide: number; frameRate: n
 export interface Range { from: number; to: number }
 export interface ExportProgress { ratio: number; workers: number; speed: number; hardware: boolean }
 
-const AUDIO_BLOCK = 5; // segundos
+/** Sem imagem para dividir a máquina, dá para misturar vários blocos de som juntos. */
+const SOUND_AHEAD = 3;
 
 /** Abre cada mídia uma única vez durante a exportação. */
 class Sources {
@@ -54,18 +55,18 @@ export async function exportProject(project: Project, lib: Library, o: ExportOpt
   const size = outputSize(project, o.shortSide);
   const workers = o.format.video ? workersFor(budget, size.width, size.height) : 1;
   const hardware = !!o.format.video && o.encoder === 'auto' && await hasHardwareEncoder(o.format.video, size, o.frameRate);
-  try { return await run(project, lib, o, workers, hardware, await openFile(), onProgress, signal); } catch (e) {
+  try { return await run(project, lib, o, workers, budget, hardware, await openFile(), onProgress, signal); } catch (e) {
     if (!o.format.video || workers === 1 && !hardware || signal.aborted) throw e;
     // Último recurso: sem a gravação da placa e com metade dos processos.
     console.warn('A exportação falhou; repetindo de um jeito mais simples.', e);
-    return run(project, lib, o, Math.ceil(workers / 2), false, await openFile(), onProgress, signal);
+    return run(project, lib, o, Math.ceil(workers / 2), budget, false, await openFile(), onProgress, signal);
   }
 }
 
 /** Primeiro quadro que já mostra o que começa em `t`: o anterior ainda é do clipe de antes. */
 export const frameFrom = (t: number, fps: number) => Math.max(0, Math.ceil(t * fps - 1e-3));
 
-async function run(project: Project, lib: Library, o: ExportOptions, workers: number, hardware: boolean, file: WritableStream | null,
+async function run(project: Project, lib: Library, o: ExportOptions, workers: number, budget: Budget, hardware: boolean, file: WritableStream | null,
   onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<Blob | null> {
   const p = { ...project, fps: o.frameRate };
   const end = projectDuration(p);
@@ -98,18 +99,21 @@ async function run(project: Project, lib: Library, o: ExportOptions, workers: nu
       await video.add(new EncodedPacket(packet.data, packet.type, packet.timestamp - start, packet.duration), written++ ? undefined : { decoderConfig: config! });
     }
   };
-  const mix = (from: number) => { const block = mixer.render(start + from, start + Math.min(duration, from + AUDIO_BLOCK)); block.catch(() => {}); return block; };
+  const blocks = Math.ceil(duration / mixer.block - 1e-6), edge = (i: number) => Math.min(duration, i * mixer.block);
+  const mixing: Promise<AudioBuffer>[] = [];
+  let asked = 0;
+  const mixUntil = (last: number) => {
+    for (; asked < Math.min(blocks, last); asked++) { const block = mixer.render(start + edge(asked), start + edge(asked + 1)); block.catch(() => {}); mixing.push(block); }
+  };
 
   try {
     await output.start();
-    // O som do bloco seguinte é preparado enquanto o vídeo deste termina.
-    let block = mix(0);
-    for (let from = 0; from < duration; from += AUDIO_BLOCK) {
-      const until = Math.min(duration, from + AUDIO_BLOCK);
+    for (let i = 0; i < blocks; i++) {
+      const until = edge(i + 1);
       signal.throwIfAborted();
-      const ready = await block;
-      if (until < duration) block = mix(until);
-      await audio.add(ready);
+      // O som dos blocos seguintes é preparado enquanto o vídeo deste termina.
+      mixUntil(i + 1 + (video ? 1 : Math.min(SOUND_AHEAD, Math.max(1, budget.usableCores - 1))));
+      await audio.add(await mixing.shift()!);
       await writeVideo(until);
       if (!video) onProgress({ ratio: until / duration, workers: 1, speed: 0, hardware });
     }
