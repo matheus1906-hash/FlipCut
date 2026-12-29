@@ -6,6 +6,7 @@ import { closeInSteps } from './closing';
 import { Clouds } from './clouds';
 import { CONTENT_SECURITY_POLICY, ISOLATION, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
 import { serve, type Services } from './services';
+import { isWrongVersion, textFor } from './translated';
 import { Updater } from './update';
 
 const ROOT = join(__dirname, '..', 'dist');
@@ -87,6 +88,14 @@ function openWindow() {
   return window;
 }
 
+const DOWNLOADS = 'https://github.com/matheus1906-hash/FlipCut/releases/latest';
+/** Não segura a abertura: a pessoa pode ignorar o aviso e continuar. */
+async function warnWrongVersion() {
+  const [message, detail, download, keep] = textFor(app.getLocale());
+  const { response } = await dialog.showMessageBox({ type: 'warning', message, detail, buttons: [download, keep], defaultId: 0, cancelId: 1 });
+  if (response === 0) await shell.openExternal(DOWNLOADS);
+}
+
 function setMenu() {
   // No Mac, copiar e colar em campos de texto dependem deste menu.
   Menu.setApplicationMenu(process.platform === 'darwin'
@@ -106,5 +115,6 @@ if (app.requestSingleInstanceLock()) {
     lockDown();
     serveApp();
     openWindow();
+    if (isWrongVersion(process.platform, app.runningUnderARM64Translation)) void warnWrongVersion();
   });
 } else app.quit();
