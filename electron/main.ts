@@ -90,7 +90,7 @@ function openWindow() {
 function setMenu() {
   // No Mac, copiar e colar em campos de texto dependem deste menu.
   Menu.setApplicationMenu(process.platform === 'darwin'
-    ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]) : null);
+    ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'togglefullscreen' }, { type: 'separator' }, { role: 'front' }] }]) : null);
 }
 
 if (app.requestSingleInstanceLock()) {

@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { chmod, copyFile, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { download, readText, request, type Fetch } from './net';
+import { download, matches, readText, request, type Fetch } from './net';
 
 const FEED = 'https://api.github.com/repos/matheus1906-hash/FlipCut/releases/latest';
 const DOWNLOADS = 'https://github.com/matheus1906-hash/FlipCut/releases/download/';
@@ -83,6 +83,13 @@ export class Updater {
   async install() {
     if (this.status.state !== 'ready' || !this.file) throw new Error('nenhuma atualização pronta');
     const { place, file } = this;
+    // Entre baixar e instalar podem passar horas: outro programa pode ter trocado o arquivo nesse meio-tempo.
+    if (!this.release || !await matches(file, this.release.sha256)) {
+      await rm(file, { force: true });
+      this.file = '';
+      this.status = { ...this.status, state: 'error', error: 'o arquivo baixado não confere com o oficial' };
+      throw new Error(this.status.error);
+    }
     switch (kindOf(place)) {
       case 'exe': spawn(file, ['--updated', '/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref(); place.quit(); break;
       case 'AppImage': {

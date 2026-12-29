@@ -8,9 +8,10 @@ export interface Command {
   keys?: string[]; icon?: IconName; enabled?: () => boolean;
 }
 
-const MAC = navigator.platform.startsWith('Mac');
+/** O teclado do MacBook não tem Home, End nem Del. */
+export const MAC = navigator.platform.startsWith('Mac');
 const KEY_NAMES: Record<string, string> = {
-  mod: MAC ? '⌘' : 'Ctrl', shift: 'Shift', space: 'Espaço', arrowleft: '←', arrowright: '→', delete: 'Del', home: 'Home', end: 'End',
+  mod: MAC ? '⌘' : 'Ctrl', shift: MAC ? '⇧' : 'Shift', space: 'Espaço', arrowleft: '←', arrowright: '→', delete: 'Del', backspace: '⌫', home: 'Home', end: 'End',
 };
 export const showKeys = (combo: string) => combo.split('+').map(k => tr(KEY_NAMES[k] ?? k.toUpperCase())).join(' ');
 

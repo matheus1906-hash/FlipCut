@@ -54,6 +54,15 @@ describe('atualização', () => {
     await expect(u.install()).rejects.toThrow('nenhuma atualização pronta');
     expect(p.quit).not.toHaveBeenCalled();
   });
+  it('confere de novo na hora de instalar: arquivo trocado no disco não é aberto', async () => {
+    const p = place(), u = new Updater(p, server(release()));
+    await u.check(); await u.download();
+    writeFileSync(join(p.folder, name), 'trocado por outro programa');
+    await expect(u.install()).rejects.toThrow('não confere com o oficial');
+    expect(p.quit).not.toHaveBeenCalled();
+    expect(readdirSync(p.folder)).toEqual([]);
+    await u.download(); expect(u.status.state).toBe('ready'); // dá para tentar de novo
+  });
   it.skipIf(process.platform === 'win32')('troca o AppImage de uma vez e reinicia', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'app-')), appImage = join(dir, 'FlipCut.AppImage'), script = Buffer.from(`#!/bin/sh\necho ok > "${join(dir, 'abriu')}"\n`), linux = 'FlipCut-9.0.0-linux-x86_64.AppImage';
     writeFileSync(appImage, 'velho');

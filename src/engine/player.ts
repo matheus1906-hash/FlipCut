@@ -1,4 +1,4 @@
-import { gainAt, isActive, screensOf, spanSource, spansBetween, visualsAt, type Layer, type Span } from '../core/plan';
+import { gainAt, isActive, screensOf, spanSource, spansBetween, layersAt, visualsAt, type Layer, type Span } from '../core/plan';
 import { FRAME_NUDGE, activeSide, clamp, isHeard, isTimed, projectDuration } from '../core/project';
 import { Ahead } from './ahead';
 import { DraftGovernor, QualityGovernor } from '../core/resources';
@@ -30,6 +30,9 @@ const MASTER = 'master';
 /** Reprodução em tempo real para o preview. */
 const READY_LINES = 720;
 
+/** Milissegundos que a imagem anterior fica na tela enquanto a nova não chega. */
+const PATIENCE = 1500;
+
 export class Player {
   time = 0;
   /** 0 parado; negativo volta; acima de 1 acelera (J, K, L). */
@@ -51,6 +54,8 @@ export class Player {
   private governor = new QualityGovernor(1);
   private fixedQuality: number | null = null;
   private lastFrame = -1;
+  /** Desde quando a tela espera a imagem de um salto; 0 quando não espera. */
+  private waitingSince = 0;
   private buses = new Map<string, Bus>();
   private version = 0;
   private workletReady = false;
@@ -167,6 +172,7 @@ export class Player {
     const start = performance.now();
     const ready = this.renderer.comparing ? null : this.ahead.frame(index);
     if (ready) { this.renderer.showReady(ready); this.shown = ''; this.lastFrame = index; return; }
+    if (this.waiting(p, t)) return;
     this.draw(p, t);
     this.lastFrame = index;
     const budget = 1000 / p.fps;
@@ -179,10 +185,18 @@ export class Player {
     const scale = this.live ? this.draft.scale : 1;
     const wanted = JSON.stringify([p.width, p.height, scale, visualsAt(p, t)]);
     if (wanted === this.shown) return;
-    if (this.renderer.busy) { this.request(); return; }
+    if (this.renderer.busy || this.waiting(p, t)) { this.request(); return; }
     this.draft.report(this.live, performance.now());
     this.shown = wanted;
     this.draw(p, t, scale);
+  }
+
+  /** Depois de um salto o vídeo leva um instante para chegar: até lá fica a imagem anterior, em vez de piscar em preto. */
+  private waiting(p: Project, t: number) {
+    const late = layersAt(p, t).some(l => { const el = l.media && this.voices.get(keyOf(l))?.el; return el && l.media!.kind === 'video' && !el.error && el.readyState < 2; });
+    if (!late) { this.waitingSince = 0; return false; }
+    this.waitingSince ||= performance.now();
+    return performance.now() - this.waitingSince < PATIENCE;
   }
 
   private draw(p: Project, t: number, scale = 1) {

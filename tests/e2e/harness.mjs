@@ -31,7 +31,7 @@ export function editor(page, { home = false } = {}) {
       const before = await page.locator('.card').count();
       await page.setInputFiles('#file', names.map(fixture));
       const media = names.filter(n => !/ruim|\.srt/.test(n)).length;
-      await page.waitForFunction(n => document.querySelectorAll('.card').length === n, before + media);
+      await page.waitForFunction(n => document.querySelectorAll('.card').length === n, before + media, { timeout: 30_000 }); // servidores cheios demoram na primeira importação
     },
     card: name => page.locator('.card', { hasText: name }),
     clip: (kind, i) => page.locator(`.lane.${kind} .clip`).nth(i),

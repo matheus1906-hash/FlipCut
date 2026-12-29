@@ -24,7 +24,7 @@ import { isHeavy } from '../engine/proxies';
 import { Renderer } from '../engine/renderer';
 import * as projects from '../engine/projects';
 import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
-import { Commands, openPalette, type Command } from './commands';
+import { MAC, Commands, openPalette, type Command } from './commands';
 import { $, download, formatTime, h, messageOf, safeFileName, toast } from './dom';
 import { redraw } from './redraw';
 import { backdropOf } from './chroma';
@@ -58,6 +58,8 @@ import { Scopes } from './scopes';
 import { Timeline } from './timeline';
 
 const SAVE_DELAY = 400;
+/** Arquivos religados ao mesmo tempo. */
+const RELINK_AT_ONCE = 6;
 const PROJECT_LIMIT = 100 * 1024 * 1024;
 
 class App {
@@ -395,7 +397,9 @@ class App {
   }
 
   private warnMissing(missing: Media[]) {
-    if (missing.length) toast(tr('Mídias ausentes: {names}. Importe os arquivos para religar.', { names: missing.map(m => m.name).join(', ') }));
+    if (!missing.length) return;
+    const names = missing.slice(0, 3).map(m => m.name).join(', '), more = missing.length - 3;
+    toast(more > 0 ? tr('Mídias ausentes: {names} e mais {count}. Importe os arquivos, todos de uma vez, para religar.', { names, count: more }) : tr('Mídias ausentes: {names}. Importe os arquivos para religar.', { names }));
   }
 
   // Edição
@@ -648,13 +652,28 @@ class App {
   // Arquivos
 
   private async importFiles(files: File[]) {
-    for (const file of files) {
-      try { await this.importFile(file); } catch (e) {
+    const attempt = async (file: File, bring: (f: File) => Promise<void>) => {
+      try { await bring(file); } catch (e) {
         console.error(e);
         toast(tr('Não foi possível abrir {name}: {reason}', { name: file.name, reason: messageOf(e) }));
       }
+    };
+    const lost = files.filter(f => this.lostOf(f)?.size);
+    if (lost.length) {
+      // Religar um filme inteiro: várias de uma vez, com a tela atualizada só no fim.
+      const queue = [...lost];
+      await Promise.all(Array.from({ length: RELINK_AT_ONCE }, async () => {
+        for (let file = queue.shift(); file; file = queue.shift()) await attempt(file, async f => { const media = this.lostOf(f); if (media) await this.lib.relink(media, f); });
+      }));
+      this.onChange(false);
+      const left = this.store.project.media.filter(m => !this.lib.files.has(m.id));
+      if (left.length) this.warnMissing(left); else toast(tr('Todas as mídias foram religadas.'));
     }
+    for (const file of files) if (!lost.includes(file)) await attempt(file, f => this.importFile(f));
   }
+
+  /** Mídia do projeto que está sem arquivo e corresponde a este. */
+  private lostOf(file: File) { return this.store.project.media.find(m => !this.lib.files.has(m.id) && m.name === file.name && (m.size === file.size || !m.size)); }
 
   private async importFile(file: File) {
     if (/\.flipcut$/i.test(file.name)) return this.openProject(file);
@@ -666,9 +685,8 @@ class App {
       return;
     }
     if (PLUGIN_FILES.test(file.name)) { const type = await installFile(file); this.library.render(); toast(tr('Plugin instalado: {name}.', { name: type.label })); return; }
-    const lost = this.store.project.media.find(m => !this.lib.files.has(m.id) && m.name === file.name && (m.size === file.size || !m.size));
+    const lost = this.lostOf(file);
     if (lost) {
-      if (lost.size) { await this.lib.relink(lost, file); this.onChange(false); return; }
       // Veio de outro editor, que não dizia o tamanho: agora dá para completar.
       const { media: real, playable } = await this.lib.prepare(file);
       this.store.update(p => fitMedia(p, lost.id, real));
@@ -712,15 +730,15 @@ class App {
       { id: 'forward', label: 'Avançar (repita para acelerar)', keys: ['l'], enabled: hasClips, run: () => this.player.shuttle(1) },
       { id: 'back', label: 'Voltar (repita para acelerar)', keys: ['j'], enabled: hasClips, run: () => this.player.shuttle(-1) },
       { id: 'stop', label: 'Parar', keys: ['k'], run: () => this.player.pause() },
-      { id: 'start', label: 'Ir para o início', icon: 'start', keys: ['home'], run: () => this.player.seek(0) },
-      { id: 'end', label: 'Ir para o fim', icon: 'end', keys: ['end'], run: () => this.player.seek(Infinity) },
+      { id: 'start', label: 'Ir para o início', icon: 'start', keys: MAC ? ['mod+arrowleft', 'home'] : ['home'], run: () => this.player.seek(0) },
+      { id: 'end', label: 'Ir para o fim', icon: 'end', keys: MAC ? ['mod+arrowright', 'end'] : ['end'], run: () => this.player.seek(Infinity) },
       { id: 'prev', label: 'Quadro anterior', keys: ['arrowleft'], run: () => this.step(-1) },
       { id: 'next', label: 'Próximo quadro', keys: ['arrowright'], run: () => this.step(1) },
       { id: 'prev10', label: 'Voltar 10 quadros', keys: ['shift+arrowleft'], run: () => this.step(-10) },
       { id: 'next10', label: 'Avançar 10 quadros', keys: ['shift+arrowright'], run: () => this.step(10) },
       { id: 'flip', label: 'Virar para o outro lado', icon: 'flip', keys: ['f'], enabled: selected, run: () => this.flip() },
       { id: 'split', label: 'Cortar no cursor', icon: 'split', keys: ['s'], enabled: hasClips, run: () => this.split() },
-      { id: 'delete', label: 'Apagar clipe', icon: 'trash', keys: ['delete', 'backspace'], enabled: selected, run: () => { const { group } = this; if (group.size) this.store.update(p => edit.removeClips(p, group)); } },
+      { id: 'delete', label: 'Apagar clipe', icon: 'trash', keys: MAC ? ['backspace', 'delete'] : ['delete', 'backspace'], enabled: selected, run: () => { const { group } = this; if (group.size) this.store.update(p => edit.removeClips(p, group)); } },
       { id: 'duplicate', label: 'Duplicar clipe', icon: 'copy', keys: ['mod+d'], enabled: selected,
         run: () => { const { group } = this; if (group.size) this.selectMany(this.store.update(p => edit.duplicateClips(p, group))); } },
       { id: 'select-all', label: 'Selecionar tudo', keys: ['mod+a'], run: () => this.selectMany(this.store.project.tracks.flatMap(t => t.clips.map(c => c.id))) },

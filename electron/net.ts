@@ -1,6 +1,6 @@
 // A única saída do programa para a internet. A página nunca passa por aqui com um endereço: só com um pedido conhecido.
 // Usa o fetch do Node; o do Chromium continua sem rede (ver main.ts).
-import { createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { rm } from 'node:fs/promises';
 
@@ -57,4 +57,11 @@ export async function download(response: Response, file: string, size: number, s
     if (failure) throw failure as Error;
     if (done !== size || hash.digest('hex') !== sha256) throw new Error('o arquivo baixado não confere com o oficial');
   } catch (e) { out.destroy(); await rm(file, { force: true }); throw e; }
+}
+
+/** O arquivo no disco ainda é o que foi conferido ao baixar? */
+export async function matches(file: string, sha256: string): Promise<boolean> {
+  const hash = createHash('sha256');
+  try { for await (const chunk of createReadStream(file)) hash.update(chunk as Uint8Array); } catch { return false; }
+  return hash.digest('hex') === sha256;
 }

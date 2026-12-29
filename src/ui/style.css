@@ -83,7 +83,7 @@ main { display: grid; grid-template-columns: var(--library, 372px) 5px minmax(0,
 /* Textos longos ocupam a linha inteira, em qualquer idioma. */
 #library #cmd-captions { flex-basis: 100%; }
 .field > span:first-child { overflow: hidden; text-overflow: ellipsis; }
-#media { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; overflow-y: auto; flex: 1; }
+#media { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; grid-auto-rows: max-content; overflow-y: auto; flex: 1; }
 #media .empty { grid-column: 1 / -1; }
 .card { padding: 0; display: block; text-align: left; overflow: hidden; background: transparent; }
 .card .thumb { position: relative; display: grid; place-items: center; height: 62px; border-radius: 3px; background: #0b0c0e center / cover; color: var(--dim); }
