@@ -15,7 +15,7 @@
 
 ## A montagem segue a sua mão
 
-Estique uma transição direto no clipe. Puxe o canto para a cena surgir aos poucos. Arraste no vazio para pegar vários clipes de uma vez. O que você vê na linha do tempo é o que você ajusta.
+Estique uma transição direto no clipe. Puxe o canto para a cena surgir aos poucos. Arraste no vazio para pegar vários clipes de uma vez. Cada clipe mostra os próprios quadros, e o que você vê na linha do tempo é o que você ajusta.
 
 <img src="docs/imagens/linha.webp" alt="Linha do tempo com transições e animações ajustáveis no próprio clipe" width="100%">
 
@@ -120,7 +120,7 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | **Câmeras** | ProRes, DNxHD, DNxHR, CineForm, XAVC, XDCAM e AVC-Intra |
 | **Plugins** | Efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`) |
 | **Nuvem** | Google Drive, OneDrive, Dropbox, MEGA, iCloud, Box e pCloud, sem pedir sua senha |
-| **Exportação** | De 144p a 8K, de 24 a 240 quadros por segundo, em MP4, MOV, WebM, MKV, MP3, M4A e WAV |
+| **Exportação** | De 144p a 8K ou no tamanho exato do projeto, de 24 a 240 quadros por segundo, em MP4, MOV, WebM, MKV, MP3, M4A e WAV. Do projeto inteiro ou só de um trecho |
 | **Desempenho** | Exportação em paralelo que mede a máquina e se ajusta a ela, efeitos prontos na memória e cópias leves para editar |
 | **Idiomas** | Português, inglês, espanhol, francês, alemão, japonês e chinês |
 
