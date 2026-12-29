@@ -1,5 +1,6 @@
 import { makeClip, makeSide, newProject } from '../core/project';
 import type { Media, Side } from '../core/types';
+import { filmLut } from '../engine/films';
 import { Renderer } from '../engine/renderer';
 
 const [W, H] = [192, 108];
@@ -42,7 +43,7 @@ export class Thumbs {
 
   /** Desenhar agora não vai travar a tela? */
   ready(what: Partial<Side> | { transition: string }) {
-    return 'transition' in what ? this.renderer.warm([], what.transition) : this.renderer.warm((what.effects ?? []).map(e => e.type));
+    return 'transition' in what ? this.renderer.warm([], what.transition) : (what.nodes ?? []).every(n => !n.film || filmLut(n.film)) && this.renderer.warm((what.effects ?? []).map(e => e.type));
   }
 
   /** `at` vai de 0 a 1 e move a animação. */

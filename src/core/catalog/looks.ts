@@ -1,9 +1,10 @@
 // Pontos de partida de cor. Cada visual vira um nó comum, que pode ser ajustado depois.
 import { makeNode } from '../project';
+import { FILMS, type FilmCategory } from './films';
 import type { ColorNode, Point, Wheel } from '../types';
 
 type Recipe = Partial<Omit<ColorNode, 'curves'>> & { curves?: Partial<ColorNode['curves']> };
-export type LookCategory = 'Cinema' | 'Película' | 'Pessoas' | 'Lugares' | 'Criativos';
+export type LookCategory = 'Cinema' | 'Película' | 'Pessoas' | 'Lugares' | 'Criativos' | FilmCategory;
 export interface Look { id: string; label: string; category: LookCategory; recipe: Recipe }
 
 const w = (x: number, y: number, level = 0): Wheel => ({ x, y, level });
@@ -88,6 +89,8 @@ export const LOOKS: Look[] = [
   { id: 'gameshow', label: 'Programa de TV', category: 'Criativos', recipe: { saturation: .32, contrast: .22, exposure: .06 } },
   { id: 'hdr-look', label: 'Detalhe em tudo', category: 'Criativos', recipe: { shadows: .45, highlights: -.4, contrast: .15, saturation: .12 } },
 ];
+
+LOOKS.push(...FILMS.map(f => ({ id: `film-${f.id}`, label: f.label, category: f.category, recipe: { film: f.id } })));
 
 export function nodeFromLook(look: Look): ColorNode {
   const node = makeNode(look.label);

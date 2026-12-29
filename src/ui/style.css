@@ -125,6 +125,7 @@ main { display: grid; grid-template-columns: var(--library, 372px) 5px minmax(0,
 .check { display: flex; gap: 8px; align-items: center; margin: 9px 0; }
 textarea { width: 100%; resize: vertical; }
 .scope { width: 100%; height: 120px; background: #08090a; border-radius: 7px; display: block; }
+.wheel-set { display: flex; justify-content: flex-end; }
 .wheels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
 .wheel { display: grid; gap: 6px; justify-items: center; font-size: 12px; color: var(--dim); min-width: 0; }
 .wheel input { width: 100%; }
@@ -275,6 +276,7 @@ progress { width: 100%; height: 8px; }
 #desk > * { min-width: 0; }
 .desk-part { overflow-y: auto; } .desk-part.wheels-part { flex: 1.35; } .desk-part.tone-part { flex: 1; } .desk-part.curve-part { flex: 1; }
 .desk-part h2 { font-size: 12px; font-weight: 600; margin: -10px -12px 10px; padding: 5px 12px; color: var(--text); background: var(--strip); border-bottom: 1px solid var(--seam); }
+.wheels.main { grid-template-columns: repeat(4, 1fr); } #inspector .wheels.main { grid-template-columns: repeat(2, 1fr); }
 #desk .wheels { margin: 4px 0; } #desk .disc { width: min(120px, 100%); } #desk .curve { height: 158px; }
 .mixer { display: flex; gap: 1px; padding: 1px; overflow-x: auto; flex: 1; }
 .strip { flex: 1 0 96px; max-width: 150px; min-width: 0; display: grid; grid-template-rows: auto auto auto auto minmax(60px, 1fr) auto auto; gap: 5px; padding: 6px; background: var(--strip); justify-items: center; border: 1px solid transparent; }

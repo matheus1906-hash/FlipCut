@@ -1,15 +1,16 @@
 import { gradeOf, isNeutral } from '../core/color';
-import { sampleCurve, sampleHueCurve } from '../core/curves';
+import { sampleCurve, sampleHueCurve, sampleLevelCurve } from '../core/curves';
 import type { Lut } from '../core/lut';
-import { HUE_CURVES, TONES, TONE_CURVES, WINDOW_SHAPES, type ColorNode, type Curves, type Window } from '../core/types';
+import { ALL_CURVES, TONES, WINDOW_SHAPES, type ColorNode, type Curves, type HUE_CURVES, type LEVEL_CURVES, type TONE_CURVES, type Window } from '../core/types';
 import { Program, makeTexture } from './gl';
 import { FULL_VERTEX, NODE_FRAGMENT } from './shaders';
 
 const CURVE_SIZE = 256;
+const CURVE_ROWS = 3;
 const CURVE_CACHE = 64;
 const LUT_UNIT = 2;
 
-const isFlat = (c: Curves) => [...TONE_CURVES, ...HUE_CURVES].every(name => !c[name].length);
+const isFlat = (c: Curves) => ALL_CURVES.every(name => !c[name].length);
 
 export function setWindow(program: Program, gl: WebGL2RenderingContext, w: Window, aspect: number) {
   program.int('wShape', WINDOW_SHAPES.indexOf(w.shape));
@@ -45,6 +46,7 @@ export class Grading {
     program.float('amount', node.mix);
     for (const tone of TONES) program.float(tone, node[tone]);
     for (const [name, rgb] of Object.entries(gradeOf(node))) gl.uniform3f(program.at(name), ...rgb);
+    program.float('pivot', node.pivot);
     program.float('vignette', node.vignette);
     setWindow(program, gl, node.window, aspect);
     this.setQualifier(node);
@@ -71,12 +73,13 @@ export class Grading {
     }
     const tone = (name: (typeof TONE_CURVES)[number]) => sampleCurve(c[name], CURVE_SIZE, x => x);
     const hue = (name: (typeof HUE_CURVES)[number]) => sampleHueCurve(c[name], CURVE_SIZE);
-    const rows = [[tone('red'), tone('green'), tone('blue'), tone('luma')], [hue('hueHue'), hue('hueSat'), hue('hueLum'), null]];
-    const data = new Float32Array(CURVE_SIZE * 2 * 4);
+    const level = (name: (typeof LEVEL_CURVES)[number]) => sampleLevelCurve(c[name], CURVE_SIZE);
+    const rows = [[tone('red'), tone('green'), tone('blue'), tone('luma')], [hue('hueHue'), hue('hueSat'), hue('hueLum'), null], [level('satSat'), level('lumSat'), level('satLum'), null]];
+    const data = new Float32Array(CURVE_SIZE * CURVE_ROWS * 4);
     rows.forEach((channels, row) => channels.forEach((values, ch) => values?.forEach((v, i) => { data[(row * CURVE_SIZE + i) * 4 + ch] = v; })));
     const texture = this.upload(gl => {
       const t = makeTexture(gl);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, CURVE_SIZE, 2, 0, gl.RGBA, gl.FLOAT, data);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, CURVE_SIZE, CURVE_ROWS, 0, gl.RGBA, gl.FLOAT, data);
       return t;
     });
     this.curves.set(key, texture);

@@ -1,3 +1,5 @@
+import { FILMS } from '../../src/core/catalog/films';
+import { filmLut, loadFilm } from '../../src/engine/films';
 import { loadPlugins } from '../../src/engine/plugin-store';
 import { addEffects, allEffects, defaultValues } from '../../src/core/catalog/effects';
 import { parsePlugin } from '../../src/core/plugins';
@@ -99,11 +101,18 @@ Object.assign(window, { bench: {
     }
     return difference(got, second) < 1 ? 'igual ao normal' : null;
   }),
-  grading: () => {
+  grading: async () => {
+    await Promise.all(FILMS.map(f => loadFilm(f.id)));
     const cases: [string, (s: Side) => void][] = [
       ...LOOKS.map(l => [l.id, (s: Side) => { s.nodes = [nodeFromLook(l)]; }] as [string, (s: Side) => void]),
       ['curva de tom', s => { s.nodes[0].curves.luma = [{ x: 0, y: 0.2 }, { x: 1, y: 0.7 }]; }],
       ['curva de matiz', s => { s.nodes[0].curves.hueHue = [{ x: 0, y: 0.9 }, { x: 0.5, y: 0.5 }]; }],
+      ['saturação por saturação', s => { s.nodes[0].curves.satSat = [{ x: 0, y: 0.9 }, { x: 1, y: 0.1 }]; }],
+      ['saturação por brilho', s => { s.nodes[0].curves.lumSat = [{ x: 0, y: 0 }, { x: 1, y: 0.9 }]; }],
+      ['brilho por saturação', s => { s.nodes[0].curves.satLum = [{ x: 0, y: 0.5 }, { x: 1, y: 0 }]; }],
+      ...(['vibrance', 'hueShift', 'detail'] as const).map(k => [k, (s: Side) => { s.nodes[0][k] = 0.8; }] as [string, (s: Side) => void]),
+      ...(['offset', 'dark', 'middle', 'bright'] as const).map(k => [`roda ${k}`, (s: Side) => { s.nodes[0][k] = { x: 0.8, y: 0.3, level: 0 }; }] as [string, (s: Side) => void]),
+      ['centro do contraste', s => { s.nodes[0].contrast = 0.5; s.nodes[0].pivot = 0.1; }],
       ['janela', s => { Object.assign(s.nodes[0], { exposure: -1 }); s.nodes[0].window.shape = 'ellipse'; }],
       ['qualificador', s => { s.nodes[0].saturation = -1; Object.assign(s.nodes[0].qualifier, { on: true, hue: 0.96 }); }],
       ['máscara do clipe', s => { s.mask.shape = 'rect'; }],
@@ -117,6 +126,16 @@ Object.assign(window, { bench: {
     if (far(at(red, 5, 5), at(plain, 5, 5)) > 3 || far(at(red, 36, 65), at(plain, 36, 65)) < 40) report.problems.push('qualificador: atingiu a área errada');
     const lit = draw(([s]) => { s.nodes[0].exposure = -1; Object.assign(s.nodes[0].window, { shape: 'ellipse', width: 0.4, height: 0.4 }); });
     if (far(at(lit, 3, 3), at(plain, 3, 3)) > 3 || far(at(lit, 80, 45), at(plain, 80, 45)) < 40) report.problems.push('janela: atingiu a área errada');
+    // O perfil de filme precisa devolver exatamente a cor da tabela, com vermelho, verde e azul nos lugares certos.
+    const film = 'kodak-kodachrome-25', shot = draw(([s]) => { s.nodes[0].film = film; }), { size, data } = filmLut(film)!;
+    for (const [x, y] of [[5, 5], [36, 65], [80, 45], [120, 60]]) {
+      const c = at(plain, x, y).map(v => v / 255 * (size - 1)), wanted = [0, 0, 0];
+      for (let k = 0; k < 8; k++) {
+        const corner = c.map((v, i) => Math.min(size - 1, Math.floor(v) + (k >> i & 1))), share = c.reduce((m, v, i) => m * (k >> i & 1 ? v - Math.floor(v) : 1 - v + Math.floor(v)), 1);
+        for (let ch = 0; ch < 3; ch++) wanted[ch] += share * data[(corner[0] + corner[1] * size + corner[2] * size * size) * 3 + ch] * 255;
+      }
+      if (far(at(shot, x, y), wanted) > 3) report.problems.push(`filme: em ${x},${y} veio ${at(shot, x, y)}, esperado ${wanted.map(Math.round)}`);
+    }
     // A camada de ajuste altera o que está embaixo.
     const adjusted = draw(([, s]) => { s.mediaId = null; s.adjust = true; s.nodes[0].saturation = -1; }, 0.5, null, true);
     const [r, g, b] = at(adjusted, 36, 65);

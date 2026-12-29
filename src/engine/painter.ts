@@ -7,6 +7,7 @@ import { layersAt } from '../core/plan';
 import type { PluginSet } from '../core/plugins';
 import { activeSide } from '../core/project';
 import type { Project } from '../core/types';
+import { loadFilms } from './films';
 import { loadFonts } from './fonts';
 import { FrameReader } from './frames';
 import { Grading } from './grading';
@@ -45,7 +46,7 @@ export class Painter {
       if (file && m.kind === 'image' && !this.images.has(m.id)) this.images.set(m.id, await createImageBitmap(file));
       if (file && m.kind === 'lut' && !this.luts.has(m.id)) this.luts.set(m.id, parseCube(await file.text()));
     }
-    await loadFonts();
+    await Promise.all([loadFonts(), loadFilms(job.project)]);
     this.renderer.setDeep(needsDeepColor(job.project));
     await attachScenes(this.renderer, job.project, id => job.files.get(id) ?? null);
   }

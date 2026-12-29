@@ -166,8 +166,9 @@ void main() {
 export const NODE_FRAGMENT = `${HEAD}${WINDOW}
 uniform sampler2D image, curves; uniform sampler3D lut;
 uniform float amount, vignette, lutMix, lutSize;
+uniform float pivot, vibrance, hueShift, detail;
 uniform float exposure, contrast, saturation, temperature, tint, shadows, highlights;
-uniform vec3 lift, gamma, gain;
+uniform vec3 lift, gamma, gain, offset, dark, middle, bright;
 uniform bool curvesOn, qualifierOn, showSelection;
 uniform float hue, hueWidth, satMin, satMax, lumMin, lumMax, softness;
 
@@ -176,20 +177,35 @@ vec3 hsl(vec3 c) {
   float h = d < 1e-5 ? 0. : x == c.r ? mod((c.g - c.b) / d, 6.) : x == c.g ? (c.b - c.r) / d + 2. : (c.r - c.g) / d + 4.;
   return vec3(h / 6., d / max(x, 1e-5), luma(c));
 }
-vec4 curveAt(float x, float row) { return texture(curves, vec2((clamp(x, 0., 1.) * 255. + .5) / 256., row)); }
+// Linhas da tabela: 0 tons, 1 por matiz, 2 por saturação e brilho.
+vec4 curveAt(float x, float row) { return texture(curves, vec2((clamp(x, 0., 1.) * 255. + .5) / 256., (row + .5) / 3.)); }
+// Gira a cor em torno do eixo dos cinzas, sem mudar o brilho.
+vec3 turn(vec3 c, float a) {
+  const vec3 axis = vec3(.57735);
+  float l = luma(c), k = cos(a);
+  c = c * k - cross(axis, c) * sin(a) + axis * dot(axis, c) * (1. - k);
+  return c + l - luma(c);
+}
+// Diferença entre o ponto e a média ao redor: é o que dá presença às texturas.
+float relief() {
+  float sum = 0.;
+  for (int i = 0; i < 12; i++) {
+    float a = float(i) * 2.39996, r = .022 * sqrt((float(i) + .5) / 12.);
+    vec4 t = texture(image, uv + vec2(cos(a) / aspect, sin(a)) * r);
+    sum += luma(t.rgb / max(t.a, 1e-5));
+  }
+  vec4 t = texture(image, uv);
+  return luma(t.rgb / max(t.a, 1e-5)) - sum / 12.;
+}
 
 vec3 applyCurves(vec3 c) {
-  c = vec3(curveAt(c.r, .25).a, curveAt(c.g, .25).a, curveAt(c.b, .25).a);
-  c = clamp(vec3(curveAt(c.r, .25).r, curveAt(c.g, .25).g, curveAt(c.b, .25).b), 0., 1.);
-  vec3 q = hsl(c), k = curveAt(q.x, .75).rgb - .5;
+  c = vec3(curveAt(c.r, 0.).a, curveAt(c.g, 0.).a, curveAt(c.b, 0.).a);
+  c = clamp(vec3(curveAt(c.r, 0.).r, curveAt(c.g, 0.).g, curveAt(c.b, 0.).b), 0., 1.);
+  vec3 q = hsl(c), k = curveAt(q.x, 1.).rgb - .5, s = vec3(curveAt(q.y, 2.).r, curveAt(q.z, 2.).g, curveAt(q.y, 2.).b) - .5;
   float l = q.z, strength = smoothstep(0., .1, q.y);
-  // Gira a cor em torno do eixo dos cinzas.
-  float a = k.x * 2.0944 * strength, ca = cos(a);
-  const vec3 axis = vec3(.57735);
-  c = c * ca - cross(axis, c) * sin(a) + axis * dot(axis, c) * (1. - ca);
-  c += l - luma(c);
-  c = mix(vec3(l), c, 1. + k.y * 2.);
-  return clamp(c * exp2(k.z * 2. * strength), 0., 1.);
+  c = turn(c, k.x * 2.0944 * strength);
+  c = mix(vec3(l), c, max(0., (1. + k.y * 2.) * (1. + s.x * 2.) * (1. + s.y * 2.)));
+  return clamp(c * exp2((k.z + s.z) * 2. * strength), 0., 1.);
 }
 
 vec3 grade(vec3 c) {
@@ -198,12 +214,18 @@ vec3 grade(vec3 c) {
                          exposure * 2. - tint * .3,
                          exposure * 2. - temperature * .4 + tint * .15));
   c = pow(pow(c, vec3(2.2)) * light, vec3(1. / 2.2));
-  c = c * gain + lift * (1. - c);
+  c = c * gain + lift * (1. - c) + offset;
   c = pow(max(c, 0.), gamma);
   float l = clamp(luma(c), 0., 1.);
   c += shadows * 1.05 * (1. - l) * (1. - l) * l + highlights * .35 * l * l;
-  c = (c - .5) * (contrast >= 0. ? 1. + contrast : 1. + contrast * .8) + .5;
-  c = clamp(mix(vec3(luma(c)), c, 1. + saturation), 0., 1.);
+  float low = 1. - smoothstep(.12, .45, l), high = smoothstep(.55, .88, l);
+  c += dark * low + bright * high + middle * (1. - low) * (1. - high);
+  if (detail != 0.) c += relief() * detail * 1.4;
+  c = (c - pivot) * (contrast >= 0. ? 1. + contrast : 1. + contrast * .8) + pivot;
+  if (hueShift != 0.) c = turn(c, hueShift * 3.14159);
+  // A cor viva reforça mais o que está apagado, e poupa pele e tons já fortes.
+  float vivid = 1. + saturation + vibrance * (1. - hsl(clamp(c, 0., 1.)).y);
+  c = clamp(mix(vec3(luma(c)), c, max(0., vivid)), 0., 1.);
   if (curvesOn) c = applyCurves(c);
   if (lutMix > 0.) c = mix(c, texture(lut, c * (lutSize - 1.) / lutSize + .5 / lutSize).rgb, lutMix);
   return c * (1. - vignette * smoothstep(.35, .95, length((uv - .5) * 1.3)));

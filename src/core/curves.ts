@@ -27,6 +27,9 @@ export function sampleCurve(points: Point[], count: number, neutral: (x: number)
   });
 }
 
+/** Curva por saturação ou brilho: neutra em 0,5, sem dar a volta. */
+export const sampleLevelCurve = (points: Point[], count: number) => sampleCurve(points, count, () => 0.5);
+
 /** Curva por matiz: a cor dá a volta, então o fim precisa encontrar o começo. */
 export function sampleHueCurve(points: Point[], count: number): Float32Array {
   const around = points.length ? [-1, 0, 1].flatMap(turn => points.map(p => ({ x: (p.x + turn + 1) / 3, y: p.y }))) : [];

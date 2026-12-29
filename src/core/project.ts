@@ -10,7 +10,7 @@ export const uid = () => crypto.randomUUID();
 export const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 const neutralWheel = () => ({ x: 0, y: 0, level: 0 });
-export const neutralCurves = (): Curves => ({ luma: [], red: [], green: [], blue: [], hueHue: [], hueSat: [], hueLum: [] });
+export const neutralCurves = (): Curves => ({ luma: [], red: [], green: [], blue: [], hueHue: [], hueSat: [], hueLum: [], satSat: [], lumSat: [], satLum: [] });
 export const fullWindow = (): Window =>
   ({ shape: 'none', x: 0.5, y: 0.5, width: 0.6, height: 0.6, rotation: 0, feather: 0.2, invert: false });
 
@@ -18,7 +18,8 @@ export const makeNode = (name = 'Nó 1'): ColorNode => ({
   id: uid(), name, on: true, mix: 1,
   exposure: 0, contrast: 0, shadows: 0, highlights: 0, temperature: 0, tint: 0, saturation: 0,
   lift: neutralWheel(), gamma: neutralWheel(), gain: neutralWheel(),
-  vignette: 0, lutId: null, lutMix: 1, curves: neutralCurves(), window: fullWindow(),
+  vibrance: 0, hueShift: 0, detail: 0, pivot: 0.5, offset: { x: 0, y: 0, level: 0 }, dark: { x: 0, y: 0, level: 0 }, middle: { x: 0, y: 0, level: 0 }, bright: { x: 0, y: 0, level: 0 },
+  vignette: 0, lutId: null, lutMix: 1, film: '', curves: neutralCurves(), window: fullWindow(),
   qualifier: { on: false, hue: 0.33, hueWidth: 0.12, satMin: 0.15, satMax: 1, lumMin: 0, lumMax: 1, softness: 0.1 },
 });
 

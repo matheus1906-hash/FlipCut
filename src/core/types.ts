@@ -19,16 +19,21 @@ export interface Media {
 /** Posição na roda de cor (x, y entre -1 e 1) e nível geral. */
 export interface Wheel { x: number; y: number; level: number }
 
-export const TONES = ['exposure', 'contrast', 'shadows', 'highlights', 'temperature', 'tint', 'saturation'] as const;
+export const TONES = ['exposure', 'contrast', 'shadows', 'highlights', 'temperature', 'tint', 'saturation', 'vibrance', 'hueShift', 'detail'] as const;
 export type Tone = (typeof TONES)[number];
-export type WheelName = 'lift' | 'gamma' | 'gain';
+/** Sombras, médios, luzes e tudo junto; as três últimas agem só na sua faixa de brilho. */
+export const WHEEL_NAMES = ['lift', 'gamma', 'gain', 'offset', 'dark', 'middle', 'bright'] as const;
+export type WheelName = (typeof WHEEL_NAMES)[number];
 
 export interface Point { x: number; y: number }
 /** Curvas de tom: sem pontos, a curva é neutra. */
 export const TONE_CURVES = ['luma', 'red', 'green', 'blue'] as const;
 /** Curvas por matiz: o eixo x é a cor original; y = 0,5 não altera. */
 export const HUE_CURVES = ['hueHue', 'hueSat', 'hueLum'] as const;
-export type CurveName = (typeof TONE_CURVES)[number] | (typeof HUE_CURVES)[number];
+/** Curvas por saturação ou brilho: o eixo x é o valor original; y = 0,5 não altera. */
+export const LEVEL_CURVES = ['satSat', 'lumSat', 'satLum'] as const;
+export const ALL_CURVES = [...TONE_CURVES, ...HUE_CURVES, ...LEVEL_CURVES] as const;
+export type CurveName = (typeof ALL_CURVES)[number];
 export type Curves = Record<CurveName, Point[]>;
 
 export const WINDOW_SHAPES = ['none', 'ellipse', 'rect', 'linear'] as const;
@@ -48,7 +53,11 @@ export interface Qualifier {
 /** Um passo da correção de cor. Os nós de um clipe são aplicados em sequência. */
 export interface ColorNode extends Record<Tone, number>, Record<WheelName, Wheel> {
   id: string; name: string; on: boolean; mix: number;
+  /** Brilho que o contraste não move. */
+  pivot: number;
   vignette: number; lutId: string | null; lutMix: number;
+  /** Perfil de filme do catálogo; ocupa o lugar da LUT. */
+  film: string;
   curves: Curves; window: Window; qualifier: Qualifier;
 }
 

@@ -9,7 +9,7 @@ import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, makeFilm, makeStates, type Fi
 import { clamp, fullWindow, makeBus, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
 import { BACKDROPS, CAMERAS, FINISHES, LAYOUTS, LIGHTS, MOTIONS, SOLIDS, makeScene, makeSolid, mediaOfScene, type Scene3D, type Solid } from './scene';
 import {
-  ANIMATED, AUTOMATED, BLENDS, EASES, FADE_CURVES, HUE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, TONE_CURVES, WINDOW_SHAPES,
+  ALL_CURVES, ANIMATED, AUTOMATED, BLENDS, EASES, FADE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, WINDOW_SHAPES,
   type Bus, type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Duck, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Send, type Side,
   type Track, type Transition, type Wheel, type Window,
 } from './types';
@@ -72,7 +72,7 @@ const fraction = num(0, 1);
 
 const curve = list(record<Point>({ x: fraction, y: fraction }), 32);
 const curves = record<Curves>(
-  Object.fromEntries([...TONE_CURVES, ...HUE_CURVES].map(name => [name, curve])) as Shape<Curves>, neutralCurves);
+  Object.fromEntries(ALL_CURVES.map(name => [name, curve])) as Shape<Curves>, neutralCurves);
 const window_ = record<Window>({
   shape: oneOf(WINDOW_SHAPES), x: num(-1, 2), y: num(-1, 2), width: num(0.01, 3), height: num(0.01, 3),
   rotation: num(-360, 360), feather: fraction, invert: bool,
@@ -85,9 +85,13 @@ const equalizer = record<Equalizer>({ low: decibels, mid: decibels, high: decibe
 const node = record<ColorNode>({
   id, name: text(100), on: bool, mix: fraction,
   exposure: unit, contrast: unit, shadows: unit, highlights: unit, temperature: unit, tint: unit, saturation: unit,
-  lift: wheel, gamma: wheel, gain: wheel, vignette: fraction, lutId: nullable(id), lutMix: fraction,
+  vibrance: unit, hueShift: unit, detail: unit, pivot: fraction,
+  lift: wheel, gamma: wheel, gain: wheel, offset: wheel, dark: wheel, middle: wheel, bright: wheel, vignette: fraction, film: text(60), lutId: nullable(id), lutMix: fraction,
   curves, window: window_, qualifier,
 }, makeNode);
+
+/** Um nó guardado fora do projeto, ou null se estiver danificado. */
+export function nodeOrNull(v: unknown): ColorNode | null { try { return node(v, 'visual'); } catch { return null; } }
 
 /** Cada valor fica na faixa do seu parâmetro; os que faltam usam o padrão. */
 const effectOf = (find: (id: string) => { params: EffectParam[] } | null | undefined): Check<Effect> => (v, w) => {

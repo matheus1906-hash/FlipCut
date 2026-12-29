@@ -8,6 +8,7 @@ import { fullWindow } from '../core/project';
 import { BLENDS, KEY_MODES, type Blend, type Project, type Side } from '../core/types';
 import { blur } from './blur';
 import { Program, makeTexture } from './gl';
+import { filmLut } from './films';
 import { Grading, setWindow } from './grading';
 import { BLUR_FRAGMENT, FULL_VERTEX, KEY_FRAGMENT, PLACE_FRAGMENT, PLACE_VERTEX, PRESENT_FRAGMENT, effectFragment, profileFragment, transitionFragment } from './shaders';
 import { Targets, type Target } from './targets';
@@ -272,7 +273,7 @@ export class Renderer {
     if (profile) pass(input => this.program(`c:${profile.id}`, () => profileFragment(profile)).bind({ image: input }));
     if (this.bare) return current;
     for (const node of Grading.active(side.nodes, this.highlighted)) {
-      pass(input => this.grading.use(node, input, aspect, node.lutId ? this.lutOf(node.lutId) : null, node.id === this.highlighted));
+      pass(input => this.grading.use(node, input, aspect, node.film ? filmLut(node.film) : node.lutId ? this.lutOf(node.lutId) : null, node.id === this.highlighted));
     }
     for (const effect of side.effects) {
       const type = effect.on && effectById(effect.type);

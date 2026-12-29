@@ -6,6 +6,7 @@ import type { Clip, Effect, Project, Side, Track } from '../core/types';
 import { MASTER } from '../core/desk';
 import { connectSound } from './audio';
 import { Desk, deskNeedsWorklet } from './desk';
+import { onFilm } from './films';
 import type { Library } from './library';
 import type { Frame, Renderer } from './renderer';
 import { attachScenes, scenesOf } from './scenes';
@@ -64,6 +65,7 @@ export class Player {
   readonly ahead: Ahead;
 
   constructor(private renderer: Renderer, private lib: Library, private project: () => Project) {
+    onFilm(() => this.refresh());
     this.ahead = new Ahead(lib, project, () => this.time, () => this.playing);
   }
 
