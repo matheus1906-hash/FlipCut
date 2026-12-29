@@ -1,8 +1,12 @@
 // Linha do tempo com o mouse: animações esticadas no próprio desenho e seleção por retângulo.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { ROOT, editor, nearSoon, step } from './harness.mjs';
+import { ROOT, editor, inspect, nearSoon, step } from './harness.mjs';
 
 const OUT = process.env.E2E_OUT;
 const server = await preview({ root: ROOT, preview: { port: 4191, strictPort: true } });
@@ -94,6 +98,25 @@ try {
     await page.mouse.click(lane.x + 200, lane.y + 20);
     assert.equal(await chosen(), 0);
     await page.waitForFunction(() => document.querySelector('#corner').textContent !== '00:00:00:00');
+  });
+  await step('quadrinhos mostram a cena e só o trecho selecionado é exportado', async () => {
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Delete');
+    await ed.import('pronto.webm', 'verde.webm');
+    for (const name of ['pronto.webm', 'verde.webm']) await ed.card(name).click();
+    await page.waitForFunction(() => { // o meio de cada tira já tem imagem
+      const strips = [...document.querySelectorAll('.lane.main .clip-frames')];
+      return strips.length === 2 && strips.every(s => s.width > 1 && s.getContext('2d').getImageData(s.width >> 1, s.height >> 1, 1, 1).data[3] === 255);
+    });
+    await page.locator('.lane.main .clip').nth(1).click({ position: { x: 40, y: 30 } });
+    await ed.stubSavePicker();
+    const file = join(await mkdtemp(join(tmpdir(), 'flipcut-')), 'trecho.webm');
+    await writeFile(file, await ed.export({ format: 'webm-vp8', size: 144, rate: 24, part: 1 }, 'webm'));
+    const got = inspect(file);
+    assert.equal(got.packets, 48);
+    assert.ok(Math.abs(got.duration - 2) < 0.1, `duração ${got.duration}`);
+    const [r, g, b] = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-frames:v', '1', '-vf', 'scale=1:1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']);
+    assert.ok(g > r + 30 && g > b + 30, `o primeiro quadro deveria ser verde: ${r},${g},${b}`);
   });
   assert.deepEqual(ed.problems, []);
 } finally { await browser.close(); await server.close(); }

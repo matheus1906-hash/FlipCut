@@ -10,7 +10,8 @@ import { openInput } from './input';
 import type { Library } from './library';
 import { SegmentPool, splitFrames } from './segments';
 
-export interface ExportOptions { format: Format; shortSide: number; frameRate: number; quality: Quality; /** Quem comprime o vídeo: a placa, quando houver, ou o processador. */ encoder: 'auto' | 'cpu' }
+export interface ExportOptions { format: Format; shortSide: number; frameRate: number; quality: Quality; /** Quem comprime o vídeo: a placa, quando houver, ou o processador. */ encoder: 'auto' | 'cpu'; /** Só este trecho, em segundos. Sem ele, o projeto inteiro. */ range?: Range | null }
+export interface Range { from: number; to: number }
 export interface ExportProgress { ratio: number; workers: number; speed: number; hardware: boolean }
 
 const AUDIO_BLOCK = 5; // segundos
@@ -61,11 +62,17 @@ export async function exportProject(project: Project, lib: Library, o: ExportOpt
   }
 }
 
+/** Primeiro quadro que já mostra o que começa em `t`: o anterior ainda é do clipe de antes. */
+export const frameFrom = (t: number, fps: number) => Math.max(0, Math.ceil(t * fps - 1e-3));
+
 async function run(project: Project, lib: Library, o: ExportOptions, workers: number, hardware: boolean, file: WritableStream | null,
   onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<Blob | null> {
   const p = { ...project, fps: o.frameRate };
-  const duration = projectDuration(p);
-  if (!duration) throw new Error('a linha do tempo está vazia');
+  const end = projectDuration(p);
+  if (!end) throw new Error('a linha do tempo está vazia');
+  const first = o.range ? frameFrom(o.range.from, p.fps) : 0, start = first / p.fps;
+  const duration = o.range ? (frameFrom(Math.min(end, o.range.to), p.fps) - first) / p.fps : end;
+  if (duration <= 0) throw new Error('o trecho escolhido está vazio');
   const files = filesOf(p, lib);
   const sources = new Sources(files);
   const target = file ? new StreamTarget(file, { chunked: true }) : new BufferTarget();
@@ -76,7 +83,7 @@ async function run(project: Project, lib: Library, o: ExportOptions, workers: nu
   if (video) output.addVideoTrack(video, { frameRate: p.fps });
   const encoder = hardware ? 'prefer-hardware' : o.encoder === 'cpu' ? 'prefer-software' : 'no-preference';
   const pool = video && new SegmentPool({ project: p, files, formatId: o.format.id, shortSide: o.shortSide, quality: o.quality, plugins: pluginsOf(p), encoder },
-    splitFrames(frames, p.fps, workers), workers, s => onProgress({ ratio: s.frames / frames, workers: s.workers, speed: s.speed, hardware }));
+    splitFrames(frames, p.fps, workers, first), workers, s => onProgress({ ratio: s.frames / frames, workers: s.workers, speed: s.speed, hardware }));
   const pieces = pool?.pieces(signal);
   const audio = new AudioBufferSource({ codec: o.format.audio, ...(o.format.audio.startsWith('pcm') ? {} : { quality: QUALITY_HIGH }) });
   output.addAudioTrack(audio);
@@ -88,10 +95,10 @@ async function run(project: Project, lib: Library, o: ExportOptions, workers: nu
       const { value, done } = await pieces!.next();
       if (done) throw new Error('faltaram quadros na exportação');
       const { packet, config } = value;
-      await video.add(new EncodedPacket(packet.data, packet.type, packet.timestamp, packet.duration), written++ ? undefined : { decoderConfig: config! });
+      await video.add(new EncodedPacket(packet.data, packet.type, packet.timestamp - start, packet.duration), written++ ? undefined : { decoderConfig: config! });
     }
   };
-  const mix = (from: number) => { const block = mixer.render(from, Math.min(duration, from + AUDIO_BLOCK)); block.catch(() => {}); return block; };
+  const mix = (from: number) => { const block = mixer.render(start + from, start + Math.min(duration, from + AUDIO_BLOCK)); block.catch(() => {}); return block; };
 
   try {
     await output.start();

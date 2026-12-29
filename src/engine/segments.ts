@@ -10,10 +10,10 @@ export type Piece = { packet: Packet; config: VideoDecoderConfig | null };
 export interface Progress { frames: number; workers: number; speed: number }
 
 /** Divide o vídeo em trechos: curtos o bastante para todos terem trabalho, longos o bastante para não recomeçar à toa. */
-export function splitFrames(frames: number, fps: number, workers: number): Segment[] {
+export function splitFrames(frames: number, fps: number, workers: number, first = 0): Segment[] {
   const seconds = Math.min(LONGEST, Math.max(SHORTEST, frames / fps / (workers * 3)));
   const size = Math.max(1, Math.round(seconds * fps));
-  return Array.from({ length: Math.ceil(frames / size) }, (_, index) => ({ index, from: index * size, to: Math.min(frames, (index + 1) * size) }));
+  return Array.from({ length: Math.ceil(frames / size) }, (_, index) => ({ index, from: first + index * size, to: first + Math.min(frames, (index + 1) * size) }));
 }
 
 export const sameConfig = (a: VideoDecoderConfig, b: VideoDecoderConfig) => {

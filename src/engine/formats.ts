@@ -43,6 +43,11 @@ export const SIZES: [number, string][] = [
   [144, '144p'], [240, '240p'], [360, '360p'], [480, '480p'], [720, '720p HD'], [1080, '1080p Full HD'],
   [1440, '1440p 2K'], [2160, '2160p 4K'], [4320, '4320p 8K'],
 ];
+/** Formatos fora do padrão, como o de cinema, ganham também o tamanho exato do projeto. */
+export function sizesFor(p: Pick<Project, 'width' | 'height'>): [number, string][] {
+  const own = Math.min(p.width, p.height);
+  return SIZES.some(([size]) => size === own) ? SIZES : [[own, `${p.width} × ${p.height}`], ...SIZES];
+}
 export const FRAME_RATES = [24, 25, 30, 50, 60, 90, 120, 144, 240];
 
 const even = (v: number) => Math.max(2, Math.round(v / 2) * 2);
