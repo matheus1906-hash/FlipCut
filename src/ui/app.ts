@@ -127,6 +127,7 @@ class App {
     this.commands.refresh(); // enquanto o projeto não chega, nada fica disponível por engano
     this.mountLanguage();
     this.updateBar.start();
+    addEventListener('flipcut-fechar', e => { const { detail } = e as CustomEvent<{ quitting: boolean; answer: boolean | Promise<boolean> }>; detail.answer = this.closing(detail.quitting); });
     this.tuning.onChange(() => this.applyTuning());
     this.lib.onVideo = (m, file) => {
       const { proxies, proxySize } = this.tuning.settings;
@@ -310,6 +311,16 @@ class App {
   }
 
   // Projetos guardados
+
+  /** O X da janela: na edição, salva e volta para a tela inicial; nela, deixa o programa fechar. Verdadeiro mantém a janela aberta. */
+  private async closing(quitting: boolean): Promise<boolean> {
+    const exporting = document.querySelector('#exporting.busy .hint');
+    if (exporting) { exporting.textContent = tr('A exportação ainda está gravando. Espere terminar ou cancele antes de fechar.'); return true; }
+    if (quitting || this.home.visible) { this.store.commit(); await this.autosave(); return false; }
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) dialog.close();
+    await this.goHome();
+    return true;
+  }
 
   private async goHome() {
     this.player.pause();

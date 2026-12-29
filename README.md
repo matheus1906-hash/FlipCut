@@ -1,13 +1,68 @@
-<p align="center"><img src="docs/imagens/capa.webp" alt="FlipCut: edição, cor, som, 3D e cinema num programa só" width="100%"></p>
+<p align="center"><img src="docs/imagens/capa.webp" alt="FlipCut. Do primeiro corte à estreia." width="100%"></p>
+
+<h3 align="center">O editor de vídeo profissional para Windows, Mac e Linux.</h3>
+<p align="center">Sem conta. Sem marca d'água. Seus vídeos nunca saem do seu computador.</p>
 
 <p align="center">
-  <a href="https://github.com/matheus1906-hash/FlipCut/releases/latest"><b>⬇ Baixar para Windows, Mac ou Linux</b></a> ·
-  <a href="#instalar">Como instalar</a> ·
-  <a href="#o-que-ele-tem-de-diferente">Diferenciais</a> ·
-  <a href="#tudo-o-que-ele-faz">Recursos</a>
+  <a href="https://github.com/matheus1906-hash/FlipCut/releases/latest"><img src="docs/imagens/baixar.svg" alt="Baixar o FlipCut" height="52"></a>
 </p>
+<p align="center"><a href="#instalar">Como instalar</a> · <a href="#tudo-o-que-ele-faz">Todos os recursos</a> · <a href="#o-que-ele-tem-de-diferente">Por que é diferente</a></p>
 
-O FlipCut é um editor de vídeo profissional que junta o que normalmente fica em vários programas: a montagem rápida dos apps de vídeo curto, a cor e o som dos estúdios, cenas 3D e o planejamento de um filme. Sem conta, sem marca d'água e em sete idiomas.
+## Veja em ação
+
+<a href="docs/imagens/flipcut.mp4"><img src="docs/imagens/flipcut.webp" alt="O FlipCut em uso: linha do tempo, transições, cor, som, 3D e modelos" width="100%"></a>
+<p align="center"><a href="docs/imagens/flipcut.mp4"><b>▶ Assistir com som</b></a></p>
+
+## A montagem segue a sua mão
+
+Estique uma transição direto no clipe. Puxe o canto para a cena surgir aos poucos. Arraste no vazio para pegar vários clipes de uma vez. O que você vê na linha do tempo é o que você ajusta.
+
+<img src="docs/imagens/linha.webp" alt="Linha do tempo com transições e animações ajustáveis no próprio clipe" width="100%">
+
+## Cor que conta a história
+
+Rodas de sombras, médios e luzes, curvas, nós, janelas, LUTs e quatro instrumentos de medição, ao lado da imagem.
+
+<img src="docs/imagens/cor.webp" alt="Rodas de cor, ajustes de luz e medidor RGB sobre a cena" width="100%">
+
+## Som de estúdio, sem sair da edição
+
+Mesa com canais, equalizador, 182 efeitos e 401 predefinições. O volume sai certo para internet, TV ou cinema.
+
+<img src="docs/imagens/audio.webp" alt="Mesa de som com os canais do projeto tocando" width="100%">
+
+## O impossível, por cima da sua filmagem
+
+Explosões, fogo, portais, títulos com volume, objetos em quatro dimensões e seus próprios modelos 3D.
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/imagens/cinema.webp" alt="Explosão 3D sobre uma cena filmada" width="100%"><br><b>Efeitos de cinema</b><br>94 cenas prontas para ajustar.</td>
+<td width="50%" valign="top"><img src="docs/imagens/hipercubo.webp" alt="Hipercubo dourado girando" width="100%"><br><b>3D e 4D de verdade</b><br>Acabamento, luz e câmera na sua mão.</td>
+</tr></table>
+
+## Do roteiro à entrega
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/imagens/filme.webp" alt="Planos do filme com imagem e descrição" width="100%"><br><b>Planeje o filme</b><br>O roteiro vira planos, storyboard e linha do tempo.</td>
+<td width="50%" valign="top"><img src="docs/imagens/agentes.webp" alt="Agentes de edição" width="100%"><br><b>Peça em uma frase</b><br>Seis agentes montam o plano. Você decide o que aplicar.</td>
+</tr></table>
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/imagens/corte.webp" alt="Janela de transições entre duas cenas" width="100%"><br><b>781 transições</b><br>Todas mostradas com a sua própria cena.</td>
+<td width="50%" valign="top"><img src="docs/imagens/modelos.webp" alt="Galeria de modelos" width="100%"><br><b>2.290 modelos</b><br>Assista antes de usar, já com os seus vídeos.</td>
+</tr></table>
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/imagens/inicio.webp" alt="Tela inicial com os projetos" width="100%"><br><b>Tudo salvo sozinho</b><br>Seus projetos esperam por você na tela inicial.</td>
+<td width="50%" valign="top"><img src="docs/imagens/importar.webp" alt="Relatório de um vídeo trazido de outro programa" width="100%"><br><b>Traga o que já começou</b><br>Projetos do CapCut, Premiere e DaVinci, ou um vídeo já exportado.</td>
+</tr></table>
+
+## O que ele tem de diferente
+
+- **Todo clipe tem dois lados.** Aperte **F** e o clipe vira entre o lado A e o lado B, cada um com seu corte, cor, velocidade, som e animação. Compare duas versões no mesmo lugar, sem duplicar nada.
+- **Privado de verdade.** Legendas, agentes e análises rodam na sua máquina, sem enviar nada.
+- **Um programa, o filme inteiro.** Nada de exportar de um para terminar em outro.
+- **Você escolhe quanto do computador usar.** Uma parte sempre fica livre para o sistema.
 
 ## Instalar
 
@@ -50,81 +105,6 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 ```
 
 **Depois de instalado**, o FlipCut procura versões novas ao abrir. Você baixa sem parar de editar e ele reinicia atualizado, com seus projetos no lugar. No `.deb`, o sistema pede a sua senha para instalar.
-
-## O que ele tem de diferente
-
-- **Todo clipe tem dois lados.** Aperte **F** e o clipe vira entre o lado A e o lado B, cada um com seu corte, cor, velocidade, som e animação. Compare duas versões no mesmo lugar, sem duplicar nada.
-- **Seus vídeos não saem do computador.** Legendas, agentes e análises rodam na sua máquina, sem enviar nada.
-- **Uma edição pronta não recomeça do zero.** Traga projetos do CapCut, Premiere e DaVinci, ou até um vídeo já exportado: ele é separado em cenas, textos, fala e som.
-- **Do roteiro ao filme.** Escreva o roteiro, transforme em planos, desenhe o storyboard e monte tudo na linha do tempo.
-- **Cor, som e 3D de verdade no mesmo programa.** Nada de exportar de um para terminar em outro.
-- **Você escolhe quanto do computador usar.** Uma parte sempre fica livre para o sistema.
-
-## Conheça por dentro
-
-### Editar
-
-Trilhas ilimitadas, linha do tempo magnética e efeitos, transições, títulos e modelos sempre à vista. As divisórias se arrastam: cada um monta a tela do seu jeito.
-
-Entradas, saídas, transições e pontos de animação se ajustam no próprio desenho do clipe: arraste para esticar ou encolher, clique com o botão direito para mudar o ritmo. Segure o botão do mouse numa área vazia e arraste para selecionar vários clipes.
-
-![Área de edição com efeitos, visualização e linha do tempo](docs/imagens/editar.webp)
-
-### Entre duas cenas
-
-Um botão em cada corte abre 781 transições, os efeitos e os sons, com prévia no seu próprio vídeo.
-
-![Janela de transições entre duas cenas](docs/imagens/corte.webp)
-
-### Cor
-
-Rodas de sombras, médios e luzes, curvas, nós, janelas, LUTs e quatro instrumentos de medição.
-
-![Área de cor com rodas, curvas e parada RGB](docs/imagens/cor.webp)
-
-### Áudio
-
-Mesa com canais, equalizador, 182 efeitos, 401 predefinições e ajuste de volume para internet, TV ou cinema.
-
-![Área de áudio com mesa de som](docs/imagens/audio.webp)
-
-### 3D, 4D e cinema
-
-Formas de quatro dimensões, explosões, fogo, fumaça, escudos, portais, títulos com volume e modelos importados, por cima do seu vídeo.
-
-![Explosão 3D sobre um vídeo de deserto](docs/imagens/cinema.webp)
-
-### Filme
-
-Roteiro, storyboard, planos com etapas e as 21 funções de uma grande produção, cada uma com o lugar onde o trabalho acontece.
-
-| Planos | Equipe |
-| --- | --- |
-| ![Planos com storyboard](docs/imagens/planos.webp) | ![Funções da equipe](docs/imagens/filme.webp) |
-
-### Agentes
-
-Escreva o que quer, veja o plano e decida o que aplicar. Seis especialistas cuidam de montagem, efeitos, cor, som, legendas e revisão.
-
-![Área dos agentes](docs/imagens/agentes.webp)
-
-### Modelos
-
-2.290 edições prontas, de 74 técnicas usadas nas redes em 40 assuntos. Cada uma toca antes de entrar no projeto, com os vídeos de exemplo ou já com as suas mídias.
-
-![Galeria de modelos](docs/imagens/modelos.webp)
-
-### Projetos
-
-Tudo é salvo sozinho e aparece ao abrir. Compartilhe um projeto num arquivo, aberto ou com senha.
-
-![Tela inicial com os projetos salvos](docs/imagens/inicio.webp)
-
-### Trazer uma edição pronta
-
-O programa mostra o que veio igual, o que veio parecido e o que precisa ser refeito.
-
-<p align="center"><img src="docs/imagens/importar.webp" alt="Relatório de um vídeo já exportado" width="640"></p>
 
 ## Tudo o que ele faz
 
@@ -200,4 +180,4 @@ O programa só usa a internet para procurar atualizações, no GitHub, e para to
 - [Pesquisa](docs/PESQUISA.md): de onde veio cada escolha
 - [Créditos](docs/CREDITOS.md) e [origem de cada som e foto](docs/ORIGENS.tsv)
 
-As imagens desta página usam trechos de [Big Buck Bunny](https://peach.blender.org) e [Sintel](https://durian.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+As imagens e o vídeo desta página mostram o programa de verdade. As cenas editadas neles são de [Tears of Steel](https://mango.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recortadas e recoloridas, e do acervo público da [NASA](https://images.nasa.gov), que não tem ligação com o FlipCut.

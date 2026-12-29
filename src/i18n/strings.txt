@@ -3127,3 +3127,4 @@ Minhas mídias|My media|Mis archivos|Mes médias|Meine Medien|自分の素材|�
 Vídeos de exemplo|Sample videos|Vídeos de ejemplo|Vidéos d’exemple|Beispielvideos|サンプル動画|示例视频
 Prévia com|Preview with|Vista previa con|Aperçu avec|Vorschau mit|プレビューに使う素材|预览使用
 Usar este modelo|Use this template|Usar esta plantilla|Utiliser ce modèle|Diese Vorlage verwenden|このテンプレートを使う|使用此模板
+A exportação ainda está gravando. Espere terminar ou cancele antes de fechar.|The export is still running. Wait for it to finish or cancel it before closing.|La exportación sigue en curso. Espera a que termine o cancélala antes de cerrar.|L’exportation est encore en cours. Attendez la fin ou annulez-la avant de fermer.|Der Export läuft noch. Warten Sie auf das Ende oder brechen Sie ihn vor dem Schließen ab.|書き出しがまだ進行中です。完了を待つか、キャンセルしてから閉じてください。|导出仍在进行。请等待完成或先取消再关闭。

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { totalmem } from 'node:os';
 import { join } from 'node:path';
 import { BrowserWindow, Menu, app, dialog, protocol, session, shell } from 'electron';
+import { closeInSteps } from './closing';
 import { Clouds } from './clouds';
 import { CONTENT_SECURITY_POLICY, ISOLATION, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
 import { serve, type Services } from './services';
@@ -69,6 +70,8 @@ app.on('web-contents-created', (_event, contents) => {
   contents.setWindowOpenHandler(() => ({ action: 'deny' }));
 });
 
+const watchClosing = closeInSteps(app);
+
 function openWindow() {
   const window = new BrowserWindow({
     width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#0e0f12', autoHideMenuBar: true, show: false,
@@ -77,6 +80,7 @@ function openWindow() {
       devTools: !app.isPackaged, backgroundThrottling: false,
     },
   });
+  watchClosing(window);
   window.once('ready-to-show', () => window.show());
   // A memória total ajuda a página a decidir quanto pode usar, sem abrir nenhum canal com o sistema.
   void window.loadURL(`${START_URL}?memory=${Math.round(totalmem() / 2 ** 30)}`);

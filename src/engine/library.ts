@@ -72,7 +72,11 @@ export class Library {
   }
 
   /** Religa uma mídia perdida ao arquivo original. */
-  async relink(media: Media, file: File) { await this.adopt(media, (await this.prepare(file)).playable); }
+  async relink(media: Media, file: File) {
+    const { media: real, playable } = await this.prepare(file);
+    media.thumb ||= real.thumb;
+    await this.adopt(media, playable);
+  }
 
   /** Descobre o que é o arquivo; o que o navegador não toca vira uma cópia de edição. */
   async prepare(file: File): Promise<{ media: Media; playable: Blob }> {

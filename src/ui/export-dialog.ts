@@ -105,6 +105,7 @@ class ExportDialog {
     const { options } = this;
     for (const control of [this.preset, ...this.controls, this.start]) control.disabled = true;
     this.lib.proxies.pause();
+    this.dialog.classList.add('busy');
     try {
       await this.save(options);
       toast(tr(options.format.video ? 'Vídeo exportado.' : 'Áudio exportado.'));

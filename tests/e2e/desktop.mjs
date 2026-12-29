@@ -90,6 +90,23 @@ try {
     await page.locator('#update .primary').click();
     await page.waitForFunction(() => window.asked.includes('/instalar'));
   });
+  const pressX = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+  await step('o X na edição salva e volta à tela inicial', async () => {
+    await ed.import('azul.png');
+    await ed.card('azul.png').click();
+    await page.fill('#name', 'Fechado no X'); await page.press('#name', 'Enter');
+    await page.click('#export'); await page.waitForSelector('#exporting');
+    await page.evaluate(() => document.querySelector('#exporting').classList.add('busy'));
+    await pressX();
+    await page.locator('#exporting .hint', { hasText: 'ainda está gravando' }).first().waitFor();
+    assert.equal(await page.locator('#home').isVisible(), false, 'exportando, o X não interrompe');
+    await page.evaluate(() => document.querySelector('#exporting').classList.remove('busy'));
+    await pressX();
+    await page.locator('#home article', { hasText: 'Fechado no X' }).waitFor();
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    if (process.env.E2E_OUT) await page.screenshot({ path: `${process.env.E2E_OUT}/fechou.png` });
+    assert.deepEqual(ed.problems, []);
+  });
   await step('não abre janelas, não navega e não lê arquivos fora do app', async () => {
     assert.equal(await page.evaluate(() => window.open('https://example.com')), null);
     await page.evaluate(() => { location.href = 'https://example.com'; });
@@ -101,7 +118,7 @@ try {
     await page.waitForTimeout(100);
     assert.match(ed.problems.shift(), /status of 404/);
   });
-  assert.deepEqual(ed.problems, []);
+  await step('na tela inicial, o X fecha o programa', async () => { await Promise.all([page.waitForEvent('close'), pressX()]); });
   console.log('Tudo certo.');
 } catch (e) {
   console.error(e.message);

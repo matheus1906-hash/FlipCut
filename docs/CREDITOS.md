@@ -50,6 +50,8 @@ O comando **Copiar créditos das músicas** monta o texto para a descrição do 
 
 - **[Big Buck Bunny](https://peach.blender.org)**, © 2008 Blender Foundation, licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `borboleta`, `coelho`, `floresta`, a imagem de `narracao` e a música `orquestra`.
 - **[Sintel](https://durian.blender.org)**, © Blender Foundation, licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `deserto`.
+- **[Tears of Steel](https://mango.blender.org)**, © Blender Foundation, licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): cenas recortadas e recoloridas nas imagens e no vídeo do README. Não vão no programa.
+- **NASA**, domínio público: Terra, Lua e aurora nas mesmas imagens. A NASA não tem ligação com o FlipCut.
 - **[FLEURS](https://huggingface.co/datasets/google/fleurs)**, do Google, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): a voz de `narracao`.
 - As outras músicas de exemplo e os primeiros sons foram criados do zero por [scripts/build-sounds.mjs](../scripts/build-sounds.mjs).
 
