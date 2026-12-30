@@ -58,6 +58,7 @@ import { toEdl } from '../core/edl';
 import type { Shelf } from './library-panel';
 import { askPassword, openShareDialog } from './share-dialog';
 import { openPerformanceDialog } from './performance-dialog';
+import { AudioPanel } from './audio-panel';
 import { PostPanel, mediaOfClip } from './post-panel';
 import { openContactSheet } from './contact-sheet';
 import { openPublishDialog } from './publish-dialog';
@@ -97,7 +98,9 @@ class App {
   private channel = new PostPanel(this.store, {
     media: () => mediaOfClip(this.store, this.selected), add: (m, place) => this.addAsset(m, place), sheet: () => { this.player.pause(); openContactSheet(this.store, this.lib, t => this.player.seek(t)); }, publish: () => { this.player.pause(); this.store.commit(); openPublishDialog(this.store, this.lib, this.exports, this.player.time); },
   });
+  private sound = new AudioPanel(this.store, this.lib, this.player, { selected: () => this.selected });
   private library = new LibraryPanel(this.lib, {
+    audio: this.sound,
     captions: this.captions, shorts: this.shorts, channel: this.channel,
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
@@ -144,6 +147,10 @@ class App {
   private updateBar = new UpdateBar(() => this.autosave(), () => this.exports.queue.busy || document.querySelector('#exporting') ? tr('Espere a exportação terminar para atualizar.') : null);
   private commands = new Commands(this.commandList());
 
+  /** Um arquivo solto na janela enquanto o programa abre espera o projeto chegar, em vez de sumir com a troca. */
+  private opened!: () => void;
+  private ready = new Promise<void>(ok => { this.opened = ok; });
+
   async start() {
     setLocale(preferredLocale());
     this.mountControls();
@@ -168,6 +175,7 @@ class App {
     await loadPlugins().catch(e => console.error('Plugins não carregados', e));
     this.enter(this.space);
     if (skipsHome()) await this.openLast(); else { this.store.replace(newProject()); await this.home.show(); }
+    this.opened();
   }
 
   private get fps() { return this.store.project.fps; }
@@ -271,6 +279,7 @@ class App {
   }
 
   private renderSelection() {
+    if (this.sound.root.isConnected) this.sound.refresh();
     this.timeline.render();
     this.inspector.render();
     this.renderDesk();
@@ -693,6 +702,7 @@ class App {
   // Arquivos
 
   private async importFiles(files: File[]) {
+    await this.ready;
     const attempt = async (file: File, bring: (f: File) => Promise<void>) => {
       try { await bring(file); } catch (e) {
         console.error(e);
@@ -844,6 +854,7 @@ class App {
       { id: 'save', label: 'Salvar arquivo do projeto', icon: 'save', keys: ['mod+s'], run: () => this.saveProjectFile() },
       ...([['srt', 'Exportar legendas (.srt)'], ['vtt', 'Exportar legendas (.vtt)'], ['ass', 'Exportar legendas (.ass)']] as const).map(([kind, label]) => ({ id: kind, label, enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions(kind) })),
       { id: 'shorts', label: 'Montar um Short', icon: 'phone', run: () => { this.enter('edit'); this.library.open('shorts'); } },
+      { id: 'phone-sound', label: 'Som pronto para celular', icon: 'silence', run: () => { this.enter('edit'); this.library.open('audio'); } },
       { id: 'repeat', label: 'Repetir ao chegar no fim', run: () => { this.player.repeat = !this.player.repeat; this.shorts.refresh(); toast(tr(this.player.repeat ? 'Repetição ligada.' : 'Repetição desligada.')); } },
       { id: 'review-captions', label: 'Revisar legendas', icon: 'captions', run: () => { this.enter('edit'); this.library.open('captions'); } },
       { id: 'edl', label: 'Exportar lista de cortes (.edl)', enabled: hasClips, run: () => download(new Blob([toEdl(this.store.project)], { type: 'text/plain' }), `${safeFileName(tr(this.store.project.name))}.edl`) },

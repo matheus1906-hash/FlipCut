@@ -1,5 +1,28 @@
 # Novidades
 
+## 0.17.0: som pronto para celular
+
+Fica na nova prateleira **Voz**.
+
+- **Deixar pronto para celular.** Um clique trata as falas, abaixa a música durante elas e leva o volume a −14 LUFS, com limitador em −1 dB. Um desfazer volta tudo.
+- **Conferir o som.** Mede a mistura e avisa se ela estoura, está baixa ou alta demais, sai de um lado só ou começa em silêncio. Cada aviso leva ao ponto ou traz o botão que corrige.
+- **Voz tratada:** locutora, gravação na rua e quarto com eco, com força ajustável. O botão "Ouvindo" alterna entre original e tratado. Nenhum tratamento clona ou troca a voz de ninguém.
+- **Silêncios:** escolha o limiar, a duração mínima e o respiro, e veja quantos serão cortados antes de cortar.
+- **Ritmo:** marca as batidas da música, corta o clipe em cima delas e espelha o movimento.
+- **Vídeo de referência:** abre um vídeo ao lado, no mesmo tempo da sua edição, só para estudo. Ele não entra no projeto.
+- **Manter o tom da voz** ao acelerar ou desacelerar um clipe.
+- **Separar voz e música,** no seu computador e sem baixar nada. O som original fica guardado no clipe.
+- **Corrigido:** gravação muito baixa não chegava ao volume pedido, porque o volume geral para em 12 dB. Acertar o volume duas vezes podia tirar o limitador. Um arquivo solto na janela enquanto o programa abria se perdia.
+
+Limites: a separação é uma estimativa por cálculo, sem inteligência artificial. Funciona melhor com música que se repete e voz no centro; sobra um pouco de cada uma na outra. Vai até 10 minutos por vez. A batida é estimada pelo volume e erra em música calma. O pico é medido por amostra.
+
+### Como testar
+
+1. Ponha um vídeo com fala e uma música em uma trilha de áudio.
+2. Abra **Voz** e clique em **Deixar pronto para celular**.
+3. Toque o vídeo e alterne **Ouvindo: tratado** e **Ouvindo: original**.
+4. Em **Ritmo**, clique em **Marcar batidas**, escolha um clipe e clique em **Cortar nas batidas**.
+
 ## 0.16.0
 
 **Kits do canal, achado protegido e pasta do dia pronta.** Fica na nova prateleira "Canal".
@@ -13,6 +36,14 @@
 - **Repetidos:** avisa se o mesmo corte ou o mesmo título já foi preparado para aquele canal, e se um arquivo importado já está no projeto.
 - **Peso máximo:** escolha 16, 25, 50, 100 ou 287 MB e veja a perda estimada antes.
 - **Corrigido:** a prateleira Shorts não rolava em telas baixas.
+
+Limites: a folha mostra um quadro por segundo, até 60, e o programa não julga as imagens. A perda por peso é estimada. Um kit trazido de arquivo vem sem música.
+
+### Como testar
+
+1. Abra **Canal**, escolha **Achado de produto** e preencha número, produto, preço e link.
+2. Marque a conferência e clique em **Folha de contato**.
+3. Clique em **Preparar publicação** e escolha uma pasta.
 
 ## 0.15.0: curvas de animação e modelagem fina no 3D
 

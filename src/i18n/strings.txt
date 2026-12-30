@@ -3955,3 +3955,84 @@ sem perda visível esperada|no visible loss expected|sin pérdida visible espera
 perda pequena estimada|small estimated loss|pérdida pequeña estimada|petite perte estimée|geringer Verlust geschätzt|推定される劣化は小|预计损失较小
 perda visível estimada em cenas agitadas|visible loss estimated in busy scenes|pérdida visible estimada en escenas agitadas|perte visible estimée dans les scènes agitées|sichtbarer Verlust in bewegten Szenen geschätzt|動きの激しい場面で目に見える劣化の見込み|预计动态场景有可见损失
 perda forte estimada; prefira um vídeo mais curto ou menor|heavy loss estimated; prefer a shorter or smaller video|pérdida fuerte estimada; prefiere un video más corto o más pequeño|forte perte estimée ; préférez une vidéo plus courte ou plus petite|starker Verlust geschätzt; besser ein kürzeres oder kleineres Video|大きな劣化の見込み。短いか小さい動画をおすすめします|预计损失严重；建议缩短或缩小视频
+# Voz, volume e ritmo
+o tamanho precisa ser uma potência de 2|the size must be a power of 2|el tamaño debe ser una potencia de 2|la taille doit être une puissance de 2|die Größe muss eine Zweierpotenz sein|サイズは2の累乗でなければなりません|大小必须是 2 的幂
+o clipe não tem som|the clip has no sound|el clip no tiene sonido|le clip n’a pas de son|der Clip hat keinen Ton|クリップに音声がありません|该片段没有声音
+Som pronto para celular|Phone-ready sound|Sonido listo para el móvil|Son prêt pour le mobile|Ton fürs Handy fertig machen|スマホ向けの音に整える|适合手机的声音
+O vídeo está sem som.|The video has no sound.|El vídeo no tiene sonido.|La vidéo n’a pas de son.|Das Video hat keinen Ton.|動画に音がありません。|视频没有声音。
+O som estoura e estala em {n} momentos.|The sound clips and crackles at {n} moments.|El sonido satura y chasquea en {n} momentos.|Le son sature et craque à {n} moments.|Der Ton übersteuert an {n} Stellen.|{n}か所で音割れしています。|声音在 {n} 处爆音。
+Muito baixo: {value} LUFS. As redes pedem perto de {target}.|Too quiet: {value} LUFS. Social apps expect about {target}.|Muy bajo: {value} LUFS. Las redes piden cerca de {target}.|Trop faible : {value} LUFS. Les réseaux attendent environ {target}.|Zu leise: {value} LUFS. Soziale Netzwerke erwarten etwa {target}.|小さすぎます: {value} LUFS。SNSの目安は約{target}です。|太小：{value} LUFS。社交平台要求约 {target}。
+Alto demais: {value} LUFS. As redes vão abaixar.|Too loud: {value} LUFS. Social apps will turn it down.|Demasiado alto: {value} LUFS. Las redes lo bajarán.|Trop fort : {value} LUFS. Les réseaux vont le baisser.|Zu laut: {value} LUFS. Die Netzwerke regeln es herunter.|大きすぎます: {value} LUFS。SNS側で下げられます。|太响：{value} LUFS。平台会自动调低。
+O som sai quase só do lado esquerdo.|The sound comes almost only from the left.|El sonido sale casi solo por la izquierda.|Le son sort presque uniquement à gauche.|Der Ton kommt fast nur von links.|音がほぼ左側だけから出ています。|声音几乎只从左侧发出。
+O som sai quase só do lado direito.|The sound comes almost only from the right.|El sonido sale casi solo por la derecha.|Le son sort presque uniquement à droite.|Der Ton kommt fast nur von rechts.|音がほぼ右側だけから出ています。|声音几乎只从右侧发出。
+O vídeo começa com {n} s de silêncio.|The video starts with {n} s of silence.|El vídeo empieza con {n} s de silencio.|La vidéo commence par {n} s de silence.|Das Video beginnt mit {n} s Stille.|動画の冒頭が{n}秒間無音です。|视频开头有 {n} 秒静音。
+Tratamento da voz|Voice treatment|Tratamiento de la voz|Traitement de la voix|Stimmbearbeitung|声の処理|人声处理
+Sem tratamento|No treatment|Sin tratamiento|Sans traitement|Keine Bearbeitung|処理なし|不处理
+Intervalo das batidas|Beat interval|Intervalo de los golpes|Intervalle des temps|Taktabstand|ビートの間隔|节拍间隔
+Vídeo de referência|Reference video|Vídeo de referencia|Vidéo de référence|Referenzvideo|参考動画|参考视频
+Deixar pronto para celular|Make it phone-ready|Dejar listo para el móvil|Préparer pour le mobile|Fürs Handy vorbereiten|スマホ向けに仕上げる|一键适配手机
+Ouvindo: original|Listening to: original|Escuchando: original|Écoute : original|Zu hören: Original|再生中: 元の音|正在听：原声
+Ouvindo: tratado|Listening to: treated|Escuchando: tratado|Écoute : traité|Zu hören: bearbeitet|再生中: 処理後|正在听：处理后
+Tira o tratamento e mantém os outros efeitos do clipe.|Removes the treatment and keeps the clip’s other effects.|Quita el tratamiento y mantiene los demás efectos del clip.|Retire le traitement et garde les autres effets du clip.|Entfernt die Bearbeitung und behält die anderen Effekte des Clips.|処理を外し、ほかの効果は残します。|移除处理，保留片段的其他效果。
+Acertar o volume|Fix the volume|Ajustar el volumen|Régler le volume|Lautstärke anpassen|音量を整える|调整音量
+Pôr nos dois lados|Put on both sides|Poner en ambos lados|Mettre des deux côtés|Auf beide Seiten legen|両側に出す|放到两侧
+Segurar os picos|Hold the peaks|Contener los picos|Contenir les pics|Spitzen begrenzen|ピークを抑える|限制峰值
+pico|peak|pico|crête|Spitze|ピーク|峰值
+O projeto mudou depois da medida. Meça de novo.|The project changed after measuring. Measure again.|El proyecto cambió después de medir. Mide otra vez.|Le projet a changé depuis la mesure. Mesurez à nouveau.|Das Projekt wurde nach der Messung geändert. Bitte neu messen.|測定後にプロジェクトが変わりました。もう一度測定してください。|测量后项目已更改，请重新测量。
+Som pronto para as redes.|Sound ready for social apps.|Sonido listo para las redes.|Son prêt pour les réseaux.|Ton bereit für soziale Netzwerke.|SNS向けの音の準備ができました。|声音已适合社交平台。
+Escolha na linha do tempo um clipe com som.|Choose a clip with sound on the timeline.|Elige en la línea de tiempo un clip con sonido.|Choisissez un clip avec du son sur la timeline.|Wähle in der Zeitleiste einen Clip mit Ton.|タイムラインで音声付きクリップを選んでください。|请在时间线上选择有声音的片段。
+Não achei fala nos clipes. Escolha um e use "Só o escolhido".|I found no speech in the clips. Choose one and use "Only the chosen one".|No encontré voz en los clips. Elige uno y usa "Solo el elegido".|Aucune parole trouvée. Choisissez un clip et utilisez "Seulement le clip choisi".|Keine Sprache gefunden. Wähle einen Clip und nutze "Nur den gewählten".|話し声が見つかりません。クリップを選び「選んだものだけ」を使ってください。|未找到人声。请选择一个片段并使用“仅所选”。
+Clipes ajustados: {n}.|Clips adjusted: {n}.|Clips ajustados: {n}.|Clips ajustés : {n}.|Angepasste Clips: {n}.|調整したクリップ: {n}|已调整片段：{n}。
+Coloque uma música em uma trilha de áudio primeiro.|Put a song on an audio track first.|Primero pon una música en una pista de audio.|Placez d’abord une musique sur une piste audio.|Lege zuerst Musik auf eine Audiospur.|先に音声トラックに曲を置いてください。|请先在音频轨道上放一首音乐。
+A música baixa {n} vezes durante a fala.|The music dips {n} times under speech.|La música baja {n} veces durante la voz.|La musique baisse {n} fois sous la parole.|Die Musik wird {n}-mal unter der Sprache abgesenkt.|話し声の間に音楽が{n}回下がります。|音乐在说话时降低 {n} 次。
+Não há fala por cima da música.|There is no speech over the music.|No hay voz sobre la música.|Aucune parole par-dessus la musique.|Über der Musik wird nicht gesprochen.|音楽に重なる話し声がありません。|音乐上方没有人声。
+O projeto mudou enquanto eu preparava o som. Nada foi alterado.|The project changed while I was preparing the sound. Nothing was altered.|El proyecto cambió mientras preparaba el sonido. No se modificó nada.|Le projet a changé pendant la préparation du son. Rien n’a été modifié.|Das Projekt wurde währenddessen geändert. Es wurde nichts angepasst.|準備中にプロジェクトが変わりました。何も変更していません。|准备声音时项目发生变化，未做任何修改。
+Som pronto. Falas tratadas: {n}.|Sound ready. Speech clips treated: {n}.|Sonido listo. Voces tratadas: {n}.|Son prêt. Paroles traitées : {n}.|Ton fertig. Bearbeitete Sprachclips: {n}.|音の準備完了。処理した話し声: {n}|声音就绪。已处理人声：{n}。
+Volume acertado. Não achei fala para tratar.|Volume fixed. I found no speech to treat.|Volumen ajustado. No encontré voz para tratar.|Volume réglé. Aucune parole à traiter.|Lautstärke angepasst. Keine Sprache gefunden.|音量を整えました。処理する話し声はありません。|音量已调整。未找到可处理的人声。
+Silêncios no clipe: {n}. Soma: {seconds} s.|Silences in the clip: {n}. Total: {seconds} s.|Silencios en el clip: {n}. Suma: {seconds} s.|Silences dans le clip : {n}. Total : {seconds} s.|Pausen im Clip: {n}. Summe: {seconds} s.|クリップ内の無音: {n}。合計: {seconds}秒|片段中的静音：{n}。合计：{seconds} 秒。
+Não achei uma batida constante nesta música.|I found no steady beat in this song.|No encontré un ritmo constante en esta música.|Aucun tempo régulier trouvé dans cette musique.|Kein gleichmäßiger Takt in dieser Musik gefunden.|この曲に一定のビートが見つかりません。|这首音乐没有找到稳定的节拍。
+Batidas marcadas: {n}.|Beats marked: {n}.|Golpes marcados: {n}.|Temps marqués : {n}.|Markierte Schläge: {n}.|マークしたビート: {n}|已标记节拍：{n}。
+Escolha o clipe de vídeo que será cortado.|Choose the video clip to cut.|Elige el clip de vídeo que se cortará.|Choisissez le clip vidéo à couper.|Wähle den Videoclip, der geschnitten werden soll.|カットする動画クリップを選んでください。|请选择要剪切的视频片段。
+Cortes no ritmo: {n}.|Cuts on the beat: {n}.|Cortes al ritmo: {n}.|Coupes en rythme : {n}.|Schnitte im Takt: {n}.|ビートに合わせたカット: {n}|踩点剪切：{n}。
+Nenhuma batida cai em cima deste clipe.|No beat falls on this clip.|Ningún golpe cae sobre este clip.|Aucun temps ne tombe sur ce clip.|Kein Schlag fällt auf diesen Clip.|このクリップに重なるビートはありません。|没有节拍落在该片段上。
+Escolha um clipe na linha do tempo.|Choose a clip on the timeline.|Elige un clip en la línea de tiempo.|Choisissez un clip sur la timeline.|Wähle einen Clip in der Zeitleiste.|タイムラインでクリップを選んでください。|请在时间线上选择一个片段。
+Escolha um trecho de até {n} minutos.|Choose a stretch of up to {n} minutes.|Elige un tramo de hasta {n} minutos.|Choisissez un extrait de {n} minutes maximum.|Wähle einen Abschnitt von höchstens {n} Minuten.|{n}分以内の範囲を選んでください。|请选择不超过 {n} 分钟的片段。
+Voz (estimada)|Voice (estimated)|Voz (estimada)|Voix (estimée)|Stimme (geschätzt)|声（推定）|人声（估算）
+Música (estimada)|Music (estimated)|Música (estimada)|Musique (estimée)|Musik (geschätzt)|音楽（推定）|音乐（估算）
+Voz e música em duas trilhas. O som original ficou mudo no clipe.|Voice and music on two tracks. The original sound is muted in the clip.|Voz y música en dos pistas. El sonido original quedó en silencio en el clip.|Voix et musique sur deux pistes. Le son d’origine est coupé dans le clip.|Stimme und Musik auf zwei Spuren. Der Originalton ist im Clip stummgeschaltet.|声と音楽を2つのトラックに置きました。元の音はクリップ内でミュートです。|人声和音乐已放到两条轨道，原声在片段中静音。
+Toda batida|Every beat|Cada golpe|Chaque temps|Jeder Schlag|毎ビート|每一拍
+A cada 2 batidas|Every 2 beats|Cada 2 golpes|Tous les 2 temps|Alle 2 Schläge|2ビートごと|每 2 拍
+A cada 4 batidas|Every 4 beats|Cada 4 golpes|Tous les 4 temps|Alle 4 Schläge|4ビートごと|每 4 拍
+Força do tratamento|Treatment strength|Fuerza del tratamiento|Force du traitement|Stärke der Bearbeitung|処理の強さ|处理强度
+Silêncio é abaixo de|Silence is below|El silencio está por debajo de|Silence en dessous de|Stille ist unter|無音とみなす音量|静音低于
+Duração mínima|Minimum length|Duración mínima|Durée minimale|Mindestdauer|最短の長さ|最短时长
+Respiro mantido|Breath kept|Respiro mantenido|Respiration gardée|Behaltene Atempause|残す間|保留停顿
+Trata a voz, abaixa a música durante a fala e acerta o volume para as redes. Tudo se desfaz de uma vez.|Treats the voice, lowers the music under speech and sets the volume for social apps. One undo reverts it all.|Trata la voz, baja la música durante el habla y ajusta el volumen para las redes. Todo se deshace de una vez.|Traite la voix, baisse la musique sous la parole et règle le volume pour les réseaux. Tout s’annule d’un coup.|Bearbeitet die Stimme, senkt die Musik unter der Sprache und stellt die Lautstärke ein. Alles mit einem Schritt rückgängig.|声を整え、話し声の間は音楽を下げ、SNS向けの音量にします。一度で元に戻せます。|处理人声、说话时降低音乐并调好社交平台音量。可一次性撤销。
+Conferir o som|Check the sound|Revisar el sonido|Vérifier le son|Ton prüfen|音を確認|检查声音
+Medir a mistura|Measure the mix|Medir la mezcla|Mesurer le mixage|Mischung messen|ミックスを測定|测量混音
+Tratar as falas|Treat the speech|Tratar las voces|Traiter les paroles|Sprache bearbeiten|話し声を処理|处理人声
+Só o escolhido|Only the chosen one|Solo el elegido|Seulement le clip choisi|Nur den gewählten|選んだものだけ|仅所选
+A versão tratada costuma soar mais alta. Compare a clareza e o chiado, não o volume.|The treated version usually sounds louder. Compare clarity and hiss, not volume.|La versión tratada suele sonar más alta. Compara la claridad y el siseo, no el volumen.|La version traitée sonne souvent plus fort. Comparez la clarté et le souffle, pas le volume.|Die bearbeitete Version klingt meist lauter. Vergleiche Klarheit und Rauschen, nicht die Lautstärke.|処理後は大きく聞こえがちです。音量ではなく明瞭さとノイズを比べてください。|处理后通常听起来更响。请比较清晰度和噪声，而非音量。
+Música sob a fala|Music under speech|Música bajo la voz|Musique sous la parole|Musik unter der Sprache|話し声の下の音楽|人声下的音乐
+Abaixar a música durante a fala|Lower the music under speech|Bajar la música durante la voz|Baisser la musique sous la parole|Musik während der Sprache absenken|話し声の間は音楽を下げる|说话时降低音乐
+Silêncios|Silences|Silencios|Silences|Pausen|無音|静音
+Cortar os silêncios do clipe|Cut the clip’s silences|Cortar los silencios del clip|Couper les silences du clip|Pausen im Clip schneiden|クリップの無音をカット|剪掉片段中的静音
+Marcar batidas|Mark beats|Marcar golpes|Marquer les temps|Schläge markieren|ビートをマーク|标记节拍
+Cortar nas batidas|Cut on beats|Cortar en los golpes|Couper sur les temps|Im Takt schneiden|ビートでカット|按节拍剪切
+Espelhar o clipe|Mirror the clip|Reflejar el clip|Retourner le clip|Clip spiegeln|クリップを左右反転|镜像片段
+Tirar marcadores|Remove markers|Quitar marcadores|Retirer les marqueurs|Markierungen entfernen|マーカーを消す|移除标记
+A batida é estimada pelo volume da música. Em música calma ou sem percussão ela pode errar.|Beats are estimated from the music’s volume. They may be wrong in calm music or music without percussion.|El ritmo se estima por el volumen de la música. En música tranquila o sin percusión puede fallar.|Le tempo est estimé d’après le volume. Il peut se tromper sur une musique calme ou sans percussion.|Der Takt wird aus der Lautstärke geschätzt. Bei ruhiger Musik oder ohne Schlagzeug kann er falsch sein.|ビートは音量から推定します。静かな曲や打楽器のない曲では外れることがあります。|节拍根据音乐音量估算，平缓或无打击乐的音乐可能不准。
+Abrir para comparar|Open to compare|Abrir para comparar|Ouvrir pour comparer|Zum Vergleich öffnen|比較用に開く|打开对比
+Só para estudar o movimento: não entra no projeto nem na exportação. Música com licença não é copiada.|Only for studying the movement: it does not enter the project or the export. Licensed music is not copied.|Solo para estudiar el movimiento: no entra en el proyecto ni en la exportación. La música con licencia no se copia.|Seulement pour étudier le mouvement : n’entre ni dans le projet ni dans l’export. La musique sous licence n’est pas copiée.|Nur zum Studieren der Bewegung: kommt weder ins Projekt noch in den Export. Lizenzierte Musik wird nicht kopiert.|動きの研究専用です。プロジェクトにも書き出しにも入りません。ライセンス音楽はコピーしません。|仅用于研究动作：不会进入项目或导出，也不会复制有版权的音乐。
+Separar voz e música|Separate voice and music|Separar voz y música|Séparer la voix et la musique|Stimme und Musik trennen|声と音楽を分ける|分离人声和音乐
+Separar o clipe escolhido|Separate the chosen clip|Separar el clip elegido|Séparer le clip choisi|Gewählten Clip trennen|選んだクリップを分ける|分离所选片段
+É uma estimativa: sobra um pouco de cada uma na outra. O som original fica guardado e mudo no clipe.|It is an estimate: some of each remains in the other. The original sound is kept, muted, in the clip.|Es una estimación: queda un poco de cada una en la otra. El sonido original queda guardado y en silencio en el clip.|C’est une estimation : il reste un peu de chacune dans l’autre. Le son d’origine est gardé, coupé, dans le clip.|Das ist eine Schätzung: Reste bleiben jeweils im anderen Teil. Der Originalton bleibt stumm im Clip erhalten.|これは推定です。互いに少し残ります。元の音はミュートでクリップに残ります。|这是估算：两者会互有残留。原声保留在片段中并静音。
+Medindo o som…|Measuring the sound…|Midiendo el sonido…|Mesure du son…|Ton wird gemessen…|音を測定中…|正在测量声音…
+Preparando o som…|Preparing the sound…|Preparando el sonido…|Préparation du son…|Ton wird vorbereitet…|音を準備中…|正在准备声音…
+Separando voz e música…|Separating voice and music…|Separando voz y música…|Séparation de la voix et de la musique…|Stimme und Musik werden getrennt…|声と音楽を分離中…|正在分离人声和音乐…
+Manter o tom da voz|Keep the voice pitch|Mantener el tono de la voz|Garder la hauteur de la voix|Tonhöhe beibehalten|声の高さを保つ|保持音调
+Voz de locutora|Announcer voice|Voz de locutora|Voix de présentatrice|Sprecherinnenstimme|アナウンサーの声|播音员人声
+Corta graves e ruído, tira eco leve, clareia a fala e segura os picos.|Cuts rumble and noise, removes light echo, brightens speech and holds peaks.|Corta graves y ruido, quita eco leve, aclara la voz y contiene los picos.|Coupe les graves et le bruit, retire l’écho léger, éclaircit la parole et contient les pics.|Schneidet Tiefen und Rauschen, entfernt leichten Hall, macht Sprache klarer und begrenzt Spitzen.|低音とノイズを削り、軽い反響を除き、声を明瞭にしてピークを抑えます。|去除低频和噪声、轻微回声，使人声更清晰并限制峰值。
+Gravação na rua|Street recording|Grabación en la calle|Enregistrement dans la rue|Aufnahme auf der Straße|街頭録音|街头录音
+Mais força contra vento, carros e gente ao fundo.|Stronger against wind, cars and people in the background.|Más fuerza contra viento, coches y gente de fondo.|Plus fort contre le vent, les voitures et les gens au fond.|Stärker gegen Wind, Autos und Leute im Hintergrund.|風、車、周囲の人声をより強く抑えます。|更强地抑制风声、车声和背景人声。
+Mais força contra o eco das paredes.|Stronger against echo from the walls.|Más fuerza contra el eco de las paredes.|Plus fort contre l’écho des murs.|Stärker gegen den Hall der Wände.|壁の反響をより強く抑えます。|更强地抑制墙壁回声。

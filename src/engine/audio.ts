@@ -2,6 +2,7 @@ import { AudioBufferSink, type InputAudioTrack } from 'mediabunny';
 import { gainAt, spansOf, type Span } from '../core/plan';
 import { isHeard, isTimed } from '../core/project';
 import type { Project, Side, Track } from '../core/types';
+import { reachOf, stretch } from '../core/stretch';
 import { Desk, deskNeedsWorklet, deskTail } from './desk';
 import { Chain, needsWorklet, prepareSound, tailOfAll } from './sound';
 
@@ -85,6 +86,7 @@ export class AudioMixer {
     const sink = await this.sinkOf(s.media!.id);
     if (!sink) return;
     const { speed } = s.side;
+    if (s.side.keepPitch && speed !== 1) { await this.stretched(ctx, sink, s, begin, end, blockStart, gain); return; }
     const sourceAt = (t: number) => s.side.in + (t - s.clip.start) * speed;
     const [first, last] = [sourceAt(begin), sourceAt(end)];
     for await (const { buffer, timestamp } of sink.buffers(first, last)) {
@@ -95,6 +97,23 @@ export class AudioMixer {
       node.connect(gain);
       node.start(begin - blockStart + (a - first) / speed, a - timestamp, duration);
     }
+  }
+
+  /** O mesmo trecho na velocidade do clipe, com o tom original. */
+  private async stretched(ctx: OfflineAudioContext, sink: AudioBufferSink, s: Span, begin: number, end: number, blockStart: number, to: AudioNode) {
+    const { speed } = s.side, from = begin - s.clip.start, until = end - s.clip.start, [low, high] = reachOf(speed, from, until), start = Math.max(-s.side.in, low);
+    let channels: Float32Array[] = [], rate = 0;
+    for await (const { buffer, timestamp } of sink.buffers(s.side.in + start, s.side.in + high)) {
+      if (!rate) { rate = buffer.sampleRate; channels = Array.from({ length: Math.min(2, buffer.numberOfChannels) }, () => new Float32Array(Math.ceil((high - start) * rate))); }
+      const at = Math.round((timestamp - s.side.in - start) * rate);
+      channels.forEach((data, ch) => { const piece = buffer.getChannelData(ch).subarray(Math.max(0, -at)); data.set(piece.subarray(0, Math.max(0, data.length - Math.max(0, at))), Math.min(data.length, Math.max(0, at))); });
+    }
+    if (!rate) return;
+    const made = stretch({ channels, start, rate }, speed, from, until), buffer = new AudioBuffer({ length: Math.max(1, made[0].length), numberOfChannels: made.length, sampleRate: rate });
+    made.forEach((data, ch) => buffer.copyToChannel(data as Float32Array<ArrayBuffer>, ch));
+    const node = new AudioBufferSourceNode(ctx, { buffer });
+    node.connect(to);
+    node.start(begin - blockStart);
   }
 
   private async sinkOf(mediaId: string) {

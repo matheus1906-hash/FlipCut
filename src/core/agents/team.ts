@@ -70,7 +70,7 @@ function pausesOf(levels: Float32Array) {
 /** Volume do ruído nas pausas, em decibéis. */
 const noiseFloor = (c: Clip, levelsOf: LevelsOf) => { const l = soundOf(c, levelsOf); return l?.length ? 20 * Math.log10(Math.max(1e-5, [...l].sort((a, b) => a - b)[Math.floor(l.length * 0.08)])) : -100; };
 const heard = (p: Project) => p.tracks.flatMap(t => t.clips).filter(c => mediaOf(p, activeSide(c))?.hasAudio && activeSide(c).volume > 0);
-const speechClips = (p: Project, levelsOf: LevelsOf) => heard(p).filter(c => isSpeech(c, levelsOf));
+export const speechClips = (p: Project, levelsOf: LevelsOf) => heard(p).filter(c => isSpeech(c, levelsOf));
 const pausing = (p: Project, levelsOf: LevelsOf) => heard(p).filter(c => findClip(p, c.id)!.track.kind === 'main' && hasPauses(c, levelsOf));
 const musicClips = (p: Project, levelsOf: LevelsOf) => p.tracks.filter(t => t.kind === 'audio').flatMap(t => t.clips).filter(c => activeSide(c).duration > 3 && mediaOf(p, activeSide(c))?.hasAudio && !isSpeech(c, levelsOf));
 

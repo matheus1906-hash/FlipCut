@@ -307,11 +307,17 @@ export class Player {
     return voice;
   }
 
+  /** Toca os clipes sem os efeitos de som, só para comparar. */
+  get plain() { return this.bare; }
+  set plain(on: boolean) { this.bare = on; this.changed(); }
+  private bare = false;
+
   /** Refaz o caminho do som só no que mudou. */
   private shape(v: Voice, side: Side, track: string) {
     v.version = this.version;
+    v.el.preservesPitch = !!side.keepPitch;
     v.tail = tailOfAll(side.audio);
-    this.setEffects(v.chain, side.audio);
+    this.setEffects(v.chain, this.plain ? [] : side.audio);
     if (v.track !== track) {
       v.track = track;
       v.chain.output.disconnect();

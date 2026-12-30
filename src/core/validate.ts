@@ -177,9 +177,10 @@ const scene = record<Scene3D>({
   sunHeight: num(-10, 90), sunTurn: angle, photo: target, gravity: num(-50, 50), wind: num(-50, 50), samples: whole(1, 128), shutter: fraction, corners: num(0, 2),
 }, () => makeScene([]));
 
+const optional = <T>(check: Check<T>): Check<T | undefined> => (v, w) => v === undefined ? undefined : check(v, w);
 const currentSide = record<Side>({
   mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), fill: (v, w) => v === undefined ? undefined : text(500)(v, w), textColor: hex, textBack: hex, textFont: oneOf(TEXT_FONTS), textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
-  in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), showIn: num(0, DAY), showOut: num(0, DAY), curveIn: oneOf(FADE_CURVES), curveOut: oneOf(FADE_CURVES), voice: bool, pan: unit, eq: equalizer, audio: sounds,
+  in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), keepPitch: optional(bool), fadeIn: num(0, DAY), fadeOut: num(0, DAY), showIn: num(0, DAY), showOut: num(0, DAY), curveIn: oneOf(FADE_CURVES), curveOut: oneOf(FADE_CURVES), voice: bool, pan: unit, eq: equalizer, audio: sounds,
   volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600), tiltX: num(-3600, 3600), tiltY: num(-3600, 3600), depth: num(-4, 0.9),
   mirror: bool, blend: oneOf(BLENDS), blur: fraction, fillBlur: bool,
   nodes: list(node, 32), effects: list(effect, 64), mask: window_, adjust: bool, profile: text(40), scene: nullable(scene),
@@ -232,7 +233,6 @@ const speech = record<SpeechSettings>({
   language: matching(/^([a-z]{2,3})?$/, 3), style: oneOf(keysOf(CAPTION_STYLES)),
   terms: list(record<Term>({ text: text(LONGEST_TERM), also: list(text(LONGEST_TERM), MOST_SPELLINGS) }, () => ({ also: [] })), MOST_TERMS),
 }, () => ({ style: 'words', terms: [] }));
-const optional = <T>(check: Check<T>): Check<T | undefined> => (v, w) => v === undefined ? undefined : check(v, w);
 /** Só os nomes conhecidos passam. */
 const some = <K extends string, T>(names: readonly K[], check: Check<T>): Check<Partial<Record<K, T>>> => (v, w) => {
   if (typeof v !== 'object' || v === null) throw new InvalidProject(w);

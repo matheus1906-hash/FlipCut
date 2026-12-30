@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { ROOT, editor, fixture, step } from './harness.mjs';
 
-const OUT = process.env.E2E_OUT, PORT = 4195, LONG = 90_000;
+const OUT = process.env.E2E_OUT, PORT = Number(process.env.PORT ?? 4195), LONG = Number(process.env.LONG ?? 90_000);
 const server = await preview({ root: ROOT, preview: { port: PORT, strictPort: true } });
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: 'pt-BR', deviceScaleFactor: OUT ? 2 : 1 });
@@ -73,7 +73,10 @@ try {
     await page.selectOption('#publish [data-limit]', '16');
     await shot('publicar');
     await page.click('[data-go]');
-    await page.waitForFunction(() => document.querySelectorAll('.ticket[data-state=done]').length === 2, null, { timeout: LONG });
+    // Quando trava, diz em que ponto: a mensagem do tempo esgotado sozinha não ajuda.
+    await page.waitForFunction(() => document.querySelectorAll('.ticket[data-state=done]').length === 2, null, { timeout: LONG }).catch(async e => {
+      throw new Error(`${e.message}\n${await page.evaluate(() => [...document.querySelectorAll('.ticket, #publish, #toast')].map(x => `${x.id || x.dataset.state}: ${x.textContent}`).join('\n'))}`);
+    });
     const files = await saved(), names = Object.keys(files);
     for (const [app, title] of [['YouTube Shorts', 'Nº 12- Caneca térmica'], ['TikTok', 'Só no TikTok']]) for (const end of ['mp4', 'jpg', 'txt', 'json']) assert.ok(names.some(n => n.includes(`${title} - ${app}.${end}`)), `${app} ${end}: ${names}`);
     const data = JSON.parse(Object.entries(files).find(([n]) => n.endsWith('TikTok.json'))[1].text);

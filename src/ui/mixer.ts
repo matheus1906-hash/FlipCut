@@ -1,4 +1,3 @@
-import { makeAudioEffect } from '../core/catalog/audio-presets';
 import { MASTER, MAX_BUSES, addBus, channelOf, levelAt, outOf, sendsOf, setLevel } from '../core/desk';
 import { audioById } from '../core/catalog/audio';
 import { LOUDNESS_TARGETS, type LoudnessTarget } from '../core/loudness';
@@ -6,7 +5,7 @@ import { clamp, projectDuration } from '../core/project';
 import type { Store } from '../core/store';
 import type { Bus, Channel, Project, Track } from '../core/types';
 import type { Library } from '../engine/library';
-import { measureLoudness } from '../engine/measure';
+import { levelSound } from '../engine/measure';
 import type { Player } from '../engine/player';
 import { formatNumber, tr } from '../i18n';
 import { h, messageOf, toast } from './dom';
@@ -14,8 +13,6 @@ import { icon } from './icons';
 import { trackName } from './timeline';
 
 const TARGETS: Record<LoudnessTarget, string> = { web: 'Internet', podcast: 'Podcast', tv: 'TV', cinema: 'Cinema' };
-/** Teto de pico recomendado para a compressão das plataformas não distorcer. */
-const CEILING = -1;
 const FALL = 0.88;
 const toDb = (v: number) => 20 * Math.log10(Math.max(1e-5, v));
 const fromDb = (d: number) => 10 ** (d / 20);
@@ -117,13 +114,9 @@ export class Mixer {
       const buttons = section.querySelectorAll('button');
       for (const b of buttons) b.disabled = true;
       try {
-        const measure = () => measureLoudness(this.store.project, this.lib, k => { result.textContent = `${Math.round(k * 100)}%`; });
-        let now = await measure();
-        // O limitador muda o volume percebido: a segunda passada corrige o que ele tirou.
-        for (let turn = 0; adjust && turn < 2 && now.lufs !== null && Math.abs(LOUDNESS_TARGETS[this.target] - now.lufs) > 0.3; turn++) {
-          this.normalize(LOUDNESS_TARGETS[this.target] - now.lufs, now.peak);
-          now = await measure();
-        }
+        const show = (k: number) => { result.textContent = `${Math.round(k * 100)}%`; };
+        const { heard: now, master } = await levelSound(this.store.project, this.lib, adjust ? LOUDNESS_TARGETS[this.target] : null, show);
+        if (adjust) this.store.update(p => { Object.assign(p.master, master); });
         this.lufs = now.lufs === null ? tr('Silêncio') : `${formatNumber(now.lufs, 1)} LUFS · ${formatNumber(toDb(now.peak), 1)} dB`;
         if (adjust) toast(tr('Volume ajustado para {name}.', { name: tr(TARGETS[this.target]) }));
       } catch (e) { toast(messageOf(e)); }
@@ -132,14 +125,5 @@ export class Mixer {
     const section = h('section', { className: 'loudness' }, h('strong', {}, tr('Volume percebido')), result, pick,
       h('button', { onclick: () => run(false) }, tr('Medir')), h('button', { onclick: () => run(true) }, tr('Ajustar ao destino')));
     return section;
-  }
-
-  private normalize(gain: number, peak: number) {
-    this.store.update(({ master }) => {
-      master.volume = clamp(master.volume * fromDb(gain), 0, 4);
-      // O limitador entra antes do volume geral: o teto dele desconta esse volume.
-      master.audio = master.audio.filter(e => e.type !== 'limiter');
-      if (toDb(peak) + gain > CEILING) master.audio.push(makeAudioEffect('limiter', [clamp(CEILING - toDb(master.volume), -12, 0)]));
-    });
   }
 }

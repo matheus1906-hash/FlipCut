@@ -107,7 +107,7 @@ export interface Side extends Record<AnimatedProp, number> {
   textBack: string; textAnimation: TextAnimation;
   /** Ponto de entrada na mídia original, em segundos. */
   in: number;
-  duration: number; speed: number;
+  duration: number; speed: number; /** Muda a velocidade sem deixar a voz fina ou grossa. */ keepPitch?: boolean;
   /** Entrada e saída do som, em segundos. */
   fadeIn: number; fadeOut: number;
   /** Entrada e saída da imagem, em segundos. */

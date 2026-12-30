@@ -209,6 +209,7 @@ export class Inspector {
       const speed = h('select', {}, ...SPEEDS.map(v => h('option', { value: v, selected: v === side.speed }, `${formatNumber(v, 2)}x`)));
       speed.onchange = () => this.store.update(q => edit.setSpeed(q, clip.id, +speed.value));
       nodes.push(this.fields.row('Velocidade', speed));
+      if (side.speed !== 1 && media!.hasAudio) nodes.push(this.fields.check('Manter o tom da voz', !!side.keepPitch, s => { if (s.keepPitch) delete s.keepPitch; else s.keepPitch = true; }));
     }
     return nodes;
   }

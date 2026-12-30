@@ -477,3 +477,6 @@ body:has(#queue:not([hidden])) #update { right: auto; left: 16px; }
 .channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; align-items: start; } .channels article { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; } .channels small { color: var(--dim); } .channels summary { cursor: pointer; }
 @media (max-width: 800px) { .sheet-body { grid-template-columns: 1fr; } }
 #publish .check[hidden], .shorts [hidden] { display: none; } .checks textarea { width: 100%; resize: none; field-sizing: content; min-height: 34px; } .checks li.done textarea { color: var(--dim); text-decoration: line-through; } .checks li { align-items: start; } .checks li input[type=checkbox] { margin-top: 9px; }
+.audio-panel .slide { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 12px; } .audio-panel .slide input { grid-column: 1 / -1; width: 100%; }
+.audio-panel .sound-issue { display: grid; gap: 4px; } .audio-panel .measure { margin: 0; font-variant-numeric: tabular-nums; } .audio-panel output { font-size: 12px; color: var(--dim); }
+.audio-panel .study { width: 100%; max-height: 340px; background: #000; border-radius: 6px; }
