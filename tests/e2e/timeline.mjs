@@ -31,8 +31,8 @@ const width = async selector => (await page.locator(selector).first().boundingBo
 
 try {
   await page.goto('http://localhost:4191/?memory=32');
-  await ed.import('azul.png', 'azul.png');
-  for (const i of [0, 1]) await page.locator('.card').nth(i).click();
+  await ed.import('azul.png');
+  for (let i = 0; i < 2; i++) await page.locator('.card').first().click();
 
   await step('a entrada nasce arrastando a alça do canto e desfaz num passo só', async () => {
     const grip = page.locator('.lane.main .clip').first().locator('[data-fade=in]');
