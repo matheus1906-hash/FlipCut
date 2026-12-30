@@ -53,7 +53,7 @@ try {
     assert.equal((await issues()).includes('bars'), false);
   });
   await step('título e tela final com duas versões', async () => {
-    await page.fill('.shorts input[type=text]', 'Olha isso'); await page.locator('.shorts input[type=text]').press('Tab');
+    await page.fill('[data-title]', 'Olha isso'); await page.locator('[data-title]').press('Tab');
     assert.equal((await issues()).includes('sampleTitle'), false);
     const swap = page.locator('[data-swap]');
     assert.match(await swap.textContent(), /A$/); await swap.click(); assert.match(await swap.textContent(), /B$/);

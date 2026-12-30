@@ -1,5 +1,25 @@
 # Novidades
 
+## 0.14.0: aberturas e conferência antes de publicar
+
+- **Duas aberturas no mesmo projeto.** Crie a B, mude o clipe e o título e veja as duas lado a lado, tocando juntas ou paradas em 0, 1, 3 e 5 segundos.
+- **Avisos medidos do primeiro quadro:** escuro, claro demais, com pouco detalhe, sem rosto, pessoa ou bicho, com texto demais. Avisa também de texto rápido demais para ler, imagem parada e primeiro segundo sem som.
+- **Exportar as duas** em arquivos separados, já com o nome de cada uma.
+- **Antes de publicar:** uma lista por projeto, que você muda como quiser e pode reaproveitar. A janela de exportar lembra o que falta.
+
+São medidas da imagem e do som. O programa não inventa nota nem promete audiência.
+
+### Medidas
+
+Num servidor de 4 núcleos sem placa de vídeo, ver e medir duas aberturas de 5 segundos em Full HD leva menos de 10 segundos.
+
+### Como testar
+
+1. Num projeto em pé, abra **Shorts** e clique em **Conferir e comparar aberturas**.
+2. Clique em **Criar abertura B**, troque a mídia do primeiro clipe e o título.
+3. Compare de novo, escolha uma, ou clique em **Exportar as duas**.
+4. Em **Antes de publicar**, marque, edite e acrescente itens.
+
 ## 0.13.0: modo Shorts
 
 - **Montar o Short.** Um botão muda para 9:16, enquadra os vídeos, põe título e tela final e liga a moldura do aplicativo. Um só Desfazer volta tudo.

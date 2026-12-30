@@ -1,5 +1,6 @@
 import { captionClips, captionFile, withoutCaptions } from '../core/captions';
 import { DELIVERIES, bitrateFor, bytesOf, deliveryById, rateFor, speedKey, usualBitrate, type Codec, type Delivery } from '../core/delivery';
+import { hasTwoOpenings, withOpening } from '../core/opening';
 import { isVertical } from '../core/platforms';
 import { activeSide, mediaOf, projectDuration } from '../core/project';
 import type { Project } from '../core/types';
@@ -8,6 +9,7 @@ import { materialOf, type ExportOptions, type Range } from '../engine/exporter';
 import { FORMATS, FRAME_RATES, hardwareCodecs, hasHardwareEncoder, outputSize, sizesFor, supportedFormats, type Quality } from '../engine/formats';
 import type { Library } from '../engine/library';
 import { formatNumber, tr } from '../i18n';
+import { pendingChecks } from './checklist';
 import { copyCredits, creditsOf } from './credits';
 import { $, download, h, messageOf, safeFileName, toast } from './dom';
 import { engineText, finishedText, isSlow, progressText, showBytes, showSpan, whySlow, type ExportPanel } from './export-panel';
@@ -42,6 +44,8 @@ class ExportDialog {
   private encoder = select([['auto', 'Automática: placa de vídeo, se houver'], ['cpu', 'Processador: mais lenta, arquivo um pouco melhor']], 'auto');
   private captions = select([['burn', 'Gravada na imagem'], ['file', 'Fora da imagem, em arquivo .srt'], ['both', 'Na imagem e em arquivo .srt'], ['none', 'Sem legenda']], 'burn');
   private hash = h('input', { type: 'checkbox' });
+  /** Uma saída para cada abertura. */
+  private both = h('input', { type: 'checkbox' });
   private details = h('p', { className: 'hint', role: 'status' });
   private estimate = h('p', { className: 'hint estimate' });
   private engine = h('p', { className: 'hint engine' });
@@ -59,7 +63,7 @@ class ExportDialog {
   /** O que a medição mostrou, enquanto as opções forem as mesmas. */
   private measured: { key: string; bitrate: number; pace: number } | null = null;
 
-  constructor(private p: Project, private lib: Library, private panel: ExportPanel, gpu: string, private excerpts: Excerpt[]) {
+  constructor(private p: Project, private lib: Library, private panel: ExportPanel, gpu: string, private excerpts: Excerpt[], both: boolean) {
     const sizes = sizesFor(p), rates = [...new Set([...FRAME_RATES, p.fps])].sort((a, b) => a - b), dressed = captionClips(p).length > 0;
     this.size = select(sizes, sizes.length > sizesFor({ width: 1920, height: 1080 }).length ? sizes[0][0] : 1080);
     this.part = select([['', 'Projeto inteiro']], '');
@@ -73,13 +77,16 @@ class ExportDialog {
     this.dialog = h('dialog', { id: 'exporting', className: 'wide' }, h('h2', {}, tr('Exportar')), decks,
       h('div', { className: 'export-rows' }, ...(excerpts.length ? [row('Trecho', this.part)] : []), row('Formato', this.format), row('Tamanho', this.size), row('Quadros', this.rate), row('Qualidade', this.quality), row('Gravação', this.encoder), ...(dressed ? [row('Legenda', this.captions)] : [])),
       h('label', { className: 'check' }, this.hash, tr('Calcular o SHA-256 do arquivo, para conferir cópias')),
+      ...(hasTwoOpenings(p) ? [h('label', { className: 'check' }, this.both, tr('Exportar as aberturas A e B em arquivos separados'))] : []),
+      ...(pendingChecks(p) ? [h('p', { className: 'hint' }, `⚠ ${tr('Itens por conferir antes de publicar: {n}', { n: pendingChecks(p) })}`)] : []),
       this.details, this.estimate, this.engine, this.card,
       ...(creditsOf(p).length ? [h('p', { className: 'hint' }, `${tr('Este vídeo usa músicas que pedem crédito.')} `, h('button', { onclick: () => copyCredits(p) }, tr('Copiar créditos das músicas')))] : []),
       this.progress, this.buttons);
     // Fechar a janela com um vídeo saindo não o interrompe: ele continua na fila.
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); if (this.ticket && !this.ticket.over) this.panel.open(); };
     for (const control of [this.format, this.size, this.rate, this.quality]) control.onchange = () => { this.choose(null); void this.refresh(); };
-    for (const control of [this.encoder, this.part]) control.onchange = () => void this.refresh();
+    this.both.checked = both && hasTwoOpenings(p);
+    for (const control of [this.encoder, this.part, this.both]) control.onchange = () => void this.refresh();
     $('body').append(this.dialog);
     this.dialog.showModal();
     void this.refresh();
@@ -123,7 +130,8 @@ class ExportDialog {
     for (const option of this.format.options) option.disabled = !supported.has(option.value);
     for (const control of [this.size, this.rate, this.quality, this.encoder]) control.disabled = !format.video;
     const available = supported.has(format.id);
-    this.start.disabled = this.later.disabled = !available;
+    this.later.disabled = !available;
+    this.start.disabled = !available || this.both.checked;
     this.trial.disabled = !available || !format.video || this.panel.queue.busy;
     if (available) this.details.textContent = format.video ? `${size.width} × ${size.height}. ${tr(format.hint)}${this.advice(size, frameRate)}` : tr(format.hint);
     else if (supported.size) this.details.textContent = tr('Este computador não grava {format} em {size} a {rate} fps. Escolha outro formato, tamanho ou taxa de quadros.',
@@ -192,30 +200,34 @@ class ExportDialog {
   }
 
   private lock(on: boolean) {
-    for (const control of [this.part, this.captions, this.hash, this.format, this.size, this.rate, this.quality, this.encoder, this.start, this.later, this.trial, ...this.cards.values()]) control.disabled = on;
+    for (const control of [this.part, this.captions, this.hash, this.both, this.format, this.size, this.rate, this.quality, this.encoder, this.start, this.later, this.trial, ...this.cards.values()]) control.disabled = on;
   }
 
   private get burned() { return this.captions.value === 'burn' || this.captions.value === 'both'; }
   private get project() { return this.burned ? this.p : withoutCaptions(this.p); }
 
-  private order(options: ExportOptions, place: Place, where: Folder | null = null) {
-    const dressed = captionClips(this.p).length > 0, apart = dressed && (this.captions.value === 'file' || this.captions.value === 'both'), text = apart ? captionFile(this.p, 'srt', options.range ?? undefined) : '';
+  private order(options: ExportOptions, place: Place, where: Folder | null = null, project = this.p) {
+    const dressed = captionClips(project).length > 0, apart = dressed && (this.captions.value === 'file' || this.captions.value === 'both'), text = apart ? captionFile(project, 'srt', options.range ?? undefined) : '';
     const beside = apart ? async (video: string) => {
       const name = video.replace(/\.\w+$/, '.srt');
       if (where) await writeIn(where, name, text); else download(new Blob([text], { type: 'text/plain' }), name);
     } : undefined;
-    return { label: this.delivery?.label ?? options.format.label, material: materialOf(this.project, this.lib), options, place, duration: this.length, captions: dressed && this.burned && !!options.format.video, hash: this.hash.checked, beside };
+    return { label: this.delivery?.label ?? options.format.label, material: materialOf(this.burned ? project : withoutCaptions(project), this.lib), options, place, duration: this.length, captions: dressed && this.burned && !!options.format.video, hash: this.hash.checked, beside };
   }
-  private fileName({ format }: ExportOptions, d: Delivery | null) { return `${safeFileName(`${tr(this.p.name)}${d ? ` - ${tr(d.label)}` : ''}`)}.${format.extension}`; }
+  private fileName({ format }: ExportOptions, d: Delivery | null, version = '') { return `${safeFileName(`${tr(this.p.name)}${d ? ` - ${tr(d.label)}` : ''}${version && ` - ${version}`}`)}.${format.extension}`; }
 
   /** Deixa o vídeo na fila e a janela aberta, para juntar outras versões. */
   private async enqueue() {
     const { options } = this;
     try {
       if (!folder && canPickFolder()) folder = await chooseFolder();
-      const name = this.fileName(options, this.delivery), place = folder ? placeIn(folder, name) : placeAt(null, name);
-      this.panel.queue.add(this.order(options, place, folder));
-      toast(tr('Na fila: {name}. Escolha outro destino ou feche esta janela.', { name }));
+      const versions = this.both.checked ? [{ project: withOpening(this.p, 0), label: tr('Abertura A') }, { project: withOpening(this.p, 1), label: tr('Abertura B') }] : [{ project: this.p, label: '' }];
+      const names = versions.map(({ project, label }) => {
+        const name = this.fileName(options, this.delivery, label), place = folder ? placeIn(folder, name) : placeAt(null, name);
+        this.panel.queue.add(this.order(options, place, folder, project));
+        return name;
+      });
+      toast(tr('Na fila: {name}. Escolha outro destino ou feche esta janela.', { name: names.join(', ') }));
       this.trial.disabled = true;
     } catch (e) { if (!wasCancelled(e)) { console.error(e); toast(messageOf(e)); } }
   }
@@ -254,6 +266,6 @@ class ExportDialog {
   }
 }
 
-export const openExportDialog = (p: Project, lib: Library, panel: ExportPanel, gpu: string, excerpts: Excerpt[] = []) => { new ExportDialog(p, lib, panel, gpu, excerpts); };
+export const openExportDialog = (p: Project, lib: Library, panel: ExportPanel, gpu: string, excerpts: Excerpt[] = [], both = false) => { new ExportDialog(p, lib, panel, gpu, excerpts, both); };
 /** Avisa quando cada vídeo termina, com a janela aberta ou não. */
 export const announce = (panel: ExportPanel) => panel.watch(t => { if (t.over) { const text = finishedText(t); if (text) toast(text); } });

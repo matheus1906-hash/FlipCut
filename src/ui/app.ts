@@ -88,7 +88,7 @@ class App {
   private guides = new Guides(() => this.store.project);
   private shorts = new ShortsPanel(this.store, this.lib, {
     cores: () => this.tuning.budget.usableCores, time: () => this.player.time, seek: t => { this.player.pause(); this.player.seek(t); }, selected: () => this.selected, captions: () => this.autoCaptions(), guide: () => this.guides.suggest('shorts'),
-    repeat: on => { this.player.repeat = on; }, repeating: () => this.player.repeat, play: () => this.player.play(),
+    repeat: on => { this.player.repeat = on; }, repeating: () => this.player.repeat, play: () => this.player.play(), exportBoth: () => this.export(true),
   });
   private library = new LibraryPanel(this.lib, {
     captions: this.captions, shorts: this.shorts,
@@ -735,10 +735,10 @@ class App {
     download(new Blob([captionFile(project, kind)], { type: 'text/plain' }), `${safeFileName(tr(project.name))}.${kind}`);
   }
 
-  private export() {
+  private export(both = false) {
     this.player.pause();
     this.store.commit();
-    openExportDialog(structuredClone(this.store.project), this.lib, this.exports, this.tuning.machine.gpu, this.excerpts());
+    openExportDialog(structuredClone(this.store.project), this.lib, this.exports, this.tuning.machine.gpu, this.excerpts(), both);
   }
 
   /** Trechos que fazem sentido exportar sozinhos: o que está selecionado, entre marcadores e do cursor em diante. */

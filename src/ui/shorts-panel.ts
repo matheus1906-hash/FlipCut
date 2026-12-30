@@ -1,5 +1,6 @@
 import { activeSide, clipEnd, findClip, mainTrack, mediaOf, projectDuration } from '../core/project';
 import { FOLLOWS, applyFraming, applyWhole, framing, type Follow, type Framing } from '../core/reframe';
+import { markOpening } from '../core/opening';
 import { SAMPLE_ENDS, SAMPLE_TITLE, endOf, makeLoop, setEnd, setTitle, shortsIssues, titleOf, type ShortsIssue } from '../core/shorts';
 import { isVertical } from '../core/platforms';
 import type { Store } from '../core/store';
@@ -8,10 +9,12 @@ import type { Library } from '../engine/library';
 import { watchClip } from '../engine/reframe';
 import { SubjectFinder } from '../engine/subjects';
 import { tr } from '../i18n';
+import { checklist } from './checklist';
 import { openCoverDialog } from './cover-dialog';
+import { openOpeningDialog } from './opening-dialog';
 import { h, messageOf, toast } from './dom';
 
-interface Hooks { cores(): number; time(): number; seek(t: number): void; selected(): string | null; captions(): void; guide(): void; repeat(on: boolean): void; repeating(): boolean; play(): void }
+interface Hooks { cores(): number; time(): number; seek(t: number): void; selected(): string | null; captions(): void; guide(): void; repeat(on: boolean): void; repeating(): boolean; play(): void; exportBoth(): void }
 const LOOPS: [number, string][] = [[0.3, 'Curta: 0,3 s'], [0.5, 'Média: 0,5 s'], [1, 'Longa: 1 s']];
 const showTime = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
@@ -34,10 +37,12 @@ function issueText(i: ShortsIssue): string {
 export class ShortsPanel {
   readonly root = h('div', { className: 'shorts' });
   private follow = h('select', {});
-  private title = h('input', { type: 'text', maxLength: 120 });
+  private title = h('input', { type: 'text', maxLength: 120, 'data-title': '' });
   private ends = [h('textarea', { rows: 2, maxLength: 160 }), h('textarea', { rows: 2, maxLength: 160 })] as const;
   private issues = h('div', { className: 'issues', role: 'status' });
   private work = h('div', { className: 'working', hidden: true });
+  private checks = h('div', { className: 'check-area' });
+  private drawn = '';
   private seam = h('button', {});
   private ctl: AbortController | null = null;
 
@@ -61,15 +66,20 @@ export class ShortsPanel {
       part('Enquadramento', this.follow, h('div', { className: 'pair' }, h('button', { 'data-frame': 'all', onclick: () => void this.reframe(false) }, tr('Enquadrar todos')), h('button', { 'data-frame': 'one', onclick: () => void this.reframe(true) }, tr('Só o selecionado'))),
         h('button', { 'data-frame': 'blur', onclick: () => this.whole() }, tr('Imagem inteira com fundo desfocado')), h('p', { className: 'hint' }, tr('Para acertar à mão, mexa em Horizontal e Vertical nos ajustes: cada posição vira um ponto no clipe.'))),
       part('Título', this.title),
+      part('Abertura', h('button', { 'data-opening-look': '', onclick: () => { if (!projectDuration(store.project)) toast(tr('Coloque um vídeo na linha do tempo para começar.')); else openOpeningDialog(store, this.lib, hooks.cores(), hooks.exportBoth); } }, tr('Conferir e comparar aberturas')),
+        h('button', { 'data-marks': '', onclick: () => store.update(markOpening) }, tr('Marcar 1, 3 e 5 segundos'))),
       part('Tela final', ...this.ends, h('button', { 'data-swap': '', onclick: () => store.update(q => { const c = endOf(q); if (c?.sides[1]) c.active = c.active ? 0 : 1; }) }, tr('Trocar entre A e B'))),
       part('Capa', h('button', { 'data-cover': '', onclick: () => { if (!projectDuration(store.project)) toast(tr('Coloque um vídeo na linha do tempo para começar.')); else openCoverDialog(structuredClone(store.project), this.lib, hooks.cores(), hooks.time()); } }, tr('Escolher a capa'))),
-      part('Repetição sem corte', h('div', { className: 'pair' }, length, h('button', { 'data-loop': '', onclick: () => this.loop(+length.value) }, tr('Emendar fim e começo'))), this.seam));
+      part('Repetição sem corte', h('div', { className: 'pair' }, length, h('button', { 'data-loop': '', onclick: () => this.loop(+length.value) }, tr('Emendar fim e começo'))), this.seam),
+      part('Antes de publicar', this.checks));
+    this.drawn = '';
     this.refresh();
     return [this.root];
   }
 
   refresh() {
-    const p = this.store.project;
+    const p = this.store.project, listed = JSON.stringify(p.checks ?? null);
+    if (listed !== this.drawn) { this.drawn = listed; this.checks.replaceChildren(...checklist(this.store, () => this.refresh())); }
     if (document.activeElement !== this.title) this.title.value = titleOf(p)?.text ?? '';
     const end = endOf(p), found = shortsIssues(p, tr(SAMPLE_TITLE)), swap = this.root.querySelector<HTMLButtonElement>('[data-swap]');
     this.ends.forEach((box, i) => { if (document.activeElement !== box) box.value = end?.sides[i]?.text ?? ''; });

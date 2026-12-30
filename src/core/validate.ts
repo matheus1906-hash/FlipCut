@@ -1,5 +1,6 @@
 // Arquivos de projeto podem vir de qualquer lugar. Nada deles é usado sem passar por aqui:
 // só campos conhecidos são copiados, com tipo, tamanho e faixa conferidos.
+import { LONGEST_CHECK, MOST_CHECKS, type CheckItem } from './opening';
 import { CAPTION_STYLES, type SpeechSettings } from './captions';
 import { LONGEST_TERM, MOST_SPELLINGS, MOST_TERMS, type Term } from './dictionary';
 import { settle } from './edit';
@@ -227,6 +228,7 @@ const project = record<Project>({
   name: text(200), width: num(16, 8192), height: num(16, 8192), fps: num(1, 240),
   media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel), buses: list(bus, 32),
   film: (v, w) => v === undefined ? undefined : film(v, w), speech: (v, w) => v === undefined ? undefined : speech(v, w),
+  checks: (v, w) => v === undefined ? undefined : list(record<CheckItem>({ text: text(LONGEST_CHECK), done: bool }, () => ({ done: false })), MOST_CHECKS)(v, w),
 }, () => ({ markers: [], master: makeChannel(), buses: [] }));
 
 function checkReferences(p: Project) {

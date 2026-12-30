@@ -1,5 +1,6 @@
 import type { SpeechSettings } from './captions';
 import type { Film } from './film';
+import type { CheckItem } from './opening';
 import type { Scene3D } from './scene';
 
 export type MediaKind = 'video' | 'image' | 'audio' | 'lut' | 'model';
@@ -163,4 +164,6 @@ export interface Project {
   film?: Film;
   /** Idioma falado, estilo de legenda e nomes próprios deste projeto. */
   speech?: SpeechSettings;
+  /** O que conferir antes de publicar. */
+  checks?: CheckItem[];
 }

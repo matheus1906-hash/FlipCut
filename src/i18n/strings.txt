@@ -3775,3 +3775,42 @@ Emenda|Blend|Empalme|Raccord|Übergang|つなぎ|衔接
 este vídeo já tem uma emenda|this video already has a blend|este vídeo ya tiene un empalme|cette vidéo a déjà un raccord|dieses Video hat bereits einen Übergang|この動画にはすでにつなぎがあります|此视频已有衔接
 o vídeo é curto demais para emendar|the video is too short to blend|el vídeo es demasiado corto para unir|la vidéo est trop courte pour un raccord|das Video ist zu kurz für einen Übergang|動画が短すぎてつなげません|视频太短，无法衔接
 o último corte é mais curto que a emenda; escolha uma emenda menor|the last cut is shorter than the blend; choose a shorter blend|el último corte es más corto que el empalme; elige uno menor|le dernier plan est plus court que le raccord ; choisissez-en un plus court|der letzte Schnitt ist kürzer als der Übergang; wähle einen kürzeren|最後のカットがつなぎより短いため、短いつなぎを選んでください|最后一个片段比衔接短，请选择更短的衔接
+# Abertura e conferência antes de publicar
+O primeiro quadro está escuro.|The first frame is dark.|El primer fotograma está oscuro.|La première image est sombre.|Das erste Bild ist dunkel.|最初のフレームが暗いです。|第一帧偏暗。
+O primeiro quadro está claro demais.|The first frame is too bright.|El primer fotograma está demasiado claro.|La première image est trop claire.|Das erste Bild ist zu hell.|最初のフレームが明るすぎます。|第一帧过亮。
+O primeiro quadro tem pouco detalhe: pode estar borrado ou vazio.|The first frame has little detail: it may be blurry or empty.|El primer fotograma tiene poco detalle: puede estar borroso o vacío.|La première image a peu de détails : elle peut être floue ou vide.|Das erste Bild hat wenig Details: Es könnte unscharf oder leer sein.|最初のフレームの細部が少なく、ぼけているか空白の可能性があります。|第一帧细节很少：可能模糊或空白。
+Nenhum rosto, pessoa ou bicho foi achado no primeiro quadro.|No face, person or animal was found in the first frame.|No se encontró ninguna cara, persona o animal en el primer fotograma.|Aucun visage, personne ou animal trouvé dans la première image.|Im ersten Bild wurde kein Gesicht, keine Person und kein Tier gefunden.|最初のフレームに顔・人・動物が見つかりませんでした。|第一帧未找到人脸、人物或动物。
+A imagem quase não muda nos primeiros {n} segundos.|The picture barely changes in the first {n} seconds.|La imagen casi no cambia en los primeros {n} segundos.|L'image change à peine dans les {n} premières secondes.|Das Bild ändert sich in den ersten {n} Sekunden kaum.|最初の {n} 秒間、映像がほとんど変わりません。|前 {n} 秒画面几乎没有变化。
+O primeiro segundo está sem som.|The first second has no sound.|El primer segundo no tiene sonido.|La première seconde est sans son.|Die erste Sekunde ist ohne Ton.|最初の 1 秒に音がありません。|第一秒没有声音。
+Texto demais no primeiro quadro: {n} palavras.|Too much text in the first frame: {n} words.|Demasiado texto en el primer fotograma: {n} palabras.|Trop de texte dans la première image : {n} mots.|Zu viel Text im ersten Bild: {n} Wörter.|最初のフレームの文字が多すぎます：{n} 語。|第一帧文字过多：{n} 个词。
+Um texto de {n} palavras fica só {seconds} s: difícil de ler a tempo.|A text of {n} words stays only {seconds} s: hard to read in time.|Un texto de {n} palabras dura solo {seconds} s: difícil de leer a tiempo.|Un texte de {n} mots ne reste que {seconds} s : difficile à lire à temps.|Ein Text mit {n} Wörtern bleibt nur {seconds} s: kaum rechtzeitig lesbar.|{n} 語の文字が {seconds} 秒しか表示されず、読み切れません。|{n} 个词的文字只显示 {seconds} 秒：来不及读完。
+Abertura do vídeo|Video opening|Apertura del vídeo|Ouverture de la vidéo|Videoanfang|動画の冒頭|视频开头
+São medidas da imagem e do som, não uma previsão de audiência.|These are measurements of picture and sound, not an audience forecast.|Son medidas de imagen y sonido, no una previsión de audiencia.|Ce sont des mesures d'image et de son, pas une prévision d'audience.|Das sind Messwerte von Bild und Ton, keine Reichweitenprognose.|映像と音の計測値で、視聴数の予測ではありません。|这些是画面和声音的测量值，并非观看量预测。
+Olhando a abertura: {percent}%|Looking at the opening: {percent}%|Mirando la apertura: {percent}%|Analyse de l'ouverture : {percent} %|Anfang wird geprüft: {percent} %|冒頭を確認中：{percent}%|正在查看开头：{percent}%
+Brilho {light}%, primeira mudança {time}|Brightness {light}%, first change {time}|Brillo {light}%, primer cambio {time}|Luminosité {light} %, premier changement {time}|Helligkeit {light} %, erste Änderung {time}|明るさ {light}%、最初の変化 {time}|亮度 {light}%，首次变化 {time}
+Abertura A|Opening A|Apertura A|Ouverture A|Anfang A|冒頭 A|开头 A
+Abertura B|Opening B|Apertura B|Ouverture B|Anfang B|冒頭 B|开头 B
+Abertura A em uso.|Opening A in use.|Apertura A en uso.|Ouverture A utilisée.|Anfang A wird verwendet.|冒頭 A を使用中。|正在使用开头 A。
+Abertura B em uso.|Opening B in use.|Apertura B en uso.|Ouverture B utilisée.|Anfang B wird verwendet.|冒頭 B を使用中。|正在使用开头 B。
+Usar a A|Use A|Usar la A|Utiliser A|A verwenden|A を使う|使用 A
+Usar a B|Use B|Usar la B|Utiliser B|B verwenden|B を使う|使用 B
+Tocar|Play|Reproducir|Lire|Abspielen|再生|播放
+Exportar as duas|Export both|Exportar las dos|Exporter les deux|Beide exportieren|両方を書き出す|导出两个版本
+Abertura B criada, igual à A. Mude o clipe e o título e compare de novo.|Opening B created, same as A. Change the clip and title and compare again.|Apertura B creada, igual a la A. Cambia el clip y el título y compara de nuevo.|Ouverture B créée, identique à A. Changez le clip et le titre puis comparez à nouveau.|Anfang B erstellt, gleich wie A. Ändere Clip und Titel und vergleiche erneut.|A と同じ冒頭 B を作りました。クリップとタイトルを変えて比べてください。|已创建与 A 相同的开头 B。修改片段和标题后再比较。
+Criar abertura B|Create opening B|Crear apertura B|Créer l'ouverture B|Anfang B erstellen|冒頭 B を作る|创建开头 B
+Conferir e comparar aberturas|Check and compare openings|Revisar y comparar aperturas|Vérifier et comparer les ouvertures|Anfänge prüfen und vergleichen|冒頭を確認・比較|检查并比较开头
+Marcar 1, 3 e 5 segundos|Mark 1, 3 and 5 seconds|Marcar 1, 3 y 5 segundos|Marquer 1, 3 et 5 secondes|1, 3 und 5 Sekunden markieren|1・3・5 秒に印を付ける|标记 1、3、5 秒
+Antes de publicar|Before publishing|Antes de publicar|Avant de publier|Vor dem Veröffentlichen|公開する前に|发布之前
+Acrescentar um item|Add an item|Añadir un elemento|Ajouter un élément|Punkt hinzufügen|項目を追加|添加一项
+Texto do item|Item text|Texto del elemento|Texte de l'élément|Text des Punkts|項目の文字|条目文字
+Tirar da lista|Remove from the list|Quitar de la lista|Retirer de la liste|Von der Liste entfernen|一覧から外す|从列表移除
+Esta lista vai aparecer nos próximos projetos.|This list will show up in your next projects.|Esta lista aparecerá en los próximos proyectos.|Cette liste apparaîtra dans vos prochains projets.|Diese Liste erscheint in deinen nächsten Projekten.|この一覧は次のプロジェクトにも表示されます。|此列表将出现在以后的项目中。
+Usar esta lista nos próximos|Use this list next time|Usar esta lista en los próximos|Utiliser cette liste ensuite|Diese Liste künftig verwenden|次回もこの一覧を使う|以后使用此列表
+Exportar as aberturas A e B em arquivos separados|Export openings A and B as separate files|Exportar las aperturas A y B en archivos separados|Exporter les ouvertures A et B dans des fichiers séparés|Anfang A und B als getrennte Dateien exportieren|冒頭 A と B を別々のファイルに書き出す|将开头 A 和 B 导出为单独文件
+Itens por conferir antes de publicar: {n}|Items to check before publishing: {n}|Elementos por revisar antes de publicar: {n}|Éléments à vérifier avant publication : {n}|Vor dem Veröffentlichen noch zu prüfen: {n}|公開前に確認する項目：{n}|发布前待检查项目：{n}
+Assisti até o fim, no celular e sem som|I watched it to the end, on a phone and muted|Lo vi hasta el final, en el móvil y sin sonido|Regardé jusqu'au bout, sur téléphone et sans son|Bis zum Ende angesehen, am Handy und ohne Ton|スマホで音なしで最後まで見た|已在手机上静音看完
+Título e legendas sem erro|Title and captions without mistakes|Título y subtítulos sin errores|Titre et sous-titres sans faute|Titel und Untertitel fehlerfrei|タイトルと字幕に誤りがない|标题和字幕无错误
+Preço, link e cupom conferidos|Price, link and coupon checked|Precio, enlace y cupón revisados|Prix, lien et code promo vérifiés|Preis, Link und Gutschein geprüft|価格・リンク・クーポンを確認した|价格、链接和优惠券已核对
+Aviso de publicidade, se for anúncio|Ad disclosure, if it's an ad|Aviso de publicidad, si es un anuncio|Mention publicitaire, si c'est une pub|Werbekennzeichnung, falls Anzeige|広告の場合は広告表記|如为广告，注明广告
+Tenho direito de usar as músicas e as imagens|I have the rights to the music and images|Tengo derecho a usar la música y las imágenes|J'ai le droit d'utiliser les musiques et images|Ich darf Musik und Bilder verwenden|音楽と画像の使用権がある|我有权使用音乐和图片
+Capa salva|Cover saved|Portada guardada|Couverture enregistrée|Titelbild gespeichert|カバーを保存した|封面已保存
