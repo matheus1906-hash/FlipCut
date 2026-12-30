@@ -39,3 +39,17 @@ export const clouds = {
     return files;
   },
 };
+
+export interface BatchJob { items: { name: string; size: number; data: unknown; error: string | null }[]; kit: unknown; channels: string[]; language: string | null; model: string; framed: string; fps: number; limit: number; terms: string; check: boolean }
+const send = (route: string, body: BodyInit) => fetch(ROOT + route, { method: 'POST', body }).then(async r => { if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? 'o pedido falhou'); return r.json() as Promise<unknown>; });
+/** Lote pela linha de comando: os arquivos só são conhecidos por número. */
+export const batchDesk = {
+  job: () => json<BatchJob>('lote'),
+  input: async (i: number, name: string) => new File([await (await ask(`lote/entrada/${i}`)).blob()], name),
+  output: async (id: number) => (await ask(`lote/saida/${id}`)).blob(),
+  say: (text: string) => send('lote/aviso', text),
+  create: (name: string) => send('lote/criar', name) as Promise<{ id: number; name: string }>,
+  write: (id: number, at: number, body: Blob) => send(`lote/saida/${id}/${at}`, body),
+  close: (id: number) => send(`lote/saida/${id}/fechar`, ''), drop: (id: number) => send(`lote/saida/${id}/apagar`, ''),
+  end: (report: unknown, code: number) => send('lote/fim', JSON.stringify({ report, code })),
+};

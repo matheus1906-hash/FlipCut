@@ -1,5 +1,27 @@
 # Novidades
 
+## 0.18.0: vários vídeos de uma vez
+
+Fica em **Preparar vários vídeos**, na tela inicial, ou em **Canal › Entrada e lote**.
+
+- **Lote.** Escolha uma pasta e o programa monta cada vídeo: em pé, enquadrado, com legenda, textos do kit e nome padronizado. Depois ele mostra cada um e espera a sua aprovação. Só o aprovado é exportado.
+- **Dados ao lado do vídeo.** Um arquivo `.json` com o mesmo nome preenche título, produto, preço e link. O preço continua preso até alguém conferir.
+- **Pasta vigiada.** Aponte a pasta do celular, da Ponte ou do OBS. Vídeo novo entra na lista com um aviso, e nada acontece sem você mandar.
+- **Etiquetas** Episódio, Achado, Trend e Live, que já escolhem o kit. Dá para assistir na própria lista e guardar na biblioteca.
+- **Cortes de live.** Abra uma gravação longa, marque os melhores momentos ou deixe o programa procurar pistas: onde o som sobe, onde há pergunta, onde a fala não para. Cada pista diz o motivo, e não há nota de "viral".
+- **Kit Corte de live,** com o selo "Gravado" na imagem, para ninguém achar que é ao vivo.
+- **Aviso de IA na imagem,** ligado por você em Canal.
+- **Linha de comando** para o seu publicador local, com relatório e código de saída. Veja [LINHA-DE-COMANDO.md](LINHA-DE-COMANDO.md).
+
+Limites: as pistas da live são medidas no som e na fala, e não preveem audiência. A pasta só é vigiada com o FlipCut aberto. A música de um kit não entra no lote.
+
+### Como testar
+
+1. Na tela inicial, clique em **Preparar vários vídeos** e em **Escolher uma pasta**.
+2. Confira os títulos e clique em **Montar os escolhidos**.
+3. Clique em **Abrir e corrigir** se quiser mudar algo, marque **Aprovado** e clique em **Exportar os aprovados**.
+4. Para uma live, clique em **Achar momentos numa gravação longa**, depois em **Procurar momentos** e **Pôr os marcados na lista**.
+
 ## 0.17.0: som pronto para celular
 
 Fica na nova prateleira **Voz**.

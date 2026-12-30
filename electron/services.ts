@@ -1,4 +1,5 @@
 // Pedidos que a página pode fazer ao programa. Cada um é fixo e aceita só um número ou um nome de uma lista: nunca um endereço nem um caminho.
+import type { Batch } from './batch';
 import type { Clouds } from './clouds';
 import { limited, request, type Fetch } from './net';
 import { HOST, SCHEME } from './policy';
@@ -16,6 +17,8 @@ export interface Services {
   clouds: Pick<Clouds, 'list' | 'pick' | 'open' | 'visit'>;
   /** Caminho da música no acervo, tirado da lista que vem com o programa. */
   songPath(id: number): Promise<string | null>;
+  /** Só existe quando o programa foi aberto pela linha de comando para um lote. */
+  batch?: Pick<Batch, 'serve'>;
   get?: Fetch;
 }
 const HEADERS = { 'x-content-type-options': 'nosniff', 'cache-control': 'no-store', 'cross-origin-resource-policy': 'same-origin' };
@@ -26,6 +29,7 @@ export async function serve(req: Request, s: Services): Promise<Response | null>
   if (!req.url.startsWith(PREFIX)) return null;
   const route = `${req.method} ${req.url.slice(PREFIX.length)}`;
   try {
+    if (/^\w+ lote(\/|$)/.test(route)) return await s.batch?.serve(route, req) ?? json({ error: 'pedido desconhecido' }, 404);
     switch (route) {
       case 'GET atualizacao': return json(s.updater.status);
       case 'POST atualizacao/procurar': await s.updater.check(); return json(s.updater.status);

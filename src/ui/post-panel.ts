@@ -1,4 +1,4 @@
-import { FIELDS, KITS, applyKit, blockers, fieldsOf, kitById, kitFrom, redress, setAd, setField, type Blocker, type Field, type Kit } from '../core/post';
+import { FIELDS, KITS, applyKit, blockers, fieldsOf, hasAiNote, kitById, kitFrom, redress, setAd, setAiNote, setField, type Blocker, type Field, type Kit } from '../core/post';
 import { activeSide, findClip, mediaOf, projectDuration, uid } from '../core/project';
 import { titleOf } from '../core/shorts';
 import type { Store } from '../core/store';
@@ -22,7 +22,7 @@ export function blockerText(b: Blocker): string {
 const LONG_FIELDS: Field[] = ['description', 'pinned', 'comment', 'endA', 'endB', 'alt', 'product'];
 const HINTS: Partial<Record<Field, string>> = { price: 'O programa nunca preenche o preço.', link: 'Precisa começar com https://' };
 
-interface Hooks { media(): Media | null; add(m: Media, place?: boolean): Promise<void>; sheet(): void; publish(): void }
+interface Hooks { media(): Media | null; add(m: Media, place?: boolean): Promise<void>; sheet(): void; publish(): void; batch(): void }
 
 /** Kits do canal, campos do vídeo, personagens guardados e a preparação da publicação. */
 export class PostPanel {
@@ -51,6 +51,7 @@ export class PostPanel {
     this.root.replaceChildren(part('Kits do canal', this.kits, h('div', { className: 'pair' }, h('button', { 'data-keep-kit': '', onclick: () => void this.keep() }, tr('Guardar como kit')), h('button', { onclick: () => pick.click() }, tr('Trazer um kit'))), pick, h('p', { className: 'hint' }, tr('Um kit põe formato, textos, legenda, tela final e a lista de conferência. Tudo se desfaz de uma vez.'))),
       part('Dados deste vídeo', this.form, again, this.stops),
       part('Personagens e arquivos guardados', this.search, this.tag, this.found, h('button', { 'data-keep-asset': '', onclick: () => void this.keepMedia() }, tr('Guardar a mídia do clipe selecionado')), h('p', { className: 'hint' }, tr('Fica só neste computador e aparece em todos os projetos.'))),
+      part('Vários vídeos de uma vez', h('button', { 'data-batch': '', onclick: () => this.hooks.batch() }, tr('Entrada e lote'))),
       part('Revisar e entregar', h('button', { 'data-sheet': '', onclick: () => this.needsVideo(this.hooks.sheet) }, tr('Folha de contato e conferência')), h('button', { 'data-publish': '', className: 'primary', onclick: () => this.needsVideo(this.hooks.publish) }, tr('Preparar publicação')), h('p', { className: 'hint' }, tr('Prepara os arquivos numa pasta do dia. O FlipCut nunca publica sozinho.'))));
     this.drawn = '';
     this.refresh();
@@ -64,7 +65,7 @@ export class PostPanel {
     const { post } = this.store.project, kit = post ? findKit(post.kit) : null, shape = JSON.stringify([post?.kit, post?.required, post?.ad, kit?.fields, ownKits().map(k => [k.id, k.label])]);
     if (shape !== this.drawn) { this.drawn = shape; this.drawKits(post?.kit ?? ''); this.drawForm(kit); }
     for (const [field, box] of this.boxes) if (document.activeElement !== box) box.value = post?.values[field] ?? '';
-    for (const [name, on] of [['verified', post?.verified], ['ad', post?.ad], ['ai', post?.ai]] as const) { const box = this.form.querySelector<HTMLInputElement>(`[data-flag="${name}"]`); if (box) box.checked = !!on; }
+    for (const [name, on] of [['verified', post?.verified], ['ad', post?.ad], ['ai', post?.ai], ['seal', hasAiNote(this.store.project)]] as const) { const box = this.form.querySelector<HTMLInputElement>(`[data-flag="${name}"]`); if (box) box.checked = !!on; }
     const stops = post ? blockers(this.store.project) : [];
     this.stops.replaceChildren(...stops.map(b => h('p', { className: 'issue', 'data-stop': b.kind === 'field' ? b.field : b.kind }, `⛔ ${blockerText(b)}`)), ...(post && !stops.length ? [h('p', { className: 'fine' }, `✓ ${tr('Dados completos.')}`)] : []));
     this.root.querySelector<HTMLButtonElement>('[data-redress]')!.hidden = !post;
@@ -91,12 +92,12 @@ export class PostPanel {
       this.boxes.set(f, box);
       return h('label', { className: 'field-row' }, h('span', {}, label), box, ...(HINTS[f] ? [h('small', {}, tr(HINTS[f]))] : []));
     });
-    const flag = (name: 'verified' | 'ad' | 'ai', label: string) => {
+    const flag = (name: 'verified' | 'ad' | 'ai' | 'seal', label: string) => {
       const box = h('input', { type: 'checkbox', 'data-flag': name });
-      box.onchange = () => this.store.update(p => { if (!p.post) return; if (name === 'ad') setAd(p, box.checked, tr); else p.post[name] = box.checked; });
+      box.onchange = () => this.store.update(p => { if (!p.post) return; if (name === 'ad') setAd(p, box.checked, tr); else if (name === 'seal') setAiNote(p, box.checked, tr); else p.post[name] = box.checked; });
       return h('label', { className: 'check' }, box, tr(label));
     };
-    this.form.replaceChildren(...rows, ...(post.required.includes('price') ? [flag('verified', 'Conferi o preço e abri o link agora')] : []), flag('ad', 'Tem publicidade ou link de afiliado'), flag('ai', 'Feito com ajuda de IA'));
+    this.form.replaceChildren(...rows, ...(post.required.includes('price') ? [flag('verified', 'Conferi o preço e abri o link agora')] : []), flag('ad', 'Tem publicidade ou link de afiliado'), flag('ai', 'Feito com ajuda de IA'), flag('seal', 'Mostrar o aviso de IA na imagem'));
   }
 
   private async use(kit: Kit) {

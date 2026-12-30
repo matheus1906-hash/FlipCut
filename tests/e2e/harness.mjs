@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -144,3 +144,6 @@ export async function skipHome(page) {
   await page.reload();
   await page.waitForSelector('#cmd-play');
 }
+
+/** O programa já empacotado por `npm run dist`, como o usuário recebe. */
+export const packagedApp = () => ['linux-unpacked/flipcut', 'win-unpacked/FlipCut.exe', `${process.arch === 'arm64' ? 'mac-arm64' : 'mac'}/FlipCut.app/Contents/MacOS/FlipCut`].map(p => join(ROOT, 'release', p)).find(existsSync);

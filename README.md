@@ -133,6 +133,7 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | **Exportação** | De 144p a 8K ou no tamanho exato do projeto, de 24 a 240 quadros por segundo, em MP4, MOV, WebM, MKV, MP3, M4A e WAV. Do projeto inteiro ou só de um trecho |
 | **Canal** | Kits com campos (produto, preço, link), achado que não exporta sem conferência, personagens guardados, folha de contato e pasta do dia com vídeo, capa, legenda, textos e JSON por aplicativo |
 | **Voz** | Som pronto para celular em um clique, aviso de som estourado, baixo ou de um lado só, tratamento de voz com comparação, corte de silêncios com limiar, batidas da música, velocidade sem mudar o tom e separação estimada de voz e música |
+| **Lote** | Pasta inteira montada com kit, legenda e enquadramento, aprovação vídeo por vídeo, pasta vigiada, cortes de live com o motivo de cada pista e [linha de comando](docs/LINHA-DE-COMANDO.md) com relatório para o seu publicador |
 | **Shorts** | Montagem em um clique para 9:16, enquadramento que segue rosto, pessoa ou bicho, tela final A/B, capa, repetição sem corte e avisos por aplicativo |
 | **Abertura** | Duas versões lado a lado, avisos medidos do primeiro quadro, exportação das duas e lista para conferir antes de publicar |
 | **Entrega** | Destinos prontos com tamanho e peso previstos, fila com pausa e prioridade, medição de 5 segundos e conferência do arquivo pronto, com SHA-256 opcional |

@@ -4036,3 +4036,83 @@ Corta graves e ruído, tira eco leve, clareia a fala e segura os picos.|Cuts rum
 Gravação na rua|Street recording|Grabación en la calle|Enregistrement dans la rue|Aufnahme auf der Straße|街頭録音|街头录音
 Mais força contra vento, carros e gente ao fundo.|Stronger against wind, cars and people in the background.|Más fuerza contra viento, coches y gente de fondo.|Plus fort contre le vent, les voitures et les gens au fond.|Stärker gegen Wind, Autos und Leute im Hintergrund.|風、車、周囲の人声をより強く抑えます。|更强地抑制风声、车声和背景人声。
 Mais força contra o eco das paredes.|Stronger against echo from the walls.|Más fuerza contra el eco de las paredes.|Plus fort contre l’écho des murs.|Stärker gegen den Hall der Wände.|壁の反響をより強く抑えます。|更强地抑制墙壁回声。
+# Entrada e lote
+Entrada e lote|Inbox and batch|Entrada y lote|Entrée et lot|Eingang und Stapel|取り込みと一括|导入与批量
+Você marcou aqui, em {time}|You marked this spot, at {time}|Marcaste aquí, en {time}|Vous avez marqué ici, à {time}|Hier hast du markiert, bei {time}|{time} にあなたが付けた目印|你在 {time} 做了标记
+O som sobe {n} dB em {time}: pode ser risada, susto ou comemoração|Sound rises {n} dB at {time}: may be laughter, a scare or a cheer|El sonido sube {n} dB en {time}: puede ser risa, susto o celebración|Le son monte de {n} dB à {time} : rire, surprise ou célébration, peut-être|Ton steigt bei {time} um {n} dB: vielleicht Lachen, Schreck oder Jubel|{time} に音が {n} dB 上昇：笑い、驚き、歓声の可能性|{time} 声音升高 {n} dB：可能是笑声、惊吓或欢呼
+Tem pergunta em {time}: “{text}”|Question at {time}: “{text}”|Hay una pregunta en {time}: “{text}”|Question à {time} : « {text} »|Frage bei {time}: „{text}“|{time} に質問：「{text}」|{time} 有提问：“{text}”
+Fala quase sem pausa: {percent}% do trecho|Speech almost without pauses: {percent}% of the segment|Habla casi sin pausa: {percent}% del tramo|Parole presque sans pause : {percent} % du passage|Fast pausenlose Sprache: {percent} % des Abschnitts|ほぼ途切れない話し声：区間の {percent}%|几乎不停顿的讲话：占片段的 {percent}%
+Escolher uma pasta|Choose a folder|Elegir una carpeta|Choisir un dossier|Ordner wählen|フォルダーを選ぶ|选择文件夹
+Escolher vídeos|Choose videos|Elegir vídeos|Choisir des vidéos|Videos wählen|動画を選ぶ|选择视频
+Achar momentos numa gravação longa|Find moments in a long recording|Encontrar momentos en una grabación larga|Trouver des moments dans un long enregistrement|Momente in langer Aufnahme finden|長い録画から見どころを探す|在长录像中查找片段
+Como montar|How to assemble|Cómo montar|Comment monter|So wird montiert|組み立て方|组装方式
+Canais|Channels|Canales|Canaux|Kanäle|チャンネル|频道
+Primeiro o programa monta e mostra. Depois você abre, corrige e aprova. Publicar é sempre com você, fora do FlipCut.|First the program assembles and shows. Then you open, fix and approve. Publishing is always up to you, outside FlipCut.|Primero el programa monta y muestra. Después tú abres, corriges y apruebas. Publicar siempre depende de ti, fuera de FlipCut.|Le programme monte et montre d’abord. Ensuite vous ouvrez, corrigez et approuvez. La publication vous revient toujours, hors de FlipCut.|Zuerst montiert und zeigt das Programm. Dann öffnest, korrigierst und genehmigst du. Veröffentlichen machst immer du, außerhalb von FlipCut.|まずプログラムが組み立てて見せます。その後、開いて直し、承認します。公開は必ずご自身が FlipCut の外で行います。|程序先组装并展示，然后由你打开、修改并批准。发布始终由你在 FlipCut 之外完成。
+Nenhum vídeo nesta pasta.|No videos in this folder.|No hay vídeos en esta carpeta.|Aucune vidéo dans ce dossier.|Keine Videos in diesem Ordner.|このフォルダーに動画はありません。|此文件夹中没有视频。
+Vídeos novos na pasta vigiada: {n}. Eles esperam você em Entrada e lote.|New videos in the watched folder: {n}. They are waiting for you in Inbox and batch.|Vídeos nuevos en la carpeta vigilada: {n}. Te esperan en Entrada y lote.|Nouvelles vidéos dans le dossier surveillé : {n}. Elles vous attendent dans Entrée et lot.|Neue Videos im überwachten Ordner: {n}. Sie warten in Eingang und Stapel.|監視フォルダーに新しい動画：{n} 件。「取り込みと一括」で待っています。|监视文件夹中有新视频：{n} 个，在“导入与批量”中等待处理。
+A lista está cheia. Tire alguns vídeos antes.|The list is full. Remove some videos first.|La lista está llena. Quita algunos vídeos antes.|La liste est pleine. Retirez d’abord quelques vidéos.|Die Liste ist voll. Entferne zuerst einige Videos.|リストがいっぱいです。先に動画を減らしてください。|列表已满，请先移除一些视频。
+Abrindo {name}…|Opening {name}…|Abriendo {name}…|Ouverture de {name}…|{name} wird geöffnet…|{name} を開いています…|正在打开 {name}…
+Vigiar uma pasta|Watch a folder|Vigilar una carpeta|Surveiller un dossier|Ordner überwachen|フォルダーを監視|监视文件夹
+Boa para a pasta do celular, da Ponte ou do OBS. Vídeo novo entra na lista e espera você.|Good for your phone, Ponte or OBS folder. New videos join the list and wait for you.|Buena para la carpeta del móvil, de Ponte o de OBS. El vídeo nuevo entra en la lista y te espera.|Pratique pour le dossier du téléphone, de Ponte ou d’OBS. Toute nouvelle vidéo rejoint la liste et vous attend.|Gut für den Ordner von Handy, Ponte oder OBS. Neue Videos kommen in die Liste und warten auf dich.|スマホ、Ponte、OBS のフォルダーに便利です。新しい動画はリストに入り、あなたを待ちます。|适合手机、Ponte 或 OBS 的文件夹。新视频会加入列表等待你处理。
+Pasta vigiada parada: {name}|Watched folder paused: {name}|Carpeta vigilada detenida: {name}|Surveillance arrêtée : {name}|Überwachung angehalten: {name}|監視停止中：{name}|监视已停止：{name}
+Vigiando a pasta: {name}|Watching folder: {name}|Vigilando la carpeta: {name}|Dossier surveillé : {name}|Überwachter Ordner: {name}|監視中のフォルダー：{name}|正在监视文件夹：{name}
+Voltar a vigiar|Resume watching|Volver a vigilar|Reprendre la surveillance|Weiter überwachen|監視を再開|恢复监视
+Parar de vigiar|Stop watching|Dejar de vigilar|Arrêter la surveillance|Überwachung beenden|監視をやめる|停止监视
+Só enquanto o FlipCut estiver aberto.|Only while FlipCut is open.|Solo mientras FlipCut esté abierto.|Seulement quand FlipCut est ouvert.|Nur solange FlipCut geöffnet ist.|FlipCut を開いている間だけ。|仅在 FlipCut 打开期间。
+Medindo o som da gravação…|Measuring the recording’s sound…|Midiendo el sonido de la grabación…|Mesure du son de l’enregistrement…|Ton der Aufnahme wird gemessen…|録画の音を測定中…|正在测量录像的声音…
+Duração de cada corte|Length of each cut|Duración de cada corte|Durée de chaque extrait|Länge jedes Ausschnitts|各クリップの長さ|每个片段的时长
+{n} segundos|{n} seconds|{n} segundos|{n} secondes|{n} Sekunden|{n} 秒|{n} 秒
+Marcados: {list}|Marked: {list}|Marcados: {list}|Marqués : {list}|Markiert: {list}|目印：{list}|已标记：{list}
+Assista e marque os melhores momentos, ou deixe o programa procurar pistas no som.|Watch and mark the best moments, or let the program look for clues in the sound.|Mira y marca los mejores momentos, o deja que el programa busque pistas en el sonido.|Regardez et marquez les meilleurs moments, ou laissez le programme chercher des indices dans le son.|Schau zu und markiere die besten Momente, oder lass das Programm Hinweise im Ton suchen.|見ながら見どころに印を付けるか、音の手がかりをプログラムに探させます。|观看并标记精彩时刻，或让程序在声音中寻找线索。
+Fala já lida|Speech already read|Habla ya leída|Parole déjà lue|Sprache schon gelesen|音声は読み取り済み|语音已识别
+Ler a fala também (demora mais)|Read the speech too (takes longer)|Leer también el habla (tarda más)|Lire aussi la parole (plus long)|Auch Sprache lesen (dauert länger)|話し声も読み取る（時間がかかります）|同时识别语音（耗时更长）
+Assistir|Watch|Ver|Regarder|Ansehen|見る|观看
+Gravação longa|Long recording|Grabación larga|Long enregistrement|Lange Aufnahme|長い録画|长录像
+Marcar este momento|Mark this moment|Marcar este momento|Marquer ce moment|Diesen Moment markieren|この瞬間に印を付ける|标记此刻
+Procurar momentos|Find moments|Buscar momentos|Chercher des moments|Momente suchen|見どころを探す|查找片段
+São pistas medidas no som e na fala. O programa não prevê audiência: escolha você.|These are clues measured in sound and speech. The program does not predict views: you choose.|Son pistas medidas en el sonido y el habla. El programa no predice audiencia: eliges tú.|Ce sont des indices mesurés dans le son et la parole. Le programme ne prédit pas l’audience : à vous de choisir.|Das sind gemessene Hinweise aus Ton und Sprache. Das Programm sagt keine Reichweite voraus: Du wählst.|音と話し声から測った手がかりです。再生数は予測しません。選ぶのはあなたです。|这些是从声音和语音测得的线索。程序不预测播放量，由你选择。
+Nenhuma pista clara. Marque os momentos você mesmo.|No clear clues. Mark the moments yourself.|Ninguna pista clara. Marca tú los momentos.|Aucun indice clair. Marquez les moments vous-même.|Keine klaren Hinweise. Markiere die Momente selbst.|はっきりした手がかりはありません。自分で印を付けてください。|没有明显线索，请自行标记。
+Pôr os marcados na lista|Add the checked ones to the list|Poner los marcados en la lista|Ajouter les cochés à la liste|Ausgewählte in die Liste|選んだものをリストへ|将选中的加入列表
+Descartar esta gravação|Discard this recording|Descartar esta grabación|Écarter cet enregistrement|Diese Aufnahme verwerfen|この録画を閉じる|放弃此录像
+Escolha uma pasta ou alguns vídeos para começar.|Choose a folder or some videos to start.|Elige una carpeta o algunos vídeos para empezar.|Choisissez un dossier ou des vidéos pour commencer.|Wähle zum Start einen Ordner oder Videos.|フォルダーか動画を選んで始めます。|选择文件夹或视频开始。
+Montar os escolhidos ({n})|Assemble the chosen ones ({n})|Montar los elegidos ({n})|Monter la sélection ({n})|Ausgewählte montieren ({n})|選んだものを組み立てる（{n}）|组装所选（{n}）
+Exportar os aprovados ({n})|Export the approved ones ({n})|Exportar los aprobados ({n})|Exporter les approuvés ({n})|Genehmigte exportieren ({n})|承認済みを書き出す（{n}）|导出已批准（{n}）
+Montar|Assemble|Montar|Monter|Montieren|組み立てる|组装
+Sem etiqueta|No tag|Sin etiqueta|Sans étiquette|Ohne Etikett|タグなし|无标签
+Kit|Kit|Kit|Kit|Kit|キット|套件
+Longo demais para: {apps}.|Too long for: {apps}.|Demasiado largo para: {apps}.|Trop long pour : {apps}.|Zu lang für: {apps}.|長すぎます：{apps}。|对以下平台过长：{apps}。
+Aprovado|Approved|Aprobado|Approuvé|Genehmigt|承認|已批准
+Abrir e corrigir|Open and fix|Abrir y corregir|Ouvrir et corriger|Öffnen und korrigieren|開いて直す|打开并修改
+Guardar na biblioteca|Keep in library|Guardar en la biblioteca|Garder dans la bibliothèque|In Bibliothek ablegen|ライブラリに保存|存入素材库
+Guardado na biblioteca, só neste computador.|Kept in the library, only on this computer.|Guardado en la biblioteca, solo en este ordenador.|Gardé dans la bibliothèque, seulement sur cet ordinateur.|In der Bibliothek abgelegt, nur auf diesem Computer.|このパソコンのライブラリに保存しました。|已存入素材库，仅在本机。
+Montados: {n}. Confira cada um antes de aprovar.|Assembled: {n}. Check each one before approving.|Montados: {n}. Revisa cada uno antes de aprobar.|Montés : {n}. Vérifiez chacun avant d’approuver.|Montiert: {n}. Prüfe jedes, bevor du genehmigst.|組み立て完了：{n} 件。承認前に一つずつ確認してください。|已组装：{n} 个。批准前请逐个检查。
+Nenhum canal escolhido aceita esta duração.|None of the chosen channels accepts this length.|Ningún canal elegido acepta esta duración.|Aucun canal choisi n’accepte cette durée.|Kein gewählter Kanal erlaubt diese Länge.|選んだチャンネルはこの長さに対応していません。|所选频道均不接受此时长。
+Esperando você|Waiting for you|Esperándote|En attente de vous|Wartet auf dich|あなた待ち|等待你处理
+Pronto para revisar|Ready to review|Listo para revisar|Prêt à vérifier|Bereit zur Prüfung|確認できます|可供检查
+Na fila de exportação|In the export queue|En la cola de exportación|Dans la file d’export|In der Export-Warteschlange|書き出し待ち|在导出队列中
+Exportado|Exported|Exportado|Exporté|Exportiert|書き出し済み|已导出
+Enquadrar|Frame|Encuadrar|Cadrer|Bildausschnitt|構図|取景
+Início, em segundos|Start, in seconds|Inicio, en segundos|Début, en secondes|Anfang in Sekunden|開始（秒）|开始（秒）
+Fim, em segundos|End, in seconds|Fin, en segundos|Fin, en secondes|Ende in Sekunden|終了（秒）|结束（秒）
+não cabe no peso escolhido|it does not fit the chosen file size|no cabe en el peso elegido|cela ne tient pas dans le poids choisi|passt nicht in die gewählte Dateigröße|選んだ容量に収まりません|超出所选文件大小
+Ninguém foi achado: a imagem ficou no centro.|No one was found: the picture stayed centered.|No se encontró a nadie: la imagen quedó en el centro.|Personne trouvé : l’image est restée au centre.|Niemand gefunden: Das Bild blieb in der Mitte.|誰も見つからず、中央のままにしました。|未找到人物：画面保持居中。
+O vídeo não tem som: ficou sem legenda.|The video has no sound: no captions were made.|El vídeo no tiene sonido: quedó sin subtítulos.|La vidéo n’a pas de son : pas de sous-titres.|Das Video hat keinen Ton: keine Untertitel.|音がないため、字幕はありません。|视频没有声音：未生成字幕。
+Nenhuma fala encontrada: ficou sem legenda.|No speech found: no captions were made.|No se encontró habla: quedó sin subtítulos.|Aucune parole trouvée : pas de sous-titres.|Keine Sprache gefunden: keine Untertitel.|話し声がないため、字幕はありません。|未找到语音：未生成字幕。
+Nomes parecidos com os do dicionário para conferir na legenda: {n}.|Names similar to your dictionary’s to check in the captions: {n}.|Nombres parecidos a los del diccionario por revisar en los subtítulos: {n}.|Noms proches du dictionnaire à vérifier dans les sous-titres : {n}.|Dem Wörterbuch ähnliche Namen in den Untertiteln prüfen: {n}.|辞書に似た名前を字幕で確認：{n} 件。|字幕中有与词典相似的名称待检查：{n} 个。
+Modelo desconhecido nos dados: foi usado o do lote.|Unknown kit in the data: the batch’s kit was used.|Modelo desconocido en los datos: se usó el del lote.|Modèle inconnu dans les données : celui du lot a été utilisé.|Unbekanntes Kit in den Daten: Das des Stapels wurde benutzt.|データのキットが不明なため、一括のキットを使いました。|数据中的套件未知：已使用批量套件。
+O título veio do nome do arquivo.|The title came from the file name.|El título salió del nombre del archivo.|Le titre vient du nom du fichier.|Der Titel stammt aus dem Dateinamen.|タイトルはファイル名から取りました。|标题取自文件名。
+a exportação parou|the export stopped|la exportación se detuvo|l’export s’est arrêté|der Export wurde angehalten|書き出しが止まりました|导出已停止
+Confira o arquivo do {app}: {reason}.|Check the {app} file: {reason}.|Revisa el archivo de {app}: {reason}.|Vérifiez le fichier {app} : {reason}.|Prüfe die Datei für {app}: {reason}.|{app} のファイルを確認：{reason}。|请检查 {app} 的文件：{reason}。
+modelo desconhecido|unknown kit|modelo desconocido|modèle inconnu|unbekanntes Kit|不明なキット|未知套件
+Preparar vários vídeos|Prepare several videos|Preparar varios vídeos|Préparer plusieurs vidéos|Mehrere Videos vorbereiten|複数の動画を準備|准备多个视频
+Vários vídeos de uma vez|Several videos at once|Varios vídeos a la vez|Plusieurs vidéos à la fois|Mehrere Videos auf einmal|複数の動画をまとめて|一次处理多个视频
+Mostrar o aviso de IA na imagem|Show the AI notice on the picture|Mostrar el aviso de IA en la imagen|Afficher la mention IA sur l’image|KI-Hinweis im Bild zeigen|画面に AI 表示を出す|在画面上显示 AI 提示
+Corte de live|Live clip|Corte de directo|Extrait de live|Live-Ausschnitt|ライブの切り抜き|直播剪辑
+O vídeo deixa claro que é um trecho gravado, e não uma live acontecendo agora|The video makes clear it is a recorded clip, not a live happening now|El vídeo deja claro que es un tramo grabado, y no un directo de ahora|La vidéo indique clairement qu’il s’agit d’un extrait enregistré, pas d’un direct en cours|Das Video macht klar, dass es eine Aufnahme ist und kein laufender Livestream|録画の一部であり、今のライブ配信ではないことが分かる|视频清楚说明这是录制片段，而非正在进行的直播
+Quem aparece ou fala concorda com o corte|Whoever appears or speaks agrees with the clip|Quien aparece o habla está de acuerdo con el corte|Les personnes visibles ou audibles acceptent l’extrait|Wer zu sehen oder zu hören ist, stimmt dem Ausschnitt zu|映っている人や話している人が切り抜きに同意している|出镜或说话的人同意该剪辑
+O corte não muda o sentido do que foi dito|The cut does not change the meaning of what was said|El corte no cambia el sentido de lo dicho|La coupe ne change pas le sens des propos|Der Schnitt verändert nicht den Sinn des Gesagten|切り抜きで発言の意味が変わっていない|剪辑没有改变原话的意思
+GRAVADO|RECORDED|GRABADO|ENREGISTRÉ|AUFNAHME|録画|录像
+FEITO COM IA|MADE WITH AI|HECHO CON IA|FAIT AVEC L’IA|MIT KI ERSTELLT|AI で制作|AI 制作
+Episódio|Episode|Episodio|Épisode|Folge|エピソード|剧集
+Trend|Trend|Tendencia|Tendance|Trend|トレンド|热门
+Live|Live|Directo|Live|Live|ライブ|直播

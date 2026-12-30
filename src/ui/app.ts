@@ -61,6 +61,7 @@ import { openPerformanceDialog } from './performance-dialog';
 import { AudioPanel } from './audio-panel';
 import { PostPanel, mediaOfClip } from './post-panel';
 import { openContactSheet } from './contact-sheet';
+import { BatchDesk } from './batch-dialog';
 import { openPublishDialog } from './publish-dialog';
 import { ShortsPanel } from './shorts-panel';
 import { Scopes } from './scopes';
@@ -96,7 +97,7 @@ class App {
     repeat: on => { this.player.repeat = on; }, repeating: () => this.player.repeat, play: () => this.player.play(), exportBoth: () => this.export(true),
   });
   private channel = new PostPanel(this.store, {
-    media: () => mediaOfClip(this.store, this.selected), add: (m, place) => this.addAsset(m, place), sheet: () => { this.player.pause(); openContactSheet(this.store, this.lib, t => this.player.seek(t)); }, publish: () => { this.player.pause(); this.store.commit(); openPublishDialog(this.store, this.lib, this.exports, this.player.time); },
+    media: () => mediaOfClip(this.store, this.selected), add: (m, place) => this.addAsset(m, place), sheet: () => { this.player.pause(); openContactSheet(this.store, this.lib, t => this.player.seek(t)); }, publish: () => { this.player.pause(); this.store.commit(); openPublishDialog(this.store, this.lib, this.exports, this.player.time); }, batch: () => this.batch.open(),
   });
   private sound = new AudioPanel(this.store, this.lib, this.player, { selected: () => this.selected });
   private library = new LibraryPanel(this.lib, {
@@ -109,6 +110,7 @@ class App {
   private agents = new AgentsPanel(this.store, this.lib, { captions: () => this.autoCaptions(), show: id => { const c = findClip(this.store.project, id)?.clip; if (c) { this.select(id); this.player.seek(c.start + 0.01); } } });
   private mixer = new Mixer(this.store, this.lib, this.player, () => this.inspector.channel, id => { this.inspector.channel = this.inspector.channel === id ? null : id; this.inspector.render(); this.mixer.render(); });
   private exports = new ExportPanel(() => this.tuning.budget, on => { if (on) this.lib.proxies.pause(); else this.lib.proxies.resume(); });
+  private batch = new BatchDesk(this.lib, { cores: () => this.tuning.budget.usableCores, panel: this.exports, open: id => this.openSaved(id).then(() => { this.enter('edit'); this.library.open('channel'); }), save: () => this.autosave(), changed: () => { if (this.home.visible) void this.home.render(); this.library.render(); } });
   private timeline = new Timeline(this.store, this.lib, {
     busy: () => this.player.playing || !!this.exports.queue.running,
     time: () => this.player.time,
@@ -125,6 +127,7 @@ class App {
     openFile: () => $('#file').click(),
     importEdit: () => this.importEdit(),
     shorts: () => void this.createProject(1080, 1920).then(() => { this.guides.suggest('shorts'); this.enter('edit'); this.library.open('shorts'); }),
+    batch: () => this.batch.open(),
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
     template: id => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); this.offerTemplate(id); }),
     machine: () => this.tuning.machine,
@@ -176,6 +179,7 @@ class App {
     this.enter(this.space);
     if (skipsHome()) await this.openLast(); else { this.store.replace(newProject()); await this.home.show(); }
     this.opened();
+    void this.batch.watch.resume().catch(e => console.warn(e));
   }
 
   private get fps() { return this.store.project.fps; }
@@ -854,6 +858,7 @@ class App {
       { id: 'save', label: 'Salvar arquivo do projeto', icon: 'save', keys: ['mod+s'], run: () => this.saveProjectFile() },
       ...([['srt', 'Exportar legendas (.srt)'], ['vtt', 'Exportar legendas (.vtt)'], ['ass', 'Exportar legendas (.ass)']] as const).map(([kind, label]) => ({ id: kind, label, enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions(kind) })),
       { id: 'shorts', label: 'Montar um Short', icon: 'phone', run: () => { this.enter('edit'); this.library.open('shorts'); } },
+      { id: 'batch', label: 'Entrada e lote', icon: 'folder', run: () => { this.player.pause(); this.batch.open(); } },
       { id: 'phone-sound', label: 'Som pronto para celular', icon: 'silence', run: () => { this.enter('edit'); this.library.open('audio'); } },
       { id: 'repeat', label: 'Repetir ao chegar no fim', run: () => { this.player.repeat = !this.player.repeat; this.shorts.refresh(); toast(tr(this.player.repeat ? 'Repetição ligada.' : 'Repetição desligada.')); } },
       { id: 'review-captions', label: 'Revisar legendas', icon: 'captions', run: () => { this.enter('edit'); this.library.open('captions'); } },

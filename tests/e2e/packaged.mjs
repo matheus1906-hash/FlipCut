@@ -1,18 +1,14 @@
 // Abre o app já empacotado, como o usuário recebe, e faz uma exportação.
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, SOFTWARE_GPU, editor, inspect, inspectWithoutFfprobe, skipHome, step } from './harness.mjs';
+import { SOFTWARE_GPU, editor, inspect, inspectWithoutFfprobe, packagedApp, skipHome, step } from './harness.mjs';
 
 const PORT = 9333;
-const path = [
-  'linux-unpacked/flipcut', 'win-unpacked/FlipCut.exe',
-  `${process.arch === 'arm64' ? 'mac-arm64' : 'mac'}/FlipCut.app/Contents/MacOS/FlipCut`,
-].map(p => join(ROOT, 'release', p)).find(existsSync);
+const path = packagedApp();
 assert.ok(path, 'app não empacotado: rode "npm run dist" antes');
 
 // Instalar o ffmpeg no Mac do GitHub leva mais tempo que todo o resto.

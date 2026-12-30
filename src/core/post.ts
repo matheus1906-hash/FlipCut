@@ -54,7 +54,7 @@ export interface Kit {
 export function fillIn(fill: string, values: Values): string {
   return fill.split('\n').flatMap(line => { let hole = false; const text = line.replace(/\{(\w+)\}/g, (_, k: Field) => { const v = values[k]?.trim() ?? ''; hole ||= !v; return v; }); return hole ? [] : [text]; }).join('\n');
 }
-const AD_TRACK = 'Aviso de publicidade', AD_ROOM = 0.055;
+const AD_TRACK = 'Aviso de publicidade', AI_TRACK = 'Aviso de IA', AD_ROOM = 0.055;
 const look = (over: Partial<TextLook> = {}): TextLook => ({ textFont: 'impact', textStyle: 'tape', textColor: '#ffffff', textBack: '#000000', textAnimation: 'pop', scale: 1.5, x: 0, y: 0, ...over });
 const words = (track: string, fill: string, from: number, to: number, place: PostText['place'], over: Partial<TextLook> = {}, drop = 0): PostText => ({ track, fill, from, to, place, drop, look: look(over) });
 const BASIC: Field[] = ['endA', 'endB', 'description', 'tags', 'pinned', 'alt'];
@@ -69,6 +69,7 @@ export const KITS: Kit[] = [
   { ...TALL, id: 'theory', label: 'Teoria ou mistério', fields: ['title', ...BASIC], required: ['title'], ad: false, verify: false, checks: ['O que é teoria está dito como teoria', ...COMMON], texts: [words(TITLE_TRACK, '{title}', 0, 3, 'high', { textFont: 'epic', textStyle: 'outline', textAnimation: 'flicker' })] },
   { ...TALL, id: 'trend', label: 'Trend ou dança', fields: ['title', ...BASIC], required: ['title'], ad: false, verify: false, checks: ['A música pode ser usada nesta plataforma', ...COMMON], texts: [words(TITLE_TRACK, '{title}', 0, 2.5, 'high', { textFont: 'poster', textStyle: 'neon', textColor: '#ff5dc8', textAnimation: 'spring' })] },
   { ...TALL, id: 'reply', label: 'Resposta a comentário', fields: ['comment', 'title', ...BASIC], required: ['comment'], ad: false, verify: false, checks: ['O nome de quem comentou não aparece sem permissão', ...COMMON], texts: [words(TITLE_TRACK, '“{comment}”', 0, 4, 'high', { textFont: 'sans', textStyle: 'solid', textColor: '#111111', textBack: '#ffffff', scale: 1 })] },
+  { ...TALL, id: 'live', label: 'Corte de live', fields: ['title', ...BASIC], required: ['title'], ad: false, verify: false, checks: ['O vídeo deixa claro que é um trecho gravado, e não uma live acontecendo agora', 'Quem aparece ou fala concorda com o corte', 'O corte não muda o sentido do que foi dito', ...COMMON], texts: [words(TITLE_TRACK, '{title}', 0, 3, 'high', {}, AD_ROOM), words('Aviso de gravação', 'GRAVADO', 0, 0, 'high', { textFont: 'sans', textStyle: 'solid', textBack: '#000000', textAnimation: 'none', scale: 0.45 })] },
   { ...TALL, id: 'poll', label: 'Enquete A ou B', fields: ['title', 'optionA', 'optionB', ...BASIC], required: ['title', 'optionA', 'optionB'], ad: false, verify: false, checks: [...COMMON], texts: [words(TITLE_TRACK, '{title}', 0, 3, 'high'), words('Opções', 'A: {optionA}\nB: {optionB}', 3, -2.5, 'high', { textStyle: 'box', scale: 1.2 })] },
 ];
 export const MUSIC_TRACK = 'Música do kit';
@@ -110,6 +111,7 @@ const adText = (say: (s: string) => string): PostText => words(AD_TRACK, say('PU
 
 /** Veste o projeto com um kit. O que já foi preenchido continua; os textos de um kit anterior saem. */
 export function applyKit(p: Project, kit: Kit, say: (text: string) => string = s => s, music: Media | null = null) {
+  const sealed = hasAiNote(p);
   p.width = kit.width; p.height = kit.height;
   p.speech = { language: '', terms: [], ...p.speech, style: kit.style };
   restyleCaptions(p, kit.style, kit.place);
@@ -122,6 +124,7 @@ export function applyKit(p: Project, kit: Kit, say: (text: string) => string = s
   const { values } = p.post, before = new Map((p.checks ?? []).map((c): [string, CheckItem] => [c.text, c]));
   p.checks = kit.checks.map(c => before.get(say(c)) ?? { text: say(c), done: false });
   for (const t of [...texts].reverse()) put(p, t, values);
+  if (sealed) setAiNote(p, true, say);
   if (values.endA?.trim() || values.endB?.trim()) finish(p, values);
   p.tracks = p.tracks.filter(t => t.name !== MUSIC_TRACK);
   if (kit.music && music) {
@@ -159,6 +162,19 @@ export function setAd(p: Project, on: boolean, say: (text: string) => string = s
   for (const t of post.texts.filter(x => x.track === AD_TRACK)) { const c = madeBy(p, t); if (c) drop(p, t.track, c); }
   post.texts = post.texts.filter(t => t.track !== AD_TRACK);
   if (on) { const t = adText(say); post.texts.unshift(t); put(p, t, post.values); }
+}
+/** Selo na própria imagem, para quem assiste saber que há IA. */
+export const hasAiNote = (p: Project) => !!p.post?.texts.some(t => t.track === AI_TRACK);
+export function setAiNote(p: Project, on: boolean, say: (text: string) => string = s => s) {
+  const { post } = p;
+  if (!post) return;
+  for (const t of post.texts.filter(x => x.track === AI_TRACK)) { const c = madeBy(p, t); if (c) drop(p, t.track, c); }
+  post.texts = post.texts.filter(t => t.track !== AI_TRACK);
+  if (!on) return;
+  post.ai = true;
+  const t: PostText = { ...adText(say), track: AI_TRACK, fill: say('FEITO COM IA'), place: 'high', drop: 0.17 };
+  post.texts.push(t);
+  put(p, t, post.values);
 }
 /** Refaz a posição e a duração de todos os textos do kit, depois de cortar ou alongar o vídeo. */
 export function redress(p: Project) {

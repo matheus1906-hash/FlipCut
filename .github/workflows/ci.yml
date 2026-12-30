@@ -24,9 +24,9 @@ jobs:
       matrix:
         include:
           - { parte: telas, comandos: 'test:e2e test:timeline test:studio test:workspaces' }
-          - { parte: novidades, comandos: 'test:projects test:cinema test:workshop test:review test:names test:queue test:shorts test:openings test:channel' }
+          - { parte: novidades, comandos: 'test:projects test:cinema test:workshop test:review test:names test:queue test:shorts test:openings test:channel test:batch' }
           - { parte: catálogo, comandos: 'test:catalog test:modeling test:audio test:sound' }
-          - { parte: app, comandos: 'test:desktop test:captions test:exports' }
+          - { parte: app, comandos: 'test:desktop test:captions test:exports test:lote' }
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -82,9 +82,9 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          xvfb-run -a npm run test:packaged
+          xvfb-run -a npm run test:packaged && xvfb-run -a npm run test:lote -- pacote
       - if: matrix.nome == 'mac'
         timeout-minutes: 8
-        run: npm run test:packaged
+        run: npm run test:packaged && npm run test:lote -- pacote
       - if: matrix.nome == 'windows'
-        run: choco install ffmpeg -y --no-progress && npm run test:packaged && npm run test:update
+        run: choco install ffmpeg -y --no-progress && npm run test:packaged && npm run test:lote -- pacote && npm run test:update

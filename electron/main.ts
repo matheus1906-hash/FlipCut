@@ -1,7 +1,9 @@
+import { mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { totalmem } from 'node:os';
+import { tmpdir, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { BrowserWindow, Menu, app, dialog, protocol, session, shell } from 'electron';
+import { Batch, EXIT, HELP, parseBatch } from './batch';
 import { closeInSteps } from './closing';
 import { Clouds } from './clouds';
 import { CONTENT_SECURITY_POLICY, ISOLATION, SCHEME, START_URL, contentType, isAllowedPermission, isLocalRequest, resolveAsset } from './policy';
@@ -10,6 +12,17 @@ import { isWrongVersion, textFor } from './translated';
 import { Updater } from './update';
 
 const ROOT = join(__dirname, '..', 'dist');
+// No AppImage, a pasta atual é a do próprio programa; a de quem chamou vem em OWD.
+const asked = parseBatch(process.argv.slice(1), process.env.OWD ?? process.cwd());
+if (asked.kind === 'run') {
+  // Um lugar só deste lote: não disputa com a janela aberta nem deixa cópias dos vídeos para trás.
+  const mark = 'flipcut-lote-', temp = tmpdir(), clear = (folder: string) => { try { rmSync(folder, { recursive: true, force: true }); } catch { /* o próximo lote tenta de novo */ } };
+  // O Chromium ainda grava uns restos depois da saída: os de ontem saem agora.
+  for (const name of readdirSync(temp)) if (name.startsWith(mark)) try { if (Date.now() - statSync(join(temp, name)).mtimeMs > 864e5) clear(join(temp, name)); } catch { /* outro lote já limpou */ }
+  const folder = mkdtempSync(join(temp, mark));
+  app.setPath('userData', folder);
+  process.on('exit', () => clear(folder));
+}
 
 app.enableSandbox();
 // O bloqueio em lockDown() cobre a página. Isto cobre os serviços internos do Chromium,
@@ -28,9 +41,10 @@ if (process.platform === 'linux') app.commandLine.appendSwitch('enable-features'
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
 /** Tudo que a página pode pedir além dos arquivos do app. A internet só é alcançada daqui, em endereços fixos (ver services.ts). */
-function makeServices(): Services {
+function makeServices(batch?: Batch): Services {
   let songs: Promise<Map<number, string>> | undefined;
   return {
+    batch,
     updater: new Updater({ version: app.getVersion(), arch: process.arch, platform: process.platform, exe: app.getPath('exe'), appImage: process.env.APPIMAGE,
       folder: join(app.getPath('userData'), 'atualizacao'), quit: () => app.quit(), openFile: path => void shell.openPath(path) }),
     clouds: new Clouds({ platform: process.platform, home: app.getPath('home'), env: process.env,
@@ -43,8 +57,8 @@ function makeServices(): Services {
   };
 }
 
-function serveApp() {
-  const services = makeServices();
+function serveApp(batch?: Batch) {
+  const services = makeServices(batch);
   protocol.handle(SCHEME, async request => {
     const answer = await serve(request, services);
     if (answer) return answer;
@@ -73,13 +87,12 @@ app.on('web-contents-created', (_event, contents) => {
 
 const watchClosing = closeInSteps(app);
 
+const SAFE = { sandbox: true, contextIsolation: true, nodeIntegration: false, webviewTag: false, spellcheck: false, backgroundThrottling: false } as const;
+
 function openWindow() {
   const window = new BrowserWindow({
     width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#0e0f12', autoHideMenuBar: true, show: false,
-    webPreferences: {
-      sandbox: true, contextIsolation: true, nodeIntegration: false, webviewTag: false, spellcheck: false,
-      devTools: !app.isPackaged, backgroundThrottling: false,
-    },
+    webPreferences: { ...SAFE, devTools: !app.isPackaged },
   });
   watchClosing(window);
   window.once('ready-to-show', () => window.show());
@@ -102,7 +115,24 @@ function setMenu() {
     ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'togglefullscreen' }, { type: 'separator' }, { role: 'front' }] }]) : null);
 }
 
-if (app.requestSingleInstanceLock()) {
+/** Prepara os vídeos sem mostrar janela e sai com um código que diz como foi. */
+async function runBatch(args: Parameters<typeof Batch.start>[0]) {
+  await app.whenReady();
+  lockDown();
+  const end = (code: number) => { app.exit(code); };
+  let batch: Batch;
+  try { batch = await Batch.start(args, line => console.log(line), ({ code }) => setTimeout(() => end(code), 50)); } catch (e) { console.error(`FlipCut: ${(e as Error).message}`); end(EXIT.usage); return; }
+  serveApp(batch);
+  const window = new BrowserWindow({ show: false, webPreferences: { ...SAFE, devTools: false } });
+  window.webContents.on('render-process-gone', () => void batch.fail('o programa parou no meio do lote'));
+  window.webContents.on('did-fail-load', () => void batch.fail('o programa não abriu'));
+  void window.loadURL(`${START_URL}?lote=1&memory=${Math.round(totalmem() / 2 ** 30)}`);
+}
+
+if (asked.kind === 'help') { console.log(HELP); app.exit(EXIT.ok); }
+else if (asked.kind === 'error') { console.error(`FlipCut: ${asked.message}\n\n${HELP}`); app.exit(EXIT.usage); }
+else if (asked.kind === 'run') void runBatch(asked.args);
+else if (app.requestSingleInstanceLock()) {
   app.on('second-instance', () => {
     const [window] = BrowserWindow.getAllWindows();
     if (window?.isMinimized()) window.restore();

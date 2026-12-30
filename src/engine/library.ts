@@ -182,7 +182,7 @@ function thumbnail(source: CanvasImageSource, width: number, height: number) {
   return canvas.toDataURL('image/jpeg', 0.75);
 }
 
-async function measureLevels(file: Blob, duration: number): Promise<Float32Array> {
+export async function measureLevels(file: Blob, duration: number): Promise<Float32Array> {
   const input = openInput(file);
   try {
     const track = await input.getPrimaryAudioTrack() as InputAudioTrack;
