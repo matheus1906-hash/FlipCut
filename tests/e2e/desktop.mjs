@@ -114,13 +114,20 @@ try {
     await ed.import('azul.png');
     await ed.card('azul.png').click();
     await page.fill('#name', 'Fechado no X'); await page.press('#name', 'Enter');
-    await page.click('#export'); await page.waitForSelector('#exporting');
-    await page.evaluate(() => document.querySelector('#exporting').classList.add('busy'));
+    await ed.stubSavePicker();
+    await page.click('#export'); await page.locator('#exporting .primary:not([disabled])').waitFor();
+    await page.locator('#exporting [data-delivery=youtube]').click(); await page.locator('#exporting .primary:not([disabled])').click();
+    await page.locator('#exporting button', { hasText: 'Pausar' }).click();
+    await page.locator('#exporting button', { hasText: 'Continuar editando' }).click();
     await pressX();
-    await page.locator('#exporting .hint', { hasText: 'ainda está gravando' }).first().waitFor();
-    assert.equal(await page.locator('#home').isVisible(), false, 'exportando, o X não interrompe');
-    await page.evaluate(() => document.querySelector('#exporting').classList.remove('busy'));
-    await pressX();
+    await page.locator('#home article', { hasText: 'Fechado no X' }).waitFor();
+    await pressX(); // na tela inicial, fecharia o programa
+    await page.locator('#toast', { hasText: 'ainda está gravando' }).waitFor();
+    assert.equal(await page.locator('#queue .ticket').count(), 1, 'a exportação não pode ser perdida');
+    await page.locator('#queue [aria-label=Cancelar]').click();
+    await page.locator('#queue .ticket[data-state=cancelled]').waitFor();
+    await page.locator('#queue button', { hasText: 'Limpar prontos' }).click();
+    await page.locator('#queue button', { hasText: 'Fechar' }).click();
     await page.locator('#home article', { hasText: 'Fechado no X' }).waitFor();
     assert.equal(await page.locator('dialog[open]').count(), 0);
     if (process.env.E2E_OUT) await page.screenshot({ path: `${process.env.E2E_OUT}/fechou.png` });

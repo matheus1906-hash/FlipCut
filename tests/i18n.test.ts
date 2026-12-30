@@ -26,7 +26,7 @@ import page from '../index.html?raw';
 const sources = import.meta.glob<string>(['../src/ui/**/*.ts', '../src/core/agents/*.ts', '../src/main.ts', '../src/core/*.ts', '../src/engine/*.ts'], { query: '?raw', import: 'default', eager: true });
 
 /** Nomes próprios, teclas e textos que só aparecem no registro técnico. */
-const UNTRANSLATED = new Set(['Files', 'Mac', 'Ctrl', 'Shift', 'Del', 'Home', 'End', 'Enter', 'Numpad', 'Proxy', 'Plugins não carregados', 'Preferências não carregadas', 'Rostos não verificados', 'Victor Krauss = Vítor Kraus\nMercado Livre']);
+const UNTRANSLATED = new Set(['Files', 'Mac', 'Ctrl', 'Shift', 'Del', 'Home', 'End', 'Enter', 'Numpad', 'Proxy', 'Plugins não carregados', 'Preferências não carregadas', 'Rostos não verificados', 'Arquivo não conferido', 'Linux', 'Victor Krauss = Vítor Kraus\nMercado Livre']);
 
 /** Textos de interface escritos no código: começam com maiúscula, são mensagens de erro ou passam por `tr`. */
 function textsInCode(): string[] {
@@ -49,7 +49,7 @@ const catalog = [
   ...MODIFIERS.flatMap(m => [m.label, m.group, ...m.params.flatMap(p => [p.label, ...p.steps ?? []])]), ...RULES.flatMap(r => [r.label, ...r.params.flatMap(p => [p.label, ...p.steps ?? []])]),
   ...[BACKDROPS, BODIES, CAMERAS, FINISHES, LAMPS, LAYOUTS, LIGHTS, MOTIONS, PINS, SOLIDS, TEXTURES].flatMap(x => Object.values(x)),
   ...Object.values(CAPTION_STYLES).map(s => s.label), ...Object.values(CAPTION_PLACES), ...Object.values(CAPTION_FILES),
-  ...FORMATS.map(f => f.hint), ...['r3d', 'braw', 'ari', 'crm', 'nev'].map(x => closedFormat(`a.${x}`)!),
+  'Prévia rápida', 'WhatsApp e e-mail', 'Arquivo mestre', ...FORMATS.map(f => f.hint), ...['r3d', 'braw', 'ari', 'crm', 'nev'].map(x => closedFormat(`a.${x}`)!),
 // Números, símbolos e siglas são iguais em qualquer idioma.
 ].filter(t => !/^[\d.]+( k?Hz| XP)?$/.test(t) && /\p{L}/u.test(t) && !/^([IV]+|[XYZ]|POV:?|R\$|REC ●|CAM|POW!|ZAP!)$/.test(t));
 

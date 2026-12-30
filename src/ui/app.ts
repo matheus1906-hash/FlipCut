@@ -34,7 +34,8 @@ import { Workspace } from './layout';
 import { openCaptionDialog, speechOf } from './caption-dialog';
 import { CaptionPanel } from './caption-panel';
 import { Guides } from './guides';
-import { openExportDialog, type Excerpt } from './export-dialog';
+import { announce, openExportDialog, type Excerpt } from './export-dialog';
+import { ExportPanel } from './export-panel';
 import { Home, skipsHome } from './home';
 import { icon } from './icons';
 import { Inspector } from './inspector';
@@ -92,8 +93,9 @@ class App {
   });
   private agents = new AgentsPanel(this.store, this.lib, { captions: () => this.autoCaptions(), show: id => { const c = findClip(this.store.project, id)?.clip; if (c) { this.select(id); this.player.seek(c.start + 0.01); } } });
   private mixer = new Mixer(this.store, this.lib, this.player, () => this.inspector.channel, id => { this.inspector.channel = this.inspector.channel === id ? null : id; this.inspector.render(); this.mixer.render(); });
+  private exports = new ExportPanel(() => this.tuning.budget, on => { if (on) this.lib.proxies.pause(); else this.lib.proxies.resume(); });
   private timeline = new Timeline(this.store, this.lib, {
-    busy: () => this.player.playing || !!document.querySelector('#exporting.busy'),
+    busy: () => this.player.playing || !!this.exports.queue.running,
     time: () => this.player.time,
     seek: t => this.player.seek(Math.round(t * this.fps) / this.fps),
     select: id => this.select(id),
@@ -126,7 +128,7 @@ class App {
     },
     go: where => this.goTo(where), animatic: () => this.placeAnimatic(),
   });
-  private updateBar = new UpdateBar(() => this.autosave(), () => document.querySelector('#exporting') ? tr('Espere a exportação terminar para atualizar.') : null);
+  private updateBar = new UpdateBar(() => this.autosave(), () => this.exports.queue.busy || document.querySelector('#exporting') ? tr('Espere a exportação terminar para atualizar.') : null);
   private commands = new Commands(this.commandList());
 
   async start() {
@@ -324,8 +326,9 @@ class App {
 
   /** O X da janela: na edição, salva e volta para a tela inicial; nela, deixa o programa fechar. Verdadeiro mantém a janela aberta. */
   private async closing(quitting: boolean): Promise<boolean> {
-    const exporting = document.querySelector('#exporting.busy .hint');
-    if (exporting) { exporting.textContent = tr('A exportação ainda está gravando. Espere terminar ou cancele antes de fechar.'); return true; }
+    const leaves = quitting || this.home.visible;
+    // Voltar à tela inicial não atrapalha a fila; fechar o programa, sim.
+    if (leaves && this.exports.queue.busy) { this.exports.open(); toast(tr('A exportação ainda está gravando. Espere terminar ou cancele antes de fechar.')); return true; }
     if (quitting || this.home.visible) { this.store.commit(); await this.autosave(); return false; }
     for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) dialog.close();
     await this.goHome();
@@ -729,7 +732,7 @@ class App {
   private export() {
     this.player.pause();
     this.store.commit();
-    openExportDialog(structuredClone(this.store.project), this.lib, this.tuning.budget, this.excerpts());
+    openExportDialog(structuredClone(this.store.project), this.lib, this.exports, this.tuning.machine.gpu, this.excerpts());
   }
 
   /** Trechos que fazem sentido exportar sozinhos: o que está selecionado, entre marcadores e do cursor em diante. */
@@ -819,6 +822,8 @@ class App {
 
   private mountControls() {
     const { commands } = this;
+    this.exports.mount();
+    announce(this.exports);
     commands.mount($('#history'), ['undo', 'redo']);
     commands.mount($('#files'), ['share', 'save', 'performance', 'layout']);
     commands.mount($('#library-tools'), ['import', 'cloud', 'layer', 'title', 'captions'], true);

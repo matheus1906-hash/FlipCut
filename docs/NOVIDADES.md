@@ -1,5 +1,26 @@
 # Novidades
 
+## 0.12.0: exportar sem esperar parado
+
+- **Destinos prontos.** Um clique para YouTube Shorts, TikTok, Instagram Reels, YouTube 4K, prévia rápida, WhatsApp ou arquivo mestre. Cada um mostra tamanho, quadros, formato, taxa e peso do arquivo.
+- **Fila.** Junte várias versões, continue editando e veja saírem uma por vez. Dá para pausar, continuar, cancelar e mudar a ordem. O erro de uma não para as outras.
+- **Medir com 5 segundos.** O programa grava um trecho do seu vídeo na memória e diz o tempo e o peso reais. Se demorar mais que o dobro do vídeo, mostra qual etapa segurou e o que fazer.
+- **Conferência.** O arquivo pronto é aberto de novo para checar duração, imagem, quadros, som, volume e se a legenda está mesmo na imagem. O SHA-256 é opcional.
+- **Placa de vídeo sem mistério.** A janela diz o que a sua placa grava e, se ela não gravar, o porquê.
+
+O que ainda não faz: a fila não continua depois de fechar o programa, e a previsão de tempo só aparece depois da primeira medida no seu computador.
+
+### Medidas
+
+Short de 1080 × 1920 a 30 quadros, H.264 a 12 Mbps, com legenda, num servidor de 4 núcleos **sem placa de vídeo**: 2,5 segundos de gravação para cada segundo de vídeo. Cerca de 60% do tempo foi comprimindo o vídeo, justamente o que uma placa de vídeo assume. Num notebook com placa, use **Medir com 5 segundos** para saber o seu número.
+
+### Como testar
+
+1. Abra um projeto em 9:16 e clique em **Exportar**.
+2. Escolha **YouTube Shorts** e clique em **Medir com 5 segundos**.
+3. Clique em **Pôr na fila**, escolha a pasta, depois **TikTok** e **Pôr na fila** outra vez.
+4. Feche a janela, continue editando e abra **Fila**, no alto da tela, para pausar, reordenar ou ver a conferência.
+
 ## 0.11.0: legendas que respeitam os nomes
 
 - **Português sem surpresa.** A fala é transcrita no idioma do programa, e cada projeto lembra a sua escolha. "Descobrir sozinho" virou opção: avisa quando há risco de errar e mostra o idioma achado antes de criar.

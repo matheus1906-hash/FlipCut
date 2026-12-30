@@ -1,8 +1,9 @@
 import {
   Mp3OutputFormat, Mp4OutputFormat, MkvOutputFormat, MovOutputFormat, WavOutputFormat, WebMOutputFormat,
-  QUALITY_HIGH, QUALITY_LOW, QUALITY_MEDIUM, QUALITY_VERY_HIGH, canEncodeAudio, canEncodeVideo,
+  QUALITY_HIGH, QUALITY_LOW, QUALITY_MEDIUM, QUALITY_VERY_HIGH, Quality as Level, canEncodeAudio, canEncodeVideo,
   type AudioCodec, type OutputFormat, type VideoCodec,
 } from 'mediabunny';
+import type { Quality } from '../core/delivery';
 import type { Project } from '../core/types';
 import { SAMPLE_RATE } from './audio';
 
@@ -35,8 +36,11 @@ export const FORMATS: Format[] = [
 
 export const formatById = (id: string) => FORMATS.find(f => f.id === id)!;
 
-export type Quality = 'low' | 'medium' | 'high' | 'max';
-export const QUALITIES = { low: QUALITY_LOW, medium: QUALITY_MEDIUM, high: QUALITY_HIGH, max: QUALITY_VERY_HIGH };
+export type { Quality };
+const QUALITIES = { low: QUALITY_LOW, medium: QUALITY_MEDIUM, high: QUALITY_HIGH, max: QUALITY_VERY_HIGH };
+
+/** Com taxa definida, o tamanho do arquivo é previsível; sem ela, a nitidez é que fica constante. */
+export const levelOf = (quality: Quality, bitrate?: number) => bitrate ? new Level({ bitrate, bitrateMode: 'variable' }) : QUALITIES[quality];
 
 /** Menor lado da imagem, que dá nome à resolução tanto na horizontal quanto na vertical. */
 export const SIZES: [number, string][] = [
@@ -59,6 +63,11 @@ export function outputSize(p: Pick<Project, 'width' | 'height'>, shortSide: numb
 /** A placa de vídeo comprime este formato neste tamanho? */
 export const hasHardwareEncoder = (codec: VideoCodec, size: { width: number; height: number }, frameRate: number) =>
   canEncodeVideo(codec, { ...size, frameRate, quality: QUALITY_HIGH, hardwareAcceleration: 'prefer-hardware' }).catch(() => false);
+
+/** Gravadores que a placa oferece em Full HD, do mais usado ao mais novo. */
+export async function hardwareCodecs(): Promise<{ codec: 'avc' | 'hevc' | 'av1'; hardware: boolean }[]> {
+  return Promise.all((['avc', 'hevc', 'av1'] as const).map(async codec => ({ codec, hardware: await hasHardwareEncoder(codec, { width: 1920, height: 1080 }, 30) })));
+}
 
 let encoders: Promise<void> | null = null;
 /** Nem todo sistema grava AAC e MP3 (o Linux, por exemplo). Estes gravadores garantem os dois em qualquer lugar. */

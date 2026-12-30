@@ -51,8 +51,14 @@ export class Painter {
     await attachScenes(this.renderer, job.project, id => job.files.get(id) ?? null);
   }
 
-  /** Desenha os quadros de `from` até antes de `to`, em ordem. `each` captura cada um logo depois do desenho; devolver false para. */
+  /**
+   * Desenha os quadros de `from` até antes de `to`, em ordem. `each` captura cada um logo depois do desenho; devolver false para.
+   * Devolve quanto esperou, em ms, por leitura, desenho e gravação.
+   */
   async paint(from: number, to: number, each: (index: number) => Promise<boolean | void>) {
+    const spent = { read: 0, draw: 0, write: 0 };
+    let mark = performance.now();
+    const lap = (stage: keyof typeof spent) => { const now = performance.now(); spent[stage] += now - mark; mark = now; };
     const { canvas, job: { project: p } } = this;
     const reader = new FrameReader(p, id => this.open(id));
     // O próximo quadro é decodificado enquanto este é desenhado e gravado.
@@ -61,19 +67,23 @@ export class Painter {
     try {
       for (let i = from; i < to; i++) {
         const frames = await next;
+        lap('read');
         if (i + 1 < to) next = read(i + 1);
         this.renderer.render(p, i / p.fps, ({ clip, media }) => {
           const image = media!.kind === 'image' ? this.images.get(media!.id) : undefined;
           return image ? { image, width: image.width, height: image.height, still: true } : frames.get(clip.id) ?? null;
         }, canvas.width, canvas.height);
         for (const frame of frames.values()) frame.close();
+        lap('draw');
         if (await each(i) === false) break;
+        lap('write');
       }
     } finally {
       // O quadro adiantado pode ter chegado depois da parada.
       void next.then(frames => { for (const f of frames.values()) f.close(); }, () => {});
       await reader.close().catch(() => {});
     }
+    return spent;
   }
 
   private open(mediaId: string): Input {

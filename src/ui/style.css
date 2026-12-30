@@ -438,3 +438,20 @@ button.link { display: inline; padding: 0; background: none; color: var(--a); te
 #guide { position: absolute; inset: 10px; pointer-events: none; display: grid; place-items: center; } #guide[hidden] { display: none; }
 #guide svg { width: 100%; height: 100%; } #guide .covered { fill: #ff3b30; fill-opacity: .17; } #guide .free { fill: none; stroke: #34c759; stroke-width: 5; stroke-dasharray: 18 12; }
 .guide-name { position: absolute; top: 6px; font-size: 11.5px; padding: 1px 8px; border-radius: 9px; background: rgb(0 0 0 / .75); color: #fff; }
+
+/* Exportação: destinos, previsão e fila */
+#exporting.wide { width: min(780px, 95vw); } #exporting > .check { margin: 8px 0; }
+.deliveries { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 7px; margin-bottom: 14px; }
+.deliveries button { display: grid; gap: 3px; justify-items: start; text-align: left; white-space: normal; padding: 9px 10px; border: 1px solid var(--line); }
+.deliveries small { color: var(--dim); font-size: 11px; line-height: 1.35; } .deliveries [aria-pressed=true] { border-color: var(--a); box-shadow: inset 0 0 0 1px var(--a); } .deliveries [aria-pressed=true] b::before { content: '✓ '; }
+.export-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+#exporting.busy :is(.deliveries, .export-rows, .check) { display: none; }
+#exporting .estimate:not(:empty) { font-size: 13.5px; color: var(--text); font-weight: 600; }
+#queue { position: fixed; z-index: 55; right: 12px; bottom: calc(var(--pages) + 10px); width: min(430px, calc(100vw - 24px)); max-height: min(62vh, 560px); display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 18px 50px rgb(0 0 0 / .55); } #queue[hidden] { display: none; }
+.queue-list { overflow-y: auto; display: grid; gap: 7px; } #queue .buttons { margin-top: 2px; }
+.ticket { background: var(--raise); border-radius: 6px; padding: 8px 10px; display: grid; gap: 5px; } .ticket header { display: flex; justify-content: space-between; gap: 8px; align-items: start; } .ticket b { overflow-wrap: anywhere; font-size: 12.5px; }
+.ticket progress { width: 100%; } .ticket small { color: var(--dim); font-variant-numeric: tabular-nums; } .ticket .tool { padding: 2px 4px; background: transparent; }
+.ticket[data-state=done] small { color: #7fe0a4; } .ticket[data-state=failed] small { color: #ff9d8a; }
+.queue-report p { margin: 2px 0; font-size: 11.5px; overflow-wrap: anywhere; } .queue-report .warning-line { color: #ffc266; }
+body:has(#queue:not([hidden])) #update { right: auto; left: 16px; }
+#show-queue { font-variant-numeric: tabular-nums; }

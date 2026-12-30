@@ -1,4 +1,6 @@
 import { Pace, firstWorkers } from '../core/resources';
+import { noTime, type Spent } from '../core/delivery';
+import type { Hold } from '../core/hold';
 import type { FromWorker, Job, Packet, Segment } from './export-worker';
 
 const SHORTEST = 1.5, LONGEST = 8; // segundos
@@ -37,8 +39,15 @@ export class SegmentPool {
   private failure: Error | null = null;
   private pace: Pace;
   private wake = () => {};
+  /** Tempo gasto em cada etapa, em segundos somados de todos os processos. */
+  readonly spent: Spent = noTime();
+  private unwatch: () => void;
 
-  constructor(private job: Job, private segments: Segment[], most: number, private onProgress: (p: Progress) => void = () => {}) {
+  constructor(private job: Job, private segments: Segment[], most: number, private hold: Hold, private onProgress: (p: Progress) => void = () => {}) {
+    this.unwatch = hold.watch(paused => {
+      for (const h of this.hands) h.worker.postMessage({ paused });
+      if (!paused) this.pace.restart(performance.now()); // o tempo parado não conta no ritmo
+    });
     this.queues = segments.map(() => []);
     this.finished = segments.map(() => false);
     this.tries = segments.map(() => 0);
@@ -69,13 +78,14 @@ export class SegmentPool {
     }
   }
 
-  close() { for (const h of this.hands) h.worker.terminate(); this.hands = []; }
+  close() { this.unwatch(); for (const h of this.hands) h.worker.terminate(); this.hands = []; }
 
   private hire() {
     const worker = new Worker(new URL('./export-worker.ts', import.meta.url), { type: 'module' });
     const hand: Hand = { worker, segment: null, leaving: false };
     worker.onmessage = ({ data }: MessageEvent<FromWorker>) => { if (this.hands.includes(hand)) this.receive(hand, data); };
     worker.onerror = e => this.lose(hand, e.message || 'um processo de exportação parou');
+    if (this.hold.paused) worker.postMessage({ paused: true });
     worker.postMessage({ job: this.job });
     this.hands.push(hand);
   }
@@ -92,7 +102,7 @@ export class SegmentPool {
       this.report();
       return;
     }
-    if (m.kind === 'done') { this.finished[m.segment] = true; hand.segment = null; this.free.add(hand); } else this.free.add(hand);
+    if (m.kind === 'done') { for (const stage of ['read', 'draw', 'write'] as const) this.spent[stage] += m.spent[stage] / 1000; this.finished[m.segment] = true; hand.segment = null; this.free.add(hand); } else this.free.add(hand);
     this.assign();
     this.wake();
   }
