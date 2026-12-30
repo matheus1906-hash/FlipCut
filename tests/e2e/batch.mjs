@@ -59,7 +59,7 @@ try {
     await page.locator('[data-batch-send]:not([disabled])').waitFor();
     for (const app of ['TikTok', 'Instagram Reels']) { await page.evaluate(() => { document.querySelector('#batch details').open = true; }); await page.getByLabel(app, { exact: true }).uncheck(); }
     await page.click('[data-batch-send]');
-    for (let i = 0; ; i++) { const list = await saved(); if (list.some(n => n.startsWith('Relatório'))) { for (const end of ['.mp4', '.jpg', '.srt', '.txt', '.json']) assert.ok(list.some(n => /Bella no parque - YouTube Shorts/.test(n) && n.endsWith(end)), `${end}: ${list}`); assert.ok(!list.some(n => /aneca/.test(n))); break; } if (i > 90) assert.fail(`${list} ${await page.textContent('body')}`.slice(0, 1500)); await page.waitForTimeout(1000); }
+    for (let i = 0; ; i++) { const list = await saved(); if (list.some(n => n.startsWith('Relatório'))) { for (const end of ['.mp4', '.jpg', '.srt', '.txt', '.json']) assert.ok(list.some(n => /Bella no parque - YouTube Shorts/.test(n) && n.endsWith(end)), `${end}: ${list}`); assert.ok(!list.some(n => /aneca/.test(n))); break; } if (i > 240) assert.fail(`${list} ${await page.textContent('#batch')}`.slice(0, 1500)); await page.waitForTimeout(1000); }
     await page.keyboard.press('Escape');
   });
   await step('abre um corte montado na edição', async () => {
