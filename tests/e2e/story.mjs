@@ -48,16 +48,16 @@ try {
   });
   await step('busca: analisa aqui mesmo, acha o texto da imagem e leva até ele', async () => {
     await ed.import('pronto.webm');
-    await page.keyboard.press('Control+f'); await page.waitForSelector('#search [data-analyze]:not([disabled])');
+    await page.keyboard.press('Control+f'); await page.waitForSelector('#finder [data-analyze]:not([disabled])');
     await page.click('[data-analyze]');
     await page.waitForFunction(() => document.querySelector('[data-analyze]')?.disabled, null, { timeout: 120_000 });
-    await page.fill('#search > input', 'cena'); await page.waitForSelector('[data-hit=scene]'); await shot('busca');
-    await page.fill('#search > input', 'pronto'); await page.waitForSelector('[data-hit=name]');
+    await page.fill('#finder > input', 'cena'); await page.waitForSelector('[data-hit=scene]'); await shot('busca');
+    await page.fill('#finder > input', 'pronto'); await page.waitForSelector('[data-hit=name]');
     await page.locator('[data-hit=name] [data-hit-place]').click();
     await page.waitForFunction(() => document.querySelectorAll('.lane.main .clip').length === 4);
     // A análise fica guardada: ao abrir de novo não há nada a fazer.
     await page.keyboard.press('Control+f'); await page.waitForFunction(() => document.querySelector('[data-analyze]')?.disabled);
-    await page.fill('#search > input', 'girafa roxa'); await page.waitForFunction(() => document.querySelector('#search [role=status]').textContent.startsWith('Nada'));
+    await page.fill('#finder > input', 'girafa roxa'); await page.waitForFunction(() => document.querySelector('#finder [role=status]').textContent.startsWith('Nada'));
   });
   assert.deepEqual(ed.problems, []);
   console.log('Tudo certo.');

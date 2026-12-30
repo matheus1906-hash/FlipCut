@@ -46,7 +46,11 @@ import { AgentsPanel } from './agents-panel';
 import { Applier, isItemKind } from './apply';
 import { LibraryPanel } from './library-panel';
 import { Mixer } from './mixer';
-import { PLUGIN_FILES, installFile, openPluginDialog } from './plugin-dialog';
+import { PLUGIN_FILES, installFile, installToolFile, openPluginDialog } from './plugin-dialog';
+import { openResultsDialog } from './results-dialog';
+import { openToolDialog } from './tool-dialog';
+import { TOOL_FILE } from '../core/tools';
+import { loadTools } from '../engine/tools';
 import { SPACES, renderSpaces, savedSpace, type Space } from './spaces';
 import { openTrackDialog } from './track-dialog';
 import { openTemplateDialog } from './template-dialog';
@@ -105,14 +109,14 @@ class App {
     repeat: on => { this.player.repeat = on; }, repeating: () => this.player.repeat, play: () => this.player.play(), exportBoth: () => this.export(true),
   });
   private channel = new PostPanel(this.store, {
-    media: () => mediaOfClip(this.store, this.selected), add: (m, place) => this.addAsset(m, place), sheet: () => { this.player.pause(); openContactSheet(this.store, this.lib, t => this.player.seek(t)); }, publish: () => { this.player.pause(); this.store.commit(); openPublishDialog(this.store, this.lib, this.exports, this.player.time); }, batch: () => this.batch.open(),
+    media: () => mediaOfClip(this.store, this.selected), add: (m, place) => this.addAsset(m, place), results: () => void openResultsDialog(), sheet: () => { this.player.pause(); openContactSheet(this.store, this.lib, t => this.player.seek(t)); }, publish: () => { this.player.pause(); this.store.commit(); openPublishDialog(this.store, this.lib, this.exports, this.player.time); }, batch: () => this.batch.open(),
   });
   private sound = new AudioPanel(this.store, this.lib, this.player, { selected: () => this.selected });
   private library = new LibraryPanel(this.lib, {
     audio: this.sound,
     captions: this.captions, shorts: this.shorts, channel: this.channel,
     project: () => this.store.project, addMedia: m => this.addMedia(m), findLost: () => void this.searchFolder(), apply: (kind, id) => this.applier.apply(kind, id),
-    addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
+    addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => this.openPlugins(),
     openTemplate: id => this.offerTemplate(id),
   });
   private agents = new AgentsPanel(this.store, this.lib, { captions: () => this.autoCaptions(), show: id => { const c = findClip(this.store.project, id)?.clip; if (c) { this.select(id); this.player.seek(c.start + 0.01); } } });
@@ -184,6 +188,7 @@ class App {
     this.store.onChange(live => this.onChange(live));
     this.player.onFrame = () => this.onFrame();
     this.lib.onLevels = () => { this.timeline.render(); this.commands.refresh(); };
+    await loadTools();
     await loadPlugins().catch(e => console.error('Plugins não carregados', e));
     this.enter(this.space);
     const crash = this.crashed();
@@ -810,6 +815,8 @@ class App {
   /** Mídia do projeto que está sem arquivo e corresponde a este. */
   private lostOf(file: File) { return this.store.project.media.find(m => !this.lib.files.has(m.id) && m.name === file.name && (m.size === file.size || !m.size)); }
 
+  private openPlugins() { openPluginDialog(() => { this.library.render(); this.player.refresh(); }, tool => { this.player.pause(); openToolDialog(tool, this.store); }); }
+
   private async importFile(file: File) {
     if (/\.flipcut$/i.test(file.name)) return this.openProject(file);
     if (PACK_FILE.test(file.name)) return this.openPack(file);
@@ -819,6 +826,7 @@ class App {
       this.store.update(p => addCaptions(p, captions));
       return;
     }
+    if (TOOL_FILE.test(file.name)) return installToolFile(file);
     if (PLUGIN_FILES.test(file.name)) { const type = await installFile(file); this.library.render(); toast(tr('Plugin instalado: {name}.', { name: type.label })); return; }
     const lost = this.lostOf(file);
     if (lost) {
@@ -919,7 +927,8 @@ class App {
       { id: 'paste-grade', label: 'Colar a cor no clipe', keys: ['mod+shift+v'], enabled: () => selected() && !!this.grade, run: () => this.pasteGrade(false) },
       { id: 'paste-grade-all', label: 'Colar a cor em todos os clipes', enabled: () => !!this.grade, run: () => this.pasteGrade(true) },
       ...(Object.keys(SPACES) as Space[]).map(id => ({ id: `space-${id}`, label: SPACES[id].label, icon: SPACES[id].icon, keys: [SPACES[id].key], run: () => this.enter(id) })),
-      { id: 'plugins', label: 'Plugins', icon: 'plug', run: () => openPluginDialog(() => this.library.render()) },
+      { id: 'plugins', label: 'Plugins', icon: 'plug', run: () => this.openPlugins() },
+      { id: 'results', label: 'Resultados dos vídeos', icon: 'points', run: () => void openResultsDialog() },
       { id: 'fit', label: 'Ver o projeto inteiro', keys: ['shift+z'], enabled: hasClips, run: () => this.timeline.fit() },
       { id: 'performance', label: 'Desempenho', icon: 'speed', run: () => openPerformanceDialog(this.tuning, this.lib, this.store.project) },
       { id: 'proxy', label: 'Usar ou não as cópias leves', run: () => this.tuning.set({ useProxies: !this.tuning.settings.useProxies }) },

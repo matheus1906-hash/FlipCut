@@ -1,0 +1,11 @@
+/*{
+  "flipcut": 1, "id": "flipcut.marcar-cortes", "name": "Marcar os cortes", "version": "1.0.0", "author": "FlipCut",
+  "description": "Põe um marcador em cada corte da trilha principal. Cortes muito próximos ganham um só.",
+  "permissions": ["markers"],
+  "options": [{ "key": "gap", "label": "Distância mínima (s)", "type": "number", "default": 1, "min": 0, "max": 60 }]
+}*/
+function run(project, options) {
+  const main = project.tracks.find(t => t.kind === 'main');
+  for (const clip of main.clips) if (clip.start > 0 && !project.markers.some(m => Math.abs(m - clip.start) < Math.max(options.gap, 0.01))) project.markers.push(clip.start);
+  return project;
+}

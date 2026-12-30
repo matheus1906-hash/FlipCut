@@ -58,7 +58,7 @@ export function openSearchDialog(lib: Library, hooks: SearchHooks) {
       status.textContent = ''; drawWork(); find();
     }
   };
-  const dialog = h('dialog', { id: 'search', className: 'wide' }, h('h2', {}, tr('Buscar no projeto')), box, status, list, h('details', { open: true }, h('summary', {}, tr('Analisar as mídias')), work, h('p', { className: 'hint' }, tr('Tudo roda neste computador, e o resultado fica guardado. O reconhecimento erra às vezes: confira antes de usar. São 80 tipos de objeto.'))),
+  const dialog = h('dialog', { id: 'finder', className: 'wide' }, h('h2', {}, tr('Buscar no projeto')), box, status, list, h('details', { open: true }, h('summary', {}, tr('Analisar as mídias')), work, h('p', { className: 'hint' }, tr('Tudo roda neste computador, e o resultado fica guardado. O reconhecimento erra às vezes: confira antes de usar. São 80 tipos de objeto.'))),
     h('div', { className: 'buttons' }, h('button', { onclick: () => dialog.close() }, tr('Fechar'))));
   dialog.onclose = () => { running?.abort(); clearTimeout(typing); dialog.remove(); };
   $('body').append(dialog); dialog.showModal(); box.focus();

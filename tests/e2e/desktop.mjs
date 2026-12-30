@@ -110,6 +110,14 @@ try {
     for (let i = 0; i < 2; i++) await page.keyboard.press('Control+z');
     assert.deepEqual(ed.problems, []);
   });
+  await step('plugin de edição roda isolado com a rede bloqueada', async () => {
+    const plugin = code => ({ name: 'x.flipcutplugin', mimeType: 'text/plain', buffer: Buffer.from(`/*{"flipcut":1,"id":"x","name":"x","version":"1","permissions":["markers"]}*/ ${code}`) });
+    for (const [code, seen] of [['function run(p) { p.markers.push(2); return p; }', '[data-change=markers]'], ['function run() { return typeof process + fetch("app://flipcut/"); }', '[data-tool-error]']]) {
+      await page.setInputFiles('#file', plugin(code)); await page.click('[data-accept-tool]'); await page.waitForFunction(() => !document.querySelector('#tool'));
+      await page.keyboard.press('Control+k'); await page.keyboard.type('Plugins'); await page.keyboard.press('Enter');
+      await page.click('[data-tool=x] [data-use-tool]'); await page.click('[data-see-plan]'); await page.waitForSelector(seen, { timeout: 20_000 }); await page.keyboard.press('Escape');
+    }
+  });
   await step('o X na edição salva e volta à tela inicial', async () => {
     await ed.import('azul.png');
     await ed.card('azul.png').click();

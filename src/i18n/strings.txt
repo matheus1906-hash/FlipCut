@@ -4322,3 +4322,93 @@ Ouvindo a fala|Listening to speech|Escuchando el habla|Écoute de la parole|Spra
 Cena|Scene|Escena|Scène|Szene|シーン|场景
 Texto na edição|Text in the edit|Texto en la edición|Texte du montage|Text im Schnitt|編集内のテキスト|剪辑中的文字
 Nome do arquivo|File name|Nombre del archivo|Nom du fichier|Dateiname|ファイル名|文件名
+# Resultados e plugins de edição
+A foi melhor|A did better|A fue mejor|A a fait mieux|A war besser|A のほうが良い|A 更好
+B foi melhor|B did better|B fue mejor|B a fait mieux|B war besser|B のほうが良い|B 更好
+Aplicar|Apply|Aplicar|Appliquer|Anwenden|適用|应用
+Com menos de {n} visualizações de um lado, nenhum vencedor é apontado. Outras coisas, como dia e horário, também mudam o resultado. Isto mostra o passado, não prevê o próximo vídeo.|With fewer than {n} views on either side, no winner is named. Other things, like day and time, also change the result. This shows the past; it doesn't predict the next video.|Con menos de {n} visualizaciones en un lado, no se señala ganador. Otras cosas, como el día y la hora, también cambian el resultado. Esto muestra el pasado, no predice el próximo video.|Avec moins de {n} vues d'un côté, aucun gagnant n'est désigné. D'autres facteurs, comme le jour et l'heure, changent aussi le résultat. Ceci montre le passé, sans prédire la prochaine vidéo.|Unter {n} Aufrufen auf einer Seite wird kein Sieger genannt. Auch Tag und Uhrzeit beeinflussen das Ergebnis. Das zeigt die Vergangenheit, keine Vorhersage für das nächste Video.|どちらかの再生が {n} 回未満なら勝者は示しません。曜日や時間なども結果に影響します。これは過去の記録で、次の動画の予測ではありません。|任一方观看次数少于 {n} 时，不会指出胜者。日期和时间等因素也会影响结果。这里只显示过去，不预测下一个视频。
+Comentários|Comments|Comentarios|Commentaires|Kommentare|コメント|评论
+Comparar A e B|Compare A and B|Comparar A y B|Comparer A et B|A und B vergleichen|A と B を比較|比较 A 和 B
+Depois de publicar|After publishing|Después de publicar|Après la publication|Nach dem Veröffentlichen|公開したあと|发布之后
+Diferença pequena: pode ser acaso|Small difference: could be chance|Diferencia pequeña: puede ser azar|Petite différence : peut être le hasard|Kleiner Unterschied: kann Zufall sein|差が小さく、偶然かもしれません|差异很小：可能是偶然
+Digitar um vídeo|Type in a video|Escribir un video|Saisir une vidéo|Video eintippen|動画を手入力|手动输入视频
+Digite só números.|Type numbers only.|Escribe solo números.|Saisissez uniquement des chiffres.|Nur Zahlen eingeben.|数字だけを入力してください。|请只输入数字。
+E mais {n}.|And {n} more.|Y {n} más.|Et {n} de plus.|Und {n} weitere.|ほか {n} 件。|还有 {n} 个。
+Este plugin poderá|This plugin will be able to|Este plugin podrá|Ce plugin pourra|Dieses Plugin darf|このプラグインができること|此插件可以
+Nunca poderá|It will never be able to|Nunca podrá|Il ne pourra jamais|Es darf niemals|決してできないこと|它永远不能
+Inscritos|Subscribers|Suscriptores|Abonnés|Abonnenten|登録者|订阅者
+Instalar|Install|Instalar|Installer|Installieren|インストール|安装
+Mudam a linha do tempo numa caixa de areia: sem internet, sem arquivos e só com as permissões que você aceitar. Nada muda antes de você aprovar o plano.|They change the timeline inside a sandbox: no internet, no files, and only with the permissions you accept. Nothing changes before you approve the plan.|Cambian la línea de tiempo en un entorno aislado: sin internet, sin archivos y solo con los permisos que aceptes. Nada cambia antes de que apruebes el plan.|Ils modifient la timeline dans un bac à sable : sans internet, sans fichiers, et seulement avec les autorisations que vous acceptez. Rien ne change avant votre accord sur le plan.|Sie ändern die Zeitleiste in einer abgeschotteten Umgebung: ohne Internet, ohne Dateien und nur mit den Rechten, die du erlaubst. Nichts ändert sich, bevor du den Plan freigibst.|隔離された環境でタイムラインを編集します。インターネットもファイルも使えず、許可した範囲だけです。計画を承認するまで何も変わりません。|在沙盒中修改时间线：没有网络，没有文件，仅限你允许的权限。你批准计划之前不会有任何更改。
+Nenhum resultado ainda. Digite um vídeo ou traga o CSV do YouTube Studio.|No results yet. Type in a video or bring the CSV from YouTube Studio.|Aún no hay resultados. Escribe un video o trae el CSV de YouTube Studio.|Aucun résultat pour l'instant. Saisissez une vidéo ou importez le CSV de YouTube Studio.|Noch keine Ergebnisse. Tippe ein Video ein oder hole die CSV aus YouTube Studio.|まだ結果がありません。動画を手入力するか、YouTube Studio の CSV を読み込んでください。|还没有结果。请手动输入视频，或导入 YouTube Studio 的 CSV。
+Nenhuma mudança.|No changes.|Ningún cambio.|Aucune modification.|Keine Änderungen.|変更はありません。|无任何更改。
+O plugin foi recusado|The plugin was refused|El plugin fue rechazado|Le plugin a été refusé|Das Plugin wurde abgelehnt|プラグインを拒否しました|插件被拒绝
+O plugin não mudou nada.|The plugin changed nothing.|El plugin no cambió nada.|Le plugin n'a rien modifié.|Das Plugin hat nichts geändert.|プラグインは何も変更しませんでした。|插件没有做任何更改。
+O projeto mudou. Veja o plano de novo.|The project changed. Look at the plan again.|El proyecto cambió. Mira el plan de nuevo.|Le projet a changé. Revoyez le plan.|Das Projekt hat sich geändert. Sieh dir den Plan neu an.|プロジェクトが変わりました。計画をもう一度確認してください。|项目已更改。请重新查看计划。
+Os números ficam só neste computador. No YouTube Studio: Estatísticas › Modo avançado › Exportar visualização atual › CSV.|The numbers stay on this computer only. In YouTube Studio: Analytics › Advanced mode › Export current view › CSV.|Los números se quedan solo en este ordenador. En YouTube Studio: Estadísticas › Modo avanzado › Exportar vista actual › CSV.|Les chiffres restent uniquement sur cet ordinateur. Dans YouTube Studio : Statistiques › Mode avancé › Exporter la vue actuelle › CSV.|Die Zahlen bleiben nur auf diesem Computer. In YouTube Studio: Analysen › Erweiterter Modus › Aktuelle Ansicht exportieren › CSV.|数字はこのパソコンだけに保存されます。YouTube Studio では「アナリティクス › 詳細モード › 現在のビューをエクスポート › CSV」です。|数字只保存在本机。在 YouTube Studio 中：数据分析 › 高级模式 › 导出当前视图 › CSV。
+Para comparar, dê o mesmo nome de teste a dois vídeos e marque um como A e o outro como B.|To compare, give two videos the same test name and mark one as A and the other as B.|Para comparar, da el mismo nombre de prueba a dos videos y marca uno como A y el otro como B.|Pour comparer, donnez le même nom de test à deux vidéos et marquez l'une A et l'autre B.|Zum Vergleichen gib zwei Videos denselben Testnamen und markiere eins als A, das andere als B.|比較するには、2 本の動画に同じテスト名を付け、片方を A、もう片方を B にします。|要比较，请给两个视频相同的测试名称，并将一个标为 A，另一个标为 B。
+Pede permissões que a versão instalada não tinha.|It asks for permissions the installed version didn't have.|Pide permisos que la versión instalada no tenía.|Il demande des autorisations que la version installée n'avait pas.|Es verlangt Rechte, die die installierte Version nicht hatte.|インストール済みの版にはなかった許可を求めています。|它请求了已安装版本没有的权限。
+Permitir e instalar|Allow and install|Permitir e instalar|Autoriser et installer|Erlauben und installieren|許可してインストール|允许并安装
+Plugin|Plugin|Plugin|Plugin|Plugin|プラグイン|插件
+Plugins de edição|Editing plugins|Plugins de edición|Plugins de montage|Schnitt-Plugins|編集プラグイン|剪辑插件
+Poucos dados para comparar|Too little data to compare|Pocos datos para comparar|Trop peu de données pour comparer|Zu wenig Daten zum Vergleichen|比較するにはデータが足りません|数据太少，无法比较
+Recado do plugin:|Message from the plugin:|Mensaje del plugin:|Message du plugin :|Nachricht vom Plugin:|プラグインからのメッセージ:|来自插件的消息：
+Resultados dos vídeos|Video results|Resultados de los videos|Résultats des vidéos|Video-Ergebnisse|動画の結果|视频结果
+Retenção (%)|Retention (%)|Retención (%)|Rétention (%)|Zuschauerbindung (%)|維持率 (%)|留存率 (%)
+Retenção|Retention|Retención|Rétention|Zuschauerbindung|維持率|留存率
+Comentários por mil visualizações|Comments per thousand views|Comentarios por mil visualizaciones|Commentaires pour mille vues|Kommentare pro tausend Aufrufe|1000 回再生あたりのコメント|每千次观看的评论
+Inscritos por mil visualizações|Subscribers per thousand views|Suscriptores por mil visualizaciones|Abonnés pour mille vues|Abonnenten pro tausend Aufrufe|1000 回再生あたりの登録者|每千次观看的订阅者
+Rodando o plugin…|Running the plugin…|Ejecutando el plugin…|Exécution du plugin…|Plugin läuft…|プラグインを実行中…|正在运行插件…
+Teste|Test|Prueba|Test|Test|テスト|测试
+Trazer CSV|Import CSV|Traer CSV|Importer un CSV|CSV holen|CSV を読み込む|导入 CSV
+Troca a versão {old} pela {new}.|Replaces version {old} with {new}.|Cambia la versión {old} por la {new}.|Remplace la version {old} par la {new}.|Ersetzt Version {old} durch {new}.|バージョン {old} を {new} に置き換えます。|将版本 {old} 替换为 {new}。
+Usar|Use|Usar|Utiliser|Verwenden|使う|使用
+Usar a internet, abrir arquivos, ver as imagens ou ouvir o som, nem mudar algo sem você aprovar o plano. O nome do autor não é verificado.|Use the internet, open files, see the pictures or hear the sound, or change anything without you approving the plan. The author's name is not verified.|Usar internet, abrir archivos, ver las imágenes u oír el sonido, ni cambiar algo sin que apruebes el plan. El nombre del autor no está verificado.|Utiliser internet, ouvrir des fichiers, voir les images ou entendre le son, ni modifier quoi que ce soit sans votre accord sur le plan. Le nom de l'auteur n'est pas vérifié.|Das Internet nutzen, Dateien öffnen, Bilder sehen oder Ton hören oder etwas ändern, ohne dass du den Plan freigibst. Der Name des Autors ist nicht geprüft.|インターネットの利用、ファイルを開くこと、映像や音声の取得、計画の承認なしの変更。作者名は確認されていません。|使用网络、打开文件、查看画面或收听声音，或在你未批准计划时更改任何内容。作者名称未经验证。
+Ver o plano|See the plan|Ver el plan|Voir le plan|Plan ansehen|計画を見る|查看计划
+Versão|Version|Versión|Version|Version|バージョン|版本
+Visualizações|Views|Visualizaciones|Vues|Aufrufe|再生回数|观看次数
+Vídeos lidos: {n}. Linhas puladas: {skipped}.|Videos read: {n}. Lines skipped: {skipped}.|Videos leídos: {n}. Líneas omitidas: {skipped}.|Vidéos lues : {n}. Lignes ignorées : {skipped}.|Gelesene Videos: {n}. Übersprungene Zeilen: {skipped}.|読み込んだ動画: {n}。飛ばした行: {skipped}。|已读取视频：{n}。跳过的行：{skipped}。
+arquivo grande demais|file too large|archivo demasiado grande|fichier trop volumineux|Datei zu groß|ファイルが大きすぎます|文件过大
+colunas de título e visualizações|title and views columns|columnas de título y visualizaciones|colonnes de titre et de vues|Spalten für Titel und Aufrufe|タイトルと再生回数の列|标题和观看次数列
+copiou um clipe que não existe|it copied a clip that doesn't exist|copió un clip que no existe|il a copié un clip inexistant|es hat einen nicht vorhandenen Clip kopiert|存在しないクリップをコピーしました|复制了不存在的片段
+demorou demais|it took too long|tardó demasiado|il a mis trop de temps|es hat zu lange gedauert|時間がかかりすぎました|耗时过长
+usou memória demais|it used too much memory|usó demasiada memoria|il a utilisé trop de mémoire|es hat zu viel Speicher belegt|メモリを使いすぎました|占用内存过多
+devolveu clipes com o mesmo id|it returned clips with the same id|devolvió clips con el mismo id|il a renvoyé des clips avec le même id|es hat Clips mit gleicher ID geliefert|同じ ID のクリップを返しました|返回了 id 相同的片段
+devolveu clipes demais|it returned too many clips|devolvió demasiados clips|il a renvoyé trop de clips|es hat zu viele Clips geliefert|返したクリップが多すぎます|返回的片段过多
+devolveu dados demais|it returned too much data|devolvió demasiados datos|il a renvoyé trop de données|es hat zu viele Daten geliefert|返したデータが多すぎます|返回的数据过多
+devolveu marcadores inválidos|it returned invalid markers|devolvió marcadores no válidos|il a renvoyé des marqueurs non valides|es hat ungültige Marker geliefert|無効なマーカーを返しました|返回了无效的标记
+devolveu um clipe inválido|it returned an invalid clip|devolvió un clip no válido|il a renvoyé un clip non valide|es hat einen ungültigen Clip geliefert|無効なクリップを返しました|返回了无效的片段
+devolveu um projeto inválido|it returned an invalid project|devolvió un proyecto no válido|il a renvoyé un projet non valide|es hat ein ungültiges Projekt geliefert|無効なプロジェクトを返しました|返回了无效的项目
+feito para outra versão do FlipCut|made for another version of FlipCut|hecho para otra versión de FlipCut|conçu pour une autre version de FlipCut|für eine andere FlipCut-Version gemacht|別のバージョンの FlipCut 用です|为其他版本的 FlipCut 制作
+manifesto com JSON inválido|manifest with invalid JSON|manifiesto con JSON no válido|manifeste au JSON non valide|Manifest mit ungültigem JSON|マニフェストの JSON が無効です|清单 JSON 无效
+manifesto inválido|invalid manifest|manifiesto no válido|manifeste non valide|ungültiges Manifest|マニフェストが無効です|清单无效
+não abriu|it didn't open|no se abrió|il ne s'est pas ouvert|es ließ sich nicht öffnen|開けませんでした|无法打开
+não devolveu o projeto|it didn't return the project|no devolvió el proyecto|il n'a pas renvoyé le projet|es hat das Projekt nicht zurückgegeben|プロジェクトを返しませんでした|没有返回项目
+não tem a função run|it has no run function|no tiene la función run|il n'a pas de fonction run|es hat keine Funktion run|run 関数がありません|没有 run 函数
+permissão que não existe|permission that doesn't exist|permiso que no existe|autorisation inexistante|nicht vorhandenes Recht|存在しない許可です|不存在的权限
+pôs um clipe na trilha errada|it put a clip on the wrong track|puso un clip en la pista equivocada|il a placé un clip sur la mauvaise piste|es hat einen Clip auf die falsche Spur gelegt|クリップを違うトラックに置きました|将片段放到了错误的轨道
+sem manifesto no começo do arquivo|no manifest at the start of the file|sin manifiesto al inicio del archivo|pas de manifeste au début du fichier|kein Manifest am Dateianfang|ファイルの先頭にマニフェストがありません|文件开头没有清单
+tentou mudar sem permissão|it tried to change without permission|intentó cambiar sin permiso|il a tenté de modifier sans autorisation|es wollte ohne Erlaubnis ändern|許可なく変更しようとしました|试图在没有权限的情况下更改
+Ler e mudar os textos e as legendas|Read and change titles and captions|Leer y cambiar los textos y subtítulos|Lire et modifier les textes et les sous-titres|Texte und Untertitel lesen und ändern|テキストと字幕の読み取りと変更|读取和更改文字与字幕
+Mover, aparar, dividir e apagar clipes|Move, trim, split and delete clips|Mover, recortar, dividir y borrar clips|Déplacer, rogner, couper et supprimer des clips|Clips verschieben, kürzen, teilen und löschen|クリップの移動、トリミング、分割、削除|移动、修剪、分割和删除片段
+Mudar enquadramento, cor, efeitos e transições|Change framing, color, effects and transitions|Cambiar encuadre, color, efectos y transiciones|Modifier le cadrage, la couleur, les effets et les transitions|Bildausschnitt, Farbe, Effekte und Übergänge ändern|構図、色、エフェクト、トランジションの変更|更改构图、颜色、效果和转场
+Mudar volume e efeitos de som dos clipes|Change clip volume and sound effects|Cambiar el volumen y los efectos de sonido de los clips|Modifier le volume et les effets sonores des clips|Lautstärke und Klangeffekte der Clips ändern|クリップの音量と音の効果の変更|更改片段的音量和声音效果
+Pôr e tirar marcadores|Add and remove markers|Poner y quitar marcadores|Ajouter et retirer des marqueurs|Marker setzen und entfernen|マーカーの追加と削除|添加和移除标记
+Ler os nomes das mídias e das trilhas|Read media and track names|Leer los nombres de los medios y las pistas|Lire les noms des médias et des pistes|Namen von Medien und Spuren lesen|メディア名とトラック名の読み取り|读取媒体和轨道的名称
+Clipes apagados|Deleted clips|Clips borrados|Clips supprimés|Gelöschte Clips|削除されるクリップ|删除的片段
+Clipes novos|New clips|Clips nuevos|Nouveaux clips|Neue Clips|新しいクリップ|新增的片段
+Clipes movidos ou aparados|Moved or trimmed clips|Clips movidos o recortados|Clips déplacés ou rognés|Verschobene oder gekürzte Clips|移動またはトリミングされるクリップ|移动或修剪的片段
+Textos mudados|Changed texts|Textos cambiados|Textes modifiés|Geänderte Texte|変更されるテキスト|更改的文字
+Clipes com imagem mudada|Clips with changed picture|Clips con imagen cambiada|Clips à l'image modifiée|Clips mit geändertem Bild|映像が変わるクリップ|画面更改的片段
+Clipes com som mudado|Clips with changed sound|Clips con sonido cambiado|Clips au son modifié|Clips mit geändertem Ton|音が変わるクリップ|声音更改的片段
+Marcadores mudados|Changed markers|Marcadores cambiados|Marqueurs modifiés|Geänderte Marker|変更されるマーカー|更改的标记
+Marcar os cortes|Mark the cuts|Marcar los cortes|Marquer les coupes|Schnitte markieren|カットに印を付ける|标记剪辑点
+Põe um marcador em cada corte da trilha principal. Cortes muito próximos ganham um só.|Puts a marker on each cut of the main track. Cuts that are very close get just one.|Pone un marcador en cada corte de la pista principal. Los cortes muy cercanos reciben uno solo.|Place un marqueur à chaque coupe de la piste principale. Les coupes très proches n'en reçoivent qu'un.|Setzt an jeden Schnitt der Hauptspur einen Marker. Dicht beieinander liegende Schnitte bekommen nur einen.|メイントラックの各カットにマーカーを置きます。近いカットには 1 つだけです。|在主轨道的每个剪辑点放置标记。相距很近的剪辑点只放一个。
+Distância mínima (s)|Minimum distance (s)|Distancia mínima (s)|Distance minimale (s)|Mindestabstand (s)|最小間隔（秒）|最小间隔（秒）
+Zoom alternado|Alternating zoom|Zoom alterno|Zoom alterné|Wechselnder Zoom|交互ズーム|交替缩放
+Aproxima um clipe sim, um não, na trilha principal. Disfarça cortes secos numa mesma gravação.|Zooms in on every other clip of the main track. Hides hard cuts within one recording.|Acerca un clip sí y uno no en la pista principal. Disimula los cortes secos de una misma grabación.|Zoome un clip sur deux sur la piste principale. Masque les coupes franches d'un même enregistrement.|Zoomt auf der Hauptspur in jeden zweiten Clip. Kaschiert harte Schnitte in einer Aufnahme.|メイントラックのクリップを 1 つおきに拡大します。同じ録画の中の急なカットを目立たなくします。|在主轨道上每隔一个片段放大一次。可掩饰同一段录像中的硬切。
+Aproximar (%)|Zoom in (%)|Acercar (%)|Zoomer (%)|Heranzoomen (%)|拡大 (%)|放大 (%)
+Trocar palavra nos textos|Replace a word in texts|Cambiar una palabra en los textos|Remplacer un mot dans les textes|Wort in Texten ersetzen|テキスト内の単語を置き換え|替换文字中的词
+Troca uma palavra por outra em todos os títulos e legendas de uma vez.|Replaces one word with another in all titles and captions at once.|Cambia una palabra por otra en todos los títulos y subtítulos a la vez.|Remplace un mot par un autre dans tous les titres et sous-titres d'un coup.|Ersetzt ein Wort in allen Titeln und Untertiteln auf einmal.|すべてのタイトルと字幕の単語を一度に置き換えます。|一次性替换所有标题和字幕中的某个词。
+Trocar|Replace|Cambiar|Remplacer|Ersetzen|置き換え元|替换
+Por|With|Por|Par|Durch|置き換え先|为
+Diferenciar maiúsculas|Match case|Distinguir mayúsculas|Respecter la casse|Groß-/Kleinschreibung beachten|大文字と小文字を区別|区分大小写

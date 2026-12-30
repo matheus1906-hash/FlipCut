@@ -1,0 +1,15 @@
+/*{
+  "flipcut": 1, "id": "flipcut.zoom-alternado", "name": "Zoom alternado", "version": "1.0.0", "author": "FlipCut",
+  "description": "Aproxima um clipe sim, um não, na trilha principal. Disfarça cortes secos numa mesma gravação.",
+  "permissions": ["look"],
+  "options": [{ "key": "zoom", "label": "Aproximar (%)", "type": "number", "default": 12, "min": 1, "max": 100 }]
+}*/
+function run(project, options) {
+  const clips = project.tracks.find(t => t.kind === 'main').clips;
+  clips.forEach((clip, i) => {
+    const side = clip.sides[clip.active];
+    if (i % 2 === 0 || side.mediaId === null || side.keys.scale) return;
+    side.scale *= 1 + options.zoom / 100;
+  });
+  return project;
+}

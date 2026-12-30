@@ -22,7 +22,7 @@ export function blockerText(b: Blocker): string {
 const LONG_FIELDS: Field[] = ['description', 'pinned', 'comment', 'endA', 'endB', 'alt', 'product'];
 const HINTS: Partial<Record<Field, string>> = { price: 'O programa nunca preenche o preço.', link: 'Precisa começar com https://' };
 
-interface Hooks { media(): Media | null; add(m: Media, place?: boolean): Promise<void>; sheet(): void; publish(): void; batch(): void }
+interface Hooks { media(): Media | null; add(m: Media, place?: boolean): Promise<void>; sheet(): void; publish(): void; batch(): void; results(): void }
 
 /** Kits do canal, campos do vídeo, personagens guardados e a preparação da publicação. */
 export class PostPanel {
@@ -52,6 +52,7 @@ export class PostPanel {
       part('Dados deste vídeo', this.form, again, this.stops),
       part('Personagens e arquivos guardados', this.search, this.tag, this.found, h('button', { 'data-keep-asset': '', onclick: () => void this.keepMedia() }, tr('Guardar a mídia do clipe selecionado')), h('p', { className: 'hint' }, tr('Fica só neste computador e aparece em todos os projetos.'))),
       part('Vários vídeos de uma vez', h('button', { 'data-batch': '', onclick: () => this.hooks.batch() }, tr('Entrada e lote'))),
+      part('Depois de publicar', h('button', { 'data-results': '', onclick: () => this.hooks.results() }, tr('Resultados dos vídeos'))),
       part('Revisar e entregar', h('button', { 'data-sheet': '', onclick: () => this.needsVideo(this.hooks.sheet) }, tr('Folha de contato e conferência')), h('button', { 'data-publish': '', className: 'primary', onclick: () => this.needsVideo(this.hooks.publish) }, tr('Preparar publicação')), h('p', { className: 'hint' }, tr('Prepara os arquivos numa pasta do dia. O FlipCut nunca publica sozinho.'))));
     this.drawn = '';
     this.refresh();

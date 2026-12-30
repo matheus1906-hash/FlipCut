@@ -1,6 +1,6 @@
 {
   "name": "flipcut",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -30,6 +30,7 @@
     "test:space": "node tests/e2e/space.mjs",
     "test:links": "node tests/e2e/links.mjs",
     "test:story": "node tests/e2e/story.mjs",
+    "test:results": "node tests/e2e/results.mjs",
     "test:batch": "node tests/e2e/batch.mjs",
     "test:lote": "node tests/e2e/lote.mjs",
     "test:names": "node tests/e2e/names.mjs",
@@ -59,6 +60,7 @@
     "@fontsource/press-start-2p": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",
     "@huggingface/transformers": "4.3.2",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
     "@mediabunny/aac-encoder": "^1.66.8",
     "@mediabunny/mp3-encoder": "^1.66.8",
     "@tesseract.js-data/chi_sim": "^1.0.0",
@@ -70,6 +72,7 @@
     "@tesseract.js-data/spa": "^1.0.0",
     "mediabunny": "^1.66.8",
     "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
+    "quickjs-emscripten-core": "0.32.0",
     "tesseract.js": "^7.0.0",
     "three": "^0.188.0",
     "three-bvh-csg": "^0.0.19",

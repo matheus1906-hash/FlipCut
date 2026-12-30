@@ -27,6 +27,7 @@ As medidas das molduras vêm do [guia oficial do Google](https://services.google
 
 ## Plugins
 
+- **[QuickJS](https://bellard.org/quickjs/)**, de Fabrice Bellard e Charlie Gordon, pelo [quickjs-emscripten](https://github.com/justjake/quickjs-emscripten), de Jake Teton-Landis: roda os plugins de edição isolados. Licença MIT.
 - **[gl-transitions](https://gl-transitions.com) 3.9.0**: 499 transições. Licença MIT, menos duas, que são BSD. A autoria de cada uma vai junto no app.
 - **[ISF-Files](https://github.com/Vidvox/ISF-Files)**, da Vidvox: 130 efeitos. Licença MIT.
 

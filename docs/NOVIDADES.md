@@ -1,5 +1,21 @@
 # Novidades
 
+## 0.21.0: resultados e plugins com permissão
+
+- **Resultados dos vídeos,** em **Canal › Depois de publicar**. Digite os números ou traga o CSV do YouTube Studio e compare a versão A com a B por retenção, comentários e inscritos. Sem login, e os números ficam só no seu computador.
+- **Sem adivinhação.** Com menos de 500 visualizações de um lado, ou quando a diferença pode ser acaso, o painel diz isso em vez de apontar um vencedor. Não há previsão.
+- **Plugins de edição.** Um plugin agora pode mexer na linha do tempo, mas isolado: sem internet, sem arquivos e só com as permissões que você aceitar. Antes de mudar algo, ele mostra o plano. **Desfazer** volta tudo de uma vez.
+- **Três plugins de exemplo:** marcar os cortes, zoom alternado e trocar uma palavra em todos os textos. Para criar o seu, veja [PLUGINS.md](PLUGINS.md).
+
+Limites: a retenção é comparada pela média, porque o CSV não traz os dados de cada pessoa. Diferenças de menos de 5 pontos contam como pequenas. Dia, horário e assunto também mudam o resultado. O programa não confere quem é o autor de um plugin.
+
+### Como testar
+
+1. Em **Canal**, abra **Resultados dos vídeos** e clique em **Trazer CSV**.
+2. Dê o mesmo nome de teste a dois vídeos, um como A e outro como B.
+3. Em **Plugins**, instale **Zoom alternado**, clique em **Usar** e depois em **Ver o plano**.
+4. Clique em **Aplicar** e desfaça com **Ctrl+Z**.
+
 ## 0.20.0: história, continuidade e busca
 
 - **História por cenas,** em **Filme › História**. Escreva o gancho, o objetivo, a fala e a virada de cada cena. Cada parte vira um plano do storyboard, e daí tudo vai para a linha do tempo. O programa aponta o que falta, sem dar nota.

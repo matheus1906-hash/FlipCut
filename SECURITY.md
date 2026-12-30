@@ -12,6 +12,7 @@ A mais recente. O programa avisa quando há uma nova e atualiza sem apagar proje
 - Vídeos, projetos e modelos de fala e de imagem são processados no próprio computador.
 - A janela do programa roda isolada, sem acesso ao sistema nem à internet. Só o programa principal busca músicas, sons, nuvem e atualizações, em endereços fixos.
 - Projetos, legendas, LUTs, plugins e XML de fora são conferidos antes de abrir. Arquivos corrompidos de propósito fazem parte dos testes.
+- Plugins de edição rodam num interpretador isolado, sem rede nem arquivos. O que devolvem é conferido campo por campo contra as permissões aceitas. Há testes com plugins que mentem, travam e tentam sair.
 - Cada atualização tem o SHA-256 conferido ao baixar e de novo ao instalar.
 
 - Cada versão sai com um relatório de falhas conhecidas, licenças e SHA-256. Uma falha média ou pior nas bibliotecas impede a publicação.

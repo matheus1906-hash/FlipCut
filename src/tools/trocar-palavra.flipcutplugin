@@ -1,0 +1,17 @@
+/*{
+  "flipcut": 1, "id": "flipcut.trocar-palavra", "name": "Trocar palavra nos textos", "version": "1.0.0", "author": "FlipCut",
+  "description": "Troca uma palavra por outra em todos os títulos e legendas de uma vez.",
+  "permissions": ["texts"],
+  "options": [{ "key": "from", "label": "Trocar", "type": "text", "default": "" }, { "key": "to", "label": "Por", "type": "text", "default": "" }, { "key": "caps", "label": "Diferenciar maiúsculas", "type": "check", "default": false }]
+}*/
+function run(project, { from, to, caps }) {
+  if (!from) { note('Diga qual palavra trocar.'); return project; }
+  const word = new RegExp('(?<![\\p{L}\\p{N}])' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', caps ? 'gu' : 'giu');
+  for (const track of project.tracks) for (const clip of track.clips) for (const side of clip.sides) if (side && side.text) {
+    const text = side.text.replace(word, () => to);
+    if (text === side.text) continue;
+    if (text.trim().split(/\s+/).length !== side.text.trim().split(/\s+/).length) side.timing = [];
+    side.text = text;
+  }
+  return project;
+}
