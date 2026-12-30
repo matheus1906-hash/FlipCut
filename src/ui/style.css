@@ -454,4 +454,4 @@ button.link { display: inline; padding: 0; background: none; color: var(--a); te
 .ticket[data-state=done] small { color: #7fe0a4; } .ticket[data-state=failed] small { color: #ff9d8a; }
 .queue-report p { margin: 2px 0; font-size: 11.5px; overflow-wrap: anywhere; } .queue-report .warning-line { color: #ffc266; }
 body:has(#queue:not([hidden])) #update { right: auto; left: 16px; }
-#show-queue { font-variant-numeric: tabular-nums; }
+#show-queue { font-variant-numeric: tabular-nums; } #show-queue[hidden] { display: none; }
