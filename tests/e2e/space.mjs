@@ -7,8 +7,9 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { ROOT, editor, fixture, step } from './harness.mjs';
 
+// O Chromium reduzido (headless shell) cai ao ler do IndexedDB um arquivo ligado ao disco; o completo e o Electron, não.
 const OUT = process.env.E2E_OUT, URL = 'http://localhost:4198/?memory=32';
-const server = await preview({ root: ROOT, preview: { port: 4198, strictPort: true } }), browser = await chromium.launch(), context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'pt-BR' });
+const server = await preview({ root: ROOT, preview: { port: 4198, strictPort: true } }), browser = await chromium.launch({ channel: 'chromium' }), context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'pt-BR' });
 let page = await context.newPage(), ed = editor(page, { home: true });
 const problems = [], shot = async name => OUT && page.screenshot({ path: `${OUT}/${name}.png` });
 const toast = text => page.waitForFunction(t => document.querySelector('#toast').textContent.includes(t), text);
