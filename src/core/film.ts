@@ -1,5 +1,6 @@
 // Produção de um filme dentro do projeto: roteiro, planos, etapas de cada plano e equipe.
 import { makeClip, makeSide, mediaById, projectDuration, uid } from './project';
+import type { StoryScene } from './story';
 import type { Clip, Keyframe, Project } from './types';
 
 export const SHOT_SIZES = { wide: 'Plano geral', full: 'Plano inteiro', medium: 'Plano médio', close: 'Close', detail: 'Detalhe', over: 'Por cima do ombro', pov: 'Ponto de vista', aerial: 'Aérea' } as const;
@@ -18,7 +19,7 @@ export interface Shot {
   picture: string | null;
   states: Record<Stage, State>;
 }
-export interface Film { script: string; shots: Shot[]; /** Quem responde por cada área. */ team: Record<string, string> }
+export interface Film { script: string; shots: Shot[]; /** Quem responde por cada área. */ team: Record<string, string>; /** História por cenas, antes do roteiro. */ story?: StoryScene[] }
 export const makeFilm = (): Film => ({ script: '', shots: [], team: {} });
 export const makeStates = (): Record<Stage, State> => ({ art: 'none', previs: 'todo', shoot: 'todo', track: 'none', model: 'none', anim: 'none', fx: 'none', light: 'none', comp: 'none', sound: 'todo', color: 'todo' });
 export const makeShot = (over: Partial<Shot> = {}): Shot => ({ id: uid(), scene: '', action: '', size: 'medium', move: 'still', seconds: 3, picture: null, states: makeStates(), ...over });

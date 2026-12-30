@@ -1,5 +1,19 @@
 # Novidades
 
+## 0.20.0: história, continuidade e busca
+
+- **História por cenas,** em **Filme › História**. Escreva o gancho, o objetivo, a fala e a virada de cada cena. Cada parte vira um plano do storyboard, e daí tudo vai para a linha do tempo. O programa aponta o que falta, sem dar nota.
+- **Conferir continuidade.** Mostra lado a lado os cortes em que a luz, a cor da roupa ou quem aparece muda de repente. Uma simples troca de cenário fica separada. Se foi escolha sua, marque **É de propósito**.
+- **Buscar no projeto,** com **Ctrl+F**. Ache por fala, texto na imagem, objeto ("cachorro", "carro") ou cena ("cena escura"). Vá direto ao ponto na edição ou ponha o trecho na linha do tempo.
+
+Limites: a análise roda no seu computador e erra às vezes. Em 32 fotos reais, achou todos os carros e motos e 3 de 4 cachorros, e confundiu um gato com cachorro. Reconhece 80 tipos de objeto; nomes de pessoas e de produtos, não. A troca de roupa foi testada só com imagens desenhadas. Sem placa de vídeo, um minuto de vídeo leva uns 7 segundos para objetos e até 40 para textos.
+
+### Como testar
+
+1. Em **Filme › História**, crie uma cena, preencha as partes e clique em **Criar o storyboard da história**.
+2. Com dois ou mais clipes na trilha principal, procure **Conferir continuidade** em **Buscar comando**.
+3. Aperte **Ctrl+F**, clique em **Analisar mídias** e digite o que procura.
+
 ## 0.19.0: projetos leves e seguros
 
 - **Versões anteriores.** O programa guarda uma cópia da edição a cada 10 minutos de trabalho. Volte a qualquer uma pelo menu do projeto ou em **Buscar comando › Versões anteriores**. O estado de agora também fica guardado, então dá para mudar de ideia.

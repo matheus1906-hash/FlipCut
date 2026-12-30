@@ -133,6 +133,8 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | **Exportação** | De 144p a 8K ou no tamanho exato do projeto, de 24 a 240 quadros por segundo, em MP4, MOV, WebM, MKV, MP3, M4A e WAV. Do projeto inteiro ou só de um trecho |
 | **Canal** | Kits com campos (produto, preço, link), achado que não exporta sem conferência, personagens guardados, folha de contato e pasta do dia com vídeo, capa, legenda, textos e JSON por aplicativo |
 | **Voz** | Som pronto para celular em um clique, aviso de som estourado, baixo ou de um lado só, tratamento de voz com comparação, corte de silêncios com limiar, batidas da música, velocidade sem mudar o tom e separação estimada de voz e música |
+| **História** | Cenas com gancho, objetivo, fala e virada que viram storyboard; conferência de luz, roupa e personagem em cada corte |
+| **Busca** | Ache um trecho pela fala, por texto na imagem, por um de 80 tipos de objeto ou pelo tipo de cena, sem enviar nada |
 | **Lote** | Pasta inteira montada com kit, legenda e enquadramento, aprovação vídeo por vídeo, pasta vigiada, cortes de live com o motivo de cada pista e [linha de comando](docs/LINHA-DE-COMANDO.md) com relatório para o seu publicador |
 | **Segurança do projeto** | Versões anteriores, recuperação após queda, espaço usado por projeto, limpeza segura, mídia usada sem copiar ou achada em outra pasta, e cópia de segurança de tudo |
 | **Shorts** | Montagem em um clique para 9:16, enquadramento que segue rosto, pessoa ou bicho, tela final A/B, capa, repetição sem corte e avisos por aplicativo |

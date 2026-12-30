@@ -62,6 +62,8 @@ import { askPassword, openShareDialog } from './share-dialog';
 import { openPerformanceDialog } from './performance-dialog';
 import { AudioPanel } from './audio-panel';
 import { PostPanel, mediaOfClip } from './post-panel';
+import { openContinuityDialog } from './continuity-dialog';
+import { openSearchDialog } from './search-dialog';
 import { openContactSheet } from './contact-sheet';
 import { BatchDesk } from './batch-dialog';
 import { findMedia } from './find-media';
@@ -563,6 +565,21 @@ class App {
     this.timeline.fit();
   }
 
+  private openSearch() {
+    this.player.pause();
+    openSearchDialog(this.lib, { project: () => this.store.project, cores: () => this.tuning.budget.usableCores, go: t => this.player.seek(t), place: (m, from, to) => this.placeSpan(m, from, to) });
+  }
+
+  /** Um trecho achado na busca entra no fim da trilha que lhe cabe. */
+  private placeSpan(m: Media, from: number, to: number) {
+    const clip = makeClip(makeSide(m, m.kind === 'image' ? {} : { in: from, duration: Math.max(0.5, Math.min(m.duration, to) - from) }));
+    this.editAndSelect(p => {
+      const track = m.kind === 'audio' ? p.tracks.find(t => t.kind === 'audio') ?? edit.addTrack(p, 'audio') : mainTrack(p);
+      edit.insertClip(p, track.id, clip, m.kind === 'audio' ? this.player.time : Number.MAX_SAFE_INTEGER);
+      return clip.id;
+    });
+  }
+
   private addMedia(m: Media) {
     if (m.kind === 'model') { this.addModel(m); return; }
     if (m.kind === 'lut') {
@@ -907,6 +924,8 @@ class App {
       { id: 'performance', label: 'Desempenho', icon: 'speed', run: () => openPerformanceDialog(this.tuning, this.lib, this.store.project) },
       { id: 'proxy', label: 'Usar ou não as cópias leves', run: () => this.tuning.set({ useProxies: !this.tuning.settings.useProxies }) },
       { id: 'import', label: 'Importar', icon: 'folder', keys: ['mod+i'], run: () => this.pickFiles() },
+      { id: 'search', label: 'Buscar no projeto', icon: 'search', keys: ['mod+f'], enabled: () => this.store.project.media.length > 0, run: () => this.openSearch() },
+      { id: 'continuity', label: 'Conferir continuidade', icon: 'compare', enabled: () => mainTrack(this.store.project).clips.length > 1, run: () => { this.player.pause(); openContinuityDialog(this.lib, { project: () => this.store.project, cores: () => this.tuning.budget.usableCores, go: t => this.player.seek(t), allow: (key, on) => this.store.update(p => { p.onPurpose = [...(p.onPurpose ?? []).filter(k => k !== key), ...on ? [key] : []]; }) }); } },
       { id: 'space', label: 'Espaço e segurança', icon: 'disk', run: () => this.openSpace() },
       { id: 'versions', label: 'Versões anteriores', icon: 'undo', enabled: () => !!this.current, run: () => { const { current } = this; if (current) void this.autosave().then(() => openVersionsDialog(current, tr(this.store.project.name), at => this.goBack(current, at))); } },
       { id: 'find-media', label: 'Procurar mídias numa pasta', icon: 'folder', enabled: () => this.missing.length > 0, run: () => void this.searchFolder() },

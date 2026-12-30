@@ -171,4 +171,6 @@ export interface Project {
   checks?: CheckItem[];
   /** Kit do canal, campos preenchidos e textos da publicação. */
   post?: Post;
+  /** Cortes que a pessoa disse que mudam de propósito: `clipe antes>clipe depois`. */
+  onPurpose?: string[];
 }

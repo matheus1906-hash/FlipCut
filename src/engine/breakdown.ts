@@ -81,7 +81,7 @@ function findBars(brightest: Uint8Array): Bars | null {
   return bars.top || bars.left ? bars : null;
 }
 
-async function openReader(language: string): Promise<Reader> {
+export async function openReader(language: string): Promise<Reader> {
   const at = (name: string) => new URL(`models/reader/${name}`, document.baseURI).href;
   return createWorker(LANGUAGES[language] ?? LANGUAGES.en, 1, { workerPath: at('worker.js'), corePath: at('core.js'), langPath: at('').replace(/\/$/, ''), workerBlobURL: false, cacheMethod: 'none', gzip: true });
 }
@@ -101,7 +101,7 @@ async function read(sink: CanvasSink, first: number, media: Media, language: str
   } finally { signal.removeEventListener('abort', stop); await reader.terminate(); }
 }
 
-async function readFrame(reader: Reader, frame: HTMLCanvasElement | OffscreenCanvas) {
+export async function readFrame(reader: Reader, frame: HTMLCanvasElement | OffscreenCanvas) {
   const { width, height } = frame, copy = document.createElement('canvas');
   copy.width = width; copy.height = height;
   const g = copy.getContext('2d', { willReadFrequently: true })!;

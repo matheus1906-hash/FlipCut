@@ -8,6 +8,7 @@ import { audioById } from './catalog/audio';
 import type { EffectParam } from './catalog/define';
 import { effectById } from './catalog/effects';
 import { CREW } from './catalog/crew';
+import { makeStoryScene, type StoryScene } from './story';
 import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, makeFilm, makeStates, type Film, type Shot } from './film';
 import { clamp, fullWindow, makeBus, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
 import { PLATFORMS } from './platforms';
@@ -226,8 +227,10 @@ const shot = record<Shot>({
   id, scene: text(300), action: text(2000), size: oneOf(keysOf(SHOT_SIZES)), move: oneOf(keysOf(CAMERA_MOVES)), seconds: num(0.1, 3600), picture: nullable(id),
   states: record(Object.fromEntries(keysOf(STAGES).map(x => [x, state])) as Shape<Shot['states']>, makeStates),
 });
+const storyScene = record<StoryScene>({ id, title: text(200), goal: text(1000), hook: text(1000), who: text(80), line: text(3000), turn: text(1000) }, () => makeStoryScene());
 const film = record<Film>({
   script: text(500_000), shots: list(shot, 5000), team: record(Object.fromEntries(CREW.map(c => [c.id, text(200)])) as Shape<Film['team']>, () => Object.fromEntries(CREW.map(c => [c.id, '']))),
+  story: (v, w) => v === undefined ? undefined : list(storyScene, 500)(v, w),
 }, makeFilm);
 const speech = record<SpeechSettings>({
   language: matching(/^([a-z]{2,3})?$/, 3), style: oneOf(keysOf(CAPTION_STYLES)),
@@ -257,6 +260,7 @@ const project = record<Project>({
   film: (v, w) => v === undefined ? undefined : film(v, w), speech: (v, w) => v === undefined ? undefined : speech(v, w),
   checks: (v, w) => v === undefined ? undefined : list(record<CheckItem>({ text: text(LONGEST_CHECK), done: bool }, () => ({ done: false })), MOST_CHECKS)(v, w),
   post: optional(post),
+  onPurpose: (v, w) => v === undefined ? undefined : list(text(200), 5000)(v, w),
 }, () => ({ markers: [], master: makeChannel(), buses: [] }));
 
 function checkReferences(p: Project) {

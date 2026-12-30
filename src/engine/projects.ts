@@ -75,5 +75,5 @@ export const remove = (id: string) => inOrder(async () => {
   for (const a of await assets()) mine.delete(a.media.id);
   for (const other of await storage.keys('projects')) for (const m of (await storage.get<Project>('projects', String(other)))?.media ?? []) mine.delete(m.id);
   for (const media of await mediaInVersions()) mine.delete(media);
-  for (const media of mine) for (const store of ['files', 'levels', 'proxies'] as const) await storage.remove(store, media);
+  for (const media of mine) for (const store of ['files', 'levels', 'proxies', 'index'] as const) await storage.remove(store, media);
 });

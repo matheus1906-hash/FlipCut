@@ -23,6 +23,12 @@ export class SubjectFinder {
     const reply = await this.ask({ image }, [image]);
     return reply.kind === 'found' ? reply.found : [];
   }
+  /** Nomes do que aparece na imagem, pelo número da classe. */
+  async things(image: ImageBitmap): Promise<number[]> {
+    await this.ready;
+    const reply = await this.ask({ image, things: true }, [image]);
+    return reply.kind === 'things' ? reply.ids : [];
+  }
   close() { this.worker.terminate(); }
 
   private ask(message: ToSubjects, moved: Transferable[]) {

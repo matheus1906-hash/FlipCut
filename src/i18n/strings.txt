@@ -4167,3 +4167,158 @@ Antes de voltar no tempo|Before going back in time|Antes de volver atrás|Avant 
 Antes de atualizar para esta versão do programa|Before updating to this program version|Antes de actualizar a esta versión del programa|Avant la mise à jour vers cette version du programme|Vor dem Wechsel auf diese Programmversion|このバージョンのプログラムに更新する直前|升级到此程序版本之前
 # Atualização
 O que mudou|What changed|Qué cambió|Ce qui a changé|Was ist neu|変更点|更新内容
+# Busca: objetos e cenas
+pessoa|person|persona|personne|Person|人|人
+bicicleta|bicycle|bicicleta|vélo|Fahrrad|自転車|自行车
+carro|car|coche|voiture|Auto|車|汽车
+moto|motorcycle|moto|moto|Motorrad|バイク|摩托车
+avião|airplane|avión|avion|Flugzeug|飛行機|飞机
+ônibus|bus|autobús|bus|Bus|バス|公交车
+trem|train|tren|train|Zug|電車|火车
+caminhão|truck|camión|camion|Lkw|トラック|卡车
+barco|boat|barco|bateau|Boot|船|船
+semáforo|traffic light|semáforo|feu de circulation|Ampel|信号機|红绿灯
+hidrante|fire hydrant|hidrante|borne d'incendie|Hydrant|消火栓|消防栓
+placa de pare|stop sign|señal de stop|panneau stop|Stoppschild|一時停止標識|停车标志
+parquímetro|parking meter|parquímetro|parcmètre|Parkuhr|パーキングメーター|停车计时器
+banco de praça|bench|banco de plaza|banc|Parkbank|ベンチ|长椅
+pássaro|bird|pájaro|oiseau|Vogel|鳥|鸟
+gato|cat|gato|chat|Katze|猫|猫
+cachorro|dog|perro|chien|Hund|犬|狗
+cavalo|horse|caballo|cheval|Pferd|馬|马
+ovelha|sheep|oveja|mouton|Schaf|羊|绵羊
+vaca|cow|vaca|vache|Kuh|牛|牛
+elefante|elephant|elefante|éléphant|Elefant|象|大象
+urso|bear|oso|ours|Bär|熊|熊
+zebra|zebra|cebra|zèbre|Zebra|シマウマ|斑马
+girafa|giraffe|jirafa|girafe|Giraffe|キリン|长颈鹿
+mochila|backpack|mochila|sac à dos|Rucksack|リュック|背包
+guarda-chuva|umbrella|paraguas|parapluie|Regenschirm|傘|雨伞
+bolsa|handbag|bolso|sac à main|Handtasche|ハンドバッグ|手提包
+gravata|tie|corbata|cravate|Krawatte|ネクタイ|领带
+mala|suitcase|maleta|valise|Koffer|スーツケース|行李箱
+frisbee|frisbee|frisbee|frisbee|Frisbee|フリスビー|飞盘
+esquis|skis|esquís|skis|Ski|スキー板|滑雪板
+snowboard|snowboard|snowboard|snowboard|Snowboard|スノーボード|单板滑雪板
+bola|ball|pelota|ballon|Ball|ボール|球
+pipa|kite|cometa|cerf-volant|Drachen|凧|风筝
+taco de beisebol|baseball bat|bate de béisbol|batte de baseball|Baseballschläger|野球バット|棒球棒
+luva de beisebol|baseball glove|guante de béisbol|gant de baseball|Baseballhandschuh|野球グローブ|棒球手套
+skate|skateboard|monopatín|skateboard|Skateboard|スケートボード|滑板
+prancha de surfe|surfboard|tabla de surf|planche de surf|Surfbrett|サーフボード|冲浪板
+raquete|racket|raqueta|raquette|Schläger|ラケット|球拍
+garrafa|bottle|botella|bouteille|Flasche|ボトル|瓶子
+taça|wine glass|copa|verre à vin|Weinglas|ワイングラス|酒杯
+copo|cup|vaso o taza|tasse|Tasse|カップ|杯子
+garfo|fork|tenedor|fourchette|Gabel|フォーク|叉子
+faca|knife|cuchillo|couteau|Messer|ナイフ|刀
+colher|spoon|cuchara|cuillère|Löffel|スプーン|勺子
+tigela|bowl|tazón|bol|Schüssel|ボウル|碗
+banana|banana|plátano|banane|Banane|バナナ|香蕉
+maçã|apple|manzana|pomme|Apfel|りんご|苹果
+sanduíche|sandwich|sándwich|sandwich|Sandwich|サンドイッチ|三明治
+laranja|orange|naranja|orange|Orange|オレンジ|橙子
+brócolis|broccoli|brócoli|brocoli|Brokkoli|ブロッコリー|西兰花
+cenoura|carrot|zanahoria|carotte|Karotte|にんじん|胡萝卜
+cachorro-quente|hot dog|perrito caliente|hot-dog|Hotdog|ホットドッグ|热狗
+pizza|pizza|pizza|pizza|Pizza|ピザ|披萨
+rosquinha|donut|dónut|donut|Donut|ドーナツ|甜甜圈
+bolo|cake|pastel|gâteau|Kuchen|ケーキ|蛋糕
+cadeira|chair|silla|chaise|Stuhl|椅子|椅子
+sofá|sofa|sofá|canapé|Sofa|ソファ|沙发
+planta em vaso|potted plant|planta en maceta|plante en pot|Topfpflanze|鉢植え|盆栽
+cama|bed|cama|lit|Bett|ベッド|床
+mesa|table|mesa|table|Tisch|テーブル|桌子
+vaso sanitário|toilet|inodoro|toilettes|Toilette|トイレ|马桶
+televisão|television|televisión|télévision|Fernseher|テレビ|电视
+notebook|laptop|portátil|ordinateur portable|Laptop|ノートパソコン|笔记本电脑
+mouse|mouse|ratón|souris|Maus|マウス|鼠标
+controle remoto|remote control|mando a distancia|télécommande|Fernbedienung|リモコン|遥控器
+teclado|keyboard|teclado|clavier|Tastatur|キーボード|键盘
+celular|cell phone|móvil|téléphone portable|Handy|スマホ|手机
+micro-ondas|microwave|microondas|micro-ondes|Mikrowelle|電子レンジ|微波炉
+forno|oven|horno|four|Ofen|オーブン|烤箱
+torradeira|toaster|tostadora|grille-pain|Toaster|トースター|烤面包机
+pia|sink|fregadero|évier|Waschbecken|流し台|水槽
+geladeira|refrigerator|nevera|réfrigérateur|Kühlschrank|冷蔵庫|冰箱
+livro|book|libro|livre|Buch|本|书
+relógio|clock|reloj|horloge|Uhr|時計|时钟
+vaso|vase|jarrón|vase|Vase|花瓶|花瓶
+tesoura|scissors|tijeras|ciseaux|Schere|はさみ|剪刀
+urso de pelúcia|teddy bear|oso de peluche|ours en peluche|Teddybär|テディベア|泰迪熊
+secador de cabelo|hair dryer|secador de pelo|sèche-cheveux|Haartrockner|ドライヤー|吹风机
+escova de dentes|toothbrush|cepillo de dientes|brosse à dents|Zahnbürste|歯ブラシ|牙刷
+cena escura|dark scene|escena oscura|scène sombre|dunkle Szene|暗いシーン|昏暗场景
+cena clara|bright scene|escena clara|scène claire|helle Szene|明るいシーン|明亮场景
+cena vermelha|red scene|escena roja|scène rouge|rote Szene|赤いシーン|红色场景
+cena laranja|orange scene|escena naranja|scène orange|orange Szene|オレンジ色のシーン|橙色场景
+cena amarela|yellow scene|escena amarilla|scène jaune|gelbe Szene|黄色いシーン|黄色场景
+cena verde|green scene|escena verde|scène verte|grüne Szene|緑のシーン|绿色场景
+cena azul|blue scene|escena azul|scène bleue|blaue Szene|青いシーン|蓝色场景
+cena roxa|purple scene|escena morada|scène violette|violette Szene|紫のシーン|紫色场景
+cena sem cor|colorless scene|escena sin color|scène sans couleur|farblose Szene|色のないシーン|无色场景
+cena sem ninguém|scene with nobody|escena sin nadie|scène sans personne|Szene ohne Menschen|誰もいないシーン|无人场景
+# História, continuidade e busca
+Buscar no projeto|Search the project|Buscar en el proyecto|Rechercher dans le projet|Im Projekt suchen|プロジェクト内を検索|在项目中搜索
+Conferir continuidade|Check continuity|Revisar continuidad|Vérifier la continuité|Anschlüsse prüfen|つながりを確認|检查连续性
+Olhando os cortes…|Looking at the cuts…|Mirando los cortes…|Analyse des coupes…|Schnitte werden geprüft…|カットを確認中…|正在查看剪辑点…
+Antes do corte|Before the cut|Antes del corte|Avant la coupe|Vor dem Schnitt|カット前|剪辑点之前
+Depois do corte|After the cut|Después del corte|Après la coupe|Nach dem Schnitt|カット後|剪辑点之后
+Corte em {time}|Cut at {time}|Corte en {time}|Coupe à {time}|Schnitt bei {time}|{time} のカット|{time} 处的剪辑点
+Ir para o corte|Go to the cut|Ir al corte|Aller à la coupe|Zum Schnitt|カットへ移動|前往剪辑点
+É de propósito|It's on purpose|Es a propósito|C'est voulu|Ist Absicht|意図したもの|有意为之
+Cortes para olhar: {n}|Cuts to look at: {n}|Cortes para revisar: {n}|Coupes à regarder : {n}|Schnitte zum Ansehen: {n}|確認したいカット: {n}|需要查看的剪辑点：{n}
+Nenhum corte com mudança brusca de luz, roupa ou personagem.|No cut with a sudden change of light, clothes or character.|Ningún corte con cambio brusco de luz, ropa o personaje.|Aucune coupe avec un changement brusque de lumière, de vêtements ou de personnage.|Kein Schnitt mit plötzlichem Wechsel von Licht, Kleidung oder Figur.|光、服、登場人物が急に変わるカットはありません。|没有光线、服装或人物突变的剪辑点。
+Continuidade|Continuity|Continuidad|Continuité|Anschlüsse|つながり|连续性
+Compara as cores e quem aparece nos dois lados de cada corte da trilha principal. Não sabe se a mudança é erro ou escolha, e pode errar com pessoas de costas ou muito perto.|Compares colors and who appears on both sides of each cut on the main track. It can't tell a mistake from a choice, and may be wrong with people seen from behind or very close.|Compara los colores y quién aparece a ambos lados de cada corte de la pista principal. No sabe si el cambio es un error o una elección, y puede fallar con personas de espaldas o muy cerca.|Compare les couleurs et les personnes de chaque côté des coupes de la piste principale. Il ne distingue pas une erreur d'un choix et peut se tromper avec des personnes de dos ou très proches.|Vergleicht Farben und Personen auf beiden Seiten jedes Schnitts der Hauptspur. Fehler oder Absicht kann es nicht unterscheiden, und bei Personen von hinten oder sehr nah kann es sich irren.|メイントラックの各カットの前後で、色と写っている人を比べます。ミスか意図かは判断できず、後ろ姿や近すぎる人では間違えることがあります。|比较主轨道每个剪辑点两侧的颜色和出现的人物。无法判断是失误还是有意，人物背对镜头或距离过近时可能出错。
+Olhando os cortes: {percent}%|Looking at the cuts: {percent}%|Mirando los cortes: {percent}%|Analyse des coupes : {percent} %|Schnitte werden geprüft: {percent} %|カットを確認中: {percent}%|正在查看剪辑点：{percent}%
+Só trocam de cenário|Only the setting changes|Solo cambia el escenario|Seul le décor change|Nur der Ort wechselt|場所が変わるだけ|仅场景变化
+Marcados como de propósito|Marked as on purpose|Marcados como a propósito|Marqués comme voulus|Als Absicht markiert|意図したものとして記録済み|已标记为有意
+O cenário muda|The setting changes|Cambia el escenario|Le décor change|Der Ort wechselt|場所が変わる|场景变化
+A luz muda de claro para escuro, ou o contrário|The light goes from bright to dark, or the reverse|La luz pasa de clara a oscura, o al revés|La lumière passe du clair au sombre, ou l'inverse|Das Licht wechselt von hell zu dunkel oder umgekehrt|明るさが急に変わる|光线由亮变暗，或由暗变亮
+A cor da luz muda de fria para quente, ou o contrário|The light color goes from cool to warm, or the reverse|El color de la luz pasa de frío a cálido, o al revés|La couleur de la lumière passe du froid au chaud, ou l'inverse|Die Lichtfarbe wechselt von kalt zu warm oder umgekehrt|光の色が寒色と暖色の間で変わる|光线颜色在冷暖之间变化
+A roupa muda de cor|The clothes change color|La ropa cambia de color|Les vêtements changent de couleur|Die Kleidung wechselt die Farbe|服の色が変わる|衣服颜色变化
+O bicho muda de cor|The animal changes color|El animal cambia de color|L'animal change de couleur|Das Tier wechselt die Farbe|動物の色が変わる|动物颜色变化
+Troca quem aparece|Who appears changes|Cambia quién aparece|La personne à l'image change|Es erscheint jemand anderes|写っている相手が変わる|出现的对象改变
+Muda o número de pessoas|The number of people changes|Cambia el número de personas|Le nombre de personnes change|Die Zahl der Personen ändert sich|人数が変わる|人数变化
+Objetivo|Goal|Objetivo|Objectif|Ziel|目的|目标
+Gancho|Hook|Gancho|Accroche|Aufhänger|つかみ|开场钩子
+Virada|Turn|Giro|Retournement|Wendung|転換|转折
+Cena nova|New scene|Escena nueva|Nouvelle scène|Neue Szene|新しいシーン|新场景
+Criar o storyboard da história|Create the story's storyboard|Crear el storyboard de la historia|Créer le storyboard de l'histoire|Storyboard der Geschichte erstellen|ストーリーの絵コンテを作成|创建故事的分镜
+{n} planos, uns {seconds} s. O tempo é estimado pelo tamanho do texto.|{n} shots, about {seconds} s. Time is estimated from the length of the text.|{n} planos, unos {seconds} s. El tiempo se estima por el largo del texto.|{n} plans, environ {seconds} s. La durée est estimée d'après la longueur du texte.|{n} Einstellungen, etwa {seconds} s. Die Zeit wird aus der Textlänge geschätzt.|{n} ショット、約 {seconds} 秒。時間は文章の長さからの目安です。|{n} 个镜头，约 {seconds} 秒。时长按文字长度估算。
+Vale conferir|Worth checking|Vale la pena revisar|À vérifier|Prüfenswert|確認したい点|值得检查
+Cada parte preenchida vira um plano. Depois, em Planos, desenhe ou escolha a filmagem e ponha tudo na linha do tempo.|Each filled part becomes a shot. Then, in Shots, draw or pick the footage and put everything on the timeline.|Cada parte rellenada se convierte en un plano. Después, en Planos, dibuja o elige la filmación y pon todo en la línea de tiempo.|Chaque partie remplie devient un plan. Ensuite, dans Plans, dessinez ou choisissez le tournage et placez tout sur la timeline.|Jeder ausgefüllte Teil wird eine Einstellung. Danach unter Einstellungen zeichnen oder Material wählen und alles auf die Zeitleiste legen.|入力した部分がそれぞれショットになります。次に「ショット」で絵を描くか素材を選び、タイムラインに並べます。|每个填写的部分都会成为一个镜头。然后在“镜头”中绘制或选择素材，并全部放到时间线上。
+Apagar cena|Delete scene|Borrar escena|Supprimer la scène|Szene löschen|シーンを削除|删除场景
+Nome da cena|Scene name|Nombre de la escena|Nom de la scène|Name der Szene|シーン名|场景名称
+Bella acha a caixa|Bella finds the box|Bella encuentra la caja|Bella trouve la boîte|Bella findet die Kiste|ベラが箱を見つける|Bella 发现箱子
+O que prende antes de tudo?|What grabs attention first?|¿Qué atrapa antes que nada?|Qu'est-ce qui accroche d'abord ?|Was fesselt zuerst?|最初に何で引きつける？|最先吸引人的是什么？
+O que esta cena precisa mostrar?|What does this scene need to show?|¿Qué debe mostrar esta escena?|Que doit montrer cette scène ?|Was muss diese Szene zeigen?|このシーンで何を見せる？|这个场景需要表现什么？
+Quem fala|Who speaks|Quién habla|Qui parle|Wer spricht|話す人|说话的人
+Bella|Bella|Bella|Bella|Bella|ベラ|Bella
+O que é dito?|What is said?|¿Qué se dice?|Que dit-on ?|Was wird gesagt?|何を話す？|说了什么？
+O que muda até o fim?|What changes by the end?|¿Qué cambia al final?|Qu'est-ce qui change à la fin ?|Was ändert sich bis zum Ende?|最後までに何が変わる？|到结尾有什么变化？
+A primeira cena não tem gancho: diga o que aparece antes de tudo.|The first scene has no hook: say what appears first.|La primera escena no tiene gancho: di qué aparece antes que nada.|La première scène n'a pas d'accroche : dites ce qui apparaît en premier.|Die erste Szene hat keinen Aufhänger: Sag, was zuerst erscheint.|最初のシーンにつかみがありません。まず何が出るか書いてください。|第一个场景没有开场钩子：请写明最先出现什么。
+Nenhuma cena tem virada: nada muda do começo ao fim.|No scene has a turn: nothing changes from start to finish.|Ninguna escena tiene giro: nada cambia de principio a fin.|Aucune scène n'a de retournement : rien ne change du début à la fin.|Keine Szene hat eine Wendung: Von Anfang bis Ende ändert sich nichts.|転換のあるシーンがなく、最初から最後まで何も変わりません。|没有任何场景有转折：从头到尾没有变化。
+Cenas sem objetivo: {names}.|Scenes without a goal: {names}.|Escenas sin objetivo: {names}.|Scènes sans objectif : {names}.|Szenen ohne Ziel: {names}.|目的のないシーン: {names}。|没有目标的场景：{names}。
+A história passa de {limit} s: dura uns {seconds} s.|The story goes over {limit} s: it runs about {seconds} s.|La historia pasa de {limit} s: dura unos {seconds} s.|L'histoire dépasse {limit} s : elle dure environ {seconds} s.|Die Geschichte ist länger als {limit} s: etwa {seconds} s.|ストーリーが {limit} 秒を超えています。約 {seconds} 秒です。|故事超过 {limit} 秒：约 {seconds} 秒。
+Falas com mais de 12 s seguidos: {names}.|Lines longer than 12 s in a row: {names}.|Diálogos de más de 12 s seguidos: {names}.|Répliques de plus de 12 s d'affilée : {names}.|Text länger als 12 s am Stück: {names}.|12 秒を超えて続くセリフ: {names}。|连续超过 12 秒的台词：{names}。
+cachorro, "leve agora", cena escura…|dog, "get it now", dark scene…|perro, "llévalo ya", escena oscura…|chien, « profitez-en », scène sombre…|Hund, „jetzt holen“, dunkle Szene…|犬、「今すぐ」、暗いシーン…|狗、“立即购买”、昏暗场景…
+O que procurar|What to look for|Qué buscar|Que chercher|Wonach suchen|検索する内容|要查找的内容
+Idioma da fala e dos textos|Language of speech and text|Idioma del habla y los textos|Langue de la parole et des textes|Sprache von Ton und Text|音声と文字の言語|语音和文字的语言
+Resultados: {n}|Results: {n}|Resultados: {n}|Résultats : {n}|Ergebnisse: {n}|結果: {n}|结果：{n}
+Nada encontrado. Confira se as mídias já foram analisadas.|Nothing found. Check whether the media has been analyzed.|No se encontró nada. Comprueba si los medios ya se analizaron.|Rien trouvé. Vérifiez que les médias ont été analysés.|Nichts gefunden. Prüfe, ob die Medien schon analysiert wurden.|見つかりません。メディアが解析済みか確認してください。|未找到结果。请确认媒体是否已分析。
+Analisar mídias: {n}|Analyze media: {n}|Analizar medios: {n}|Analyser les médias : {n}|Medien analysieren: {n}|メディアを解析: {n}|分析媒体：{n}
+Tudo analisado|Everything analyzed|Todo analizado|Tout est analysé|Alles analysiert|すべて解析済み|已全部分析
+{what} em {name}: {percent}% ({n} de {total})|{what} in {name}: {percent}% ({n} of {total})|{what} en {name}: {percent}% ({n} de {total})|{what} dans {name} : {percent} % ({n} sur {total})|{what} in {name}: {percent} % ({n} von {total})|{name} で{what}: {percent}% ({n}/{total})|{name}：{what} {percent}%（{n}/{total}）
+Analisar as mídias|Analyze the media|Analizar los medios|Analyser les médias|Medien analysieren|メディアを解析|分析媒体
+Tudo roda neste computador, e o resultado fica guardado. O reconhecimento erra às vezes: confira antes de usar. São 80 tipos de objeto.|Everything runs on this computer, and the result is kept. Recognition is sometimes wrong: check before using. It knows 80 kinds of object.|Todo se ejecuta en este ordenador y el resultado se guarda. El reconocimiento falla a veces: revisa antes de usar. Conoce 80 tipos de objeto.|Tout s'exécute sur cet ordinateur et le résultat est conservé. La reconnaissance se trompe parfois : vérifiez avant utilisation. Elle connaît 80 types d'objets.|Alles läuft auf diesem Computer, das Ergebnis bleibt gespeichert. Die Erkennung irrt manchmal: vor dem Verwenden prüfen. Sie kennt 80 Objektarten.|すべてこのパソコンで処理し、結果は保存されます。認識は間違うこともあるので確認してください。対応する物は 80 種類です。|全部在本机运行，结果会保留。识别有时会出错：使用前请检查。可识别 80 种物体。
+Objetos e cenas|Objects and scenes|Objetos y escenas|Objets et scènes|Objekte und Szenen|物とシーン|物体和场景
+Procurando objetos|Looking for objects|Buscando objetos|Recherche d'objets|Objekte werden gesucht|物を探しています|正在查找物体
+Texto na imagem|Text in the picture|Texto en la imagen|Texte à l'image|Text im Bild|画面内の文字|画面中的文字
+Lendo textos|Reading text|Leyendo textos|Lecture des textes|Text wird gelesen|文字を読んでいます|正在读取文字
+Fala|Speech|Habla|Parole|Sprache|音声|语音
+Ouvindo a fala|Listening to speech|Escuchando el habla|Écoute de la parole|Sprache wird gehört|音声を聞いています|正在听取语音
+Cena|Scene|Escena|Scène|Szene|シーン|场景
+Texto na edição|Text in the edit|Texto en la edición|Texte du montage|Text im Schnitt|編集内のテキスト|剪辑中的文字
+Nome do arquivo|File name|Nombre del archivo|Nom du fichier|Dateiname|ファイル名|文件名

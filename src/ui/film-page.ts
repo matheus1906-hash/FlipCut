@@ -1,5 +1,6 @@
 import { CREW, type Crew } from '../core/catalog/crew';
 import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, castOf, makeFilm, makeShot, progressOf, readScript, shotListCsv, shotsFrom, type CameraMove, type Film, type Shot, type ShotSize, type Stage, type State } from '../core/film';
+import { GAPS, STORY_FIELDS, gapsIn, makeStoryScene, nameOf, shotsOfStory, type StoryScene } from '../core/story';
 import { mediaById } from '../core/project';
 import type { Media, Project } from '../core/types';
 import type { Library } from '../engine/library';
@@ -8,8 +9,8 @@ import { $, download, h, messageOf, safeFileName, toast } from './dom';
 import { icon } from './icons';
 import { openSketch } from './sketch-dialog';
 
-type Tab = 'script' | 'shots' | 'team';
-const TABS: [Tab, string][] = [['script', 'Roteiro'], ['shots', 'Planos'], ['team', 'Equipe']];
+type Tab = 'story' | 'script' | 'shots' | 'team';
+const TABS: [Tab, string][] = [['story', 'História'], ['script', 'Roteiro'], ['shots', 'Planos'], ['team', 'Equipe']];
 const EXAMPLE = 'INT. LABORATÓRIO - NOITE\n\nA cientista encara a máquina desligada. Uma luz pisca.\n\nLIA\nFuncionou. Eu acho.\n\nEXT. TELHADO - NOITE\n\nUma explosão ilumina a cidade. Lia corre até a beirada.\n\nLIA\nIsso não estava no plano.';
 
 interface Hooks {
@@ -37,13 +38,40 @@ export class FilmPage {
   render() {
     if (this.root.hidden) return;
     const { film } = this, top = this.root.querySelector('.film-body')?.scrollTop ?? 0, seconds = film.shots.reduce((n, s) => n + s.seconds, 0);
-    const body = h('div', { className: 'film-body' }, ...{ script: () => this.script(film), shots: () => this.shots(film), team: () => this.team(film) }[this.tab]());
+    const body = h('div', { className: 'film-body' }, ...{ story: () => this.story(film), script: () => this.script(film), shots: () => this.shots(film), team: () => this.team(film) }[this.tab]());
     this.root.replaceChildren(h('header', {}, h('div', { className: 'switch' }, ...TABS.map(([id, label]) => h('button', { 'aria-pressed': id === this.tab, 'data-film': id, onclick: () => this.open(id) }, tr(label)))),
       h('span', { className: 'hint' }, tr('{shots} planos · {time} · {done}% pronto', { shots: film.shots.length, time: `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`, done: Math.round(progressOf(film.shots) * 100) })), h('span', { className: 'space' }),
       ...(this.tab === 'shots' ? [h('button', { onclick: () => this.change(f => { f.shots.push(makeShot({ scene: f.shots.at(-1)?.scene ?? '' })); }) }, icon('plus'), tr('Plano novo')),
         h('button', { disabled: !film.shots.length, onclick: () => download(new Blob([shotListCsv(film.shots, tr)], { type: 'text/csv' }), `${safeFileName(tr(this.hooks.project().name))}.csv`) }, tr('Baixar planilha')),
         h('button', { className: 'primary', disabled: !film.shots.length, onclick: () => this.hooks.animatic() }, tr('Pôr na linha do tempo'))] : [])), body);
     body.scrollTop = top;
+  }
+
+  private story(film: Film): Node[] {
+    const scenes = film.story ?? [], change = (fn: (list: StoryScene[]) => void) => this.change(f => {
+      f.story ??= [];
+      const names = new Map(f.story.map((s, i) => [s.id, nameOf(s, i)]));
+      fn(f.story);
+      // Mudou o nome ou a ordem: os planos já criados acompanham a cena deles.
+      const now = new Map(f.story.map((s, i) => [names.get(s.id), nameOf(s, i)]));
+      for (const s of f.shots) s.scene = now.get(s.scene) ?? s.scene;
+    });
+    const set = (id: string, key: Exclude<keyof StoryScene, 'id'>, v: string) => change(list => { const s = list.find(x => x.id === id); if (s) s[key] = v; });
+    const field = (s: StoryScene, key: Exclude<keyof StoryScene, 'id'>, label: string, hint: string, long = true) => {
+      const input = long ? h('textarea', { value: s[key], rows: 2, maxLength: key === 'line' ? 3000 : 1000, placeholder: tr(hint), 'data-story': key }) : h('input', { value: s[key], maxLength: key === 'who' ? 80 : 200, placeholder: tr(hint), 'data-story': key });
+      input.onchange = () => set(s.id, key, input.value);
+      return h('label', {}, h('span', {}, tr(label)), input);
+    };
+    const tool = (name: Parameters<typeof icon>[0], label: string, onclick: () => void, disabled = false) => h('button', { className: 'icon', title: tr(label), 'aria-label': tr(label), disabled, onclick }, icon(name));
+    const move = (i: number, to: number) => change(list => { list.splice(to, 0, ...list.splice(i, 1)); });
+    const card = (s: StoryScene, i: number) => h('article', { className: 'scene-card', 'data-scene': s.id }, h('header', {}, h('b', {}, String(i + 1)), tool('up', 'Mover para cima', () => move(i, i - 1), i === 0), tool('down', 'Mover para baixo', () => move(i, i + 1), i === scenes.length - 1), tool('trash', 'Apagar cena', () => change(list => { list.splice(i, 1); }))),
+      field(s, 'title', 'Nome da cena', 'Bella acha a caixa', false), field(s, 'hook', STORY_FIELDS.hook, 'O que prende antes de tudo?'), field(s, 'goal', STORY_FIELDS.goal, 'O que esta cena precisa mostrar?'), field(s, 'who', 'Quem fala', 'Bella', false), field(s, 'line', STORY_FIELDS.line, 'O que é dito?'), field(s, 'turn', STORY_FIELDS.turn, 'O que muda até o fim?'));
+    const p = this.hooks.project(), limit = p.height > p.width ? 60 : 600, gaps = gapsIn(scenes, limit), shots = shotsOfStory(scenes), seconds = shots.reduce((n, x) => n + x.seconds, 0), titles = new Set(scenes.map((s, i) => nameOf(s, i)));
+    // Refazer troca só os planos desta história: os do roteiro e os criados à mão ficam.
+    const make = () => { this.change(f => { const old = titles; f.shots = [...f.shots.filter(s => !old.has(s.scene)), ...shotsOfStory(f.story ?? [], f.shots)]; }); this.open('shots'); };
+    return [h('div', { className: 'story' }, h('div', { className: 'scene-cards' }, ...scenes.map(card), h('button', { className: 'wide', 'data-add-scene': '', onclick: () => change(list => { list.push(makeStoryScene()); }) }, icon('plus'), tr('Cena nova'))),
+      h('aside', {}, h('button', { className: 'primary wide', 'data-make-story': '', disabled: !shots.length, onclick: make }, tr('Criar o storyboard da história')), h('p', { className: 'hint' }, tr('{n} planos, uns {seconds} s. O tempo é estimado pelo tamanho do texto.', { n: shots.length, seconds: formatNumber(seconds, 1) })),
+        ...gaps.length ? [h('h3', {}, tr('Vale conferir')), h('ul', { className: 'gaps' }, ...gaps.map(g => h('li', { 'data-gap': g.gap }, tr(GAPS[g.gap], { names: g.names.join(', '), limit, seconds: Math.round(g.seconds) }))))] : [], h('p', { className: 'hint' }, tr('Cada parte preenchida vira um plano. Depois, em Planos, desenhe ou escolha a filmagem e ponha tudo na linha do tempo.'))))];
   }
 
   private script(film: Film): Node[] {

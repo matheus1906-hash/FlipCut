@@ -30,7 +30,7 @@ export async function measureSpace(): Promise<Space> {
 /** Mídias que nenhum projeto, versão ou biblioteca usa. Confere de novo na hora: algo pode ter mudado desde a medida. */
 export async function clearUnused(): Promise<number> {
   const { unused } = await measureSpace();
-  for (const id of unused.ids) for (const store of ['files', 'levels', 'proxies'] as const) await storage.remove(store, id);
+  for (const id of unused.ids) for (const store of ['files', 'levels', 'proxies', 'index'] as const) await storage.remove(store, id);
   return unused.bytes;
 }
 /** Cópias leves e medidas de som: o programa refaz quando precisar. */

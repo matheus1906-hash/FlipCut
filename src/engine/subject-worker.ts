@@ -1,10 +1,11 @@
 // Procura rostos, pessoas e animais numa imagem, dentro do computador.
 import type { InferenceSession } from 'onnxruntime-web';
 import { BODY_SIZE, FACE_SIZE, headInside, readBodies, readFaces, type Subject } from '../core/subjects';
+import { readThings } from '../core/things';
 import { openNet, tensorOf } from './ort';
 
-export type ToSubjects = { models: string; threads: number } | { image: ImageBitmap };
-export type FromSubjects = { kind: 'ready' } | { kind: 'found'; found: Subject[] } | { kind: 'error'; message: string };
+export type ToSubjects = { models: string; threads: number } | { image: ImageBitmap; /** Só os nomes do que aparece, sem procurar rostos. */ things?: true };
+export type FromSubjects = { kind: 'ready' } | { kind: 'found'; found: Subject[] } | { kind: 'things'; ids: number[] } | { kind: 'error'; message: string };
 
 const send = (message: FromSubjects) => (self as unknown as { postMessage(m: FromSubjects): void }).postMessage(message);
 let faces: InferenceSession | null = null, bodies: InferenceSession | null = null;
@@ -18,6 +19,12 @@ function inputOf(image: ImageBitmap, size: number) {
   const { data } = g.getImageData(0, 0, size, size), out = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) { out[i] = data[i * 4 + 2]; out[count + i] = data[i * 4 + 1]; out[count * 2 + i] = data[i * 4]; }
   return { tensor: tensorOf(out, [1, 3, size, size]), wide, tall, data };
+}
+
+async function name(image: ImageBitmap): Promise<number[]> {
+  const { tensor } = inputOf(image, BODY_SIZE);
+  image.close();
+  return readThings((await bodies!.run({ [bodies!.inputNames[0]]: tensor }))[bodies!.outputNames[0]].data as Float32Array);
 }
 
 async function look(image: ImageBitmap): Promise<Subject[]> {
@@ -40,6 +47,7 @@ self.onmessage = async ({ data }: MessageEvent<ToSubjects>) => {
       faces = await openNet(`${data.models}faces.onnx`, data.threads);
       bodies = await openNet(`${data.models}bodies.onnx`, data.threads);
       send({ kind: 'ready' });
-    } else send({ kind: 'found', found: await look(data.image) });
+    } else if (data.things) send({ kind: 'things', ids: await name(data.image) });
+    else send({ kind: 'found', found: await look(data.image) });
   } catch (e) { send({ kind: 'error', message: e instanceof Error ? e.message : String(e) }); }
 };

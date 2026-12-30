@@ -26,7 +26,7 @@ export const dropAsset = (id: string) => inOrder(async () => {
   await storage.put('state', KEY, (await assets()).filter(a => a.media.id !== id));
   for (const key of await storage.keys('projects')) if ((await storage.get<Project>('projects', String(key)))?.media.some(m => m.id === id)) return;
   if ((await mediaInVersions()).has(id)) return;
-  for (const store of ['files', 'levels', 'proxies'] as const) await storage.remove(store, id);
+  for (const store of ['files', 'levels', 'proxies', 'index'] as const) await storage.remove(store, id);
 });
 
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
