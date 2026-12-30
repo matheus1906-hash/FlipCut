@@ -67,6 +67,8 @@ const meshId = (m: object) => { let id = meshIds.get(m); if (!id) { id = ++lastM
 const keyOf = (value: unknown, skip: ReadonlySet<string>) => JSON.stringify(value, (k, v: unknown) => skip.has(k) ? undefined : k === 'mesh' && v ? meshId(v as object) : v);
 const NEUTRAL = new T.Color('#202329'), PLAIN = { solid: new T.MeshStandardMaterial({ color: '#b9bec9', roughness: 0.7 }), wire: new T.MeshBasicMaterial({ color: '#8fd8e6', wireframe: true }) };
 const NOTHING: ReadonlySet<string> = new Set();
+/** Largura da foto de 360° na prévia. Em 4K ela dobra duas vezes, se a foto tiver esse tamanho. */
+const ROUND_WIDTH = 2048;
 
 export class Stage3D implements SceneSource {
   readonly gl: T.WebGLRenderer;
@@ -205,6 +207,8 @@ export class Stage3D implements SceneSource {
   /** Foto de 360°: vira o fundo e também a luz da cena. */
   private surround(built: Built, frame: Frame) {
     const around = built.around!, still = !!frame.still;
+    const width = Math.max(ROUND_WIDTH, Math.min(frame.width, this.gl.capabilities.maxTextureSize, ROUND_WIDTH * 2 ** Math.ceil(Math.log2(Math.max(1, this.canvas.width / 1000)))));
+    if (around.canvas.width < width) { around.texture.dispose(); around.canvas.width = width; around.canvas.height = width / 2; around.width = 0; }
     if (still && around.width === frame.width) return;
     around.canvas.getContext('2d')!.drawImage(frame.image as CanvasImageSource, 0, 0, around.canvas.width, around.canvas.height);
     around.texture.needsUpdate = true;
@@ -271,7 +275,7 @@ export class Stage3D implements SceneSource {
       built.around?.light?.dispose(); built.physics?.bake.dispose(); this.gl.renderLists.dispose();
     } };
     if (scene.backdrop === 'photo' && screens.has(scene.photo)) {
-      const canvas = new OffscreenCanvas(2048, 1024), texture = new T.CanvasTexture(canvas as unknown as HTMLCanvasElement);
+      const canvas = new OffscreenCanvas(ROUND_WIDTH, ROUND_WIDTH / 2), texture = new T.CanvasTexture(canvas as unknown as HTMLCanvasElement);
       texture.mapping = T.EquirectangularReflectionMapping; texture.colorSpace = T.SRGBColorSpace;
       world.background = texture;
       trash.push(texture);

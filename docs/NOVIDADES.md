@@ -1,5 +1,17 @@
 # Novidades
 
+## Próxima versão
+
+- **Fundo em foto de 360° nítido em 4K.** Antes a foto era sempre reduzida para 2048 pixels de largura e saía borrada na exportação grande. Agora ela acompanha o tamanho do vídeo, até o tamanho da própria foto. A prévia continua leve.
+- **Licença GNU GPL 3.0 ou posterior.** Você pode usar, estudar, mudar e distribuir o FlipCut, desde que as versões distribuídas continuem livres.
+
+Limite: em 4K, uma foto de 360° com 8192 pixels usa cerca de 130 MB de memória de vídeo a mais.
+
+### Como testar
+
+1. Numa cena 3D, escolha o fundo **Foto em volta (360°)** e uma foto grande.
+2. Exporte em 4K e compare os detalhes do fundo com os de uma versão anterior.
+
 ## 0.21.0: resultados e plugins com permissão
 
 - **Resultados dos vídeos,** em **Canal › Depois de publicar**. Digite os números ou traga o CSV do YouTube Studio e compare a versão A com a B por retenção, comentários e inscritos. Sem login, e os números ficam só no seu computador.
