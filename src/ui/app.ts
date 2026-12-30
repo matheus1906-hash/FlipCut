@@ -23,8 +23,10 @@ import { Player } from '../engine/player';
 import { isHeavy } from '../engine/proxies';
 import { Renderer } from '../engine/renderer';
 import { sameFile } from '../engine/assets';
+import { canUseOriginals, fromHandle, locked, unlockFiles, usesOriginals } from '../engine/media-files';
 import * as projects from '../engine/projects';
-import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
+import { keepVersion, versionAt } from '../engine/versions';
+import { LOCALES, locale, localeTag, preferredLocale, setLocale, tr, type Locale } from '../i18n';
 import { MAC, Commands, openPalette, type Command } from './commands';
 import { $, download, formatTime, h, messageOf, safeFileName, toast } from './dom';
 import { redraw } from './redraw';
@@ -62,12 +64,16 @@ import { AudioPanel } from './audio-panel';
 import { PostPanel, mediaOfClip } from './post-panel';
 import { openContactSheet } from './contact-sheet';
 import { BatchDesk } from './batch-dialog';
+import { findMedia } from './find-media';
+import { canPickFolder, wasCancelled } from './save-file';
+import { openSpaceDialog } from './space-dialog';
+import { openVersionsDialog } from './versions-dialog';
 import { openPublishDialog } from './publish-dialog';
 import { ShortsPanel } from './shorts-panel';
 import { Scopes } from './scopes';
 import { Timeline } from './timeline';
 
-const SAVE_DELAY = 400;
+const SAVE_DELAY = 400, OPEN_NOW = 'flipcut-aberto-agora';
 /** Arquivos religados ao mesmo tempo. */
 const RELINK_AT_ONCE = 6;
 const PROJECT_LIMIT = 100 * 1024 * 1024;
@@ -103,7 +109,7 @@ class App {
   private library = new LibraryPanel(this.lib, {
     audio: this.sound,
     captions: this.captions, shorts: this.shorts, channel: this.channel,
-    project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
+    project: () => this.store.project, addMedia: m => this.addMedia(m), findLost: () => void this.searchFolder(), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
     openTemplate: id => this.offerTemplate(id),
   });
@@ -124,10 +130,11 @@ class App {
   private home = new Home({
     create: (w, height) => void this.createProject(w, height),
     open: id => void this.openSaved(id).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }),
-    openFile: () => $('#file').click(),
+    openFile: () => this.pickFiles(),
     importEdit: () => this.importEdit(),
     shorts: () => void this.createProject(1080, 1920).then(() => { this.guides.suggest('shorts'); this.enter('edit'); this.library.open('shorts'); }),
     batch: () => this.batch.open(),
+    space: () => this.openSpace(), versions: (id, name) => openVersionsDialog(id, name, at => this.goBack(id, at)),
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
     template: id => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); this.offerTemplate(id); }),
     machine: () => this.tuning.machine,
@@ -177,7 +184,11 @@ class App {
     this.lib.onLevels = () => { this.timeline.render(); this.commands.refresh(); };
     await loadPlugins().catch(e => console.error('Plugins não carregados', e));
     this.enter(this.space);
-    if (skipsHome()) await this.openLast(); else { this.store.replace(newProject()); await this.home.show(); }
+    const crash = this.crashed();
+    this.closeCleanly();
+    addEventListener('pagehide', () => this.closeCleanly());
+    if (crash) this.home.recovered = crash;
+    if (skipsHome()) { await this.openLast(); if (crash) toast(tr('O FlipCut fechou sem avisar. Sua edição foi recuperada como estava em {time}.', { time: new Date(crash.at).toLocaleTimeString(localeTag(), { timeStyle: 'short' }) })); } else { this.store.replace(newProject()); await this.home.show(); }
     this.opened();
     void this.batch.watch.resume().catch(e => console.warn(e));
   }
@@ -333,7 +344,7 @@ class App {
     const { current } = this;
     clearTimeout(this.saving);
     if (!current) return;
-    try { await projects.save(current, this.store.project, this.snapshot()); $('#saved').textContent = tr('Salvo'); } catch (e) {
+    try { await projects.save(current, this.store.project, this.snapshot()); $('#saved').textContent = tr('Salvo'); if (!this.home.visible) this.markOpen(); } catch (e) {
       $('#saved').textContent = tr('Não salvo');
       console.error(e);
       toast(tr('Não foi possível salvar o projeto. Verifique o espaço em disco.'));
@@ -355,7 +366,7 @@ class App {
     const leaves = quitting || this.home.visible;
     // Voltar à tela inicial não atrapalha a fila; fechar o programa, sim.
     if (leaves && this.exports.queue.busy) { this.exports.open(); toast(tr('A exportação ainda está gravando. Espere terminar ou cancele antes de fechar.')); return true; }
-    if (quitting || this.home.visible) { this.store.commit(); await this.autosave(); return false; }
+    if (quitting || this.home.visible) { this.store.commit(); await this.autosave(); this.closeCleanly(); return false; }
     for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) dialog.close();
     await this.goHome();
     return true;
@@ -365,6 +376,7 @@ class App {
     this.player.pause();
     this.store.commit();
     await this.autosave();
+    this.closeCleanly();
     await this.home.show();
   }
 
@@ -384,6 +396,29 @@ class App {
     this.home.hide();
     this.enter(this.space);
     if (this.hasClips) this.timeline.fit();
+    this.markOpen();
+  }
+
+  /** Deixa anotado que há um projeto aberto. A nota sai ao fechar direito: se ficar, o programa parou no meio. */
+  private markOpen() { const { current } = this; if (current) localStorage.setItem(OPEN_NOW, JSON.stringify({ id: current, name: this.store.project.name, at: Date.now() })); }
+  private closeCleanly() { localStorage.removeItem(OPEN_NOW); }
+  /** O projeto que estava aberto quando o programa parou. */
+  private crashed(): { id: string; name: string; at: number } | null {
+    try { const v = JSON.parse(localStorage.getItem(OPEN_NOW) ?? 'null') as { id: unknown; name: unknown; at: unknown } | null; return v && typeof v.id === 'string' && typeof v.name === 'string' && typeof v.at === 'number' ? v as { id: string; name: string; at: number } : null; } catch { return null; }
+  }
+
+  private openSpace() { this.player.pause(); openSpaceDialog({ save: () => this.autosave(), current: () => this.current, changed: () => { if (this.home.visible) void this.home.render(); } }); }
+
+  /** Volta o projeto a um estado anterior, guardando antes o de agora. */
+  private async goBack(id: string, at: number) {
+    const old = await versionAt(id, at);
+    this.player.pause(); this.store.commit();
+    await this.autosave();
+    await keepVersion(id, id === this.current ? this.store.project : await projects.load(id), id === this.current ? this.snapshot() : '', 'restore');
+    this.current = null;
+    await projects.save(id, old, '');
+    await this.openSaved(id);
+    toast(tr('Projeto de volta àquele momento. O estado de antes ficou nas versões.'));
   }
 
   private createProject(width: number, height: number) { return this.switchTo(uid(), { ...newProject(), width, height }); }
@@ -431,6 +466,27 @@ class App {
     }
     const { project, files } = await readPack(pack);
     await this.switchTo(uid(), project, files);
+  }
+
+  private get missing() { return this.store.project.media.filter(m => !this.lib.files.has(m.id)); }
+  /** Procura todas as mídias perdidas de uma vez, inclusive em subpastas. */
+  private async searchFolder() {
+    const shut = this.missing.filter(m => locked.has(m.id));
+    if (shut.length) {
+      try { await unlockFiles(shut.map(m => m.id)); this.warnMissing(await this.lib.restore(this.store.project)); } catch (e) { console.error(e); toast(messageOf(e)); }
+      this.onChange(false);
+      return;
+    }
+    if (!canPickFolder()) { toast(tr('Este navegador não abre pastas. Importe os arquivos para religar.')); return; }
+    try {
+      const folder = await (window as unknown as { showDirectoryPicker(o: object): Promise<FileSystemDirectoryHandle> }).showDirectoryPicker({ id: 'midias', mode: 'read' }), lost = this.missing;
+      toast(tr('Procurando {n} mídias…', { n: lost.length }));
+      const found = await findMedia(folder, lost, n => toast(tr('Arquivos olhados: {n}', { n })), new AbortController().signal);
+      for (const m of lost) { const file = found.get(m.id); if (file) await this.lib.relink(m, file); }
+      this.onChange(false);
+      const left = this.missing;
+      if (left.length) toast(tr('Achadas: {n}. Ainda faltam: {names}.', { n: found.size, names: left.slice(0, 5).map(m => m.name).join(', ') })); else toast(tr('Todas as mídias foram religadas.'));
+    } catch (e) { if (!wasCancelled(e)) { console.error(e); toast(messageOf(e)); } }
   }
 
   private warnMissing(missing: Media[]) {
@@ -561,7 +617,7 @@ class App {
       add: (m, over) => this.applier.addLayer(makeSide(m, over)),
       item: (kind, id) => this.applier.apply(kind, id),
       adjust: over => this.addAdjustment(over),
-      importFiles: () => $('#file').click(),
+      importFiles: () => this.pickFiles(),
     });
   }
 
@@ -705,6 +761,13 @@ class App {
 
   // Arquivos
 
+  /** Escolhe arquivos. Para usar os originais sem copiar, é preciso guardar de onde cada um veio. */
+  private pickFiles() {
+    if (!usesOriginals() || !canUseOriginals()) { $('#file').click(); return; }
+    const pick = (window as unknown as { showOpenFilePicker(o: object): Promise<FileSystemFileHandle[]> }).showOpenFilePicker({ multiple: true, id: 'importar' });
+    void pick.then(async list => this.importFiles(await Promise.all(list.map(fromHandle)))).catch((e: unknown) => { if (!wasCancelled(e)) { console.error(e); toast(messageOf(e)); } });
+  }
+
   private async importFiles(files: File[]) {
     await this.ready;
     const attempt = async (file: File, bring: (f: File) => Promise<void>) => {
@@ -843,7 +906,10 @@ class App {
       { id: 'fit', label: 'Ver o projeto inteiro', keys: ['shift+z'], enabled: hasClips, run: () => this.timeline.fit() },
       { id: 'performance', label: 'Desempenho', icon: 'speed', run: () => openPerformanceDialog(this.tuning, this.lib, this.store.project) },
       { id: 'proxy', label: 'Usar ou não as cópias leves', run: () => this.tuning.set({ useProxies: !this.tuning.settings.useProxies }) },
-      { id: 'import', label: 'Importar', icon: 'folder', keys: ['mod+i'], run: () => $('#file').click() },
+      { id: 'import', label: 'Importar', icon: 'folder', keys: ['mod+i'], run: () => this.pickFiles() },
+      { id: 'space', label: 'Espaço e segurança', icon: 'disk', run: () => this.openSpace() },
+      { id: 'versions', label: 'Versões anteriores', icon: 'undo', enabled: () => !!this.current, run: () => { const { current } = this; if (current) void this.autosave().then(() => openVersionsDialog(current, tr(this.store.project.name), at => this.goBack(current, at))); } },
+      { id: 'find-media', label: 'Procurar mídias numa pasta', icon: 'folder', enabled: () => this.missing.length > 0, run: () => void this.searchFolder() },
       { id: 'cloud', label: 'Trazer da nuvem', icon: 'cloud', run: () => openCloudDialog(files => this.importFiles(files)).catch((e: unknown) => toast(messageOf(e))) },
       { id: 'credits', label: 'Copiar créditos das músicas', enabled: () => creditsOf(this.store.project).length > 0, run: () => copyCredits(this.store.project) },
       { id: 'update', label: 'Procurar atualizações', run: () => this.updateBar.lookNow() },
@@ -887,6 +953,7 @@ class App {
     $('#stage .strip-head .group').append(this.guides.select);
     this.mountFields();
     this.mountFileDrop();
+    this.freeKeyboard();
   }
 
   /** Troca o idioma na hora, sem recarregar nem perder o que está aberto. */
@@ -920,6 +987,15 @@ class App {
     zoom.oninput = () => this.timeline.setZoom(4 * 150 ** (+zoom.value / 100));
   }
 
+  /** Clicar na linha do tempo ou no vídeo solta o campo de texto: senão Delete e os atalhos cairiam nele. */
+  private freeKeyboard() {
+    addEventListener('pointerdown', e => {
+      const { activeElement: field } = document, target = e.target as Element;
+      if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) && target.closest('#timeline, #view') && !target.closest('input, textarea, select')) field.blur();
+    }, true);
+    $('#name').addEventListener('keydown', e => { if (e.key === 'Enter') (e.target as HTMLElement).blur(); });
+  }
+
   private mountFileDrop() {
     const input = $<HTMLInputElement>('#file');
     input.onchange = () => { void this.importFiles([...input.files!]); input.value = ''; };
@@ -927,7 +1003,10 @@ class App {
     addEventListener('drop', e => {
       if (!e.dataTransfer?.files.length) return;
       e.preventDefault();
-      void this.importFiles([...e.dataTransfer.files]);
+      const files = [...e.dataTransfer.files], items = usesOriginals() ? [...e.dataTransfer.items].filter(i => i.kind === 'file') : [];
+      // Precisa ser pedido agora: depois deste evento o navegador esquece de onde veio.
+      const handles = items.map(i => (i as unknown as { getAsFileSystemHandle?(): Promise<FileSystemHandle | null> }).getAsFileSystemHandle?.() ?? null);
+      void Promise.all(handles.map(async (x, i) => { const handle = await x?.catch?.(() => null); return handle?.kind === 'file' ? fromHandle(handle as FileSystemFileHandle) : files[i]; })).then(from => this.importFiles(from.length === files.length ? from : files));
     });
   }
 }

@@ -33,6 +33,8 @@ const BANKS: [Bank, string][] = [['songs', 'Músicas'], ['sounds', 'Efeitos sono
 interface Hooks {
   project(): Project;
   addMedia(m: Media): void;
+  /** Procura mídias que mudaram de lugar, ou pede de novo o acesso a elas. */
+  findLost(): void;
   apply(kind: ItemKind, id: string): void;
   addSample(id: string): void;
   addSong(song: Song, file: Blob): Promise<void>;
@@ -71,7 +73,7 @@ export class LibraryPanel {
     if (this.shelf === 'shorts') this.hooks.shorts.refresh();
     if (this.shelf === 'channel') this.hooks.channel.refresh();
     if (this.shelf === 'audio') this.hooks.audio.refresh();
-    if (this.shelf === 'media') $('#media')?.replaceChildren(...mediaCards(this.hooks.project(), this.lib, m => this.hooks.addMedia(m)));
+    if (this.shelf === 'media') $('#media')?.replaceChildren(...mediaCards(this.hooks.project(), this.lib, m => this.hooks.addMedia(m), () => this.hooks.findLost()));
   }
 
   private shelves: Record<Shelf, () => Node[]> = {

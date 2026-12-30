@@ -133,9 +133,9 @@ export function inspect(path) {
 
 // Servidores de teste não têm placa de vídeo: o WebGL roda por software. O Mac resolve isso sozinho, com o Metal.
 export const SOFTWARE_GPU = process.platform === 'darwin' ? [] : ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'];
-/** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra. */
-export const launchApp = () => _electron.launch({
-  args: [ROOT, '--lang=pt-BR', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'flipcut-'))}`, ...SOFTWARE_GPU], cwd: ROOT });
+/** Abre o app com um perfil vazio, para o projeto salvo de uma rodada não aparecer na outra; `data` reabre um perfil. */
+export const launchApp = ({ data = mkdtempSync(join(tmpdir(), 'flipcut-')) } = {}) => _electron.launch({
+  args: [ROOT, '--lang=pt-BR', `--user-data-dir=${data}`, ...SOFTWARE_GPU], cwd: ROOT });
 
 /** O programa abre na tela inicial: daqui em diante os testes caem direto na edição. */
 export async function skipHome(page) {

@@ -22,14 +22,27 @@ jobs:
     permissions:
       contents: write
       actions: read # baixar os instaladores montados acima
+      id-token: write # atestado de origem: prova que o arquivo saiu daqui
+      attestations: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - run: |
           set -euo pipefail
           for n in windows mac linux; do gh run download ${{ github.run_id }} -n "FlipCut-$n" -D arquivos; done
           versao=$(basename arquivos/FlipCut-*-win-x64.exe | sed -E 's/^FlipCut-([0-9]+\.[0-9]+\.[0-9]+)-win-x64\.exe$/\1/')
           [[ "$versao" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          find arquivos -type f -exec sha256sum {} +
-          gh release create "v$versao" $(find arquivos -type f) --target ${{ github.sha }} --title "FlipCut $versao" --generate-notes
+          # O rótulo tem de ser o mesmo do código: senão as notas falariam de outra versão.
+          [ "$versao" = "$(node -p "require('./package.json').version")" ]
+          node scripts/audit.mjs RELATORIO-DE-SEGURANCA.md arquivos
+          node scripts/audit.mjs --notas notas.md
+          cat RELATORIO-DE-SEGURANCA.md
+          echo "VERSAO=$versao" >> "$GITHUB_ENV"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: 'arquivos/**/FlipCut-*'
+      - run: gh release create "v$VERSAO" $(find arquivos -type f) RELATORIO-DE-SEGURANCA.md --target ${{ github.sha }} --title "FlipCut $VERSAO" --notes-file notas.md

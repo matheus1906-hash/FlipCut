@@ -2,6 +2,7 @@
 import type { Media, Project } from '../core/types';
 import { mediaOrNull } from '../core/validate';
 import * as storage from './storage';
+import { mediaInVersions } from './versions';
 
 export interface Asset { media: Media; tags: string[]; /** De onde vem o direito de usar. Vazio: não anotado. */ license: string; added: number }
 const KEY = 'assets';
@@ -24,6 +25,7 @@ export const editAsset = (id: string, over: Partial<Pick<Asset, 'tags' | 'licens
 export const dropAsset = (id: string) => inOrder(async () => {
   await storage.put('state', KEY, (await assets()).filter(a => a.media.id !== id));
   for (const key of await storage.keys('projects')) if ((await storage.get<Project>('projects', String(key)))?.media.some(m => m.id === id)) return;
+  if ((await mediaInVersions()).has(id)) return;
   for (const store of ['files', 'levels', 'proxies'] as const) await storage.remove(store, id);
 });
 

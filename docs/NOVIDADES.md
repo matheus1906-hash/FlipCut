@@ -1,5 +1,27 @@
 # Novidades
 
+## 0.19.0: projetos leves e seguros
+
+- **Versões anteriores.** O programa guarda uma cópia da edição a cada 10 minutos de trabalho. Volte a qualquer uma pelo menu do projeto ou em **Buscar comando › Versões anteriores**. O estado de agora também fica guardado, então dá para mudar de ideia.
+- **Recuperação após queda.** Se o programa ou o computador parar no meio, a tela inicial avisa e mostra de que horas é a edição recuperada.
+- **Projeto antigo atualizado com cópia.** Quando um projeto de outra versão do FlipCut precisa ser adaptado, o original fica guardado antes.
+- **Espaço e segurança,** na tela inicial: quanto cada projeto ocupa e o que dá para apagar sem perder nada.
+- **Usar os arquivos onde estão, sem copiar.** Opcional, para as próximas mídias. O projeto guarda só o caminho.
+- **Mídia que mudou de lugar.** Escolha uma pasta e o programa procura todas de uma vez, inclusive nas subpastas e com outro nome.
+- **Cópia de segurança** de todos os projetos para um disco externo ou para a pasta da sua nuvem.
+- **O que mudou** aparece no aviso de versão nova, antes de baixar.
+- **Relatório de segurança** em cada versão publicada: falhas conhecidas, licenças das bibliotecas e o SHA-256 de cada instalador.
+- **Corrigido:** depois de digitar num campo, clicar na linha do tempo não soltava o teclado, e Delete não apagava o clipe.
+
+Limites: uma versão guarda a edição, e não outra cópia dos vídeos. O arquivo renomeado só é reconhecido se tiver mais de 100 kB e se nenhum outro da pasta tiver o mesmo tamanho. Os instaladores continuam sem assinatura paga.
+
+### Como testar
+
+1. Abra um projeto, mude algo, e em **Buscar comando** digite **Versões anteriores**.
+2. Na tela inicial, clique em **Espaço e segurança** e confira o tamanho de cada projeto.
+3. Marque **Usar os arquivos onde estão**, importe um vídeo, feche o programa, mova o vídeo de pasta e abra o projeto. Clique em **Procurar mídias numa pasta**.
+4. Em **Cópia de segurança**, copie tudo para um pen drive e abra um dos arquivos em **Abrir arquivo**.
+
 ## 0.18.0: vários vídeos de uma vez
 
 Fica em **Preparar vários vídeos**, na tela inicial, ou em **Canal › Entrada e lote**.

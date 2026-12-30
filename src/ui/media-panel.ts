@@ -1,4 +1,5 @@
 import type { Media, Project } from '../core/types';
+import { locked } from '../engine/media-files';
 import type { Library } from '../engine/library';
 import type { ProxyState } from '../engine/proxies';
 import { tr } from '../i18n';
@@ -13,7 +14,7 @@ function proxyLabel(state: ProxyState | undefined) {
   return state.status === 'working' ? `${Math.round(state.progress * 100)}%` : state.status === 'ready' ? 'Proxy' : '…';
 }
 
-export function mediaCards(p: Project, lib: Library, onPick: (m: Media) => void): Node[] {
+export function mediaCards(p: Project, lib: Library, onPick: (m: Media) => void, findLost: () => void): Node[] {
   const card = (m: Media) => {
     const missing = !lib.files.has(m.id);
     const thumb = h('span', { className: 'thumb' }, m.thumb ? '' : tr(KINDS[m.kind]));
@@ -28,7 +29,9 @@ export function mediaCards(p: Project, lib: Library, onPick: (m: Media) => void)
     }, thumb, h('span', { className: 'label' }, missing ? tr('Ausente: {name}', { name: m.name }) : m.name));
   };
   const busy = lib.converting && h('div', { className: 'converting' }, h('span', {}, tr('Preparando {name} para edição…', { name: lib.converting.name })), h('progress', { value: lib.converting.progress, max: 1 }));
-  return [...(busy ? [busy] : []), ...p.media.length ? p.media.map(card) : [h('div', { className: 'empty' },
+  const gone = p.media.filter(m => !lib.files.has(m.id)), lost = gone.length, shut = gone.some(m => locked.has(m.id));
+  const find = lost > 0 && h('div', { className: 'find-lost', role: 'status' }, h('span', {}, tr(shut ? 'O programa precisa da sua permissão para ler os arquivos onde eles estão.' : 'Mídias que mudaram de lugar: {n}.', { n: lost })), h('button', { 'data-find-lost': '', onclick: findLost }, tr(shut ? 'Liberar o acesso' : 'Procurar mídias numa pasta')));
+  return [...(busy ? [busy] : []), ...(find ? [find] : []), ...p.media.length ? p.media.map(card) : [h('div', { className: 'empty' },
     h('p', {}, tr('Arraste vídeos, fotos e músicas para cá.')),
     h('p', {}, tr('Também aceita vídeo de câmera (.mxf, ProRes, DNx, CineForm), modelos 3D (.glb, .fbx, .obj, .stl, .ply, .bvh), legendas (.srt), LUTs (.cube), plugins (.fs, .glsl) e projetos (.flipcut). Nada sai do seu computador.')))]];
 }

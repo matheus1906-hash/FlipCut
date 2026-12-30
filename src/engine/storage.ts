@@ -1,10 +1,10 @@
 // Tudo fica no IndexedDB deste computador: nada é enviado para servidor nenhum.
-const STORES = ['files', 'levels', 'state', 'proxies', 'projects'] as const;
+const STORES = ['files', 'levels', 'state', 'proxies', 'projects', 'versions'] as const;
 type StoreName = (typeof STORES)[number];
 
 let opening: Promise<IDBDatabase> | null = null;
 const open = () => opening ??= new Promise((ok, fail) => {
-  const r = indexedDB.open('flipcut-2', 3);
+  const r = indexedDB.open('flipcut-2', 4);
   r.onupgradeneeded = () => { for (const s of STORES) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); };
   r.onsuccess = () => ok(r.result);
   r.onerror = () => fail(r.error);

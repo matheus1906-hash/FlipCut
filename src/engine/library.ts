@@ -5,6 +5,7 @@ import { LEVELS_PER_SECOND } from '../core/silence';
 import type { Media, Project } from '../core/types';
 import { closedFormat, convertCamera } from './camera';
 import { openInput } from './input';
+import { keepFile, readFile } from './media-files';
 import { Proxies } from './proxies';
 import * as storage from './storage';
 
@@ -35,7 +36,7 @@ export class Library {
     const missing: Media[] = [];
     for (const m of p.media) {
       if (this.files.has(m.id)) continue;
-      const file = await storage.get<Blob>('files', m.id);
+      const file = await readFile(m.id);
       if (!file) { missing.push(m); continue; }
       try { await this.open(m, file); } catch (e) { console.error(e); missing.push(m); }
     }
@@ -50,7 +51,7 @@ export class Library {
   }
 
   /** Arquivo de uma mídia que não está no projeto aberto. */
-  stored(id: string) { return storage.get<Blob>('files', id); }
+  stored(id: string) { return readFile(id); }
 
   async import(file: File): Promise<Media> {
     const { media, playable } = await this.prepare(file);
@@ -98,7 +99,7 @@ export class Library {
   /** Associa um arquivo a uma mídia que já existe no projeto. */
   async adopt(media: Media, file: Blob) {
     await this.open(media, file);
-    await storage.put('files', media.id, file);
+    await keepFile(media.id, file);
   }
 
   private async open(m: Media, file: Blob) {

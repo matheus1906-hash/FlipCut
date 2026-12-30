@@ -7,10 +7,10 @@ import { makeSide } from '../core/project';
 import { framing, type Framing } from '../core/reframe';
 import { groupWords, type Word } from '../core/speech';
 import type { Media, Project } from '../core/types';
+import { hasFile, keepFile } from './media-files';
 import * as projects from './projects';
 import { watchClip } from './reframe';
 import { Transcriber, readSpeech, type SpeechModel } from './speech';
-import * as storage from './storage';
 import { SubjectFinder } from './subjects';
 
 export interface Recipe { framed: Framed; /** Idioma da fala; null: sem legenda. */ language: string | null; model: SpeechModel; fps: number; terms: Term[] }
@@ -61,6 +61,6 @@ export class CutMaker {
 /** Guarda o projeto e a mídia no programa. Vários cortes da mesma gravação dividem um arquivo só. */
 export async function keepCut(id: string, project: Project, file: Blob, thumb: string) {
   const [media] = project.media;
-  if (!(await storage.keys('files')).includes(media.id)) await storage.put('files', media.id, file);
+  if (!await hasFile(media.id)) await keepFile(media.id, file);
   await projects.save(id, project, thumb);
 }

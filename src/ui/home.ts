@@ -24,6 +24,8 @@ export interface HomeHooks {
   shorts(): void;
   /** Vários vídeos de uma vez, cortes de live e pasta vigiada. */
   batch(): void;
+  space(): void;
+  versions(id: string, name: string): Promise<void>;
   /** Começa um projeto já com este modelo escolhido. */
   template(id: string): void;
   machine(): MachineInfo;
@@ -66,7 +68,7 @@ export class Home {
   async render() {
     let cards: ProjectCard[] = [];
     try { cards = await projects.list(); } catch (e) { console.error(e); toast(messageOf(e)); }
-    this.root.replaceChildren(this.sidebar(), h('div', { className: 'desk-home', role: 'main' }, h('section', { className: 'starts' }, this.hero(cards), this.formats()), this.mine(cards), this.models()));
+    this.root.replaceChildren(this.sidebar(), h('div', { className: 'desk-home', role: 'main' }, ...this.notice(cards), h('section', { className: 'starts' }, this.hero(cards), this.formats()), this.mine(cards), this.models()));
     void this.showSpace();
   }
 
@@ -85,7 +87,16 @@ export class Home {
       h('footer', {}, check('Abrir direto no último projeto', skipsHome(), on => localStorage.setItem(SKIP, on ? '1' : '0')),
         ...isDesktop() ? [check('Avisar quando sair versão nova', looksForUpdates(), setLooksForUpdates)] : [], language,
         h('dl', {}, h('div', {}, h('dt', {}, tr('Este computador')), h('dd', { title: gpu }, tr('{cores} núcleos, {memory} GB', { cores, memory: formatNumber(memoryGB, 0) })), ...gpu ? [h('dd', { title: gpu }, gpu)] : []),
-          h('div', {}, h('dt', {}, tr('Espaço usado pelos projetos')), this.space))));
+          h('div', {}, h('dt', {}, tr('Espaço usado pelos projetos')), this.space, h('button', { 'data-start': 'space', onclick: () => this.hooks.space() }, tr('Espaço e segurança'))))));
+  }
+  /** Projeto que estava aberto quando o programa parou de repente. */
+  recovered: { id: string; name: string; at: number } | null = null;
+  private notice(cards: ProjectCard[]): Node[] {
+    const { recovered: r } = this;
+    if (!r || !cards.some(c => c.id === r.id)) return [];
+    const gone = () => { this.recovered = null; box.remove(); };
+    const box = h('div', { className: 'recovered', role: 'alert' }, h('p', {}, tr('O FlipCut fechou sem avisar. A edição de "{name}" foi recuperada como estava em {time}.', { name: tr(r.name), time: showDate(r.at) })), h('button', { className: 'primary', 'data-recover': '', onclick: () => { gone(); this.hooks.open(r.id); } }, tr('Continuar editando')), h('button', { onclick: gone }, tr('Dispensar')));
+    return [box];
   }
   private space = h('dd');
   private async showSpace() {
@@ -154,6 +165,7 @@ export class Home {
       item('open', 'Abrir', 'open', () => { menu.close(); this.hooks.open(c.id); }),
       item('text', 'Mudar o nome', 'rename', () => { menu.close(); void this.ask(tr(c.name)).then(async name => { if (name) { await projects.rename(c.id, name); this.hooks.renamed(c.id, name); } await this.render(); }).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }); }),
       item('copy', 'Duplicar', 'copy', act(() => projects.duplicate(c.id, tr('{name} (cópia)', { name: tr(c.name) }).slice(0, 80)))),
+      item('undo', 'Versões anteriores', 'versions', () => { menu.close(); void this.hooks.versions(c.id, tr(c.name)).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }); }),
       item('share', 'Compartilhar', 'share', act(() => this.hooks.share(c.id))),
       item('trash', 'Apagar', 'delete', act(async () => {
         if (!confirm(tr('Apagar "{name}"? As cópias das mídias dele também saem do FlipCut. Seus arquivos originais não mudam.', { name: tr(c.name) }))) return;

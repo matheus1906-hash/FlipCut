@@ -84,7 +84,7 @@ Abra a **[página de downloads](https://github.com/matheus1906-hash/FlipCut/rele
 | **Linux** Ubuntu, Debian, Mint | `linux-amd64.deb` |
 | **Linux** outras distribuições | `linux-x86_64.AppImage` |
 
-O programa ainda não tem assinatura digital paga, por isso o Windows e o Mac pedem uma confirmação na primeira vez.
+O programa ainda não tem assinatura digital paga, por isso o Windows e o Mac pedem uma confirmação na primeira vez. O aviso quer dizer "não conheço quem fez", e não "achei um vírus". Para ter certeza de que o arquivo é o original, compare o SHA-256 com o do `RELATORIO-DE-SEGURANCA.md` da mesma versão.
 
 ### Windows
 
@@ -134,6 +134,7 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | **Canal** | Kits com campos (produto, preço, link), achado que não exporta sem conferência, personagens guardados, folha de contato e pasta do dia com vídeo, capa, legenda, textos e JSON por aplicativo |
 | **Voz** | Som pronto para celular em um clique, aviso de som estourado, baixo ou de um lado só, tratamento de voz com comparação, corte de silêncios com limiar, batidas da música, velocidade sem mudar o tom e separação estimada de voz e música |
 | **Lote** | Pasta inteira montada com kit, legenda e enquadramento, aprovação vídeo por vídeo, pasta vigiada, cortes de live com o motivo de cada pista e [linha de comando](docs/LINHA-DE-COMANDO.md) com relatório para o seu publicador |
+| **Segurança do projeto** | Versões anteriores, recuperação após queda, espaço usado por projeto, limpeza segura, mídia usada sem copiar ou achada em outra pasta, e cópia de segurança de tudo |
 | **Shorts** | Montagem em um clique para 9:16, enquadramento que segue rosto, pessoa ou bicho, tela final A/B, capa, repetição sem corte e avisos por aplicativo |
 | **Abertura** | Duas versões lado a lado, avisos medidos do primeiro quadro, exportação das duas e lista para conferir antes de publicar |
 | **Entrega** | Destinos prontos com tamanho e peso previstos, fila com pausa e prioridade, medição de 5 segundos e conferência do arquivo pronto, com SHA-256 opcional |

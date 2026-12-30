@@ -13,9 +13,9 @@ import { CutMaker, keepCut, type CutNote } from '../engine/cuts';
 import type { Ticket } from '../engine/export-queue';
 import { materialOf } from '../engine/exporter';
 import { measureLevels, type Library } from '../engine/library';
+import { hasFile, keepFile } from '../engine/media-files';
 import { load } from '../engine/projects';
 import { SPEECH_MODELS, type SpeechModel } from '../engine/speech';
-import * as storage from '../engine/storage';
 import { Stills, bestFrame, coverFile } from '../engine/stills';
 import { formatNumber, locale, localeTag, tr } from '../i18n';
 import { LANGUAGES } from './caption-dialog';
@@ -238,7 +238,7 @@ export class BatchDesk {
 
   private async keep(r: Row) {
     try {
-      if (!(await storage.keys('files')).includes(r.media.id)) await storage.put('files', r.media.id, r.file);
+      if (!await hasFile(r.media.id)) await keepFile(r.media.id, r.file);
       await keepAsset(r.media, r.tag ? [tr(CUT_TAGS[r.tag].label)] : []);
       this.hooks.changed();
       toast(tr('Guardado na biblioteca, só neste computador.'));
