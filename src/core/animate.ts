@@ -1,14 +1,36 @@
-import type { AnimatedProp, Ease, Keyframe, Side } from './types';
+import type { AnimatedProp, Ease, Handles, Keyframe, Side } from './types';
 
 const SAME_KEY = 1 / 120;
 /** Menor distância entre dois pontos arrastados. */
 const KEY_GAP = 1 / 60;
 
-const EASING: Record<Ease, (k: number) => number> = {
+/** Alças de quem ainda não mexeu nelas: o mesmo desenho do ritmo suave. */
+export const SOFT_HANDLES: Handles = [1 / 3, 0, 2 / 3, 1];
+const bezier = (a: number, b: number, s: number) => 3 * (1 - s) ** 2 * s * a + 3 * (1 - s) * s * s * b + s ** 3;
+/** Curva com alças. O x sempre cresce, porque as alças ficam entre 0 e 1: a busca pela metade acha o ponto certo. */
+export function curveAt([x1, y1, x2, y2]: Handles, k: number): number {
+  let low = 0, high = 1;
+  for (let i = 0; i < 24; i++) { const s = (low + high) / 2; if (bezier(x1, x2, s) < k) low = s; else high = s; }
+  return bezier(y1, y2, (low + high) / 2);
+}
+function bounce(k: number): number {
+  const n = 7.5625, d = 2.75;
+  if (k < 1 / d) return n * k * k;
+  const [shift, base] = k < 2 / d ? [1.5, 0.75] : k < 2.5 / d ? [2.25, 0.9375] : [2.625, 0.984375];
+  return n * (k - shift / d) ** 2 + base;
+}
+const EASING: Record<Exclude<Ease, 'curve'>, (k: number) => number> = {
   linear: k => k,
   smooth: k => k * k * (3 - 2 * k),
   hold: () => 0,
+  in: k => k ** 3,
+  out: k => 1 - (1 - k) ** 3,
+  back: k => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2,
+  bounce,
+  elastic: k => k === 0 || k === 1 ? k : 2 ** (-10 * k) * Math.sin((k * 10 - 0.75) * 2 * Math.PI / 3) + 1,
 };
+/** Quanto do caminho até o próximo ponto já foi feito, com `k` do tempo passado. */
+export const easeAt = ({ ease, curve }: Pick<Keyframe, 'ease' | 'curve'>, k: number) => ease === 'curve' ? curveAt(curve ?? SOFT_HANDLES, k) : EASING[ease](k);
 
 /** Valor da propriedade em `t` segundos após o início do clipe. */
 export const valueAt = (s: Side, prop: AnimatedProp, t: number): number => keyedAt(s.keys[prop], s[prop], t);
@@ -20,7 +42,7 @@ export function keyedAt(keys: Keyframe[] | undefined, still: number, t: number):
   if (next === 0) return keys[0].v;
   if (next < 0) return keys[keys.length - 1].v;
   const [a, b] = [keys[next - 1], keys[next]];
-  return a.v + (b.v - a.v) * EASING[a.ease]((t - a.t) / (b.t - a.t));
+  return a.v + (b.v - a.v) * easeAt(a, (t - a.t) / (b.t - a.t));
 }
 
 export const keyAt = (s: Side, prop: AnimatedProp, t: number): Keyframe | null =>

@@ -25,14 +25,14 @@ try {
   await page.waitForSelector('.clip.scene');
   await step('abre a bancada e adiciona objetos', async () => {
     await page.getByRole('button', { name: 'Abrir a bancada 3D' }).click();
-    await page.waitForSelector('#workshop .solid');
+    await page.waitForSelector('#workshop .solid', { timeout: 60_000 });
     const before = await page.locator('#workshop .solid').count();
     await page.locator('#workshop .bar select').first().selectOption('mesh');
     assert.equal(await page.locator('#workshop .solid').count(), before + 1);
     await keys('Alt+h');
   });
   await step('mover, girar e escalar com medida digitada; cancelar volta', async () => {
-    await canvas.hover();
+    await canvas.hover({ timeout: 60_000 }); // o primeiro desenho, sem placa de vídeo, pode demorar
     await keys('g', 'x', '2', 'Enter');
     assert.equal(await value('Horizontal'), '2.00');
     await keys('g', 'y', '-', '1', '.', '5', 'Enter');

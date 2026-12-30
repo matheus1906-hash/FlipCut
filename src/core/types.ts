@@ -75,10 +75,12 @@ export interface ChromaKey { on: boolean; mode: (typeof KEY_MODES)[number]; colo
 
 export const ANIMATED = ['scale', 'x', 'y', 'rotation', 'tiltX', 'tiltY', 'depth', 'opacity', 'volume'] as const;
 export type AnimatedProp = (typeof ANIMATED)[number];
-export const EASES = ['linear', 'smooth', 'hold'] as const;
+export const EASES = ['linear', 'smooth', 'hold', 'in', 'out', 'back', 'bounce', 'elastic', 'curve'] as const;
 export type Ease = (typeof EASES)[number];
 /** `t` em segundos a partir do início do clipe; pode ficar fora dele após um corte. */
-export interface Keyframe { t: number; v: number; ease: Ease }
+/** Alças entre um ponto e o seguinte, em fração do trecho: x1, y1, x2, y2. O y pode passar de 0 a 1. */
+export type Handles = [number, number, number, number];
+export interface Keyframe { t: number; v: number; ease: Ease; /** Só para o ritmo `curve`. */ curve?: Handles }
 
 export const BLENDS = ['normal', 'multiply', 'screen', 'add', 'overlay', 'softlight', 'hardlight', 'darken', 'lighten', 'dodge', 'burn',
   'linearburn', 'vividlight', 'difference', 'exclusion', 'subtract', 'divide', 'hue', 'saturation', 'color', 'luminosity', 'linearlight', 'pinlight', 'hardmix', 'darkercolor', 'lightercolor', 'dissolve'] as const;

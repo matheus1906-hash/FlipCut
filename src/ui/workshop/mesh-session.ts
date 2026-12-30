@@ -1,6 +1,7 @@
 // Edição de malha: o que está escolhido e as operações sobre isso. Não conhece a tela.
 import * as M from '../../core/mesh';
 import type { Mesh, V3 } from '../../core/mesh';
+import { bridge, outline, slice } from '../../core/mesh-cut';
 
 export type Element = 'point' | 'edge' | 'face';
 
@@ -12,6 +13,12 @@ export class MeshSession {
 
   constructor(public mesh: Mesh) {}
 
+  /** Troca a malha por outra, ao desfazer: a escolha só continua se ainda valer nela. */
+  swap(mesh: Mesh) {
+    this.mesh = mesh;
+    const edges = this.edges.size ? M.edgesOf(mesh) : null;
+    if ([...this.points].some(i => i >= mesh.points.length) || [...this.faces].some(i => i >= mesh.faces.length) || [...this.edges].some(k => !edges!.has(k))) this.clear();
+  }
   /** Pontos que se movem com a escolha atual. */
   chosen(): Set<number> {
     if (this.element === 'point') return this.points;
@@ -95,7 +102,35 @@ export class MeshSession {
     return false;
   }
   inset(width: number, raise = 0) { const f = this.region(); return f.size > 0 && this.set(M.inset(this.mesh, f, width, raise), [...f]); }
-  bevel(width: number) { return this.set(M.bevel(this.mesh, width)); }
+  /** Chanfra as arestas escolhidas; sem escolha, a peça inteira. */
+  bevel(width: number) {
+    const some = this.lines(), before = this.mesh.faces.length, mesh = M.bevel(this.mesh, width, this.empty ? undefined : some);
+    if (mesh === this.mesh) return false;
+    this.element = 'face';
+    return this.set(mesh, Array.from({ length: mesh.faces.length - before }, (_, i) => before + i));
+  }
+  /** Arestas da escolha, em qualquer modo. */
+  private lines(): Set<string> {
+    if (this.element === 'edge') return this.edges;
+    const p = this.chosen();
+    return new Set([...M.edgesOf(this.mesh).keys()].filter(k => M.ends(k).every(i => p.has(i))));
+  }
+  /** Liga dois contornos. Faces escolhidas somem e o contorno delas vira a boca da ponte. */
+  bridge() {
+    const faces = this.region(), rest: Mesh = { points: this.mesh.points, faces: this.mesh.faces.filter((_, i) => !faces.has(i)) }, made = bridge(rest, faces.size ? outline(this.mesh, faces) : this.lines());
+    if (!made) return false;
+    const added = made.faces.length, mesh = M.clean(made.mesh);
+    this.element = 'face';
+    return this.set(mesh, Array.from({ length: added }, (_, i) => mesh.faces.length - added + i));
+  }
+  /** Corta as faces dadas pelo plano e deixa escolhida a linha do corte. */
+  knife(faces: ReadonlySet<number>, at: V3, n: V3) {
+    const { mesh, points } = slice(this.mesh, faces, at, n);
+    if (!points.size) return false;
+    this.mesh = mesh; this.element = 'edge';
+    this.take(points);
+    return true;
+  }
   subdivide(smooth: boolean) { return this.set(M.subdivide(this.mesh, smooth)); }
   cut(at = 0.5) {
     const edge = this.element === 'edge' ? [...this.edges][0] : undefined;

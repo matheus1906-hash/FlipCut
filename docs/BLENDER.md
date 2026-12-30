@@ -34,7 +34,7 @@ O que torna o Blender forte não é a quantidade, e sim três ideias: **nada est
 | --- | --- | --- | --- |
 | Mover, girar, escalar | G, R, S; eixos X, Y, Z; medida digitada; encaixe; alça na tela | O mesmo | Igual no essencial |
 | Escolha na malha | Pontos, arestas, faces, ligados, anel, crescer, inverter, retângulo | Também por semelhança, por laço e por atributo | Parcial |
-| Edição de malha | Puxar, encolher para dentro, corte em anel, chanfro, dividir, tampar, juntar, soldar, alisar, copiar, virar | 171 comandos | Parcial |
+| Edição de malha | Puxar, encolher para dentro, corte em anel, chanfro por aresta, faca, ponte, dividir, tampar, juntar, soldar, alisar, copiar, virar | 171 comandos | Parcial |
 | Edição suave | Alcance ajustável | Mais formatos de curva | Parcial |
 | Modificadores | 32, em pilha, com ordem, ligar e desligar e keyframes | 83 | Parcial |
 | Regras entre objetos | 11 | 29 | Parcial |
@@ -47,7 +47,7 @@ O que torna o Blender forte não é a quantidade, e sim três ideias: **nada est
 | Ambiente | Cor, céu com sol e foto de 360° | O mesmo, mais volumes | Quase igual |
 | Física | Corpos, pano, corpo macio, ímãs, vento e gravidade | Também fluidos e fogo simulados | Parcial |
 | Pelos e grama | Modificador com quantidade, comprimento e queda | Penteado à mão | Parcial |
-| Animação | Keyframes em posição, giro, escala, câmera e modificadores, com três ritmos | Editor de curvas completo | Parcial |
+| Animação | Keyframes em posição, giro, escala, câmera e modificadores, com gráfico de curvas, alças e nove ritmos | Camadas de animação e edição de vários pontos juntos | Parcial |
 | Troca de arquivos | Abre GLB, FBX, OBJ, STL e PLY; salva GLB | Também USD e Alembic | Parcial |
 
 ## O que o FlipCut faz melhor para vídeo
@@ -63,9 +63,8 @@ O que torna o Blender forte não é a quantidade, e sim três ideias: **nada est
 
 | Falta | Por que importa | Dificuldade |
 | --- | --- | --- |
-| Editor de curvas de animação no 3D | Ajustar o ritmo fino entre dois keyframes | Média |
-| Faca, ponte entre anéis, rasgar, deslizar aresta | Modelagem livre mais rápida | Média |
-| Chanfro só nas arestas escolhidas | Hoje o chanfro vale para a peça inteira | Média |
+| Rasgar, deslizar aresta, faca que termina no meio da face | Modelagem livre mais rápida | Média |
+| Chanfro arredondado, com vários degraus | Bordas suaves sem subdividir a peça | Média |
 | Fotos como textura com recorte ajustável (UV) | Rótulos e embalagens | Média |
 | Materiais por nós | Combinar texturas à vontade | Grande |
 | Vários materiais na mesma peça | Peças complexas em um só objeto | Média |
@@ -87,12 +86,11 @@ O que torna o Blender forte não é a quantidade, e sim três ideias: **nada est
 
 ## Ordem proposta
 
-1. Curvas de animação no 3D, chanfro por aresta, faca e ponte
-2. Fotos como textura com recorte e vários materiais por peça
-3. Reflexos entre objetos e simulação fora da tela
-4. Esqueleto com pesos automáticos
-5. Materiais por nós
-6. Escultura simples
+1. Fotos como textura com recorte e vários materiais por peça
+2. Reflexos entre objetos e simulação fora da tela
+3. Esqueleto com pesos automáticos
+4. Materiais por nós
+5. Escultura simples
 
 A ordem segue o que mais aparece em vídeo, não o que é mais fácil.
 
@@ -105,6 +103,7 @@ A ordem segue o que mais aparece em vídeo, não o que é mais fácil.
 | 1, 2, 3 | Pontos, arestas, faces |
 | E, I, Ctrl+R, Ctrl+B | Puxar, encolher, cortar em anel, chanfrar |
 | F, M, X | Criar face, juntar, apagar |
+| K | Faca |
 | Shift+D | Copiar e mover |
 | I, com o objeto escolhido | Gravar keyframe |
 | Ctrl+P, Alt+P | Ligar ao pai e soltar |

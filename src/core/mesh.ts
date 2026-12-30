@@ -199,37 +199,54 @@ function inward(m: Mesh, face: number[], i: number, n: V3, width: number): V3 {
   const [u, v] = [cross(n, a), cross(n, b)], k = 1 + dot(u, v);
   return add(p, mul(add(u, v), width / Math.max(0.15, k)));
 }
-/** Chanfra todas as arestas e cantos. Pede uma malha fechada; bordas abertas ficam como estão. */
-export function bevel(m: Mesh, width: number): Mesh {
-  const edges = edgesOf(m), points: V3[] = [], faces: number[][] = [], corner = new Map<string, number>();
-  const longest = Math.min(...[...edges.keys()].map(k => { const [a, b] = ends(k); return size(sub(m.points[a], m.points[b])); })) / 2, w = Math.min(width, longest * 0.98);
-  m.faces.forEach((face, f) => {
-    const n = faceNormal(m, face);
-    faces.push(face.map((p, i) => { const id = points.push(inward(m, face, i, n, w)) - 1; corner.set(`${f}:${p}`, id); return id; }));
+/** Chanfra as arestas escolhidas, ou todas. Bordas abertas ficam como estão. */
+export function bevel(m: Mesh, width: number, chosen?: ReadonlySet<string>): Mesh {
+  const edges = edgesOf(m), length = (k: string) => { const [a, b] = ends(k); return size(sub(m.points[a], m.points[b])); };
+  const cut = new Set([...edges].flatMap(([k, faces]) => faces.length === 2 && (!chosen || chosen.has(k)) ? [k] : []));
+  if (!cut.size) return m;
+  const touched = new Set([...cut].flatMap(ends)), near = [...edges.keys()].filter(k => ends(k).some(p => touched.has(p)));
+  const limit = near.reduce((least, k) => Math.min(least, length(k)), Infinity) * 0.49, w = Math.min(width, limit);
+  const points = [...m.points], faces: number[][] = [], slid = new Map<string, number>(), corners = new Map<string, number[]>();
+  /** Ponto que anda pela aresta não escolhida; as duas faces dela usam o mesmo. */
+  const slide = (p: number, to: number, angle: number) => {
+    const key = `${p}>${to}`; let i = slid.get(key);
+    if (i === undefined) { i = points.push(add(m.points[p], mul(unit(sub(m.points[to], m.points[p])), Math.min(w / Math.max(0.15, Math.sin(angle)), length(edgeKey(p, to)) * 0.49)))) - 1; slid.set(key, i); }
+    return i;
+  };
+  const turns = m.faces.map(face => face.map((p, i) => { const before = face[(i + face.length - 1) % face.length], after = face[(i + 1) % face.length]; return { p, before, after, a: cut.has(edgeKey(before, p)), b: cut.has(edgeKey(p, after)) }; }));
+  // Primeiro as faces encostadas numa aresta escolhida: são elas que decidem onde ficam os pontos novos.
+  turns.forEach((turn, f) => turn.forEach(({ p, before, after, a, b }, i) => {
+    if (a && b) corners.set(`${f}:${p}`, [points.push(inward(m, m.faces[f], i, faceNormal(m, m.faces[f]), w)) - 1]);
+    else if (a || b) corners.set(`${f}:${p}`, [slide(p, a ? after : before, cornerAngle(m, m.faces[f], i))]);
+  }));
+  turns.forEach((turn, f) => {
+    for (const { p, before, after, a, b } of turn) if (!a && !b) { const l = slid.get(`${p}>${before}`), r = slid.get(`${p}>${after}`); corners.set(`${f}:${p}`, l === undefined && r === undefined ? [p] : [l ?? p, r ?? p]); }
+    faces.push(turn.flatMap(({ p }) => corners.get(`${f}:${p}`)!));
   });
-  for (const [key, list] of edges) if (list.length === 2) {
-    const [a, b] = ends(key), [f, g] = loop(m.faces[list[0]]).some(([x, y]) => x === a && y === b) ? list : [list[1], list[0]];
-    faces.push([corner.get(`${f}:${b}`)!, corner.get(`${f}:${a}`)!, corner.get(`${g}:${a}`)!, corner.get(`${g}:${b}`)!]);
+  const corner = (f: number, p: number) => corners.get(`${f}:${p}`)![0];
+  for (const key of cut) {
+    const [a, b] = ends(key), [f, g] = loop(m.faces[edges.get(key)![0]]).some(([x, y]) => x === a && y === b) ? edges.get(key)! : [...edges.get(key)!].reverse();
+    faces.push([corner(f, b), corner(f, a), corner(g, a), corner(g, b)]);
   }
-  for (const ring of rings(m, edges)) if (ring.faces.length > 2) faces.push(ring.faces.map(f => corner.get(`${f}:${ring.point}`)!));
-  return { points, faces };
+  for (const { point, faces: ring } of fans(m, edges, touched)) {
+    const around = ring.flatMap(f => [...corners.get(`${f}:${point}`)!].reverse()), cap = around.filter((v, i) => v !== around[(i + 1) % around.length]);
+    if (new Set(cap).size > 2) faces.push(cap);
+  }
+  return clean({ points, faces });
 }
-/** Faces em volta de cada ponto, em ordem; só os pontos cercados por completo. */
-function rings(m: Mesh, edges: Map<string, number[]>): { point: number; faces: number[] }[] {
-  const around: number[][] = m.points.map(() => []), out: { point: number; faces: number[] }[] = [];
-  m.faces.forEach((f, i) => f.forEach(p => around[p].push(i)));
-  around.forEach((list, point) => {
-    if (list.length < 3) return;
-    const order = [list[0]];
-    for (let f = list[0]; ;) {
-      const face = m.faces[f], i = face.indexOf(point), next = edges.get(edgeKey(point, face[(i + face.length - 1) % face.length]))!.find(g => g !== f);
-      if (next === undefined || order.length > list.length) return;
-      if (next === list[0]) break;
-      order.push(next);
-      f = next;
-    }
+/** Faces em volta de cada ponto, em ordem; numa borda, de uma ponta à outra. */
+function fans(m: Mesh, edges: Map<string, number[]>, only: ReadonlySet<number>): { point: number; faces: number[] }[] {
+  const around = new Map<number, number[]>(), out: { point: number; faces: number[] }[] = [];
+  m.faces.forEach((f, i) => { for (const p of f) if (only.has(p)) around.set(p, [...around.get(p) ?? [], i]); });
+  for (const [point, list] of around) {
+    const next = (f: number, way: 1 | -1) => { const face = m.faces[f], i = face.indexOf(point), pair = edges.get(edgeKey(point, face[(i + face.length + way) % face.length]))!; return pair.length === 2 ? pair.find(g => g !== f) : undefined; };
+    let first = list[0], open = false;
+    for (let f: number | undefined = first, n = 0; n <= list.length; n++) { f = next(f!, 1); if (f === undefined) { open = true; break; } if (f === list[0]) break; first = f; }
+    if (!open) first = list[0];
+    const order = [first];
+    for (let f = next(first, -1); f !== undefined && f !== first && order.length < list.length; f = next(f, -1)) order.push(f);
     if (order.length === list.length) out.push({ point, faces: order });
-  });
+  }
   return out;
 }
 /** Corte em anel: divide a sequência de quadriláteros que passa pela aresta. `at` diz onde, de 0 a 1. */

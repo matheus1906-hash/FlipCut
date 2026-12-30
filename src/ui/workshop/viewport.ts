@@ -4,11 +4,13 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
 import * as M from '../../core/mesh';
 import type { Mesh } from '../../core/mesh';
+import { crossed, type V2 } from '../../core/mesh-cut';
 import { type Scene3D } from '../../core/scene';
 import { drawn } from '../../engine/geometry';
 import type { Frame } from '../../engine/renderer';
 import { curveOf } from '../../engine/rig';
 import type { Stage3D } from '../../engine/stage3d';
+import { tr } from '../../i18n';
 import type { MeshSession } from './mesh-session';
 import { Modal, type Act } from './modal';
 
@@ -28,6 +30,8 @@ export interface ViewHooks {
   /** Fim de uma ação; `keep` falso desfaz. */
   settle: (keep: boolean) => void;
   say: (text: string) => void;
+  /** Corte com a faca: faces, um ponto e a direção do plano, na medida da malha. */
+  cut: (faces: Set<number>, at: M.V3, n: M.V3) => void;
   /** A vista saiu da câmera do vídeo. */
   left: () => void;
 }
@@ -55,6 +59,9 @@ export class Viewport {
   private at = new T.Vector2();
   private down: { x: number; y: number; box: boolean } | null = null;
   private band = document.createElement('div');
+  private blade = document.createElement('div');
+  /** Faca na mão: o começo do traço e se atravessa a peça. */
+  private knife: { from: T.Vector2 | null; through: boolean } | null = null;
   private watcher: ResizeObserver;
 
   constructor(private stage: Stage3D, private hooks: ViewHooks) {
@@ -62,7 +69,8 @@ export class Viewport {
     this.canvas.tabIndex = 0;
     this.root.className = 'view3d';
     this.band.className = 'band'; this.band.hidden = true;
-    this.root.append(this.canvas, this.band);
+    this.blade.className = 'blade'; this.blade.hidden = true;
+    this.root.append(this.canvas, this.band, this.blade);
     this.persp.position.set(5, 3.6, 7);
     this.orbit = new OrbitControls(this.persp, this.canvas);
     this.orbit.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.ROTATE, RIGHT: T.MOUSE.PAN };
@@ -84,7 +92,7 @@ export class Viewport {
   }
 
   dispose() { this.watcher.disconnect(); cancelAnimationFrame(this.asked); this.orbit.dispose(); this.gizmo.dispose(); this.wipe(); this.root.remove(); }
-  get busy() { return !!this.modal; }
+  get busy() { return !!this.modal || !!this.knife; }
 
   /** Redesenha no próximo quadro da tela. */
   ask() { this.asked ||= requestAnimationFrame(() => { this.asked = 0; this.draw(); }); }
@@ -234,7 +242,7 @@ export class Viewport {
 
   /** Começa a mover, girar ou escalar com o ponteiro, sem apertar o botão. */
   run(act: Act) {
-    if (this.modal) return;
+    if (this.busy) return;
     this.eye.updateMatrixWorld();
     if (!this.begin()) return;
     this.modal = new Modal(act, this.start!.pivot, this.eye, this.size, this.at);
@@ -245,6 +253,7 @@ export class Viewport {
   private step() { if (!this.modal) return; const { matrix, label } = this.modal.matrix(this.snap); this.apply(matrix); this.hooks.say(label); }
   /** Tecla durante uma ação. Verdadeiro se foi usada. */
   key(e: KeyboardEvent): boolean {
+    if (this.knife) return this.knifeKey(e);
     if (!this.modal) return false;
     if (e.key === 'Enter' || e.key === ' ') this.finish(true); else if (e.key === 'Escape') this.finish(false); else if (this.modal.key(e)) this.step();
     return true;
@@ -256,12 +265,64 @@ export class Viewport {
     this.hooks.say(''); this.hooks.settle(keep); this.refresh();
   }
 
+  // Faca
+
+  /** Pega a faca: um clique começa o traço e o seguinte corta. */
+  takeKnife() {
+    if (this.busy || !this.hooks.session()) return;
+    this.knife = { from: null, through: false };
+    this.orbit.enabled = false; this.canvas.style.cursor = 'crosshair';
+    this.tellKnife();
+  }
+  dropKnife() {
+    if (!this.knife) return;
+    this.knife = null; this.blade.hidden = true; this.orbit.enabled = true; this.canvas.style.cursor = '';
+    this.hooks.say(''); this.refresh();
+  }
+  private tellKnife() { this.hooks.say(tr(this.knife!.through ? 'Faca: clique no começo e no fim. Atravessa a peça (Z muda). Shift alinha. Esc larga.' : 'Faca: clique no começo e no fim. Só o que está à vista (Z muda). Shift alinha. Esc larga.')); }
+  private knifeKey(e: KeyboardEvent) {
+    if (e.key === 'Escape' || e.key === 'Enter') this.dropKnife(); else if (e.key.toLowerCase() === 'z' && !e.ctrlKey && !e.metaKey) { this.knife!.through = !this.knife!.through; this.tellKnife(); }
+    return true;
+  }
+  /** Fim do traço; com Shift, só em ângulos de 45 graus. */
+  private tip(at: T.Vector2, straight: boolean) {
+    const { from } = this.knife!;
+    if (!straight || !from) return at.clone();
+    const d = at.clone().sub(from), a = Math.round(d.angle() / (Math.PI / 4)) * Math.PI / 4;
+    return from.clone().add(new T.Vector2(Math.cos(a), Math.sin(a)).multiplyScalar(d.length()));
+  }
+  private stroke(to: T.Vector2) {
+    const { from } = this.knife!;
+    this.blade.hidden = !from;
+    if (from) Object.assign(this.blade.style, { left: `${from.x}px`, top: `${from.y}px`, width: `${from.distanceTo(to)}px`, transform: `rotate(${Math.atan2(to.y - from.y, to.x - from.x)}rad)` });
+  }
+  private cutTo(to: T.Vector2) {
+    const session = this.hooks.session(), { from, through } = this.knife!;
+    this.dropKnife();
+    if (!session || !from || from.distanceTo(to) < 4) return;
+    const m = this.space(), { eye } = this, { width, height } = this.size, ray = (p: T.Vector2) => { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(p.x / width * 2 - 1, 1 - p.y / height * 2), eye); return r; };
+    const flat = session.mesh.points.map((p): V2 | null => { const q = this.onScreen(new T.Vector3(...p).applyMatrix4(m)); return q && [q.x, q.y]; }), a = ray(from).ray, b = ray(to).ray, inverse = m.clone().invert();
+    // O plano passa pelos dois pontos da tela e segue para dentro da cena.
+    const [p, q, deep] = [a.at(1, new T.Vector3()), b.at(1, new T.Vector3()), a.at(5, new T.Vector3())].map(v => v.applyMatrix4(inverse)), n = q.sub(p).cross(deep.sub(p));
+    let faces = new Set(crossed(session.mesh, flat, [from.x, from.y], [to.x, to.y]));
+    if (!through) faces = this.seen(session.mesh, m, from, to, faces, ray);
+    this.hooks.cut(faces, [p.x, p.y, p.z], [n.x, n.y, n.z]);
+  }
+  /** Das faces dadas, as que aparecem ao longo do traço, sem nada na frente. */
+  private seen(mesh: Mesh, m: T.Matrix4, from: T.Vector2, to: T.Vector2, faces: Set<number>, ray: (p: T.Vector2) => T.Raycaster) {
+    const { geometry, owner } = drawn(mesh, 0), body = new T.Mesh(geometry.applyMatrix4(m), new T.MeshBasicMaterial({ side: T.DoubleSide })), found = new Set<number>(), steps = Math.min(400, Math.ceil(from.distanceTo(to) / 2));
+    for (let i = 0; i <= steps; i++) { const hit = ray(from.clone().lerp(to, i / steps)).intersectObject(body)[0]; if (hit?.faceIndex != null && faces.has(owner[hit.faceIndex])) found.add(owner[hit.faceIndex]); }
+    geometry.dispose(); body.material.dispose();
+    return found;
+  }
+
   // Ponteiro
 
   private place(e: PointerEvent) { const box = this.canvas.getBoundingClientRect(); return new T.Vector2(e.clientX - box.left, e.clientY - box.top); }
   private press(e: PointerEvent) {
     this.canvas.focus();
     if (this.modal) { e.stopImmediatePropagation(); this.finish(e.button === 0); return; }
+    if (this.knife) { e.stopImmediatePropagation(); if (e.button !== 0) this.dropKnife(); else if (this.knife.from) this.cutTo(this.tip(this.place(e), e.shiftKey)); else this.knife.from = this.place(e); return; }
     if (e.button !== 0 || (this.gizmo.axis && this.gizmo.object)) return;
     this.down = { x: e.clientX, y: e.clientY, box: e.shiftKey };
     if (e.shiftKey) { this.orbit.enabled = false; this.canvas.setPointerCapture(e.pointerId); }
@@ -269,6 +330,7 @@ export class Viewport {
   private hover(e: PointerEvent) {
     this.at.copy(this.place(e));
     if (this.modal) { this.modal.pointer(this.at); this.step(); return; }
+    if (this.knife) { this.stroke(this.tip(this.at, e.shiftKey)); return; }
     if (this.down?.box && Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 4) {
       const box = this.canvas.getBoundingClientRect(), [x, y] = [Math.min(e.clientX, this.down.x) - box.left, Math.min(e.clientY, this.down.y) - box.top];
       this.band.hidden = false;

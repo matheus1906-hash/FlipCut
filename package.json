@@ -1,6 +1,6 @@
 {
   "name": "flipcut",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -19,6 +19,7 @@
     "test:workspaces": "node tests/e2e/workspaces.mjs",
     "shots": "node scripts/build-shots.mjs",
     "video": "node scripts/record.mjs && node scripts/build-video.mjs",
+    "test:modeling": "node tests/e2e/modeling.mjs",
     "test:workshop": "node tests/e2e/workshop.mjs",
     "test:review": "node tests/e2e/review.mjs",
     "test:queue": "node tests/e2e/queue.mjs",

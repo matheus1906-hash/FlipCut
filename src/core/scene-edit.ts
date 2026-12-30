@@ -1,9 +1,9 @@
 // Edição de cenas 3D: keyframes, cópias, exclusão e parentesco. Mexe só nos dados.
 import { keyedAt } from './animate';
 import { CAMERA_KEYS, SOLID_KEYS, makeSolid, needsOf, type Camera, type CameraKey, type Scene3D, type Solid, type SolidKey } from './scene';
-import type { Ease, Keyframe } from './types';
+import type { Ease, Handles, Keyframe } from './types';
 
-const SAME = 1 / 120;
+const SAME = 1 / 120, GAP = 1 / 60;
 type Keyed<K extends string> = { keys: Partial<Record<K, Keyframe[]>> } & Record<K, number>;
 
 function put(list: Keyframe[] | undefined, t: number, v: number): Keyframe[] {
@@ -45,6 +45,12 @@ export const moveMoment = (o: { keys: object; modifiers?: { keys: Keyframe[][] }
 });
 export const dropMoment = (o: { keys: object; modifiers?: { keys: Keyframe[][] }[] }, t: number) => everyList(o, list => list.filter(k => Math.abs(k.t - t) >= SAME));
 export const easeMoment = (o: { keys: object; modifiers?: { keys: Keyframe[][] }[] }, t: number, ease: Ease) => everyList(o, list => list.map(k => Math.abs(k.t - t) < SAME ? { ...k, ease } : k));
+/** Muda um ponto de uma só propriedade; não passa pelos vizinhos. Devolve onde ele ficou. */
+export function shiftKey(list: Keyframe[], i: number, t: number, v: number, end: number): Keyframe[] {
+  const low = i ? list[i - 1].t + GAP : 0, high = i + 1 < list.length ? list[i + 1].t - GAP : end;
+  return list.map((k, n) => n === i ? { ...k, t: low > high ? k.t : Math.min(high, Math.max(low, t)), v } : k);
+}
+export const bendKey = (list: Keyframe[], i: number, curve: Handles): Keyframe[] => list.map((k, n) => n === i ? { ...k, ease: 'curve', curve } : k);
 
 /** Copia objetos, mantendo entre as cópias as ligações que havia entre os originais. */
 export function duplicate(scene: Scene3D, ids: readonly string[], shift = 0): string[] {

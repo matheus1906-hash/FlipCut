@@ -25,7 +25,7 @@ jobs:
         include:
           - { parte: telas, comandos: 'test:e2e test:timeline test:studio test:workspaces' }
           - { parte: novidades, comandos: 'test:projects test:cinema test:workshop test:review test:names test:queue test:shorts test:openings' }
-          - { parte: catálogo, comandos: 'test:catalog test:audio' }
+          - { parte: catálogo, comandos: 'test:catalog test:modeling test:audio' }
           - { parte: app, comandos: 'test:desktop test:captions test:exports' }
     runs-on: ubuntu-24.04
     timeout-minutes: 25

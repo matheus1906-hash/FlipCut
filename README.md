@@ -126,7 +126,7 @@ chmod +x FlipCut-*.AppImage && ./FlipCut-*.AppImage
 | **Legendas** | Automáticas, com destaque palavra a palavra, dicionário de nomes, revisão ao lado do vídeo e desvio de rostos; importa SRT e VTT, exporta SRT, VTT e ASS, gravadas na imagem ou não |
 | **Vídeo em pé** | Molduras do YouTube Shorts, TikTok e Reels mostram o que os botões cobrem, e a legenda já nasce fora dessa área |
 | **Som** | Grupos, envios, abaixar a música quando alguém fala, equalizador livre, movimentos de volume e posição gravados ao vivo |
-| **3D e 4D** | Bancada com edição de malha, 32 modificadores, 11 regras entre objetos, 17 texturas, física de corpos e panos, caminhos e luzes; hipercubo, garrafa de Klein e outras formas de quatro dimensões; modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH; salva GLB |
+| **3D e 4D** | Bancada com edição de malha, faca, ponte e chanfro por aresta, gráfico de curvas, 32 modificadores, 11 regras entre objetos, 17 texturas, física de corpos e panos, caminhos e luzes; hipercubo, garrafa de Klein e outras formas de quatro dimensões; modelos GLB, FBX, OBJ, STL, PLY e movimentos BVH; salva GLB |
 | **Câmeras** | ProRes, DNxHD, DNxHR, CineForm, XAVC, XDCAM e AVC-Intra |
 | **Plugins** | Efeitos ISF (`.fs`) e transições gl-transitions (`.glsl`) |
 | **Nuvem** | Google Drive, OneDrive, Dropbox, MEGA, iCloud, Box e pCloud, sem pedir sua senha |

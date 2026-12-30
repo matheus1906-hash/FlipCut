@@ -3,9 +3,10 @@ import * as T from 'three';
 import { valueSets } from './menus';
 import { clone, type Mesh } from '../../core/mesh';
 import { activeSide, findClip } from '../../core/project';
-import { SOLIDS, isShape, nameOfSolid, solidAt, wouldLoop, type Scene3D, type Solid, type SolidKind } from '../../core/scene';
+import { modifierById } from '../../core/modifiers';
+import { CAMERA_KEYS, SOLIDS, SOLID_KEYS, isShape, nameOfSolid, solidAt, wouldLoop, type Camera, type CameraKey, type Scene3D, type Solid, type SolidKey, type SolidKind } from '../../core/scene';
 import { addSolid, dropMoment, duplicate, easeMoment, keyAll, momentsOf, moveMoment, remove, setKeyed } from '../../core/scene-edit';
-import type { Ease, Side } from '../../core/types';
+import type { Ease, Keyframe, Side } from '../../core/types';
 import type { Library } from '../../engine/library';
 import type { Frame } from '../../engine/renderer';
 import { turnsTogether } from '../../engine/rig';
@@ -15,10 +16,13 @@ import { download, h, messageOf, safeFileName, toast, trackPointer } from '../do
 import type { Fields } from '../fields';
 import { icon, type IconName } from '../icons';
 import { ScenePage } from '../scene-page';
+import { EASE_NAMES, Graph, type Channel } from './graph';
 import { MeshSession, type Element } from './mesh-session';
 import { STAGE_KEY, Viewport, type View } from './viewport';
 
-const EASES: Record<Ease, string> = { linear: 'Constante', smooth: 'Suave', hold: 'Parado até o próximo' };
+/** Nomes das propriedades no gráfico. */
+const SOLID_NAMES: Record<SolidKey, string> = { x: 'Horizontal', y: 'Vertical', z: 'Profundidade', rx: 'Giro para a frente', ry: 'Giro para o lado', rz: 'Inclinação', size: 'Tamanho', sx: 'Largura', sy: 'Altura', sz: 'Fundo' };
+const CAMERA_NAMES: Record<CameraKey, string> = { x: 'Horizontal', y: 'Vertical', z: 'Profundidade', tx: 'Olha para X', ty: 'Olha para Y', tz: 'Olha para Z', roll: 'Inclinação', zoom: 'Zoom', blur: 'Desfoque do fundo', focus: 'Distância do foco (0 = automática)' };
 let current: Workshop | null = null;
 
 /** Abre a bancada no clipe escolhido. */
@@ -47,6 +51,9 @@ class Workshop {
   private session: MeshSession | null = null;
   private t: number;
   private playing = 0;
+  private graph: Graph | null = null;
+  /** Largura do próximo chanfro. */
+  private edge = 0.06;
   private pictures = new Map<string, HTMLImageElement>();
   private onKey = (e: KeyboardEvent) => this.key(e);
   private unwatch: () => void;
@@ -58,7 +65,7 @@ class Workshop {
     this.view = new Viewport(stage, {
       scene: () => this.scene, time: () => this.t, duration: () => this.length, aspect: () => f.store.project.width / f.store.project.height, chosen: () => this.chosen, session: () => this.session, frameOf: id => this.picture(id),
       pick: (id, add) => this.pick(id, add), place: changes => this.place(changes), shape: mesh => this.live(s => { const x = this.main(s); if (x) x.mesh = mesh; }),
-      settle: () => { f.store.commit(); this.render(); }, say: text => { this.status.textContent = text; }, left: () => this.menuBar(),
+      settle: () => { f.store.commit(); this.render(); }, say: text => { this.status.textContent = text; }, left: () => this.menuBar(), cut: (faces, at, n) => this.operate(() => this.session!.knife(faces, at, n), 'O traço não passou por nenhuma face inteira.'),
     });
     const left = h('aside', {}, h('header', { className: 'strip-head' }, h('b', {}, tr('Objetos'))), this.outline), right = h('aside', {}, h('header', { className: 'strip-head' }, h('b', {}, tr('Ajustes'))), this.side);
     this.view.root.append(this.tools, this.status);
@@ -87,7 +94,7 @@ class Workshop {
     current = null;
     this.unwatch();
     removeEventListener('keydown', this.onKey, { capture: true });
-    this.view.dispose(); this.stage.dispose();
+    this.graph?.dispose(); this.view.dispose(); this.stage.dispose();
     this.root.remove();
     document.body.classList.remove('in-workshop');
     this.seek(this.clipStart + this.t);
@@ -99,7 +106,7 @@ class Workshop {
     this.preparing = this.preparing.then(() => this.stage.prepare([this.scene], id => this.lib.files.get(id) ?? null)).then(() => this.view.ask(), e => { console.error(e); toast(messageOf(e)); });
     if (live) { this.view.ask(); return; }
     this.chosen = this.chosen.filter(id => this.scene.solids.some(s => s.id === id));
-    if (this.session) { const x = this.main(); if (!x?.mesh) this.session = null; else if (x.mesh !== this.session.mesh) { this.session.mesh = x.mesh; const max = x.mesh.points.length; if ([...this.session.chosen()].some(i => i >= max)) this.session.clear(); } }
+    if (this.session) { const x = this.main(); if (!x?.mesh) this.session = null; else if (x.mesh !== this.session.mesh) { this.session.swap(x.mesh); } }
     this.render();
   }
 
@@ -144,14 +151,16 @@ class Workshop {
 
   private meshPanel(): Node[] {
     const s = this.session!, { view } = this, op = (label: string, keys: string, run: () => boolean) => h('button', { title: keys, onclick: () => { this.operate(run); view.canvas.focus(); } }, tr(label), h('kbd', {}, keys));
+    const width = h('input', { type: 'range', min: 0.01, max: 0.5, step: 0.01, value: this.edge, 'aria-label': tr('Largura do chanfro') }), wide = h('output', {}, this.edge.toFixed(2));
+    width.oninput = () => { this.edge = +width.value; wide.textContent = this.edge.toFixed(2); };
     const soft = h('input', { type: 'range', min: 0, max: 4, step: 0.05, value: view.soft, 'aria-label': tr('Alcance suave') }), shown = h('output', {}, view.soft.toFixed(2));
     soft.oninput = () => { view.soft = +soft.value; shown.textContent = view.soft.toFixed(2); };
     // Um caminho só tem pontos: as operações de face o desmanchariam.
     if (this.onPath) return [h('p', { className: 'hint' }, tr('Clique para escolher; Shift junta mais; arraste com Shift para pegar vários.')), h('p', {}, tr('{points} pontos', { points: s.mesh.points.length })),
       h('div', { className: 'ops' }, op('Criar ponto', 'E', () => this.pull()), op('Inverter a escolha', 'Ctrl+I', () => { s.invert(); return true; }), h('button', { title: 'X', onclick: () => this.removeChosen() }, tr('Apagar'), h('kbd', {}, 'X')))];
     return [h('p', { className: 'hint' }, tr('Clique para escolher; Shift junta mais; arraste com Shift para pegar vários.')), h('p', {}, tr('{points} pontos, {faces} faces', { points: s.mesh.points.length, faces: s.mesh.faces.length })),
-      h('div', { className: 'field' }, h('span', {}, tr('Alcance suave')), soft, shown),
-      h('div', { className: 'ops' }, op('Puxar', 'E', () => this.pull()), op('Encolher para dentro', 'I', () => s.inset(0.1)), op('Cortar em anel', 'Ctrl+R', () => s.cut()), op('Escolher o anel', 'Alt+R', () => { s.ring(); return true; }), op('Chanfrar tudo', 'Ctrl+B', () => s.bevel(0.06)), op('Subdividir', 'D', () => s.subdivide(false)), op('Dividir arredondando', 'Shift+S', () => s.subdivide(true)),
+      h('div', { className: 'field' }, h('span', {}, tr('Alcance suave')), soft, shown), h('div', { className: 'field' }, h('span', {}, tr('Largura do chanfro')), width, wide),
+      h('div', { className: 'ops' }, op('Puxar', 'E', () => this.pull()), op('Encolher para dentro', 'I', () => s.inset(0.1)), op('Cortar em anel', 'Ctrl+R', () => s.cut()), op('Escolher o anel', 'Alt+R', () => { s.ring(); return true; }), op(s.empty ? 'Chanfrar tudo' : 'Chanfrar a escolha', 'Ctrl+B', () => s.bevel(this.edge)), h('button', { title: 'K', onclick: () => this.takeKnife() }, tr('Faca'), h('kbd', {}, 'K')), op('Ponte entre contornos', 'Shift+E', () => s.bridge()), op('Subdividir', 'D', () => s.subdivide(false)), op('Dividir arredondando', 'Shift+S', () => s.subdivide(true)),
         op('Dividir em triângulos', 'P', () => s.poke()), op('Criar face ou tampar', 'F', () => s.fill()), op('Juntar no centro', 'M', () => s.merge()), op('Alisar', 'L', () => s.relax()), op('Copiar parte', 'Shift+D', () => s.duplicate()), op('Escolher ligados', 'Ctrl+L', () => { s.linked(); return true; }),
         op('Aumentar a escolha', '+', () => { s.grow(true); return true; }), op('Diminuir a escolha', '−', () => { s.grow(false); return true; }), op('Inverter a escolha', 'Ctrl+I', () => { s.invert(); return true; }), op('Virar para o outro lado', 'Alt+N', () => s.flip()), op('Virar tudo para fora', 'Shift+N', () => s.outward()), op('Soldar pontos juntos', 'Alt+M', () => s.weld()), op('Apagar', 'X', () => s.remove()))];
   }
@@ -161,7 +170,7 @@ class Workshop {
     const x = this.main(), owner = x ?? this.scene.camera, d = this.length, line = h('div', { className: 'line' }), head = h('span', { className: 'head' }), clock = h('output', {}, `${this.t.toFixed(2)} s`);
     const edit = (fn: (o: { keys: object; modifiers?: Solid['modifiers'] }) => void) => this.change(s => fn(x ? this.main(s)! : s.camera));
     const show = () => { head.style.left = `${this.t / d * 100}%`; clock.textContent = `${this.t.toFixed(2)} s`; };
-    this.showTime = show;
+    this.showTime = () => { show(); this.graph?.moveHead(); };
     const at = (e: MouseEvent) => { const box = line.getBoundingClientRect(); return Math.round(Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)) * d * 60) / 60; };
     line.onpointerdown = e => { if (e.button !== 0) return; this.go(at(e)); trackPointer(ev => this.go(at(ev)), () => this.arrive()); };
     for (const t of momentsOf(owner)) {
@@ -172,12 +181,32 @@ class Workshop {
       line.append(dot);
     }
     line.append(head);
-    const ease = this.f.select<Ease | ''>('', { '': 'Ritmo', ...EASES } as Record<Ease | '', string>, v => { if (v) edit(o => easeMoment(o, this.t, v)); });
+    const ease = this.f.select<Ease | ''>('', { '': 'Ritmo', ...EASE_NAMES } as Record<Ease | '', string>, v => { if (v && !this.graph?.ease(v)) edit(o => easeMoment(o, this.t, v)); });
     this.strip.replaceChildren(h('button', { className: 'icon', title: tr('Tocar ou pausar'), 'aria-label': tr('Tocar ou pausar'), onclick: () => this.toggle() }, icon(this.playing ? 'pause' : 'play')), clock, line,
-      h('button', { title: tr(x ? 'Grava posição, giro e escala (I)' : 'Grava o enquadramento da câmera'), onclick: () => this.record() }, icon('key'), tr(x ? 'Gravar aqui' : 'Gravar câmera')), ease);
+      h('button', { title: tr(x ? 'Grava posição, giro e escala (I)' : 'Grava o enquadramento da câmera'), onclick: () => this.record() }, icon('key'), tr(x ? 'Gravar aqui' : 'Gravar câmera')), ease, h('button', { 'data-graph': '', 'aria-pressed': !!this.graph, onclick: () => this.toggleGraph() }, tr('Curvas')));
     show();
+    this.graph?.show(this.channels());
   }
   private showTime = () => {};
+  /** Tudo que está animado no objeto, ou na câmera quando nada está escolhido. */
+  private channels(): Channel[] {
+    const x = this.main(), list = (keys: Partial<Record<string, Keyframe[]>>, order: readonly string[], names: Record<string, string>) => order.flatMap(k => keys[k]?.length ? [{ id: k, label: tr(names[k]), keys: keys[k] }] : []);
+    if (!x) return list(this.scene.camera.keys, CAMERA_KEYS, CAMERA_NAMES);
+    return [...list(x.keys, SOLID_KEYS, SOLID_NAMES), ...x.modifiers.flatMap((m, i) => { const type = modifierById(m.type)!; return m.keys.flatMap((keys, n) => keys.length ? [{ id: `${i}:${n}`, label: `${tr(type.label)}: ${tr(type.params[n].label)}`, keys }] : []); })];
+  }
+  private writeKeys(id: string, keys: Keyframe[], done: boolean) {
+    this.live(s => {
+      const x = this.main(s), [i, n] = id.split(':').map(Number);
+      if (id.includes(':')) { if (x?.modifiers[i]) x.modifiers[i].keys[n] = keys; } else (x ?? s.camera as Camera & { keys: object }).keys[id as 'x'] = keys;
+    });
+    if (done) { this.f.store.commit(); this.arrive(); }
+  }
+  private toggleGraph() {
+    if (this.graph) { this.graph.dispose(); this.graph.root.remove(); this.graph = null; }
+    else { this.graph = new Graph({ time: () => this.t, length: () => this.length, seek: (t, done) => { this.go(t); if (done) this.arrive(); }, write: (id, keys, done) => this.writeKeys(id, keys, done) }); this.root.append(this.graph.root); }
+    this.root.classList.toggle('with-graph', !!this.graph);
+    this.moments();
+  }
   private go(t: number) { this.t = t; this.showTime(); this.view.ask(); }
   /** O tempo parou: contornos e valores se atualizam. */
   private arrive() { this.panel(); this.moments(); this.view.refresh(); }
@@ -272,11 +301,12 @@ class Workshop {
     if (!this.view.tool) this.view.tool = 'move';
     this.render();
   }
-  private leaveMesh() { this.session = null; }
+  private leaveMesh() { this.view.dropKnife(); this.session = null; }
   private keepMesh() { const { session } = this; if (session) this.change(s => { const x = this.main(s); if (x) x.mesh = session.mesh; }); }
-  private operate(run: () => boolean) {
+  private takeKnife() { this.view.takeKnife(); this.view.canvas.focus(); }
+  private operate(run: () => boolean, why = 'Escolha antes o que mudar: arestas para cortar em anel, faces para puxar ou encolher.') {
     const s = this.session!, before = s.mesh;
-    if (!run()) { toast(tr('Escolha antes o que mudar: arestas para cortar em anel, faces para puxar ou encolher.')); return; }
+    if (!run()) { toast(tr(why)); return; }
     if (s.mesh !== before) this.keepMesh();
     this.render();
   }
@@ -310,6 +340,7 @@ class Workshop {
     // Nada daqui pode chegar aos atalhos da linha do tempo, que está por baixo.
     e.stopPropagation();
     if (this.view.key(e)) { e.preventDefault(); return; }
+    if (this.graph?.root.contains(target) && /^(arrow.*|delete|x|n|p)$/i.test(e.key) && !e.ctrlKey && !e.metaKey) { this.graph.key(e); return; }
     const mod = e.ctrlKey || e.metaKey, combo = `${mod ? 'ctrl+' : ''}${e.altKey ? 'alt+' : ''}${e.shiftKey ? 'shift+' : ''}${e.code.startsWith('Numpad') ? e.code.toLowerCase() : e.key.toLowerCase()}`, run = this.shortcuts()[combo];
     if (!run) return;
     e.preventDefault();
@@ -324,11 +355,11 @@ class Workshop {
       escape: () => { if (s) this.toggleMesh(); else this.close(); }, arrowleft: () => { this.go(Math.max(0, this.t - 1 / f.store.project.fps)); this.arrive(); }, arrowright: () => { this.go(Math.min(this.length, this.t + 1 / f.store.project.fps)); this.arrive(); },
     };
     if (s && this.onPath) return { ...shared, e: op(() => this.pull()), 'ctrl+i': op(() => { s.invert(); return true; }) };
-    if (s) return { ...shared, 1: element('point'), 2: element('edge'), 3: element('face'), e: op(() => this.pull()), i: op(() => s.inset(0.1)), 'ctrl+r': op(() => s.cut()), 'alt+r': op(() => { s.ring(); return true; }), 'ctrl+b': op(() => s.bevel(0.06)), d: op(() => s.subdivide(false)), 'shift+s': op(() => s.subdivide(true)), p: op(() => s.poke()), f: op(() => s.fill()), m: op(() => s.merge()), l: op(() => s.relax()), 'shift+d': op(() => { const ok = s.duplicate(); if (ok) queueMicrotask(() => view.run('move')); return ok; }), 'ctrl+l': op(() => { s.linked(); return true; }), 'ctrl+i': op(() => { s.invert(); return true; }), 'shift++': op(() => { s.grow(true); return true; }), '+': op(() => { s.grow(true); return true; }), '-': op(() => { s.grow(false); return true; }), 'alt+n': op(() => s.flip()), 'shift+n': op(() => s.outward()), 'alt+m': op(() => s.weld()) };
+    if (s) return { ...shared, 1: element('point'), 2: element('edge'), 3: element('face'), e: op(() => this.pull()), i: op(() => s.inset(0.1)), 'ctrl+r': op(() => s.cut()), 'alt+r': op(() => { s.ring(); return true; }), 'ctrl+b': op(() => s.bevel(this.edge)), k: () => this.takeKnife(), 'shift+e': op(() => s.bridge()), d: op(() => s.subdivide(false)), 'shift+s': op(() => s.subdivide(true)), p: op(() => s.poke()), f: op(() => s.fill()), m: op(() => s.merge()), l: op(() => s.relax()), 'shift+d': op(() => { const ok = s.duplicate(); if (ok) queueMicrotask(() => view.run('move')); return ok; }), 'ctrl+l': op(() => { s.linked(); return true; }), 'ctrl+i': op(() => { s.invert(); return true; }), 'shift++': op(() => { s.grow(true); return true; }), '+': op(() => { s.grow(true); return true; }), '-': op(() => { s.grow(false); return true; }), 'alt+n': op(() => s.flip()), 'shift+n': op(() => s.outward()), 'alt+m': op(() => s.weld()) };
     return { ...shared, 'shift+d': () => { let ids: string[] = []; this.change(x => { ids = duplicate(x, this.chosen); }); this.chosen = ids; this.render(); view.run('move'); }, i: () => this.record(), h: () => this.change(x => { for (const o of x.solids) if (this.chosen.includes(o.id)) o.hidden = true; }), 'alt+h': () => this.change(x => { for (const o of x.solids) o.hidden = false; }), 'ctrl+p': () => this.parent(), 'alt+p': () => this.attach(this.chosen, ''), 'alt+g': () => this.clear('g'), 'alt+r': () => this.clear('r'), 'alt+s': () => this.clear('s') };
   }
   private help() {
-    const rows: [string, string][] = [['G / R / S', 'Mover, girar e escalar com o ponteiro'], ['X / Y / Z', 'Durante a ação, prende no eixo; com Shift, solta só ele'], ['0–9', 'Durante a ação, digita a medida exata'], ['Tab', 'Entra e sai da edição da forma'], ['1 / 2 / 3', 'Pontos, arestas e faces'], ['E / I', 'Puxar e encolher para dentro (na forma)'], ['Ctrl+R / Ctrl+B', 'Cortar em anel e chanfrar'], ['Shift+D', 'Copiar e já mover'], ['I', 'Gravar keyframe (no objeto)'], ['Ctrl+P / Alt+P', 'Acompanhar outro objeto e soltar'], ['Alt+G / Alt+R / Alt+S', 'Zerar posição, giro e escala'], ['H / Alt+H', 'Esconder e mostrar tudo'], ['Num 1 / 3 / 7 / 5 / 0', 'Frente, lado, cima, sem perspectiva e câmera'], ['Z', 'Troca a aparência: final, forma ou aramado'], ['.', 'Aproxima do escolhido'], ['A / X', 'Escolher tudo e apagar']];
+    const rows: [string, string][] = [['G / R / S', 'Mover, girar e escalar com o ponteiro'], ['X / Y / Z', 'Durante a ação, prende no eixo; com Shift, solta só ele'], ['0–9', 'Durante a ação, digita a medida exata'], ['Tab', 'Entra e sai da edição da forma'], ['1 / 2 / 3', 'Pontos, arestas e faces'], ['E / I', 'Puxar e encolher para dentro (na forma)'], ['Ctrl+R / Ctrl+B', 'Cortar em anel e chanfrar'], ['K', 'Faca: um clique no começo do traço e outro no fim'], ['Shift+E', 'Ponte entre dois contornos ou duas faces'], ['N / P', 'No gráfico, ponto seguinte e anterior; setas movem'], ['Shift+D', 'Copiar e já mover'], ['I', 'Gravar keyframe (no objeto)'], ['Ctrl+P / Alt+P', 'Acompanhar outro objeto e soltar'], ['Alt+G / Alt+R / Alt+S', 'Zerar posição, giro e escala'], ['H / Alt+H', 'Esconder e mostrar tudo'], ['Num 1 / 3 / 7 / 5 / 0', 'Frente, lado, cima, sem perspectiva e câmera'], ['Z', 'Troca a aparência: final, forma ou aramado'], ['.', 'Aproxima do escolhido'], ['A / X', 'Escolher tudo e apagar']];
     const box = h('dialog', { className: 'keys3d' }, h('h2', {}, tr('Atalhos da bancada')), h('dl', {}, ...rows.flatMap(([k, v]) => [h('dt', {}, h('kbd', {}, k)), h('dd', {}, tr(v))])), h('button', { className: 'primary', onclick: () => box.close() }, tr('Fechar')));
     box.onclose = () => box.remove();
     document.body.append(box);

@@ -1,5 +1,25 @@
 # Novidades
 
+## 0.15.0: curvas de animação e modelagem fina no 3D
+
+- **Gráfico de curvas.** Na bancada 3D, o botão Curvas mostra tudo que está animado no objeto, nos modificadores ou na câmera. Arraste os pontos para mudar o tempo e o valor, e as alças para mudar o ritmo.
+- **Seis ritmos novos:** começa devagar, termina devagar, passa e volta, quica no fim, elástico e curva à mão.
+- **Faca (K).** Um clique no começo do traço e outro no fim. Corta só o que está à vista ou, com Z, atravessa a peça.
+- **Ponte (Shift+E).** Liga dois contornos, ou troca duas faces por um túnel.
+- **Chanfro só no que você escolheu (Ctrl+B),** com largura ajustável. Sem escolha, continua valendo para a peça inteira.
+- **Corrigido:** desfazer uma operação na forma podia deixar escolhidas faces que não existiam mais.
+
+Limites: a faca sempre divide a face inteira, então o corte não termina no meio dela. O chanfro é reto, com um só degrau.
+
+As medidas do chanfro, da faca e da ponte são conferidas nos testes com as do Blender 5.3.1.
+
+### Como testar
+
+1. Na área **3D**, escolha uma cena e clique em **Abrir a bancada 3D**.
+2. Grave um ponto com **I**, mude o tempo, mova o objeto com **G** e abra **Curvas**.
+3. Clique no nome de uma propriedade para ver só ela. Escolha um ponto e troque o **Ritmo** para **Curva à mão**.
+4. Com um objeto escolhido, aperte **Tab**, depois **3** para faces e **Ctrl+B** para chanfrar. Teste a faca com **K**.
+
 ## 0.14.0: aberturas e conferência antes de publicar
 
 - **Duas aberturas no mesmo projeto.** Crie a B, mude o clipe e o título e veja as duas lado a lado, tocando juntas ou paradas em 0, 1, 3 e 5 segundos.

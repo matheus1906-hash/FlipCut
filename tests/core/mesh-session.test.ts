@@ -9,6 +9,14 @@ const volumeOf = (m: M.Mesh) => m.faces.reduce((sum, f) => sum + f.slice(2).redu
 const top = (m: M.Mesh) => new Set(m.points.flatMap((p, i) => p[1] > 0.4 ? [i] : []));
 const cube = () => new MeshSession(M.cube(1));
 
+describe('desfazer com algo escolhido', () => {
+  it('solta faces e arestas que não existem mais e mantém as que existem', () => {
+    const s = new MeshSession(M.cube()); s.element = 'face'; s.faces = new Set([1]); s.bevel(0.1); expect(s.faces.size).toBe(4); s.swap(M.cube()); expect([...s.faces]).toEqual([]); expect(s.region().size).toBe(0);
+    s.faces = new Set([2]); s.swap(M.cube()); expect([...s.faces]).toEqual([2]);
+    s.setElement('edge'); s.swap({ points: M.cube().points, faces: [[4, 5, 6, 7]] }); expect(s.empty).toBe(true);
+  });
+});
+
 describe('escolha na malha', () => {
   it('troca de elemento sem perder a escolha', () => {
     const s = cube();

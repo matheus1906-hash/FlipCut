@@ -16,7 +16,7 @@ import { ruleById, type Rule } from './rules';
 import { BACKDROPS, BODIES, CAMERAS, CAMERA_KEYS, FINISHES, LAMPS, LAYOUTS, LIGHTS, MOTIONS, PINS, SOLIDS, SOLID_KEYS, TEXTURES, makeBody, makeScene, makeSolid, makeSurface, mediaOfScene, type Body, type Camera, type Keys, type Lamp, type Scene3D, type Solid, type Surface } from './scene';
 import {
   ALL_CURVES, ANIMATED, AUTOMATED, BLENDS, EASES, FADE_CURVES, KEY_MODES, TEXT_ANIMATIONS, TEXT_FONTS, TEXT_STYLES, WINDOW_SHAPES,
-  type Bus, type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Duck, type Effect, type Equalizer, type Keyframe, type Media, type Point, type Project, type Qualifier, type Send, type Side,
+  type Bus, type Channel, type ChromaKey, type Clip, type ColorNode, type Curves, type Duck, type Effect, type Equalizer, type Handles, Keyframe, type Media, type Point, type Project, type Qualifier, type Send, type Side,
   type Track, type Transition, type Wheel, type Window,
 } from './types';
 
@@ -116,7 +116,11 @@ const upgradeSide = (v: unknown): unknown =>
   typeof v === 'object' && v !== null && Object.hasOwn(v, 'color') && !Object.hasOwn(v, 'nodes')
     ? { ...v, nodes: [(v as { color: unknown }).color] } : v;
 
-const moments = list(record<Keyframe>({ t: num(-DAY, DAY), v: num(-1000, 1000), ease: oneOf(EASES) }), 5000);
+const handles: Check<Handles> = (v, w) => {
+  if (!Array.isArray(v) || v.length !== 4) throw new InvalidProject(w);
+  return v.map((x, i) => num(i % 2 ? -10 : 0, i % 2 ? 11 : 1)(x, w)) as Handles;
+};
+const moments = list(record<Keyframe>({ t: num(-DAY, DAY), v: num(-1000, 1000), ease: oneOf(EASES), curve: (v, w) => v === undefined ? undefined : handles(v, w) }), 5000);
 const keyframes: Check<Side['keys']> = (v, w) => {
   if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
   const out: Side['keys'] = {};

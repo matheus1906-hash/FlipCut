@@ -3814,3 +3814,24 @@ Preço, link e cupom conferidos|Price, link and coupon checked|Precio, enlace y 
 Aviso de publicidade, se for anúncio|Ad disclosure, if it's an ad|Aviso de publicidad, si es un anuncio|Mention publicitaire, si c'est une pub|Werbekennzeichnung, falls Anzeige|広告の場合は広告表記|如为广告，注明广告
 Tenho direito de usar as músicas e as imagens|I have the rights to the music and images|Tengo derecho a usar la música y las imágenes|J'ai le droit d'utiliser les musiques et images|Ich darf Musik und Bilder verwenden|音楽と画像の使用権がある|我有权使用音乐和图片
 Capa salva|Cover saved|Portada guardada|Couverture enregistrée|Titelbild gespeichert|カバーを保存した|封面已保存
+# 3D: curvas de animação, faca, ponte e chanfro
+Começa devagar|Starts slow|Empieza lento|Démarre lentement|Beginnt langsam|ゆっくり始まる|缓慢开始
+Termina devagar|Ends slow|Termina lento|Finit lentement|Endet langsam|ゆっくり終わる|缓慢结束
+Passa e volta|Overshoots and returns|Se pasa y vuelve|Dépasse et revient|Überschießt und kehrt zurück|行き過ぎて戻る|超出后返回
+Quica no fim|Bounces at the end|Rebota al final|Rebondit à la fin|Prallt am Ende ab|最後に弾む|结尾弹跳
+Elástico|Elastic|Elástico|Élastique|Elastisch|伸縮|弹性
+Curva à mão|Hand-made curve|Curva a mano|Courbe manuelle|Kurve von Hand|手動カーブ|手动曲线
+Gráfico de animação|Animation graph|Gráfico de animación|Graphique d'animation|Animationsdiagramm|アニメーションのグラフ|动画曲线图
+Nada animado aqui. Grave um ponto, mude o tempo e grave outro.|Nothing animated here. Record a point, change the time and record another.|Nada animado aquí. Graba un punto, cambia el tiempo y graba otro.|Rien d'animé ici. Enregistrez un point, changez le temps et enregistrez-en un autre.|Hier ist nichts animiert. Punkt aufzeichnen, Zeit ändern, weiteren aufzeichnen.|アニメーションがありません。点を記録し、時間を変えてもう一つ記録してください。|此处没有动画。记录一个点，改变时间后再记录一个。
+Largura do chanfro|Bevel width|Ancho del bisel|Largeur du biseau|Fasenbreite|ベベルの幅|倒角宽度
+Chanfrar a escolha|Bevel selection|Biselar la selección|Biseauter la sélection|Auswahl fasen|選択部分をベベル|对所选倒角
+Faca|Knife|Cuchillo|Couteau|Messer|ナイフ|切刀
+Ponte entre contornos|Bridge outlines|Puente entre contornos|Pont entre contours|Konturen verbinden|輪郭をつなぐ|桥接轮廓
+Faca: um clique no começo do traço e outro no fim|Knife: click at the start of the line and again at the end|Cuchillo: un clic al inicio del trazo y otro al final|Couteau : un clic au début du trait et un autre à la fin|Messer: ein Klick am Anfang und einer am Ende der Linie|ナイフ：線の始点と終点をクリック|切刀：在线的起点和终点各点击一次
+Ponte entre dois contornos ou duas faces|Bridge between two outlines or two faces|Puente entre dos contornos o dos caras|Pont entre deux contours ou deux faces|Brücke zwischen zwei Konturen oder zwei Flächen|二つの輪郭または面をつなぐ|桥接两个轮廓或两个面
+No gráfico, ponto seguinte e anterior; setas movem|In the graph, next and previous point; arrows move it|En el gráfico, punto siguiente y anterior; las flechas lo mueven|Dans le graphique, point suivant et précédent ; les flèches le déplacent|Im Diagramm nächster und voriger Punkt; Pfeile verschieben|グラフで次・前の点、矢印で移動|在曲线图中切换到下一个和上一个点；方向键移动
+O traço não passou por nenhuma face inteira.|The line did not cross any whole face.|El trazo no cruzó ninguna cara completa.|Le trait n'a traversé aucune face entière.|Die Linie hat keine ganze Fläche durchquert.|線がどの面も横切っていません。|线条没有穿过任何完整的面。
+Faca: clique no começo e no fim. Atravessa a peça (Z muda). Shift alinha. Esc larga.|Knife: click the start and end. Cuts through the piece (Z toggles). Shift aligns. Esc cancels.|Cuchillo: clic en el inicio y el final. Atraviesa la pieza (Z cambia). Shift alinea. Esc cancela.|Couteau : cliquez au début et à la fin. Traverse la pièce (Z change). Maj aligne. Échap annule.|Messer: Anfang und Ende anklicken. Schneidet ganz durch (Z wechselt). Umschalt richtet aus. Esc bricht ab.|ナイフ：始点と終点をクリック。裏まで切断（Z で切替）。Shift で整列、Esc で中止。|切刀：点击起点和终点。贯穿整个物体（Z 切换）。Shift 对齐，Esc 取消。
+Faca: clique no começo e no fim. Só o que está à vista (Z muda). Shift alinha. Esc larga.|Knife: click the start and end. Only what is visible (Z toggles). Shift aligns. Esc cancels.|Cuchillo: clic en el inicio y el final. Solo lo visible (Z cambia). Shift alinea. Esc cancela.|Couteau : cliquez au début et à la fin. Seulement le visible (Z change). Maj aligne. Échap annule.|Messer: Anfang und Ende anklicken. Nur Sichtbares (Z wechselt). Umschalt richtet aus. Esc bricht ab.|ナイフ：始点と終点をクリック。見える面だけ（Z で切替）。Shift で整列、Esc で中止。|切刀：点击起点和终点。仅可见部分（Z 切换）。Shift 对齐，Esc 取消。
+# 3D: gráfico
+Clique mostra só esta; Shift liga e desliga|Click shows only this one; Shift turns it on and off|Clic muestra solo esta; Shift la activa y desactiva|Un clic n'affiche que celle-ci ; Maj l'active ou la désactive|Klick zeigt nur diese; Umschalt schaltet ein und aus|クリックでこれだけ表示、Shift で切替|点击仅显示此项；Shift 开关
