@@ -1,7 +1,7 @@
 // Arquivos de projeto podem vir de qualquer lugar. Nada deles é usado sem passar por aqui:
 // só campos conhecidos são copiados, com tipo, tamanho e faixa conferidos.
 import { LONGEST_CHECK, MOST_CHECKS, type CheckItem } from './opening';
-import { CAPTION_STYLES, type SpeechSettings } from './captions';
+import { CAPTION_PLACES, CAPTION_STYLES, type SpeechSettings } from './captions';
 import { LONGEST_TERM, MOST_SPELLINGS, MOST_TERMS, type Term } from './dictionary';
 import { settle } from './edit';
 import { audioById } from './catalog/audio';
@@ -10,6 +10,8 @@ import { effectById } from './catalog/effects';
 import { CREW } from './catalog/crew';
 import { CAMERA_MOVES, SHOT_SIZES, STAGES, STATES, makeFilm, makeStates, type Film, type Shot } from './film';
 import { clamp, fullWindow, makeBus, makeChannel, makeNode, makeSide, mediaById, neutralCurves, neutralKey } from './project';
+import { PLATFORMS } from './platforms';
+import { FIELD_IDS, LONGEST_FIELD, OWN_FIELDS, type Kit, type Post, type PostText, type TextLook } from './post';
 import type { Mesh, V3 } from './mesh';
 import { modifierById, type Modifier } from './modifiers';
 import { ruleById, type Rule } from './rules';
@@ -176,7 +178,7 @@ const scene = record<Scene3D>({
 }, () => makeScene([]));
 
 const currentSide = record<Side>({
-  mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), textColor: hex, textBack: hex, textFont: oneOf(TEXT_FONTS), textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
+  mediaId: nullable(id), text: text(5000), timing: list(fraction, 5000), fill: (v, w) => v === undefined ? undefined : text(500)(v, w), textColor: hex, textBack: hex, textFont: oneOf(TEXT_FONTS), textStyle: oneOf(TEXT_STYLES), textAnimation: oneOf(TEXT_ANIMATIONS),
   in: num(0, DAY), duration: num(0.1, DAY), speed: num(0.1, 10), fadeIn: num(0, DAY), fadeOut: num(0, DAY), showIn: num(0, DAY), showOut: num(0, DAY), curveIn: oneOf(FADE_CURVES), curveOut: oneOf(FADE_CURVES), voice: bool, pan: unit, eq: equalizer, audio: sounds,
   volume: num(0, 4), opacity: fraction, scale: num(0, 20), x: num(-10, 10), y: num(-10, 10), rotation: num(-3600, 3600), tiltX: num(-3600, 3600), tiltY: num(-3600, 3600), depth: num(-4, 0.9),
   mirror: bool, blend: oneOf(BLENDS), blur: fraction, fillBlur: bool,
@@ -199,6 +201,8 @@ const media = record<Media>({
   duration: num(0, DAY), width: num(0, 32_768), height: num(0, 32_768), hasAudio: bool,
   thumb: matching(/^(data:image\/jpeg;base64,[A-Za-z0-9+/=]*)?$/, 200_000), credit: (v, w) => v === undefined ? undefined : text(1000)(v, w),
 });
+/** Uma mídia guardada fora do projeto, ou null se estiver danificada. */
+export function mediaOrNull(v: unknown): Media | null { try { return media(v, 'mídia'); } catch { return null; } }
 const automation: Check<Channel['keys']> = (v, w) => {
   if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
   const out: Channel['keys'] = {};
@@ -228,11 +232,31 @@ const speech = record<SpeechSettings>({
   language: matching(/^([a-z]{2,3})?$/, 3), style: oneOf(keysOf(CAPTION_STYLES)),
   terms: list(record<Term>({ text: text(LONGEST_TERM), also: list(text(LONGEST_TERM), MOST_SPELLINGS) }, () => ({ also: [] })), MOST_TERMS),
 }, () => ({ style: 'words', terms: [] }));
+const optional = <T>(check: Check<T>): Check<T | undefined> => (v, w) => v === undefined ? undefined : check(v, w);
+/** Só os nomes conhecidos passam. */
+const some = <K extends string, T>(names: readonly K[], check: Check<T>): Check<Partial<Record<K, T>>> => (v, w) => {
+  if (typeof v !== 'object' || v === null) throw new InvalidProject(w);
+  return Object.fromEntries(names.filter(k => Object.hasOwn(v, k)).map(k => [k, check((v as Record<string, unknown>)[k], `${w}.${k}`)])) as Partial<Record<K, T>>;
+};
+const postText = record<PostText>({
+  track: text(100), fill: text(500), from: num(0, DAY), to: num(-DAY, DAY), place: oneOf(['high', 'middle', 'free'] as const), drop: num(-1, 1),
+  look: record<TextLook>({ textFont: oneOf(TEXT_FONTS), textStyle: oneOf(TEXT_STYLES), textColor: hex, textBack: hex, textAnimation: oneOf(TEXT_ANIMATIONS), scale: num(0, 20), x: num(-10, 10), y: num(-10, 10) }),
+});
+const postTexts = list(postText, 60), required = list(oneOf(FIELD_IDS), FIELD_IDS.length);
+const post = record<Post>({
+  kit: text(64), values: some(FIELD_IDS, text(LONGEST_FIELD)), texts: postTexts, required, verified: bool, ad: bool, ai: bool,
+  own: some(PLATFORMS.map(a => a.id), some(OWN_FIELDS, text(LONGEST_FIELD))),
+});
+const kit = record<Kit>({ id: text(64), label: text(80), fields: list(oneOf(FIELD_IDS), FIELD_IDS.length), required, texts: postTexts, checks: list(text(LONGEST_CHECK), MOST_CHECKS), ad: bool, verify: bool,
+  width: whole(16, 8192), height: whole(16, 8192), style: oneOf(keysOf(CAPTION_STYLES)), place: oneOf(keysOf(CAPTION_PLACES)), music: nullable(record<NonNullable<Kit['music']>>({ asset: id, volume: num(0, 4) })) });
+/** Um kit guardado ou trazido de um arquivo, ou null se estiver danificado. */
+export function kitOrNull(v: unknown): Kit | null { try { return kit(v, 'kit'); } catch { return null; } }
 const project = record<Project>({
   name: text(200), width: num(16, 8192), height: num(16, 8192), fps: num(1, 240),
   media: list(media, 10_000), markers: list(num(0, DAY), 10_000), tracks: list(track, 200), master: record<Channel>(channel, makeChannel), buses: list(bus, 32),
   film: (v, w) => v === undefined ? undefined : film(v, w), speech: (v, w) => v === undefined ? undefined : speech(v, w),
   checks: (v, w) => v === undefined ? undefined : list(record<CheckItem>({ text: text(LONGEST_CHECK), done: bool }, () => ({ done: false })), MOST_CHECKS)(v, w),
+  post: optional(post),
 }, () => ({ markers: [], master: makeChannel(), buses: [] }));
 
 function checkReferences(p: Project) {

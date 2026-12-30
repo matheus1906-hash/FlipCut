@@ -2,6 +2,7 @@
 import { projectDuration, uid } from '../core/project';
 import type { Project } from '../core/types';
 import { validateProject } from '../core/validate';
+import { assets } from './assets';
 import * as storage from './storage';
 
 export interface ProjectCard { id: string; name: string; updated: number; duration: number; width: number; height: number; clips: number; thumb: string }
@@ -56,12 +57,13 @@ export async function duplicate(id: string, name: string) {
   await save(uid(), { ...p, name }, card?.thumb ?? '');
 }
 
-/** Apaga o projeto e as cópias das mídias que nenhum outro projeto usa. */
+/** Apaga o projeto e as cópias das mídias que nem outro projeto nem a biblioteca da pessoa usam. */
 export const remove = (id: string) => inOrder(async () => {
   const saved = await storage.get<Project>('projects', id);
   await storage.remove('projects', id);
   await storage.put('state', INDEX, (await readIndex()).filter(c => c.id !== id));
   const mine = new Set((saved?.media ?? []).map(m => m.id));
+  for (const a of await assets()) mine.delete(a.media.id);
   for (const other of await storage.keys('projects')) for (const m of (await storage.get<Project>('projects', String(other)))?.media ?? []) mine.delete(m.id);
   for (const media of mine) for (const store of ['files', 'levels', 'proxies'] as const) await storage.remove(store, media);
 });

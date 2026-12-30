@@ -1,6 +1,7 @@
 import type { SpeechSettings } from './captions';
 import type { Film } from './film';
 import type { CheckItem } from './opening';
+import type { Post } from './post';
 import type { Scene3D } from './scene';
 
 export type MediaKind = 'video' | 'image' | 'audio' | 'lut' | 'model';
@@ -101,7 +102,7 @@ export interface Transition { type: string; duration: number; curve?: FadeCurve 
 export interface Side extends Record<AnimatedProp, number> {
   mediaId: string | null;
   /** `timing`: momento de cada palavra, de 0 a 1 da duração; vazio quando não foi medido. */
-  text: string; timing: number[]; textColor: string; textFont: TextFont; textStyle: TextStyle;
+  text: string; timing: number[]; /** Modelo com {campos} de onde o texto saiu. */ fill?: string; textColor: string; textFont: TextFont; textStyle: TextStyle;
   /** Cor da caixa, do contorno, do brilho ou do volume, conforme o estilo. */
   textBack: string; textAnimation: TextAnimation;
   /** Ponto de entrada na mídia original, em segundos. */
@@ -168,4 +169,6 @@ export interface Project {
   speech?: SpeechSettings;
   /** O que conferir antes de publicar. */
   checks?: CheckItem[];
+  /** Kit do canal, campos preenchidos e textos da publicação. */
+  post?: Post;
 }

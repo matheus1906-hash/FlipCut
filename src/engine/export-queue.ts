@@ -14,7 +14,7 @@ export interface Place {
   /** Não deu certo: não deixa um arquivo vazio para trás. */
   drop(): Promise<void>;
 }
-export interface Order { label: string; material: Material; options: ExportOptions; place: Place; duration: number; captions: boolean; hash: boolean; /** Depois do vídeo pronto, como gravar a legenda separada. */ beside?: (video: string) => Promise<void> }
+export interface Order { label: string; material: Material; options: ExportOptions; place: Place; duration: number; captions: boolean; hash: boolean; /** Depois do vídeo pronto, como gravar a legenda separada. */ beside?: (video: string) => Promise<void>; /** Depois de conferido: o que acompanha o vídeo. */ after?: (video: string, done: Outcome) => Promise<void> }
 export type TicketState = 'waiting' | 'running' | 'checking' | 'done' | 'failed' | 'cancelled';
 export interface Outcome { report: ExportReport; bytes: number; checks: Check[]; measured: Measured | null; /** Por que não foi possível conferir. */ unchecked: string | null; /** O vídeo saiu, mas a legenda separada não. */ loose: string | null }
 
@@ -144,6 +144,7 @@ export class ExportQueue {
       console.warn('Arquivo não conferido', e);
       outcome.unchecked = e instanceof Error ? e.message : String(e);
     }
+    try { await ticket.order.after?.(place.name, outcome); } catch (e) { console.error(e); outcome.loose = e instanceof Error ? e.message : String(e); }
     ticket.outcome = outcome;
     ticket.state = 'done';
   }

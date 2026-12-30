@@ -35,6 +35,22 @@ export const usualBitrate = (codec: Codec, width: number, height: number, qualit
   3e6 * (width * height / (1920 * 1080)) ** 0.95 * CODEC_WEIGHT[codec] * 0.3 * Math.exp(2.5538 * LEVEL[quality]);
 export const bytesOf = (videoBitrate: number, audioBitrate: number, seconds: number) => (videoBitrate + audioBitrate) / 8 * seconds;
 
+/** Limites de tamanho mais pedidos por aplicativos e formulários, em MB de 1.000.000 de bytes. */
+export const SIZE_LIMITS = [16, 25, 50, 100, 287] as const;
+/** Folga para o cabeçalho do arquivo e para as cenas agitadas, que passam da média. */
+const SPARE = 0.92;
+export type Loss = 'none' | 'small' | 'clear' | 'heavy';
+/**
+ * Taxa de vídeo que cabe no limite e a perda estimada, comparada com a qualidade alta do mesmo tamanho.
+ * É estimativa: cena parada perde menos, cena agitada perde mais. `null` quando nem a menor taxa útil cabe.
+ */
+export function fitSize(megabytes: number, audioBitrate: number, seconds: number, usual: number, wanted: number): { bitrate: number; loss: Loss } | null {
+  const room = megabytes * 8e6 * SPARE / Math.max(0.1, seconds) - audioBitrate;
+  if (room < Math.min(1e5, usual)) return null;
+  const bitrate = Math.round(Math.min(room, wanted)), share = bitrate / usual;
+  return { bitrate, loss: share >= 0.95 ? 'none' : share >= 0.55 ? 'small' : share >= 0.25 ? 'clear' : 'heavy' };
+}
+
 /** O que esta máquina já fez, em pixels gravados por segundo, para cada gravador. */
 export type Speeds = Record<string, number>;
 export const speedKey = (codec: string, hardware: boolean) => `${codec}:${hardware ? 'gpu' : 'cpu'}`;

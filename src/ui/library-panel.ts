@@ -21,9 +21,9 @@ import { SONG_STYLES, creditOf, isFree, type Song } from '../core/catalog/songs'
 import { fetchSong, isDesktop } from '../engine/services';
 import { soundList, stopPreview, type SoundItem } from './sound-list';
 
-export type Shelf = 'media' | 'shorts' | 'captions' | 'effects' | 'transitions' | 'titles' | 'graphics' | 'scenes' | 'looks' | 'sound' | 'samples' | 'templates';
+export type Shelf = 'media' | 'channel' | 'shorts' | 'captions' | 'effects' | 'transitions' | 'titles' | 'graphics' | 'scenes' | 'looks' | 'sound' | 'samples' | 'templates';
 const SHELVES: [Shelf, IconName, string][] = [
-  ['media', 'folder', 'Mídia'], ['shorts', 'phone', 'Shorts'], ['effects', 'sparkle', 'Efeitos'], ['transitions', 'transition', 'Transições'], ['titles', 'text', 'Títulos'], ['captions', 'captions', 'Legendas'], ['graphics', 'shapes', 'Gráficos'], ['scenes', 'cube', '3D e 4D'],
+  ['media', 'folder', 'Mídia'], ['shorts', 'phone', 'Shorts'], ['channel', 'stack', 'Canal'], ['effects', 'sparkle', 'Efeitos'], ['transitions', 'transition', 'Transições'], ['titles', 'text', 'Títulos'], ['captions', 'captions', 'Legendas'], ['graphics', 'shapes', 'Gráficos'], ['scenes', 'cube', '3D e 4D'],
   ['looks', 'palette', 'Visuais'], ['sound', 'sound', 'Som'], ['samples', 'note', 'Banco'], ['templates', 'template', 'Modelos'],
 ];
 
@@ -40,6 +40,7 @@ interface Hooks {
   managePlugins(): void;
   captions: { open(): Node[]; refresh(): void };
   shorts: { open(): Node[]; refresh(): void };
+  channel: { open(): Node[]; refresh(): void };
 }
 
 /** Painel da esquerda: uma prateleira para cada tipo de coisa, sempre à vista. */
@@ -67,6 +68,7 @@ export class LibraryPanel {
   renderMedia() {
     if (this.shelf === 'captions') this.hooks.captions.refresh();
     if (this.shelf === 'shorts') this.hooks.shorts.refresh();
+    if (this.shelf === 'channel') this.hooks.channel.refresh();
     if (this.shelf === 'media') $('#media')?.replaceChildren(...mediaCards(this.hooks.project(), this.lib, m => this.hooks.addMedia(m)));
   }
 
@@ -74,6 +76,7 @@ export class LibraryPanel {
     media: () => [h('div', { id: 'media' })],
     captions: () => this.hooks.captions.open(),
     shorts: () => this.hooks.shorts.open(),
+    channel: () => this.hooks.channel.open(),
     effects: () => [gallery(allEffects(), { drag: 'effect', onPick: id => this.hooks.apply('effect', id), tools: [this.pluginButton()],
       sample: id => ({ effects: [{ type: id, on: true, values: defaultValues(effectById(id)!) }] }) })],
     transitions: () => [gallery(allTransitions(), { drag: 'transition', onPick: id => this.hooks.apply('transition', id), tools: [this.pluginButton()], sample: id => ({ transition: id }) })],

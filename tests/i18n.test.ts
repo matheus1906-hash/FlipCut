@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_CHECKS } from '../src/core/opening';
+import { FIELDS, KITS } from '../src/core/post';
 import { FOLLOWS } from '../src/core/reframe';
 import { END_TRACK, SAMPLE_ENDS, SAMPLE_TITLE, SEAM_TRACK, TITLE_TRACK } from '../src/core/shorts';
 import { EFFECTS } from '../src/core/catalog/effects';
@@ -53,6 +54,8 @@ const catalog = [
   ...[BACKDROPS, BODIES, CAMERAS, FINISHES, LAMPS, LAYOUTS, LIGHTS, MOTIONS, PINS, SOLIDS, TEXTURES].flatMap(x => Object.values(x)),
   ...Object.values(CAPTION_STYLES).map(s => s.label), ...Object.values(CAPTION_PLACES), ...Object.values(CAPTION_FILES),
   ...DEFAULT_CHECKS, ...Object.values(FOLLOWS), END_TRACK, SAMPLE_TITLE, ...SAMPLE_ENDS, SEAM_TRACK, TITLE_TRACK,
+  ...Object.values(FIELDS), ...KITS.flatMap(k => [k.label, ...k.checks, ...k.texts.flatMap(t => t.fill.replace(/\{\w+\}/g, '').trim().length > 4 ? [t.fill] : [])]), 'PUBLICIDADE', 'Achado', 'Avisos', 'Título', 'Transcrição', 'Contém publicidade ou link de afiliado', 'Marque o selo de conteúdo feito com IA',
+  'sem perda visível esperada', 'perda pequena estimada', 'perda visível estimada em cenas agitadas', 'perda forte estimada; prefira um vídeo mais curto ou menor',
   'este vídeo já tem uma emenda', 'o vídeo é curto demais para emendar', 'o último corte é mais curto que a emenda; escolha uma emenda menor',
   'Prévia rápida', 'WhatsApp e e-mail', 'Arquivo mestre', ...FORMATS.map(f => f.hint), ...['r3d', 'braw', 'ari', 'crm', 'nev'].map(x => closedFormat(`a.${x}`)!),
 // Números, símbolos e siglas são iguais em qualquer idioma.

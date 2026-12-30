@@ -22,6 +22,7 @@ import { backgroundHands, frameCacheBytes } from '../core/resources';
 import { Player } from '../engine/player';
 import { isHeavy } from '../engine/proxies';
 import { Renderer } from '../engine/renderer';
+import { sameFile } from '../engine/assets';
 import * as projects from '../engine/projects';
 import { LOCALES, locale, preferredLocale, setLocale, tr, type Locale } from '../i18n';
 import { MAC, Commands, openPalette, type Command } from './commands';
@@ -57,6 +58,9 @@ import { toEdl } from '../core/edl';
 import type { Shelf } from './library-panel';
 import { askPassword, openShareDialog } from './share-dialog';
 import { openPerformanceDialog } from './performance-dialog';
+import { PostPanel, mediaOfClip } from './post-panel';
+import { openContactSheet } from './contact-sheet';
+import { openPublishDialog } from './publish-dialog';
 import { ShortsPanel } from './shorts-panel';
 import { Scopes } from './scopes';
 import { Timeline } from './timeline';
@@ -90,8 +94,11 @@ class App {
     cores: () => this.tuning.budget.usableCores, time: () => this.player.time, seek: t => { this.player.pause(); this.player.seek(t); }, selected: () => this.selected, captions: () => this.autoCaptions(), guide: () => this.guides.suggest('shorts'),
     repeat: on => { this.player.repeat = on; }, repeating: () => this.player.repeat, play: () => this.player.play(), exportBoth: () => this.export(true),
   });
+  private channel = new PostPanel(this.store, {
+    media: () => mediaOfClip(this.store, this.selected), add: (m, place) => this.addAsset(m, place), sheet: () => { this.player.pause(); openContactSheet(this.store, this.lib, t => this.player.seek(t)); }, publish: () => { this.player.pause(); this.store.commit(); openPublishDialog(this.store, this.lib, this.exports, this.player.time); },
+  });
   private library = new LibraryPanel(this.lib, {
-    captions: this.captions, shorts: this.shorts,
+    captions: this.captions, shorts: this.shorts, channel: this.channel,
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
     openTemplate: id => this.offerTemplate(id),
@@ -455,6 +462,19 @@ class App {
     if (media.credit) toast(tr('Esta música pede crédito. Ao exportar, copie os créditos e cole na descrição do vídeo.'));
   }
 
+  /** Traz um arquivo da biblioteca da pessoa. O arquivo é o mesmo, sem outra cópia no disco. */
+  private async addAsset(m: Media, place = true) {
+    const known = this.store.project.media.find(x => x.id === m.id && this.lib.files.has(x.id));
+    if (!known) {
+      const file = await this.lib.stored(m.id);
+      if (!file) throw new Error('o arquivo não está mais guardado');
+      const media = structuredClone(m);
+      await this.lib.adopt(media, file);
+      if (!this.store.project.media.some(x => x.id === m.id)) this.store.update(p => { p.media.push(media); });
+    }
+    if (place) this.addMedia(known ?? m);
+  }
+
   private offerTemplate(id: string) {
     this.player.pause();
     openTemplateDialog(id, this.store.project, this.lib, (t, own) => this.useTemplate(t, own).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }));
@@ -714,6 +734,10 @@ class App {
       await this.lib.adopt(this.store.project.media.find(m => m.id === lost.id)!, playable);
       this.onChange(false);
       return;
+    }
+    for (const m of this.store.project.media) {
+      const same = m.size === file.size ? this.lib.files.get(m.id) : undefined;
+      if (same && await sameFile(same, file)) { toast(tr('{name} já está no projeto, como {other}.', { name: file.name, other: m.name })); return; }
     }
     const media = await this.lib.import(file);
     this.store.update(p => { p.media.push(media); });

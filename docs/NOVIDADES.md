@@ -1,5 +1,19 @@
 # Novidades
 
+## 0.16.0
+
+**Kits do canal, achado protegido e pasta do dia pronta.** Fica na nova prateleira "Canal".
+
+- **Kits prontos e seus:** Operação Bella, achado de produto, teoria, trend, resposta a comentário e enquete A ou B. Um clique põe o formato em pé, os textos, o estilo da legenda, a tela final e a lista de conferência. Você pode guardar o seu projeto como kit, salvar em arquivo e trazer de volta.
+- **Campos que viram texto:** número, produto, preço, link, cupom, título e telas A/B. Muda o campo, muda o texto na imagem. O que você escreveu à mão não é tocado.
+- **Preço nunca é inventado:** um achado sem preço, sem link, sem aviso de publicidade ou sem a sua conferência não exporta. Mudar o preço desmarca a conferência.
+- **Personagens guardados:** biblioteca com etiquetas e busca, só neste computador, em todos os projetos. Música só entra num kit se você anotou a licença.
+- **Folha de contato:** o vídeo inteiro em quadros, ao lado da lista. Quem aprova é você.
+- **Preparar publicação:** uma pasta com a data de hoje e, para cada canal, vídeo, capa, legenda, textos, dados em JSON e um relatório com SHA-256. O FlipCut não publica nada.
+- **Repetidos:** avisa se o mesmo corte ou o mesmo título já foi preparado para aquele canal, e se um arquivo importado já está no projeto.
+- **Peso máximo:** escolha 16, 25, 50, 100 ou 287 MB e veja a perda estimada antes.
+- **Corrigido:** a prateleira Shorts não rolava em telas baixas.
+
 ## 0.15.0: curvas de animação e modelagem fina no 3D
 
 - **Gráfico de curvas.** Na bancada 3D, o botão Curvas mostra tudo que está animado no objeto, nos modificadores ou na câmera. Arraste os pontos para mudar o tempo e o valor, e as alças para mudar o ritmo.

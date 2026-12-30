@@ -1,5 +1,5 @@
 import { captionClips, captionFile, withoutCaptions } from '../core/captions';
-import { DELIVERIES, bitrateFor, bytesOf, deliveryById, rateFor, speedKey, usualBitrate, type Codec, type Delivery } from '../core/delivery';
+import { DELIVERIES, SIZE_LIMITS, bitrateFor, bytesOf, deliveryById, fitSize, rateFor, speedKey, usualBitrate, type Codec, type Delivery } from '../core/delivery';
 import { hasTwoOpenings, withOpening } from '../core/opening';
 import { isVertical } from '../core/platforms';
 import { activeSide, mediaOf, projectDuration } from '../core/project';
@@ -9,6 +9,9 @@ import { materialOf, type ExportOptions, type Range } from '../engine/exporter';
 import { FORMATS, FRAME_RATES, hardwareCodecs, hasHardwareEncoder, outputSize, sizesFor, supportedFormats, type Quality } from '../engine/formats';
 import type { Library } from '../engine/library';
 import { formatNumber, tr } from '../i18n';
+import { blockers } from '../core/post';
+import { blockerText } from './post-panel';
+import { LOSS_TEXT } from './publish-dialog';
 import { pendingChecks } from './checklist';
 import { copyCredits, creditsOf } from './credits';
 import { $, download, h, messageOf, safeFileName, toast } from './dom';
@@ -41,6 +44,8 @@ class ExportDialog {
   private part: HTMLSelectElement;
   private rate: HTMLSelectElement;
   private quality = select(QUALITY_NAMES, 'high');
+  /** Maior arquivo aceito, em MB; 0 não limita. */
+  private limit = h('select', { 'data-limit': '' }, h('option', { value: 0 }, tr('Sem limite')), ...SIZE_LIMITS.map(n => h('option', { value: n }, tr('Até {n} MB', { n }))));
   private encoder = select([['auto', 'Automática: placa de vídeo, se houver'], ['cpu', 'Processador: mais lenta, arquivo um pouco melhor']], 'auto');
   private captions = select([['burn', 'Gravada na imagem'], ['file', 'Fora da imagem, em arquivo .srt'], ['both', 'Na imagem e em arquivo .srt'], ['none', 'Sem legenda']], 'burn');
   private hash = h('input', { type: 'checkbox' });
@@ -75,7 +80,7 @@ class ExportDialog {
       return card;
     }));
     this.dialog = h('dialog', { id: 'exporting', className: 'wide' }, h('h2', {}, tr('Exportar')), decks,
-      h('div', { className: 'export-rows' }, ...(excerpts.length ? [row('Trecho', this.part)] : []), row('Formato', this.format), row('Tamanho', this.size), row('Quadros', this.rate), row('Qualidade', this.quality), row('Gravação', this.encoder), ...(dressed ? [row('Legenda', this.captions)] : [])),
+      h('div', { className: 'export-rows' }, ...(excerpts.length ? [row('Trecho', this.part)] : []), row('Formato', this.format), row('Tamanho', this.size), row('Quadros', this.rate), row('Qualidade', this.quality), row('Peso máximo', this.limit), row('Gravação', this.encoder), ...(dressed ? [row('Legenda', this.captions)] : [])),
       h('label', { className: 'check' }, this.hash, tr('Calcular o SHA-256 do arquivo, para conferir cópias')),
       ...(hasTwoOpenings(p) ? [h('label', { className: 'check' }, this.both, tr('Exportar as aberturas A e B em arquivos separados'))] : []),
       ...(pendingChecks(p) ? [h('p', { className: 'hint' }, `⚠ ${tr('Itens por conferir antes de publicar: {n}', { n: pendingChecks(p) })}`)] : []),
@@ -86,7 +91,7 @@ class ExportDialog {
     this.dialog.onclose = () => { this.ctl.abort(); this.dialog.remove(); if (this.ticket && !this.ticket.over) this.panel.open(); };
     for (const control of [this.format, this.size, this.rate, this.quality]) control.onchange = () => { this.choose(null); void this.refresh(); };
     this.both.checked = both && hasTwoOpenings(p);
-    for (const control of [this.encoder, this.part, this.both]) control.onchange = () => void this.refresh();
+    for (const control of [this.encoder, this.part, this.both, this.limit]) control.onchange = () => void this.refresh();
     $('body').append(this.dialog);
     this.dialog.showModal();
     void this.refresh();
@@ -95,10 +100,19 @@ class ExportDialog {
 
   private get length() { const part = this.part.value ? this.excerpts[+this.part.value] : null; return part ? part.to - part.from : projectDuration(this.p); }
   private get options(): ExportOptions {
-    const rate = +this.rate.value, d = this.delivery;
-    return { format: FORMATS.find(f => f.id === this.format.value)!, shortSide: +this.size.value, frameRate: rate, quality: this.quality.value as Quality, bitrate: d ? bitrateFor(d, rate) : undefined,
+    const rate = +this.rate.value, d = this.delivery, fit = this.fitted;
+    return { format: FORMATS.find(f => f.id === this.format.value)!, shortSide: +this.size.value, frameRate: rate, quality: this.quality.value as Quality, bitrate: fit ? fit.bitrate : d ? bitrateFor(d, rate) : undefined,
       encoder: this.encoder.value as ExportOptions['encoder'], range: this.part.value ? this.excerpts[+this.part.value] : null };
   }
+
+  /** Taxa que cabe no limite escolhido; null quando não há limite ou quando não cabe. */
+  private get fitted() {
+    const format = FORMATS.find(f => f.id === this.format.value)!, rate = +this.rate.value;
+    if (!+this.limit.value || !format.video) return null;
+    const { width, height } = outputSize(this.p, +this.size.value), usual = usualBitrate(format.video as Codec, width, height, 'high'), wanted = this.delivery ? bitrateFor(this.delivery, rate) ?? usual : usualBitrate(format.video as Codec, width, height, this.quality.value as Quality);
+    return fitSize(+this.limit.value, SOUND_BITRATE[format.audio] ?? 192e3, this.length, usual, wanted);
+  }
+  private get tooLong() { return +this.limit.value > 0 && !!FORMATS.find(f => f.id === this.format.value)!.video && !this.fitted; }
 
   private choose(d: Delivery | null) {
     this.delivery = d;
@@ -129,11 +143,13 @@ class ExportDialog {
     if (turn !== this.check || this.ticket) return;
     for (const option of this.format.options) option.disabled = !supported.has(option.value);
     for (const control of [this.size, this.rate, this.quality, this.encoder]) control.disabled = !format.video;
-    const available = supported.has(format.id);
+    const stops = blockers(this.p), available = supported.has(format.id) && !stops.length && !this.tooLong;
     this.later.disabled = !available;
     this.start.disabled = !available || this.both.checked;
     this.trial.disabled = !available || !format.video || this.panel.queue.busy;
-    if (available) this.details.textContent = format.video ? `${size.width} × ${size.height}. ${tr(format.hint)}${this.advice(size, frameRate)}` : tr(format.hint);
+    if (stops.length) this.details.textContent = `⛔ ${stops.map(blockerText).join(' ')}`;
+    else if (this.tooLong) this.details.textContent = tr('Não cabe neste limite: o vídeo é longo demais.');
+    else if (available) this.details.textContent = format.video ? `${size.width} × ${size.height}. ${tr(format.hint)}${this.advice(size, frameRate)}` : tr(format.hint);
     else if (supported.size) this.details.textContent = tr('Este computador não grava {format} em {size} a {rate} fps. Escolha outro formato, tamanho ou taxa de quadros.',
       { format: format.label, size: `${size.width} × ${size.height}`, rate: frameRate });
     else this.details.textContent = tr('Este computador não consegue gravar vídeo. Atualize o sistema ou use o Chrome ou o Edge.');
@@ -156,6 +172,7 @@ class ExportDialog {
     const seconds = measured ? length * this.measured!.pace : pace ? size.width * size.height * o.frameRate * length / pace : null;
     return [
       showRate(video), tr('Cerca de {size}', { size: showBytes(bytesOf(video, sound, length)) }) + (o.bitrate || measured ? '' : ` ${tr('(varia com a imagem)')}`),
+      ...(this.fitted ? [tr(LOSS_TEXT[this.fitted.loss])] : []),
       seconds === null ? tr('tempo ainda não medido neste computador') : tr('cerca de {time} para gravar', { time: showSpan(Math.max(1, seconds)) }),
     ].join(' · ');
   }
@@ -200,7 +217,7 @@ class ExportDialog {
   }
 
   private lock(on: boolean) {
-    for (const control of [this.part, this.captions, this.hash, this.both, this.format, this.size, this.rate, this.quality, this.encoder, this.start, this.later, this.trial, ...this.cards.values()]) control.disabled = on;
+    for (const control of [this.part, this.captions, this.limit, this.hash, this.both, this.format, this.size, this.rate, this.quality, this.encoder, this.start, this.later, this.trial, ...this.cards.values()]) control.disabled = on;
   }
 
   private get burned() { return this.captions.value === 'burn' || this.captions.value === 'both'; }

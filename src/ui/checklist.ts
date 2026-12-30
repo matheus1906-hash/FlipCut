@@ -24,9 +24,10 @@ export function checklist(store: Store, redraw: () => void): Node[] {
   const fresh = h('input', { type: 'text', maxLength: LONGEST_CHECK, placeholder: tr('Acrescentar um item'), 'aria-label': tr('Acrescentar um item') });
   fresh.onchange = () => { const text = fresh.value.trim(); if (text && items.length < MOST_CHECKS) change(list => [...list, { text, done: false }]); };
   return [h('ul', { className: 'checks' }, ...items.map((item, i) => {
-    const box = h('input', { type: 'checkbox', checked: item.done, 'aria-label': item.text }), words = h('input', { type: 'text', value: item.text, maxLength: LONGEST_CHECK, 'aria-label': tr('Texto do item') });
+    const box = h('input', { type: 'checkbox', checked: item.done, 'aria-label': item.text }), words = h('textarea', { rows: 1, value: item.text, maxLength: LONGEST_CHECK, 'aria-label': tr('Texto do item') });
     box.onchange = () => change(list => list.map((x, n) => n === i ? { ...x, done: box.checked } : x));
-    words.onchange = () => change(list => words.value.trim() ? list.map((x, n) => n === i ? { ...x, text: words.value.trim() } : x) : list.filter((_, n) => n !== i));
+    words.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); words.blur(); } };
+    words.onchange = () => change(list => words.value.trim() ? list.map((x, n) => n === i ? { ...x, text: words.value.replace(/\s+/g, ' ').trim() } : x) : list.filter((_, n) => n !== i));
     return h('li', { className: item.done ? 'done' : '' }, box, words, h('button', { className: 'tool', title: tr('Tirar da lista'), 'aria-label': tr('Tirar da lista'), onclick: () => change(list => list.filter((_, n) => n !== i)) }, icon('close')));
   })), fresh, h('button', { 'data-usual': '', onclick: () => { localStorage.setItem(KEY, JSON.stringify(checksOfProject(store.project).map(c => c.text))); toast(tr('Esta lista vai aparecer nos próximos projetos.')); } }, tr('Usar esta lista nos próximos'))];
 }

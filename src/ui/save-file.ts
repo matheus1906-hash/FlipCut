@@ -48,7 +48,7 @@ export function placeIn(folder: Folder, name: string): Place {
   };
   return place;
 }
-export async function writeIn(folder: Folder, name: string, text: string) {
+export async function writeIn(folder: Folder, name: string, text: string | Blob) {
   const out = await (await fresh(folder, name)).createWritable();
   await out.write(text);
   await out.close();

@@ -4,7 +4,7 @@ import { withCover } from '../core/shorts';
 import type { Project } from '../core/types';
 import { materialOf } from '../engine/exporter';
 import type { Library } from '../engine/library';
-import { Stills } from '../engine/stills';
+import { Stills, coverFile } from '../engine/stills';
 import { SubjectFinder } from '../engine/subjects';
 import { tr } from '../i18n';
 import { $, h, messageOf, safeFileName, toast } from './dom';
@@ -45,13 +45,11 @@ export function openCoverDialog(p: Project, lib: Library, cores: number, cursor:
   save.onclick = async () => {
     const name = safeFileName(`${tr(p.name)} - ${tr('Capa')}.jpg`);
     save.disabled = true;
-    const stills = new Stills({ ...material, project: withCover(p, chosen, text.value) }, p.width, p.height, ctl.signal);
     try {
-      const handle = await chooseFile(name), image = await stills.at(chosen), canvas = new OffscreenCanvas(p.width, p.height);
-      canvas.getContext('2d')!.drawImage(image, 0, 0);
-      await writeFile(handle, name, (await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.94 })).stream());
+      const handle = await chooseFile(name);
+      await writeFile(handle, name, (await coverFile(material, chosen, text.value, ctl.signal)).stream());
       toast(tr('Capa salva.'));
-    } catch (e) { if (!wasCancelled(e) && !ctl.signal.aborted) { console.error(e); toast(messageOf(e)); } } finally { stills.close(); save.disabled = false; }
+    } catch (e) { if (!wasCancelled(e) && !ctl.signal.aborted) { console.error(e); toast(messageOf(e)); } } finally { save.disabled = false; }
   };
 
   const search = async () => {

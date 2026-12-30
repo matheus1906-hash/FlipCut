@@ -1,3 +1,6 @@
+import { coverScore, lookOf } from '../core/picture';
+import { projectDuration } from '../core/project';
+import { withCover } from '../core/shorts';
 import type { Material } from './exporter';
 import type { FromStills, ToStills } from './still-worker';
 
@@ -32,4 +35,30 @@ export class Stills {
       this.worker.postMessage(message);
     });
   }
+}
+
+const TRIES = 8, SMALL = 200;
+/** O quadro mais nítido e bem iluminado entre alguns espalhados pelo vídeo. */
+export async function bestFrame(material: Material, signal: AbortSignal): Promise<number> {
+  const { project: p } = material, k = SMALL / Math.min(p.width, p.height), width = Math.round(p.width * k), height = Math.round(p.height * k), end = projectDuration(p), stills = new Stills(material, width, height, signal);
+  const canvas = new OffscreenCanvas(width, height), g = canvas.getContext('2d', { willReadFrequently: true })!;
+  let best = { t: 0, score: -Infinity };
+  try {
+    for (let i = 0; i < TRIES; i++) {
+      const t = end * (i + 0.5) / TRIES, image = await stills.at(t);
+      g.drawImage(image, 0, 0); image.close();
+      const score = coverScore(lookOf(g.getImageData(0, 0, width, height).data, width, height), 0);
+      if (score > best.score) best = { t, score };
+    }
+    return best.t;
+  } finally { stills.close(); }
+}
+/** Capa em JPEG, no tamanho do vídeo. */
+export async function coverFile(material: Material, at: number, text: string, signal: AbortSignal): Promise<Blob> {
+  const { width, height } = material.project, stills = new Stills({ ...material, project: withCover(material.project, at, text) }, width, height, signal);
+  try {
+    const image = await stills.at(at), canvas = new OffscreenCanvas(width, height);
+    canvas.getContext('2d')!.drawImage(image, 0, 0); image.close();
+    return await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.94 });
+  } finally { stills.close(); }
 }

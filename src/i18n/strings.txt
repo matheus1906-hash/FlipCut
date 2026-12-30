@@ -3835,3 +3835,123 @@ Faca: clique no começo e no fim. Atravessa a peça (Z muda). Shift alinha. Esc 
 Faca: clique no começo e no fim. Só o que está à vista (Z muda). Shift alinha. Esc larga.|Knife: click the start and end. Only what is visible (Z toggles). Shift aligns. Esc cancels.|Cuchillo: clic en el inicio y el final. Solo lo visible (Z cambia). Shift alinea. Esc cancela.|Couteau : cliquez au début et à la fin. Seulement le visible (Z change). Maj aligne. Échap annule.|Messer: Anfang und Ende anklicken. Nur Sichtbares (Z wechselt). Umschalt richtet aus. Esc bricht ab.|ナイフ：始点と終点をクリック。見える面だけ（Z で切替）。Shift で整列、Esc で中止。|切刀：点击起点和终点。仅可见部分（Z 切换）。Shift 对齐，Esc 取消。
 # 3D: gráfico
 Clique mostra só esta; Shift liga e desliga|Click shows only this one; Shift turns it on and off|Clic muestra solo esta; Shift la activa y desactiva|Un clic n'affiche que celle-ci ; Maj l'active ou la désactive|Klick zeigt nur diese; Umschalt schaltet ein und aus|クリックでこれだけ表示、Shift で切替|点击仅显示此项；Shift 开关
+# Canal: kits, campos, biblioteca, folha de contato e publicação
+{app}: este mesmo corte já foi preparado em {date}, no arquivo {name}.|{app}: this same cut was already prepared on {date}, in the file {name}.|{app}: este mismo corte ya se preparó el {date}, en el archivo {name}.|{app} : ce même montage a déjà été préparé le {date}, dans le fichier {name}.|{app}: Dieser Schnitt wurde bereits am {date} in der Datei {name} vorbereitet.|{app}：同じ編集は {date} にファイル {name} として準備済みです。|{app}：同一剪辑已于 {date} 准备，文件为 {name}。
+{app}: já existe um vídeo com este título, preparado em {date}: {name}.|{app}: a video with this title already exists, prepared on {date}: {name}.|{app}: ya existe un video con este título, preparado el {date}: {name}.|{app} : une vidéo avec ce titre existe déjà, préparée le {date} : {name}.|{app}: Ein Video mit diesem Titel gibt es bereits, vorbereitet am {date}: {name}.|{app}：このタイトルの動画は {date} に準備済みです：{name}。|{app}：已有同名视频，准备于 {date}：{name}。
+o arquivo não está mais guardado|the file is no longer stored|el archivo ya no está guardado|le fichier n'est plus enregistré|die Datei ist nicht mehr gespeichert|ファイルはもう保存されていません|文件已不再保存
+{name} já está no projeto, como {other}.|{name} is already in the project, as {other}.|{name} ya está en el proyecto, como {other}.|{name} est déjà dans le projet, sous le nom {other}.|{name} ist bereits im Projekt, als {other}.|{name} は {other} としてすでにプロジェクトにあります。|{name} 已在项目中，名为 {other}。
+Quadros do vídeo|Video frames|Cuadros del video|Images de la vidéo|Bilder des Videos|動画のフレーム|视频画面
+Salvar folha|Save sheet|Guardar hoja|Enregistrer la planche|Bogen speichern|シートを保存|保存总览图
+Folha de contato|Contact sheet|Hoja de contactos|Planche-contact|Kontaktbogen|コンタクトシート|画面总览
+Conferir olhando os quadros|Check while looking at the frames|Revisar mirando los cuadros|Vérifier en regardant les images|Beim Ansehen der Bilder prüfen|フレームを見ながら確認|对照画面检查
+O programa não julga as imagens: quem aprova é você. Um quadro por segundo pode deixar passar um defeito rápido; assista também ao vídeo.|The program does not judge the images: you approve them. One frame per second can miss a quick flaw, so watch the video too.|El programa no juzga las imágenes: quien aprueba eres tú. Un cuadro por segundo puede dejar pasar un defecto rápido; mira también el video.|Le programme ne juge pas les images : c'est vous qui approuvez. Une image par seconde peut laisser passer un défaut bref ; regardez aussi la vidéo.|Das Programm beurteilt die Bilder nicht: Sie geben sie frei. Ein Bild pro Sekunde kann einen kurzen Fehler übersehen; sehen Sie auch das Video an.|プログラムは映像を評価しません。承認するのはあなたです。1 秒に 1 フレームでは一瞬の不具合を見逃すことがあるため、動画も確認してください。|程序不评判画面，由你批准。每秒一帧可能漏掉瞬间的瑕疵，请同时观看视频。
+Ir para {time}|Go to {time}|Ir a {time}|Aller à {time}|Zu {time} springen|{time} へ移動|跳到 {time}
+Clique num quadro para ir até ele.|Click a frame to go to it.|Haz clic en un cuadro para ir a él.|Cliquez sur une image pour y aller.|Klicken Sie auf ein Bild, um dorthin zu springen.|フレームをクリックするとそこへ移動します。|点击画面即可跳转。
+Sem limite|No limit|Sin límite|Sans limite|Kein Limit|制限なし|不限制
+Até {n} MB|Up to {n} MB|Hasta {n} MB|Jusqu'à {n} Mo|Bis {n} MB|{n} MB まで|最多 {n} MB
+Não cabe neste limite: o vídeo é longo demais.|It does not fit this limit: the video is too long.|No cabe en este límite: el video es demasiado largo.|Impossible avec cette limite : la vidéo est trop longue.|Passt nicht in dieses Limit: Das Video ist zu lang.|この制限には収まりません。動画が長すぎます。|无法满足此限制：视频太长。
+Peso máximo|Largest file size|Peso máximo|Poids maximal|Größte Dateigröße|最大ファイルサイズ|最大文件大小
+Falta preencher: {field}.|Still to fill in: {field}.|Falta completar: {field}.|À remplir : {field}.|Noch auszufüllen: {field}.|未入力：{field}。|尚未填写：{field}。
+Kits do canal|Channel kits|Kits del canal|Kits de la chaîne|Kanal-Kits|チャンネルキット|频道套件
+Buscar por nome ou etiqueta|Search by name or tag|Buscar por nombre o etiqueta|Rechercher par nom ou étiquette|Nach Name oder Schlagwort suchen|名前またはタグで検索|按名称或标签搜索
+Ajustar textos ao novo tamanho do vídeo|Fit texts to the new video length|Ajustar textos a la nueva duración del video|Adapter les textes à la nouvelle durée|Texte an die neue Videolänge anpassen|テキストを新しい長さに合わせる|按新的视频长度调整文字
+Guardar como kit|Save as kit|Guardar como kit|Enregistrer comme kit|Als Kit speichern|キットとして保存|保存为套件
+Trazer um kit|Import a kit|Traer un kit|Importer un kit|Kit importieren|キットを読み込む|导入套件
+Um kit põe formato, textos, legenda, tela final e a lista de conferência. Tudo se desfaz de uma vez.|A kit sets the format, texts, captions, end screen and checklist. One undo reverts it all.|Un kit pone formato, textos, subtítulos, pantalla final y la lista de revisión. Todo se deshace de una vez.|Un kit règle le format, les textes, les sous-titres, l'écran final et la liste de contrôle. Tout s'annule d'un coup.|Ein Kit setzt Format, Texte, Untertitel, Schlussbild und Prüfliste. Alles lässt sich auf einmal rückgängig machen.|キットは形式、テキスト、字幕、終了画面、確認リストを設定します。一度で元に戻せます。|套件会设置格式、文字、字幕、片尾和检查清单，可一次撤销。
+Guardar a mídia do clipe selecionado|Keep the selected clip's media|Guardar el archivo del clip seleccionado|Garder le média du clip sélectionné|Medium des gewählten Clips aufbewahren|選択したクリップの素材を保存|保存所选片段的素材
+Fica só neste computador e aparece em todos os projetos.|It stays on this computer only and shows up in every project.|Queda solo en esta computadora y aparece en todos los proyectos.|Reste sur cet ordinateur et apparaît dans tous les projets.|Bleibt nur auf diesem Computer und erscheint in allen Projekten.|このパソコンだけに残り、すべてのプロジェクトに表示されます。|仅保存在本机，并显示在所有项目中。
+Folha de contato e conferência|Contact sheet and checks|Hoja de contactos y revisión|Planche-contact et contrôle|Kontaktbogen und Prüfung|コンタクトシートと確認|画面总览与检查
+Preparar publicação|Prepare for publishing|Preparar publicación|Préparer la publication|Veröffentlichung vorbereiten|公開の準備|准备发布
+Prepara os arquivos numa pasta do dia. O FlipCut nunca publica sozinho.|Prepares the files in a folder for the day. FlipCut never publishes on its own.|Prepara los archivos en una carpeta del día. FlipCut nunca publica solo.|Prépare les fichiers dans un dossier du jour. FlipCut ne publie jamais seul.|Legt die Dateien in einen Tagesordner. FlipCut veröffentlicht nie von selbst.|その日のフォルダーにファイルを準備します。FlipCut が勝手に公開することはありません。|将文件准备到当天的文件夹。FlipCut 绝不自行发布。
+Dados completos.|Details complete.|Datos completos.|Informations complètes.|Angaben vollständig.|情報はそろっています。|信息完整。
+Salvar kit em arquivo|Save kit to a file|Guardar kit en un archivo|Enregistrer le kit dans un fichier|Kit als Datei speichern|キットをファイルに保存|将套件保存为文件
+Apagar kit|Delete kit|Borrar kit|Supprimer le kit|Kit löschen|キットを削除|删除套件
+Apagar o kit "{name}"?|Delete the kit "{name}"?|¿Borrar el kit "{name}"?|Supprimer le kit « {name} » ?|Kit „{name}“ löschen?|キット「{name}」を削除しますか？|删除套件“{name}”？
+Escolha um kit para preencher título, produto, preço e link.|Choose a kit to fill in title, product, price and link.|Elige un kit para completar título, producto, precio y enlace.|Choisissez un kit pour remplir titre, produit, prix et lien.|Wählen Sie ein Kit, um Titel, Produkt, Preis und Link auszufüllen.|キットを選ぶと、タイトル、商品、価格、リンクを入力できます。|选择套件后即可填写标题、商品、价格和链接。
+obrigatório|required|obligatorio|obligatoire|erforderlich|必須|必填
+Kit aplicado, sem a música: ela não está mais guardada com licença anotada.|Kit applied without the music: it is no longer stored with a noted license.|Kit aplicado, sin la música: ya no está guardada con licencia anotada.|Kit appliqué, sans la musique : elle n'est plus enregistrée avec une licence notée.|Kit angewendet, ohne Musik: Sie ist nicht mehr mit vermerkter Lizenz gespeichert.|キットを適用しましたが、音楽はありません。ライセンスを記録した状態で保存されていないためです。|已应用套件，但没有音乐：它不再以注明许可的方式保存。
+Kit aplicado. Preencha os dados deste vídeo.|Kit applied. Fill in this video's details.|Kit aplicado. Completa los datos de este video.|Kit appliqué. Remplissez les informations de cette vidéo.|Kit angewendet. Füllen Sie die Angaben zu diesem Video aus.|キットを適用しました。この動画の情報を入力してください。|已应用套件。请填写此视频的信息。
+Nome do kit|Kit name|Nombre del kit|Nom du kit|Name des Kits|キット名|套件名称
+Este projeto não pôde virar um kit.|This project could not become a kit.|Este proyecto no pudo convertirse en un kit.|Ce projet n'a pas pu devenir un kit.|Dieses Projekt konnte nicht zum Kit werden.|このプロジェクトはキットにできませんでした。|此项目无法转为套件。
+Kit guardado.|Kit saved.|Kit guardado.|Kit enregistré.|Kit gespeichert.|キットを保存しました。|套件已保存。
+Este arquivo não é um kit do FlipCut.|This file is not a FlipCut kit.|Este archivo no es un kit de FlipCut.|Ce fichier n'est pas un kit FlipCut.|Diese Datei ist kein FlipCut-Kit.|このファイルは FlipCut のキットではありません。|此文件不是 FlipCut 套件。
+Todas as etiquetas|All tags|Todas las etiquetas|Toutes les étiquettes|Alle Schlagwörter|すべてのタグ|所有标签
+Etiquetas, separadas por vírgula|Tags, separated by commas|Etiquetas, separadas por comas|Étiquettes, séparées par des virgules|Schlagwörter, durch Kommas getrennt|タグ（コンマ区切り）|标签，用逗号分隔
+Etiquetas|Tags|Etiquetas|Étiquettes|Schlagwörter|タグ|标签
+Licença ou origem|License or source|Licencia u origen|Licence ou origine|Lizenz oder Herkunft|ライセンスまたは入手元|许可或来源
+Tirar da biblioteca|Remove from library|Quitar de la biblioteca|Retirer de la bibliothèque|Aus der Bibliothek entfernen|ライブラリから外す|从素材库移除
+Nada encontrado.|Nothing found.|Nada encontrado.|Rien trouvé.|Nichts gefunden.|見つかりませんでした。|未找到。
+Guarde aqui personagens, vinhetas, músicas e fundos que você usa sempre.|Keep here the characters, bumpers, music and backgrounds you always use.|Guarda aquí personajes, cortinillas, músicas y fondos que usas siempre.|Gardez ici les personnages, jingles, musiques et fonds que vous utilisez toujours.|Bewahren Sie hier Figuren, Trenner, Musik und Hintergründe auf, die Sie immer verwenden.|いつも使うキャラクター、ジングル、音楽、背景をここに保存します。|在此保存常用的角色、片头、音乐和背景。
+Selecione um clipe com mídia na linha do tempo primeiro.|Select a clip with media on the timeline first.|Selecciona primero un clip con archivo en la línea de tiempo.|Sélectionnez d'abord un clip avec média sur la timeline.|Wählen Sie zuerst einen Clip mit Medium in der Zeitleiste.|先にタイムラインで素材のあるクリップを選んでください。|请先在时间线上选择带素材的片段。
+Esta mídia já está guardada.|This media is already kept.|Este archivo ya está guardado.|Ce média est déjà enregistré.|Dieses Medium ist bereits gespeichert.|この素材はすでに保存されています。|此素材已保存。
+Confira preço e link e marque que conferiu.|Check the price and link, then tick that you did.|Revisa precio y enlace y marca que los revisaste.|Vérifiez le prix et le lien, puis cochez la case.|Prüfen Sie Preis und Link und haken Sie es ab.|価格とリンクを確認し、確認済みにしてください。|请核对价格和链接，并勾选已核对。
+Achado com link precisa do aviso de publicidade.|A find with a link needs the advertising notice.|Un hallazgo con enlace necesita el aviso de publicidad.|Une trouvaille avec lien doit porter la mention publicité.|Ein Fund mit Link braucht den Werbehinweis.|リンク付きの商品紹介には広告表示が必要です。|带链接的好物需要广告提示。
+O programa nunca preenche o preço.|The program never fills in the price.|El programa nunca completa el precio.|Le programme ne remplit jamais le prix.|Das Programm füllt den Preis nie aus.|プログラムが価格を入力することはありません。|程序绝不会代填价格。
+Precisa começar com https://|Must start with https://|Debe empezar con https://|Doit commencer par https://|Muss mit https:// beginnen|https:// で始まる必要があります|必须以 https:// 开头
+Etiqueta|Tag|Etiqueta|Étiquette|Schlagwort|タグ|标签
+Dados deste vídeo|This video's details|Datos de este video|Informations de cette vidéo|Angaben zu diesem Video|この動画の情報|此视频的信息
+Personagens e arquivos guardados|Saved characters and files|Personajes y archivos guardados|Personnages et fichiers enregistrés|Gespeicherte Figuren und Dateien|保存したキャラクターとファイル|已保存的角色和文件
+Revisar e entregar|Review and deliver|Revisar y entregar|Vérifier et livrer|Prüfen und ausliefern|確認と納品|检查与交付
+Conferi o preço e abri o link agora|I just checked the price and opened the link|Acabo de revisar el precio y abrir el enlace|Je viens de vérifier le prix et d'ouvrir le lien|Ich habe gerade den Preis geprüft und den Link geöffnet|価格を確認し、リンクを開きました|我刚核对了价格并打开了链接
+Tem publicidade ou link de afiliado|Has advertising or an affiliate link|Tiene publicidad o enlace de afiliado|Contient de la publicité ou un lien affilié|Enthält Werbung oder Affiliate-Link|広告またはアフィリエイトリンクあり|含广告或联盟链接
+Feito com ajuda de IA|Made with AI help|Hecho con ayuda de IA|Fait avec l'aide de l'IA|Mit KI-Hilfe erstellt|AI を使って制作|借助 AI 制作
+Escolher o quadro mais nítido|Pick the sharpest frame|Elegir el cuadro más nítido|Choisir l'image la plus nette|Schärfstes Bild wählen|最も鮮明なフレームを選ぶ|选择最清晰的画面
+Preparar mesmo assim|Prepare anyway|Preparar de todos modos|Préparer quand même|Trotzdem vorbereiten|それでも準備する|仍然准备
+Preparar arquivos|Prepare files|Preparar archivos|Préparer les fichiers|Dateien vorbereiten|ファイルを準備|准备文件
+Sai uma pasta com a data de hoje: vídeo, capa, legenda, textos e um arquivo de dados para cada canal. Publicar é sempre com você, fora do FlipCut.|You get a folder with today's date: video, cover, captions, texts and a data file for each channel. Publishing is always up to you, outside FlipCut.|Sale una carpeta con la fecha de hoy: video, portada, subtítulos, textos y un archivo de datos para cada canal. Publicar siempre depende de ti, fuera de FlipCut.|Vous obtenez un dossier à la date du jour : vidéo, couverture, sous-titres, textes et un fichier de données par chaîne. La publication vous revient toujours, hors de FlipCut.|Es entsteht ein Ordner mit dem heutigen Datum: Video, Titelbild, Untertitel, Texte und eine Datendatei je Kanal. Das Veröffentlichen liegt immer bei Ihnen, außerhalb von FlipCut.|今日の日付のフォルダーに、チャンネルごとの動画、カバー、字幕、テキスト、データファイルができます。公開は必ずご自身で、FlipCut の外で行います。|会生成以今天日期命名的文件夹：每个频道的视频、封面、字幕、文字和数据文件。发布始终由你在 FlipCut 之外完成。
+Igual ao geral|Same as general|Igual al general|Identique au général|Wie allgemein|共通と同じ|与通用相同
+Textos só deste canal|Texts for this channel only|Textos solo de este canal|Textes de cette chaîne seulement|Texte nur für diesen Kanal|このチャンネルだけのテキスト|仅此频道的文字
+Fazendo a capa…|Making the cover…|Haciendo la portada…|Création de la couverture…|Titelbild wird erstellt …|カバーを作成中…|正在制作封面…
+Relatório de entrega|Delivery report|Informe de entrega|Rapport de livraison|Lieferbericht|納品レポート|交付报告
+Na fila. Cada canal ganha vídeo, capa, legenda, textos e dados.|Queued. Each channel gets a video, cover, captions, texts and data.|En la cola. Cada canal recibe video, portada, subtítulos, textos y datos.|En file. Chaque chaîne reçoit vidéo, couverture, sous-titres, textes et données.|In der Warteschlange. Jeder Kanal erhält Video, Titelbild, Untertitel, Texte und Daten.|キューに追加しました。各チャンネルに動画、カバー、字幕、テキスト、データが用意されます。|已加入队列。每个频道都会得到视频、封面、字幕、文字和数据。
+nada|nothing|nada|rien|nichts|なし|无
+Nada foi publicado. A aprovação é sua, fora do FlipCut.|Nothing was published. Approval is yours, outside FlipCut.|No se publicó nada. La aprobación es tuya, fuera de FlipCut.|Rien n'a été publié. L'approbation vous revient, hors de FlipCut.|Nichts wurde veröffentlicht. Die Freigabe liegt bei Ihnen, außerhalb von FlipCut.|何も公開していません。承認は FlipCut の外でご自身が行います。|未发布任何内容。由你在 FlipCut 之外批准。
+Título longo demais para este canal.|Title too long for this channel.|Título demasiado largo para este canal.|Titre trop long pour cette chaîne.|Titel zu lang für diesen Kanal.|このチャンネルにはタイトルが長すぎます。|标题对此频道来说太长。
+Falta o título.|The title is missing.|Falta el título.|Il manque le titre.|Der Titel fehlt.|タイトルがありません。|缺少标题。
+Descrição longa demais para este canal.|Description too long for this channel.|Descripción demasiado larga para este canal.|Description trop longue pour cette chaîne.|Beschreibung zu lang für diesen Kanal.|このチャンネルには説明が長すぎます。|描述对此频道来说太长。
+Hashtags demais para este canal.|Too many hashtags for this channel.|Demasiados hashtags para este canal.|Trop de hashtags pour cette chaîne.|Zu viele Hashtags für diesen Kanal.|このチャンネルにはハッシュタグが多すぎます。|此频道的话题标签过多。
+Texto da capa|Cover text|Texto de la portada|Texte de la couverture|Titelbildtext|カバーのテキスト|封面文字
+Ainda por conferir|Still to check|Aún por revisar|Reste à vérifier|Noch zu prüfen|未確認|尚待检查
+Número do achado|Find number|Número del hallazgo|Numéro de la trouvaille|Nummer des Funds|商品番号|好物编号
+Nome exato do produto|Exact product name|Nombre exacto del producto|Nom exact du produit|Genauer Produktname|正確な商品名|商品准确名称
+Preço conferido|Checked price|Precio revisado|Prix vérifié|Geprüfter Preis|確認済みの価格|已核对的价格
+Link do produto|Product link|Enlace del producto|Lien du produit|Produktlink|商品リンク|商品链接
+Cupom, se houver|Coupon, if any|Cupón, si hay|Coupon, le cas échéant|Gutschein, falls vorhanden|クーポン（あれば）|优惠券（如有）
+Comentário a responder|Comment to answer|Comentario a responder|Commentaire auquel répondre|Zu beantwortender Kommentar|返信するコメント|要回复的评论
+Tela final A|End screen A|Pantalla final A|Écran final A|Schlussbild A|終了画面 A|片尾 A
+Tela final B|End screen B|Pantalla final B|Écran final B|Schlussbild B|終了画面 B|片尾 B
+Descrição|Description|Descripción|Description|Beschreibung|説明|描述
+Hashtags|Hashtags|Hashtags|Hashtags|Hashtags|ハッシュタグ|话题标签
+Comentário para fixar|Comment to pin|Comentario para fijar|Commentaire à épingler|Kommentar zum Anheften|固定するコメント|置顶评论
+Descrição da imagem, para quem não enxerga|Image description, for people who cannot see it|Descripción de la imagen, para quien no ve|Description de l'image, pour les personnes aveugles|Bildbeschreibung für blinde Menschen|画像の説明（目の見えない方向け）|画面描述（供视障人士）
+Operação Bella|Operation Bella|Operación Bella|Opération Bella|Operation Bella|オペレーション・ベラ|贝拉行动
+Exatamente 4 patas em todas as cenas|Exactly 4 paws in every scene|Exactamente 4 patas en todas las escenas|Exactement 4 pattes dans chaque scène|Genau 4 Pfoten in jeder Szene|すべてのシーンで足がちょうど 4 本|每个场景都正好 4 只爪子
+Nenhuma mão humana aparece|No human hand appears|No aparece ninguna mano humana|Aucune main humaine n'apparaît|Keine Menschenhand ist zu sehen|人間の手が映っていない|没有出现人手
+A roupa está presente em todas as cenas|The outfit is there in every scene|La ropa está en todas las escenas|Le vêtement est présent dans chaque scène|Die Kleidung ist in jeder Szene da|すべてのシーンで服を着ている|每个场景都穿着衣服
+O rosto é de Pinscher|The face is a Pinscher's|La cara es de Pinscher|Le visage est celui d'un Pinscher|Das Gesicht ist das eines Pinschers|顔がピンシャーである|脸是平斯彻犬（Pinscher）
+Cenário limpo, sem objetos estranhos|Clean set, no odd objects|Escenario limpio, sin objetos extraños|Décor propre, sans objets étranges|Saubere Kulisse, keine fremden Objekte|背景がきれいで、不自然な物がない|场景干净，没有奇怪物体
+Continuidade entre as cenas|Continuity between scenes|Continuidad entre las escenas|Continuité entre les scènes|Kontinuität zwischen den Szenen|シーン間のつながり|场景之间连贯
+Texto na tela só em português do Brasil|On-screen text only in Brazilian Portuguese|Texto en pantalla solo en portugués de Brasil|Texte à l'écran uniquement en portugais du Brésil|Bildschirmtext nur auf brasilianischem Portugiesisch|画面の文字はブラジルポルトガル語のみ|屏幕文字仅用巴西葡萄牙语
+Selo de conteúdo feito com IA marcado, se for o caso|AI-content label ticked, if it applies|Etiqueta de contenido hecho con IA marcada, si corresponde|Mention de contenu créé avec l'IA cochée, le cas échéant|KI-Kennzeichnung gesetzt, falls zutreffend|該当する場合は AI コンテンツのラベルを設定|如适用，已勾选 AI 内容标识
+OPERAÇÃO BELLA|OPERATION BELLA|OPERACIÓN BELLA|OPÉRATION BELLA|OPERATION BELLA|オペレーション・ベラ|贝拉行动
+Achado de produto|Product find|Hallazgo de producto|Trouvaille produit|Produktfund|おすすめ商品|好物推荐
+O produto aparece sem nada na frente|The product shows with nothing in front of it|El producto aparece sin nada delante|Le produit apparaît sans rien devant|Das Produkt ist unverdeckt zu sehen|商品の前に何もかぶっていない|商品没有被遮挡
+ACHADO Nº {number}\n{product}|FIND No. {number}\n{product}|HALLAZGO N.º {number}\n{product}|TROUVAILLE N° {number}\n{product}|FUND NR. {number}\n{product}|おすすめ {number}\n{product}|好物 {number}\n{product}
+{price}\nCUPOM {coupon}|{price}\nCOUPON {coupon}|{price}\nCUPÓN {coupon}|{price}\nCODE {coupon}|{price}\nGUTSCHEIN {coupon}|{price}\nクーポン {coupon}|{price}\n优惠券 {coupon}
+Teoria ou mistério|Theory or mystery|Teoría o misterio|Théorie ou mystère|Theorie oder Rätsel|考察・ミステリー|理论或谜团
+O que é teoria está dito como teoria|What is theory is presented as theory|Lo que es teoría se dice como teoría|Ce qui est une théorie est présenté comme tel|Theorie ist als Theorie gekennzeichnet|仮説は仮説として伝えている|推测已说明是推测
+Trend ou dança|Trend or dance|Tendencia o baile|Tendance ou danse|Trend oder Tanz|トレンド・ダンス|潮流或舞蹈
+A música pode ser usada nesta plataforma|The music may be used on this platform|La música puede usarse en esta plataforma|La musique peut être utilisée sur cette plateforme|Die Musik darf auf dieser Plattform verwendet werden|この音楽はこのプラットフォームで使える|此音乐可在该平台使用
+Resposta a comentário|Reply to a comment|Respuesta a comentario|Réponse à un commentaire|Antwort auf Kommentar|コメントへの返信|回复评论
+O nome de quem comentou não aparece sem permissão|The commenter's name does not appear without permission|El nombre de quien comentó no aparece sin permiso|Le nom de l'auteur du commentaire n'apparaît pas sans permission|Der Name der kommentierenden Person erscheint nicht ohne Erlaubnis|コメントした人の名前を許可なく表示していない|未经许可不显示评论者姓名
+Enquete A ou B|A or B poll|Encuesta A o B|Sondage A ou B|Umfrage A oder B|A か B のアンケート|A 或 B 投票
+A: {optionA}\nB: {optionB}|A: {optionA}\nB: {optionB}|A: {optionA}\nB: {optionB}|A : {optionA}\nB : {optionB}|A: {optionA}\nB: {optionB}|A：{optionA}\nB：{optionB}|A：{optionA}\nB：{optionB}
+PUBLICIDADE|ADVERTISING|PUBLICIDAD|PUBLICITÉ|WERBUNG|広告|广告
+Achado|Find|Hallazgo|Trouvaille|Fund|おすすめ|好物
+Avisos|Notices|Avisos|Avertissements|Hinweise|注意|提示
+Contém publicidade ou link de afiliado|Contains advertising or an affiliate link|Contiene publicidad o enlace de afiliado|Contient de la publicité ou un lien affilié|Enthält Werbung oder einen Affiliate-Link|広告またはアフィリエイトリンクを含みます|包含广告或联盟链接
+Marque o selo de conteúdo feito com IA|Tick the AI-made content label|Marca la etiqueta de contenido hecho con IA|Cochez la mention de contenu créé avec l'IA|KI-Kennzeichnung setzen|AI コンテンツのラベルを付けてください|请勾选 AI 内容标识
+sem perda visível esperada|no visible loss expected|sin pérdida visible esperada|aucune perte visible attendue|kein sichtbarer Verlust erwartet|目に見える劣化は見込まれません|预计无明显损失
+perda pequena estimada|small estimated loss|pérdida pequeña estimada|petite perte estimée|geringer Verlust geschätzt|推定される劣化は小|预计损失较小
+perda visível estimada em cenas agitadas|visible loss estimated in busy scenes|pérdida visible estimada en escenas agitadas|perte visible estimée dans les scènes agitées|sichtbarer Verlust in bewegten Szenen geschätzt|動きの激しい場面で目に見える劣化の見込み|预计动态场景有可见损失
+perda forte estimada; prefira um vídeo mais curto ou menor|heavy loss estimated; prefer a shorter or smaller video|pérdida fuerte estimada; prefiere un video más corto o más pequeño|forte perte estimée ; préférez une vidéo plus courte ou plus petite|starker Verlust geschätzt; besser ein kürzeres oder kleineres Video|大きな劣化の見込み。短いか小さい動画をおすすめします|预计损失严重；建议缩短或缩小视频
