@@ -112,7 +112,8 @@ export class SegmentPool {
 
   private assign() {
     for (const hand of this.free) {
-      if (hand.leaving) { this.free.delete(hand); this.dismiss(hand); continue; }
+      if (hand.leaving && this.hands.length > 1) { this.free.delete(hand); this.dismiss(hand); continue; }
+      hand.leaving = false;
       const next = this.waiting[0];
       if (!next || next.index >= this.reading + this.hands.length * AHEAD) continue;
       this.waiting.shift();
@@ -125,8 +126,9 @@ export class SegmentPool {
   private adjust(change: number) {
     // No fim, um processo novo levaria mais tempo se preparando do que ajudando.
     if (change > 0) { if (this.waiting.length > this.hands.length) this.hire(); } else if (change < 0) {
-      const last = this.hands.findLast(h => !h.leaving);
-      if (last) last.leaving = true;
+      // O ritmo pode contar um processo que não chegou a ser aberto: o último que trabalha sempre fica.
+      const staying = this.hands.filter(h => !h.leaving);
+      if (staying.length > 1) staying[staying.length - 1].leaving = true;
       this.assign();
     }
   }

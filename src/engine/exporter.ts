@@ -9,7 +9,7 @@ import { workersFor, type Budget } from '../core/resources';
 import { mediaOfScene } from '../core/scene';
 import type { Project } from '../core/types';
 import { AudioMixer } from './audio';
-import { hasHardwareEncoder, outputSize, type Format, type Quality } from './formats';
+import { hasHardwareEncoder, loadEncoders, outputSize, type Format, type Quality } from './formats';
 import { openInput } from './input';
 import type { Library } from './library';
 import { pluginsOf } from './plugin-store';
@@ -78,6 +78,7 @@ export interface ExportHooks {
 
 /** Exporta quadro a quadro, sem depender da velocidade da máquina. */
 export async function exportProject(material: Material, o: ExportOptions, budget: Budget, hooks: ExportHooks): Promise<ExportReport> {
+  await loadEncoders();
   const size = outputSize(material.project, o.shortSide), hold = hooks.hold ?? new Hold();
   const workers = o.format.video ? workersFor(budget, size.width, size.height) : 1;
   const hardware = !!o.format.video && o.encoder === 'auto' && await hasHardwareEncoder(o.format.video, size, o.frameRate);

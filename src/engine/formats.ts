@@ -71,7 +71,7 @@ export async function hardwareCodecs(): Promise<{ codec: 'avc' | 'hevc' | 'av1';
 
 let encoders: Promise<void> | null = null;
 /** Nem todo sistema grava AAC e MP3 (o Linux, por exemplo). Estes gravadores garantem os dois em qualquer lugar. */
-const loadEncoders = () => encoders ??= (async () => {
+export const loadEncoders = () => encoders ??= (async () => {
   const [aac, mp3] = await Promise.all([import('@mediabunny/aac-encoder'), import('@mediabunny/mp3-encoder')]);
   const settings = { numberOfChannels: 2, sampleRate: SAMPLE_RATE, quality: QUALITY_HIGH };
   if (!(await canEncodeAudio('aac', settings))) aac.registerAacEncoder();

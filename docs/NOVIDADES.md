@@ -13,6 +13,7 @@ Fica na nova prateleira **Voz**.
 - **Manter o tom da voz** ao acelerar ou desacelerar um clipe.
 - **Separar voz e música,** no seu computador e sem baixar nada. O som original fica guardado no clipe.
 - **Corrigido:** gravação muito baixa não chegava ao volume pedido, porque o volume geral para em 12 dB. Acertar o volume duas vezes podia tirar o limitador. Um arquivo solto na janela enquanto o programa abria se perdia.
+- **Corrigido: a exportação podia parar para sempre** no meio do vídeo, em computadores lentos, quando o ritmo caía perto do fim. Preparar a publicação sem abrir antes a tela de exportar falhava no Linux por falta do gravador de som.
 
 Limites: a separação é uma estimativa por cálculo, sem inteligência artificial. Funciona melhor com música que se repete e voz no centro; sobra um pouco de cada uma na outra. Vai até 10 minutos por vez. A batida é estimada pelo volume e erra em música calma. O pico é medido por amostra.
 
