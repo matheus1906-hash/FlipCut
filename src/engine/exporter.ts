@@ -56,7 +56,7 @@ class Sources {
 }
 
 /** Separa o que o vídeo realmente usa. A exportação lê sempre os originais, nunca as cópias leves. */
-export function materialOf(project: Project, lib: Library): Material {
+export function materialOf(project: Project, lib: Pick<Library, 'files'>): Material {
   const used = new Set(project.tracks.flatMap(t => t.clips).map(activeSide).flatMap(s => [s.mediaId, ...s.nodes.map(n => n.lutId), ...(s.scene ? mediaOfScene(s.scene) : [])]));
   const files = new Map<string, Blob>();
   for (const m of project.media) if (used.has(m.id)) {

@@ -16,6 +16,9 @@ export class Guides {
     $('#screen').append(this.root);
   }
 
+  /** Liga uma moldura, se nenhuma estiver escolhida. */
+  suggest(id: string) { if (!platformById(this.chosen)) { this.chosen = id; localStorage.setItem(KEY, id); } this.render(); }
+
   render() {
     const p = this.project(), platform = platformById(this.chosen), tall = isVertical(p);
     this.select.replaceChildren(h('option', { value: '' }, tr('Sem moldura')), ...PLATFORMS.map(x => h('option', { value: x.id, selected: x.id === platform?.id }, x.label)));

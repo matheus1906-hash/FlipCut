@@ -2,14 +2,14 @@
 import type { Project } from './types';
 
 export interface Zone { top: number; bottom: number; left: number; right: number; /** Coluna de botões: largura e onde começa. */ rail?: { width: number; from: number } }
-export interface Platform { id: string; label: string; zone: Zone; /** De onde vêm as medidas. */ source: string; official: boolean }
+export interface Platform { id: string; label: string; zone: Zone; /** Maior duração aceita, em segundos. */ longest: number; /** De onde vêm as medidas. */ source: string; official: boolean }
 
 const W = 1080, H = 1920;
-/** Medidas publicadas para anúncios, que são as mais cautelosas. Cada celular pode mostrar um pouco diferente. */
+/** Medidas publicadas para anúncios, que são as mais cautelosas. Cada celular pode mostrar um pouco diferente. As durações são as que valem para qualquer conta. */
 export const PLATFORMS: Platform[] = [
-  { id: 'shorts', label: 'YouTube Shorts', zone: { top: 288, bottom: 672, left: 48, right: 192 }, source: 'https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf', official: true },
-  { id: 'tiktok', label: 'TikTok', zone: { top: 240, bottom: 660, left: 120, right: 120, rail: { width: 180, from: 840 } }, source: 'https://www.socialync.io/tools/safe-zones', official: false },
-  { id: 'reels', label: 'Instagram Reels', zone: { top: 269, bottom: 672, left: 65, right: 65 }, source: 'https://www.socialync.io/tools/safe-zones', official: false },
+  { id: 'shorts', label: 'YouTube Shorts', zone: { top: 288, bottom: 672, left: 48, right: 192 }, longest: 180, source: 'https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf', official: true },
+  { id: 'tiktok', label: 'TikTok', zone: { top: 240, bottom: 660, left: 120, right: 120, rail: { width: 180, from: 840 } }, longest: 600, source: 'https://www.socialync.io/tools/safe-zones', official: false },
+  { id: 'reels', label: 'Instagram Reels', zone: { top: 269, bottom: 672, left: 65, right: 65 }, longest: 180, source: 'https://www.socialync.io/tools/safe-zones', official: false },
 ];
 export const platformById = (id: string) => PLATFORMS.find(p => p.id === id) ?? null;
 

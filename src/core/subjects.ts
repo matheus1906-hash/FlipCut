@@ -2,7 +2,7 @@
 import type { Box } from './platforms';
 
 export type SubjectKind = 'face' | 'person' | 'animal';
-export interface Subject { kind: SubjectKind; score: number; box: Box }
+export interface Subject { kind: SubjectKind; score: number; box: Box; /** Centro estimado da cabeça, nos bichos: nenhuma das redes a encontra. */ head?: { x: number; y: number } }
 
 export const FACE_SIZE = 640, BODY_SIZE = 416;
 const FACE_STEPS = [8, 16, 32], FACE_SURE = 0.7, BODY_SURE = 0.35, SAME = 0.45;
@@ -53,6 +53,29 @@ export function readBodies(out: Float32Array, wide: number, tall: number): Subje
     found.push({ kind: animal ? 'animal' : 'person', score, box: inside(x - w / 2, y - h / 2, w, h, wide, tall) });
   }
   return strongest(found);
+}
+
+/**
+ * Estima a cabeça de um bicho: olhos, nariz e boca são a parte mais detalhada da metade de cima do corpo.
+ * `gray` é a imagem em cinza, com `width` × `height` pixels.
+ */
+export function headInside(gray: Float32Array, width: number, height: number, box: Box): { x: number; y: number } {
+  const x0 = Math.max(1, Math.floor(box.x * width)), x1 = Math.min(width - 2, Math.ceil((box.x + box.width) * width)), y0 = Math.max(1, Math.floor(box.y * height)), y1 = Math.min(height - 2, Math.ceil((box.y + box.height * 0.62) * height));
+  const side = Math.max(4, Math.round(Math.min(x1 - x0, (y1 - y0) * 1.3) * 0.5)), w = x1 - x0 + 1, h = y1 - y0 + 1;
+  if (w <= side || h < 4) return { x: box.x + box.width / 2, y: box.y + box.height * 0.35 };
+  // Soma acumulada do contraste, para medir cada janela de uma vez.
+  const sum = new Float64Array((w + 1) * (h + 1)), tall = Math.min(side, h);
+  for (let y = 0; y < h; y++) for (let x = 0, line = 0; x < w; x++) {
+    const i = (y + y0) * width + x + x0, gx = gray[i + 1] - gray[i - 1], gy = gray[i + width] - gray[i - width];
+    line += gx * gx + gy * gy;
+    sum[(y + 1) * (w + 1) + x + 1] = sum[y * (w + 1) + x + 1] + line;
+  }
+  let best = -1, at = { x: 0, y: 0 };
+  for (let y = 0; y + tall <= h; y += 2) for (let x = 0; x + side <= w; x += 2) {
+    const v = sum[(y + tall) * (w + 1) + x + side] - sum[y * (w + 1) + x + side] - sum[(y + tall) * (w + 1) + x] + sum[y * (w + 1) + x];
+    if (v > best) { best = v; at = { x, y }; }
+  }
+  return { x: (at.x + x0 + side / 2) / width, y: (at.y + y0 + tall / 2) / height };
 }
 
 /** A parte que não pode ser coberta: o rosto inteiro ou, num corpo sem rosto visto, o alto dele. */

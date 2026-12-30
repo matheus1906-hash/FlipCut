@@ -57,6 +57,7 @@ import { toEdl } from '../core/edl';
 import type { Shelf } from './library-panel';
 import { askPassword, openShareDialog } from './share-dialog';
 import { openPerformanceDialog } from './performance-dialog';
+import { ShortsPanel } from './shorts-panel';
 import { Scopes } from './scopes';
 import { Timeline } from './timeline';
 
@@ -85,8 +86,12 @@ class App {
   private applier = new Applier(this.store, { channel: () => this.space === 'sound' ? this.inspector.channel : null, selected: () => this.selected, group: () => this.group, select: id => this.select(id), time: () => this.player.time });
   private captions = new CaptionPanel(this.store, { create: () => this.commands.get('captions').run(), seek: t => { this.player.pause(); this.player.seek(t); }, time: () => this.player.time, select: id => this.select(id), save: kind => this.exportCaptions(kind) });
   private guides = new Guides(() => this.store.project);
+  private shorts = new ShortsPanel(this.store, this.lib, {
+    cores: () => this.tuning.budget.usableCores, time: () => this.player.time, seek: t => { this.player.pause(); this.player.seek(t); }, selected: () => this.selected, captions: () => this.autoCaptions(), guide: () => this.guides.suggest('shorts'),
+    repeat: on => { this.player.repeat = on; }, repeating: () => this.player.repeat, play: () => this.player.play(),
+  });
   private library = new LibraryPanel(this.lib, {
-    captions: this.captions,
+    captions: this.captions, shorts: this.shorts,
     project: () => this.store.project, addMedia: m => this.addMedia(m), apply: (kind, id) => this.applier.apply(kind, id),
     addSample: id => void this.addSample(id).catch(e => toast(messageOf(e))), addSong: (song, file) => this.addSong(song, file), managePlugins: () => openPluginDialog(() => { this.library.render(); this.player.refresh(); }),
     openTemplate: id => this.offerTemplate(id),
@@ -109,6 +114,7 @@ class App {
     open: id => void this.openSaved(id).catch((e: unknown) => { console.error(e); toast(messageOf(e)); }),
     openFile: () => $('#file').click(),
     importEdit: () => this.importEdit(),
+    shorts: () => void this.createProject(1080, 1920).then(() => { this.guides.suggest('shorts'); this.enter('edit'); this.library.open('shorts'); }),
     templates: () => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); }),
     template: id => void this.createProject(1920, 1080).then(() => { this.enter('edit'); this.library.open('templates'); this.offerTemplate(id); }),
     machine: () => this.tuning.machine,
@@ -813,6 +819,8 @@ class App {
       { id: 'share', label: 'Compartilhar projeto', icon: 'share', run: () => this.share(this.current).catch((e: unknown) => toast(messageOf(e))) },
       { id: 'save', label: 'Salvar arquivo do projeto', icon: 'save', keys: ['mod+s'], run: () => this.saveProjectFile() },
       ...([['srt', 'Exportar legendas (.srt)'], ['vtt', 'Exportar legendas (.vtt)'], ['ass', 'Exportar legendas (.ass)']] as const).map(([kind, label]) => ({ id: kind, label, enabled: () => captionsOf(this.store.project).length > 0, run: () => this.exportCaptions(kind) })),
+      { id: 'shorts', label: 'Montar um Short', icon: 'phone', run: () => { this.enter('edit'); this.library.open('shorts'); } },
+      { id: 'repeat', label: 'Repetir ao chegar no fim', run: () => { this.player.repeat = !this.player.repeat; this.shorts.refresh(); toast(tr(this.player.repeat ? 'Repetição ligada.' : 'Repetição desligada.')); } },
       { id: 'review-captions', label: 'Revisar legendas', icon: 'captions', run: () => { this.enter('edit'); this.library.open('captions'); } },
       { id: 'edl', label: 'Exportar lista de cortes (.edl)', enabled: hasClips, run: () => download(new Blob([toEdl(this.store.project)], { type: 'text/plain' }), `${safeFileName(tr(this.store.project.name))}.edl`) },
       { id: 'export', label: 'Exportar vídeo', keys: ['mod+e'], enabled: hasClips, run: () => this.export() },

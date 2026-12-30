@@ -24,7 +24,7 @@ jobs:
       matrix:
         include:
           - { parte: telas, comandos: 'test:e2e test:timeline test:studio test:workspaces' }
-          - { parte: novidades, comandos: 'test:projects test:cinema test:workshop test:review test:names test:queue' }
+          - { parte: novidades, comandos: 'test:projects test:cinema test:workshop test:review test:names test:queue test:shorts' }
           - { parte: catálogo, comandos: 'test:catalog test:audio' }
           - { parte: app, comandos: 'test:desktop test:captions test:exports' }
     runs-on: ubuntu-24.04

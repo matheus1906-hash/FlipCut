@@ -39,6 +39,8 @@ export class Player {
   rate = 0;
   /** Editar com as cópias leves quando existirem. */
   useProxies = true;
+  /** Ao chegar no fim, recomeça: é assim que os aplicativos mostram vídeos curtos. */
+  repeat = false;
   onFrame = () => {};
   onProblem: (e: unknown) => void = () => {};
   private scenes = '';
@@ -156,6 +158,7 @@ export class Player {
     const end = projectDuration(p);
     if (this.playing) {
       this.time = this.anchor.time + (performance.now() - this.anchor.clock) / 1000 * this.rate;
+      if (this.repeat && this.rate > 0 && end && this.time >= end) { this.time = 0; this.anchor = { clock: performance.now(), time: 0 }; }
       if (this.time >= end || this.time <= 0 && this.rate < 0) this.rate = 0;
     }
     this.time = clamp(this.time, 0, end);

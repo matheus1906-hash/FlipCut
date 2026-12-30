@@ -3709,3 +3709,69 @@ Pronto e conferido|Done and checked|Listo y comprobado|Terminé et vérifié|Fer
 Pronto, com avisos|Done, with warnings|Listo, con avisos|Terminé, avec avertissements|Fertig, mit Warnungen|完了（警告あり）|已完成，有警告
 Fazer antes|Do sooner|Hacer antes|Faire plus tôt|Früher ausführen|先に行う|提前
 Fazer depois|Do later|Hacer después|Faire plus tard|Später ausführen|後で行う|延后
+# Modo Shorts
+quadro não desenhado|frame not drawn|fotograma no dibujado|image non dessinée|Bild nicht gezeichnet|フレームを描画できませんでした|帧未绘制
+Repetição ligada.|Repeat on.|Repetición activada.|Répétition activée.|Wiederholung an.|リピートをオンにしました。|已开启循环。
+Repetição desligada.|Repeat off.|Repetición desactivada.|Répétition désactivée.|Wiederholung aus.|リピートをオフにしました。|已关闭循环。
+Montar um Short|Build a Short|Montar un Short|Monter un Short|Short zusammenstellen|ショートを作る|制作 Short
+Repetir ao chegar no fim|Repeat at the end|Repetir al llegar al final|Répéter à la fin|Am Ende wiederholen|最後まで来たら繰り返す|播完后循环
+Quadros sugeridos|Suggested frames|Fotogramas sugeridos|Images suggérées|Vorgeschlagene Bilder|おすすめのフレーム|推荐画面
+Capa|Cover|Portada|Couverture|Titelbild|カバー|封面
+Procurando os melhores quadros…|Looking for the best frames…|Buscando los mejores fotogramas…|Recherche des meilleures images…|Beste Bilder werden gesucht…|良いフレームを探しています…|正在寻找最佳画面…
+Texto da capa (opcional)|Cover text (optional)|Texto de la portada (opcional)|Texte de couverture (facultatif)|Titelbildtext (optional)|カバーの文字（任意）|封面文字（可选）
+Salvar imagem|Save image|Guardar imagen|Enregistrer l'image|Bild speichern|画像を保存|保存图片
+Usar o quadro do cursor|Use the frame at the playhead|Usar el fotograma del cursor|Utiliser l'image du curseur|Bild an der Abspielmarke verwenden|再生位置のフレームを使う|使用播放头处的画面
+Alguns aplicativos só aceitam como capa um quadro do próprio vídeo. Nesse caso, procure lá o mesmo instante.|Some apps only accept a frame of the video itself as the cover. In that case, pick the same moment there.|Algunas aplicaciones solo aceptan como portada un fotograma del propio vídeo. En ese caso, busca allí el mismo instante.|Certaines applications n'acceptent comme couverture qu'une image de la vidéo. Dans ce cas, choisissez-y le même instant.|Manche Apps akzeptieren als Titelbild nur ein Bild aus dem Video. Wähle dort dann denselben Moment.|動画内のフレームしかカバーにできないアプリもあります。その場合は同じ時点を選んでください。|有些应用只接受视频中的画面作封面。这种情况下，请在那里选择同一时刻。
+Quadro escolhido: {time}|Chosen frame: {time}|Fotograma elegido: {time}|Image choisie : {time}|Gewähltes Bild: {time}|選んだフレーム：{time}|已选画面：{time}
+Capa salva.|Cover saved.|Portada guardada.|Couverture enregistrée.|Titelbild gespeichert.|カバーを保存しました。|封面已保存。
+Shorts|Shorts|Shorts|Shorts|Shorts|ショート|Shorts
+O projeto não está em pé. Monte o Short para mudar para 9:16.|The project isn't vertical. Build the Short to switch to 9:16.|El proyecto no es vertical. Monta el Short para cambiar a 9:16.|Le projet n'est pas vertical. Montez le Short pour passer en 9:16.|Das Projekt ist nicht hochkant. Stelle den Short zusammen, um auf 9:16 zu wechseln.|プロジェクトが縦向きではありません。ショートを組み立てると 9:16 になります。|项目不是竖屏。制作 Short 即可切换为 9:16。
+Coloque um vídeo na linha do tempo para começar.|Put a video on the timeline to begin.|Pon un vídeo en la línea de tiempo para empezar.|Placez une vidéo sur la timeline pour commencer.|Lege ein Video auf die Zeitleiste, um zu beginnen.|まずタイムラインに動画を置いてください。|请先将视频放到时间线上。
+Passa do limite do {app}: {time}.|Over the {app} limit: {time}.|Supera el límite de {app}: {time}.|Dépasse la limite de {app} : {time}.|Über dem Limit von {app}: {time}.|{app} の上限を超えています：{time}。|超出 {app} 的时长上限：{time}。
+Clipes com faixas vazias: {n}. Enquadre ou use o fundo desfocado.|Clips with empty bars: {n}. Reframe them or use the blurred background.|Clips con franjas vacías: {n}. Encuádralos o usa el fondo desenfocado.|Clips avec des bandes vides : {n}. Recadrez-les ou utilisez le fond flou.|Clips mit leeren Balken: {n}. Neu ausrichten oder unscharfen Hintergrund nutzen.|余白のあるクリップ：{n}。構図を合わせるか背景ぼかしを使ってください。|有黑边的片段：{n}。请重新构图或使用模糊背景。
+Clipes ampliados demais, com perda de nitidez: {n}.|Clips enlarged too much, losing sharpness: {n}.|Clips ampliados en exceso, con pérdida de nitidez: {n}.|Clips trop agrandis, avec perte de netteté : {n}.|Zu stark vergrößerte, unscharfe Clips: {n}.|拡大しすぎてぼやけるクリップ：{n}。|放大过度、清晰度下降的片段：{n}。
+Textos na área coberta pelo {app}: {n}.|Texts in the area covered by {app}: {n}.|Textos en la zona cubierta por {app}: {n}.|Textes dans la zone couverte par {app} : {n}.|Texte im von {app} verdeckten Bereich: {n}.|{app} に隠れる位置の文字：{n}。|位于 {app} 遮挡区域的文字：{n}。
+O título ainda é o de exemplo. Escreva o seu.|The title is still the sample one. Write your own.|El título sigue siendo el de ejemplo. Escribe el tuyo.|Le titre est encore celui d'exemple. Écrivez le vôtre.|Der Titel ist noch das Beispiel. Schreibe deinen eigenen.|タイトルが見本のままです。自分の言葉に変えてください。|标题仍是示例，请写上您的标题。
+Sem título nos primeiros segundos.|No title in the first seconds.|Sin título en los primeros segundos.|Pas de titre dans les premières secondes.|Kein Titel in den ersten Sekunden.|最初の数秒にタイトルがありません。|前几秒没有标题。
+Sem legendas. Muita gente assiste sem som.|No captions. Many people watch without sound.|Sin subtítulos. Mucha gente mira sin sonido.|Pas de sous-titres. Beaucoup regardent sans le son.|Keine Untertitel. Viele schauen ohne Ton.|字幕がありません。音なしで見る人が多くいます。|没有字幕。很多人会静音观看。
+A tela final não está mais no fim. Aplique de novo.|The end screen is no longer at the end. Apply it again.|La pantalla final ya no está al final. Aplícala otra vez.|L'écran de fin n'est plus à la fin. Appliquez-le à nouveau.|Der Endbildschirm ist nicht mehr am Ende. Wende ihn erneut an.|終了画面が最後にありません。もう一度適用してください。|片尾画面已不在末尾，请重新应用。
+Duração da emenda|Length of the blend|Duración del empalme|Durée du raccord|Länge des Übergangs|つなぎの長さ|衔接时长
+Quem seguir|Who to follow|A quién seguir|Qui suivre|Wem folgen|追いかける対象|跟随对象
+Versão A|Version A|Versión A|Version A|Version A|バージョン A|版本 A
+Versão B|Version B|Versión B|Version B|Version B|バージョン B|版本 B
+Montar o Short|Build the Short|Montar el Short|Monter le Short|Short zusammenstellen|ショートを組み立てる|制作 Short
+Muda para 9:16, enquadra os vídeos e põe título e tela final. Tudo se desfaz de uma vez.|Switches to 9:16, reframes the videos and adds a title and end screen. One undo reverts it all.|Cambia a 9:16, encuadra los vídeos y pone título y pantalla final. Se deshace todo de una vez.|Passe en 9:16, recadre les vidéos et ajoute titre et écran de fin. Tout s'annule en une fois.|Wechselt zu 9:16, richtet die Videos aus und fügt Titel und Endbildschirm hinzu. Alles mit einem Schritt rückgängig.|9:16 にして構図を合わせ、タイトルと終了画面を付けます。一度の操作で元に戻せます。|切换为 9:16，重新构图并添加标题和片尾。可一次撤销。
+Enquadrar todos|Reframe all|Encuadrar todos|Tout recadrer|Alle ausrichten|すべての構図を合わせる|全部重新构图
+Só o selecionado|Only the selected one|Solo el seleccionado|Seulement la sélection|Nur die Auswahl|選択中のみ|仅所选
+Imagem inteira com fundo desfocado|Whole picture with blurred background|Imagen entera con fondo desenfocado|Image entière sur fond flou|Ganzes Bild mit unscharfem Hintergrund|全体を表示して背景をぼかす|完整画面加模糊背景
+Para acertar à mão, mexa em Horizontal e Vertical nos ajustes: cada posição vira um ponto no clipe.|To fine-tune by hand, move Horizontal and Vertical in the settings: each position becomes a point on the clip.|Para afinar a mano, mueve Horizontal y Vertical en los ajustes: cada posición es un punto en el clip.|Pour ajuster à la main, bougez Horizontal et Vertical dans les réglages : chaque position devient un point sur le clip.|Zum Feinjustieren Horizontal und Vertikal in den Einstellungen bewegen: Jede Position wird ein Punkt im Clip.|手で直すには設定の「横」と「縦」を動かします。位置ごとにクリップ上の点になります。|如需手动微调，请在设置中移动水平和垂直：每个位置都会成为片段上的一个点。
+Trocar entre A e B|Switch between A and B|Cambiar entre A y B|Basculer entre A et B|Zwischen A und B wechseln|A と B を切り替え|在 A 和 B 之间切换
+Escolher a capa|Choose the cover|Elegir la portada|Choisir la couverture|Titelbild wählen|カバーを選ぶ|选择封面
+Emendar fim e começo|Blend end into start|Unir final y principio|Raccorder fin et début|Ende mit Anfang verbinden|終わりと始まりをつなぐ|衔接首尾
+Nada a corrigir.|Nothing to fix.|Nada que corregir.|Rien à corriger.|Nichts zu korrigieren.|直すところはありません。|没有需要修正的地方。
+Procurando rostos, pessoas e bichos no vídeo…|Looking for faces, people and animals in the video…|Buscando caras, personas y animales en el vídeo…|Recherche de visages, personnes et animaux dans la vidéo…|Gesichter, Personen und Tiere werden im Video gesucht…|動画内の顔、人、動物を探しています…|正在视频中查找人脸、人物和动物…
+Short montado. Confira os avisos e escreva o seu título.|Short built. Check the warnings and write your title.|Short montado. Revisa los avisos y escribe tu título.|Short monté. Vérifiez les avertissements et écrivez votre titre.|Short fertig. Prüfe die Hinweise und schreibe deinen Titel.|ショートができました。警告を確認し、タイトルを書いてください。|Short 已完成。请查看提示并写上您的标题。
+Enquadrado. Clipes em que ninguém foi achado ficaram no centro: {n}.|Reframed. Clips where nobody was found stay centred: {n}.|Encuadrado. Clips donde no se halló a nadie quedan en el centro: {n}.|Recadré. Clips où personne n'a été trouvé restés au centre : {n}.|Ausgerichtet. Clips ohne gefundene Person bleiben in der Mitte: {n}.|構図を合わせました。誰も見つからず中央のままのクリップ：{n}。|已重新构图。未找到人物而保持居中的片段：{n}。
+Enquadrado.|Reframed.|Encuadrado.|Recadré.|Ausgerichtet.|構図を合わせました。|已重新构图。
+Emendado. Use "Ver a emenda" para conferir.|Blended. Use "See the blend" to check it.|Unido. Usa "Ver el empalme" para comprobarlo.|Raccordé. Utilisez « Voir le raccord » pour vérifier.|Verbunden. Prüfe es mit „Übergang ansehen“.|つなぎました。「つなぎ目を見る」で確認できます。|已衔接。可用“查看衔接”检查。
+Curta: 0,3 s|Short: 0.3 s|Corta: 0,3 s|Courte : 0,3 s|Kurz: 0,3 s|短い：0.3 秒|短：0.3 秒
+Média: 0,5 s|Medium: 0.5 s|Media: 0,5 s|Moyenne : 0,5 s|Mittel: 0,5 s|普通：0.5 秒|中：0.5 秒
+Longa: 1 s|Long: 1 s|Larga: 1 s|Longue : 1 s|Lang: 1 s|長い：1 秒|长：1 秒
+Conferir|Check|Revisar|Vérifier|Prüfen|確認|检查
+Tela final|End screen|Pantalla final|Écran de fin|Endbildschirm|終了画面|片尾画面
+Repetição sem corte|Seamless loop|Repetición sin corte|Boucle sans coupure|Nahtlose Schleife|途切れないループ|无缝循环
+Parar de repetir|Stop repeating|Dejar de repetir|Arrêter la répétition|Wiederholung stoppen|リピートを止める|停止循环
+Ver a emenda, repetindo|See the blend, on repeat|Ver el empalme, repitiendo|Voir le raccord, en boucle|Übergang ansehen, wiederholt|つなぎ目を繰り返し見る|循环查看衔接
+Quem aparece mais|Whoever shows up most|Quien aparece más|Qui apparaît le plus|Wer am meisten zu sehen ist|最も多く映る対象|出镜最多者
+Rosto|Face|Cara|Visage|Gesicht|顔|人脸
+Pessoa|Person|Persona|Personne|Person|人|人物
+Bicho|Animal|Animal|Animal|Tier|動物|动物
+Centro da imagem|Centre of the picture|Centro de la imagen|Centre de l'image|Bildmitte|映像の中央|画面中央
+Escreva o gancho aqui|Write your hook here|Escribe el gancho aquí|Écrivez l'accroche ici|Hier den Aufhänger schreiben|ここにつかみの一言|在此写上开场钩子
+Qual você prefere?\nComente A ou B|Which do you prefer?\nComment A or B|¿Cuál prefieres?\nComenta A o B|Lequel préférez-vous ?\nCommentez A ou B|Was gefällt dir besser?\nKommentiere A oder B|どっちが好き？\nA か B をコメント|你更喜欢哪个？\n评论 A 或 B
+E você, faria igual?\nComente aqui|Would you do the same?\nComment here|¿Tú harías lo mismo?\nComenta aquí|Vous feriez pareil ?\nCommentez ici|Würdest du es auch tun?\nKommentiere hier|あなたも同じことをする？\nコメントしてね|换作你也会这样吗？\n在这里评论
+Título do Short|Short title|Título del Short|Titre du Short|Short-Titel|ショートのタイトル|Short 标题
+Emenda|Blend|Empalme|Raccord|Übergang|つなぎ|衔接
+este vídeo já tem uma emenda|this video already has a blend|este vídeo ya tiene un empalme|cette vidéo a déjà un raccord|dieses Video hat bereits einen Übergang|この動画にはすでにつなぎがあります|此视频已有衔接
+o vídeo é curto demais para emendar|the video is too short to blend|el vídeo es demasiado corto para unir|la vidéo est trop courte pour un raccord|das Video ist zu kurz für einen Übergang|動画が短すぎてつなげません|视频太短，无法衔接
+o último corte é mais curto que a emenda; escolha uma emenda menor|the last cut is shorter than the blend; choose a shorter blend|el último corte es más corto que el empalme; elige uno menor|le dernier plan est plus court que le raccord ; choisissez-en un plus court|der letzte Schnitt ist kürzer als der Übergang; wähle einen kürzeren|最後のカットがつなぎより短いため、短いつなぎを選んでください|最后一个片段比衔接短，请选择更短的衔接

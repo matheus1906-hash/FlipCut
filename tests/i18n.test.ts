@@ -1,5 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { FOLLOWS } from '../src/core/reframe';
+import { END_TRACK, SAMPLE_ENDS, SAMPLE_TITLE, SEAM_TRACK, TITLE_TRACK } from '../src/core/shorts';
 import { EFFECTS } from '../src/core/catalog/effects';
 import { LOOKS } from '../src/core/catalog/looks';
 import { AUDIO_EFFECTS } from '../src/core/catalog/audio';
@@ -49,6 +51,8 @@ const catalog = [
   ...MODIFIERS.flatMap(m => [m.label, m.group, ...m.params.flatMap(p => [p.label, ...p.steps ?? []])]), ...RULES.flatMap(r => [r.label, ...r.params.flatMap(p => [p.label, ...p.steps ?? []])]),
   ...[BACKDROPS, BODIES, CAMERAS, FINISHES, LAMPS, LAYOUTS, LIGHTS, MOTIONS, PINS, SOLIDS, TEXTURES].flatMap(x => Object.values(x)),
   ...Object.values(CAPTION_STYLES).map(s => s.label), ...Object.values(CAPTION_PLACES), ...Object.values(CAPTION_FILES),
+  ...Object.values(FOLLOWS), END_TRACK, SAMPLE_TITLE, ...SAMPLE_ENDS, SEAM_TRACK, TITLE_TRACK,
+  'este vídeo já tem uma emenda', 'o vídeo é curto demais para emendar', 'o último corte é mais curto que a emenda; escolha uma emenda menor',
   'Prévia rápida', 'WhatsApp e e-mail', 'Arquivo mestre', ...FORMATS.map(f => f.hint), ...['r3d', 'braw', 'ari', 'crm', 'nev'].map(x => closedFormat(`a.${x}`)!),
 // Números, símbolos e siglas são iguais em qualquer idioma.
 ].filter(t => !/^[\d.]+( k?Hz| XP)?$/.test(t) && /\p{L}/u.test(t) && !/^([IV]+|[XYZ]|POV:?|R\$|REC ●|CAM|POW!|ZAP!)$/.test(t));

@@ -1,6 +1,6 @@
 // Procura rostos, pessoas e animais numa imagem, dentro do computador.
 import type { InferenceSession } from 'onnxruntime-web';
-import { BODY_SIZE, FACE_SIZE, readBodies, readFaces, type Subject } from '../core/subjects';
+import { BODY_SIZE, FACE_SIZE, headInside, readBodies, readFaces, type Subject } from '../core/subjects';
 import { openNet, tensorOf } from './ort';
 
 export type ToSubjects = { models: string; threads: number } | { image: ImageBitmap };
@@ -17,15 +17,21 @@ function inputOf(image: ImageBitmap, size: number) {
   g.drawImage(image, 0, 0, wide, tall);
   const { data } = g.getImageData(0, 0, size, size), out = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) { out[i] = data[i * 4 + 2]; out[count + i] = data[i * 4 + 1]; out[count * 2 + i] = data[i * 4]; }
-  return { tensor: tensorOf(out, [1, 3, size, size]), wide, tall };
+  return { tensor: tensorOf(out, [1, 3, size, size]), wide, tall, data };
 }
 
 async function look(image: ImageBitmap): Promise<Subject[]> {
   const a = inputOf(image, FACE_SIZE), b = inputOf(image, BODY_SIZE);
   image.close();
   const seen = await faces!.run({ [faces!.inputNames[0]]: a.tensor }), whole = await bodies!.run({ [bodies!.inputNames[0]]: b.tensor });
+  const found = readBodies(whole[bodies!.outputNames[0]].data as Float32Array, b.wide, b.tall);
+  if (found.some(s => s.kind === 'animal')) {
+    const gray = new Float32Array(b.wide * b.tall);
+    for (let y = 0; y < b.tall; y++) for (let x = 0; x < b.wide; x++) { const i = (y * BODY_SIZE + x) * 4; gray[y * b.wide + x] = (b.data[i] + b.data[i + 1] * 2 + b.data[i + 2]) / 4; }
+    for (const s of found) if (s.kind === 'animal') s.head = headInside(gray, b.wide, b.tall, s.box);
+  }
   return [...readFaces(Object.fromEntries(Object.entries(seen).map(([name, t]) => [name, t.data as Float32Array])), a.wide, a.tall),
-    ...readBodies(whole[bodies!.outputNames[0]].data as Float32Array, b.wide, b.tall)];
+    ...found];
 }
 
 self.onmessage = async ({ data }: MessageEvent<ToSubjects>) => {

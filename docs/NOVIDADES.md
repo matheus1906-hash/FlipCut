@@ -1,5 +1,29 @@
 # Novidades
 
+## 0.13.0: modo Shorts
+
+- **Montar o Short.** Um botão muda para 9:16, enquadra os vídeos, põe título e tela final e liga a moldura do aplicativo. Um só Desfazer volta tudo.
+- **Enquadramento que segue quem aparece.** Rosto, pessoa ou bicho, com movimento calmo, e salto certo nas trocas de cena. Tudo é visto dentro do computador. O caminho vira pontos no clipe, para acertar à mão.
+- **Imagem inteira com fundo desfocado**, para quando não dá para cortar.
+- **Tela final em duas versões**, A e B, trocadas com um clique.
+- **Capa.** O programa sugere os quadros mais nítidos e com gente, você põe um texto e salva a imagem.
+- **Repetição sem corte.** O começo é emendado no fim, na imagem e no som. Dá para ver a emenda repetindo.
+- **Conferir.** Avisa de faixas vazias, texto coberto pelos botões, duração acima do limite, perda de nitidez, título de exemplo e falta de legenda.
+
+Limites: a cabeça dos bichos é estimada, porque o detector só acha o corpo; confira e ajuste quando precisar. Se houver várias pessoas, ele segue uma só. As medidas de TikTok e Reels são aproximadas.
+
+### Medidas
+
+Num servidor de 4 núcleos sem placa de vídeo, enquadrar 10 segundos de vídeo Full HD leva 7,5 segundos.
+
+### Como testar
+
+1. Na tela inicial, clique em **Montar um Short** e traga um vídeo deitado.
+2. Coloque o vídeo na linha do tempo e clique em **Montar o Short**.
+3. Escreva o título, confira os avisos e troque a tela final entre A e B.
+4. Clique em **Emendar fim e começo** e depois em **Ver a emenda, repetindo**.
+5. Em **Escolher a capa**, escolha um quadro, escreva um texto e salve.
+
 ## 0.12.0: exportar sem esperar parado
 
 - **Destinos prontos.** Um clique para YouTube Shorts, TikTok, Instagram Reels, YouTube 4K, prévia rápida, WhatsApp ou arquivo mestre. Cada um mostra tamanho, quadros, formato, taxa e peso do arquivo.

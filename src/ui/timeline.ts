@@ -34,7 +34,7 @@ const FADE_LABELS: Record<FadeEdge, string> = { in: 'Entrada', out: 'Saída', cr
 const RULER_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800];
 
 /** Os nomes padrão são guardados em português e mostrados no idioma da pessoa. */
-export const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas)/, word => tr(word));
+export const trackName = (t: Track) => t.name.replace(/^(Principal|Vídeo|Áudio|Legendas|Título do Short|Tela final|Emenda)/, word => tr(word));
 
 /** Um clipe comprido é dividido em pedaços: só os que aparecem são desenhados. */
 const STRIP_PX = 1600, STRIP_MIN_PX = 24;

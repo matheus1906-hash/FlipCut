@@ -20,6 +20,8 @@ export interface HomeHooks {
   openFile(): void;
   importEdit(): void;
   templates(): void;
+  /** Projeto em pé, já com o painel do Short aberto. */
+  shorts(): void;
   /** Começa um projeto já com este modelo escolhido. */
   template(id: string): void;
   machine(): MachineInfo;
@@ -76,7 +78,7 @@ export class Home {
     };
     const { cores, memoryGB, gpu } = this.hooks.machine();
     return h('aside', { className: 'side' }, h('h1', {}, h('img', { src: 'icon.svg', alt: '', width: 30, height: 30 }), 'FlipCut'),
-      way('home', 'Meus projetos', 'projects'), way('template', 'Começar de um modelo', 'templates', () => this.hooks.templates()),
+      way('home', 'Meus projetos', 'projects'), way('phone', 'Montar um Short', 'shorts', () => this.hooks.shorts()), way('template', 'Começar de um modelo', 'templates', () => this.hooks.templates()),
       way('film', 'Trazer uma edição pronta', 'import', () => this.hooks.importEdit()), way('folder', 'Abrir arquivo', 'file', () => this.hooks.openFile()),
       h('footer', {}, check('Abrir direto no último projeto', skipsHome(), on => localStorage.setItem(SKIP, on ? '1' : '0')),
         ...isDesktop() ? [check('Avisar quando sair versão nova', looksForUpdates(), setLooksForUpdates)] : [], language,
