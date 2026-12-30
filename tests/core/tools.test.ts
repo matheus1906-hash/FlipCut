@@ -80,7 +80,7 @@ describe('caixa de areia', () => {
   it('para laço sem fim, memória e pilha sem fim', async () => {
     await expect(run('function run() { while (true); }', 200)).rejects.toThrow('demorou');
     await expect(run('while (true) try { while (true); } catch {}', 200)).rejects.toThrow('demorou');
-    await expect(run('function run() { const a = []; for (;;) a.push(new Array(1e5).fill(1)); }')).rejects.toThrow('memória');
+    await expect(run('function run() { const a = []; for (;;) a.push(new Uint8Array(8e6)); }')).rejects.toThrow('memória');
     await expect(run('function run() { return run(); }')).rejects.toThrow();
     // Depois de tudo isso, um plugin normal ainda roda.
     expect((await run('function run(p) { note("oi"); return p; }'))).toEqual({ result: '{"a":1}', notes: ['oi'] });
