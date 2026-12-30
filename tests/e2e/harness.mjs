@@ -19,7 +19,8 @@ export function editor(page, { home = false } = {}) {
   const problems = [];
   page.on('pageerror', e => problems.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !EXPECTED.test(m.text())) problems.push(m.text()); });
-  page.setDefaultTimeout(8000);
+  // Nos servidores do GitHub, sem placa de vídeo, um único desenho em 3D pode segurar a página por mais de 8 s.
+  page.setDefaultTimeout(process.env.CI ? 60_000 : 8000);
   // Estes testes começam direto na edição; a tela inicial tem os seus.
   if (!home) void page.addInitScript(() => localStorage.setItem('flipcut-abrir-ultimo', '1'));
 
