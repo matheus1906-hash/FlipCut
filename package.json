@@ -92,6 +92,7 @@
   },
   "main": "dist-electron/main.cjs",
   "description": "Editor de vídeo profissional em que todo clipe tem dois lados",
+  "license": "GPL-3.0-or-later",
   "author": "FlipCut",
   "build": {
     "appId": "app.flipcut.editor",
@@ -101,12 +102,17 @@
       "dist-electron",
       "docs/CREDITOS.md",
       "docs/LICENCAS.txt",
+      "LICENSE",
       "!node_modules"
     ],
     "extraFiles": [
       {
         "from": "docs/LICENCAS.txt",
         "to": "LICENCAS.txt"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE-FlipCut.txt"
       }
     ],
     "directories": {

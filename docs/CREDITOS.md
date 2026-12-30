@@ -1,5 +1,7 @@
 # Créditos
 
+O código do FlipCut usa a [GNU GPL 3.0 ou posterior](../LICENSE). O que está nesta página é de outros autores e mantém a própria licença.
+
 A legenda automática usa projetos abertos, que vão dentro do instalador:
 
 - **[Whisper](https://github.com/openai/whisper)**, da OpenAI: modelos de fala `base` e `small`. Licença MIT.

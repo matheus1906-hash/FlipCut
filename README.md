@@ -204,4 +204,12 @@ O programa só usa a internet para procurar atualizações, no GitHub, e para to
 - [Novidades](docs/NOVIDADES.md) de cada versão, em linguagem simples
 - [Créditos](docs/CREDITOS.md) e [origem de cada som e foto](docs/ORIGENS.tsv)
 
+## Licença
+
+O FlipCut é software livre: © 2026 matheus1906-hash e colaboradores, sob a [GNU GPL 3.0 ou posterior](LICENSE). Você pode usar, estudar, mudar e distribuir. Quem distribuir uma versão modificada precisa oferecer o código dela com a mesma licença. O programa vem sem garantia.
+
+**Os vídeos que você faz são seus.** A licença vale para o programa, não para o que você cria com ele.
+
+Bibliotecas, fontes, fotos, sons, músicas e visuais de filme continuam com as licenças dos seus autores, listadas nos [créditos](docs/CREDITOS.md).
+
 As imagens e o vídeo desta página mostram o programa de verdade. As cenas editadas neles são de [Tears of Steel](https://mango.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recortadas e recoloridas, e do acervo público da [NASA](https://images.nasa.gov), que não tem ligação com o FlipCut.
