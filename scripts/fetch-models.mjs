@@ -12,7 +12,7 @@ const FOLDER = join(HERE, '..', 'public', 'models');
 const LIST = join(HERE, 'models.json');
 const FILES = ['config.json', 'generation_config.json', 'preprocessor_config.json', 'tokenizer.json', 'tokenizer_config.json',
   'onnx/encoder_model_quantized.onnx', 'onnx/decoder_model_merged_quantized.onnx'];
-const ATTEMPTS = 4;
+const ATTEMPTS = 6;
 
 async function hashOf(path) {
   const hash = createHash('sha256');
@@ -28,7 +28,8 @@ async function download(url) {
       return Buffer.from(await reply.arrayBuffer());
     } catch (e) {
       if (attempt === ATTEMPTS) throw e;
-      await new Promise(ok => setTimeout(ok, 2000 * attempt));
+      // 3, 6, 12, 24 e 48 s: o servidor às vezes recusa por excesso de pedidos (429) e só volta depois de um tempo.
+      await new Promise(ok => setTimeout(ok, 1500 * 2 ** attempt));
     }
   }
 }

@@ -1,6 +1,6 @@
 # Novidades
 
-## Próxima versão
+## 0.21.1: fotos de 360° nítidas em 4K e licença livre
 
 - **Fundo em foto de 360° nítido em 4K.** Antes a foto era sempre reduzida para 2048 pixels de largura e saía borrada na exportação grande. Agora ela acompanha o tamanho do vídeo, até o tamanho da própria foto. A prévia continua leve.
 - **Licença GNU GPL 3.0 ou posterior.** Você pode usar, estudar, mudar e distribuir o FlipCut, desde que as versões distribuídas continuem livres.
